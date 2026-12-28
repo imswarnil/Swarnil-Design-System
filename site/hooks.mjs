@@ -75,7 +75,7 @@ export function install(hooks, { data, warn, sheetOf, classesIn, tokensIn, read 
 
 // ---- the shapes a page can take, as small plans. Each is a grid: its columns, its rows (as named
 // areas), and what each area is: [label, kind] where kind is text | pic | rail | bar | line | ink.
-const plan = s => `<span class="ds-plan" style="grid-template-columns:${s.cols};grid-template-areas:${s.rows.map(r => `'${r}'`).join(' ')}">${Object.entries(s.blocks).map(([area, [label, kind]]) => `<i class="ds-plan-${kind}" style="grid-area:${area}"><span>${esc(label)}</span></i>`).join('')}</span>`;
+export const plan = s => `<span class="ds-plan" style="grid-template-columns:${s.cols};grid-template-areas:${s.rows.map(r => `'${r}'`).join(' ')}">${Object.entries(s.blocks).map(([area, [label, kind]]) => `<i class="ds-plan-${kind}" style="grid-area:${area}"><span>${esc(label)}</span></i>`).join('')}</span>`;
 const BAR = ['Bar', 'bar'];
 export const SHAPES = [
 	{ id: 'post', page: 'post', name: 'A post', says: 'Text on its measure, a gap, and a sidebar that stays with you.', cols: '1fr 6fr 3fr 1fr', rows: ['bar bar bar bar', '. head head .', '. text rail .', '. text rail .', '. text . .'], blocks: { bar: BAR, head: ['Crumbs, title, who and when', 'line'], text: ['Text', 'text'], rail: ['On this page', 'rail'] } },

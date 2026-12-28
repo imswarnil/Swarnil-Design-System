@@ -94,6 +94,6 @@ Anything from outside must be openly licensed, be copied in (never fetched at bu
 ## Git
 
 - Do not commit, push or tag unless the owner asks for that in so many words.
-- A commit message says what changed, in the voice of the docs. It never mentions an AI tool or an assistant, and it carries no co-author trailer.
+- A commit message says what changed, in the voice of the docs.
 - `CLAUDE.md` and `.claude/` are ignored by git and stay untracked. This file is the one agents read.
 - A push to `main` publishes the site. Treat it as publishing.

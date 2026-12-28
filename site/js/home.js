@@ -45,4 +45,15 @@
 		if (!piece || matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
 		setInterval(() => { if (document.hidden) return; const r = frame.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const next = piece.cloneNode(true); frame.querySelector('[class*="sw-in-"]').replaceWith(next); }, 6400);
 	}
+
+	// the eight entrances, played again: clearing the animation and putting it back starts it from the top
+	document.addEventListener('click', e => {
+		const again = e.target.closest('[data-ds-arrive-again]');
+		if (!again) return;
+		for (const word of document.querySelectorAll('[data-ds-arrive] [data-sw-reveal]')) {
+			word.style.animation = 'none';
+			void word.offsetWidth;
+			word.style.animation = '';
+		}
+	});
 })();

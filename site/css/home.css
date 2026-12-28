@@ -97,3 +97,87 @@
 
 .ds-home-end { display: grid; gap: var(--sw-space-3); justify-items: start; border-top: var(--sw-line-width) solid var(--sw-line); padding-top: var(--sw-space-8); }
 .ds-home-end .sw-btns { margin-top: var(--sw-space-3); }
+
+/* ---- a drawing for each part: a picture with words under it, and no box */
+.ds-home-map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sw-space-6) var(--sw-space-4); }
+.ds-home-map a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+.ds-home-map b { margin-top: 0.625rem; font-size: var(--sw-size-body); font-weight: var(--sw-weight-strong); line-height: 1.3; }
+.ds-home-map small { display: none; font-size: var(--sw-size-ui); line-height: 1.45; color: var(--sw-ink-2); text-wrap: pretty; }
+.ds-home-map a:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+.ds-art { display: block; width: 100%; height: auto; border-radius: var(--sw-radius-3); background: var(--sw-soft); transition: background-color var(--sw-time-2); }
+.ds-home-map a:hover .ds-art { background: var(--sw-soft-2); }
+.ds-home-map a:hover .ds-art .a-soft, .ds-home-map a:hover .ds-art .a-pic { fill: var(--sw-line); }
+.a-bg { fill: var(--sw-bg); }
+.a-ink { fill: var(--sw-ink); }
+.a-mid { fill: var(--sw-ink-3); }
+.a-soft { fill: var(--sw-soft-2); }
+.a-pic { fill: var(--sw-soft-2); }
+.a-edge { stroke: var(--sw-line); }
+.a-rule { fill: none; stroke: var(--sw-line); }
+.a-dashed { stroke-dasharray: 3 4; }
+.a-dash { fill: none; stroke: var(--sw-ink-3); stroke-dasharray: 3 4; }
+.a-stroke { fill: none; stroke: var(--sw-ink); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.a-tick { fill: none; stroke: var(--sw-bg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.a-text { fill: var(--sw-ink); font-family: var(--sw-font); }
+.a-mono { fill: var(--sw-ink-2); font-family: var(--sw-mono); }
+@media (min-width: 40rem) { .ds-home-map small { display: block; } }
+@media (min-width: 60rem) {
+	.ds-home-map { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--sw-space-7) var(--sw-gap, var(--sw-space-5)); }
+	.ds-home-map li { grid-column: span 3; }
+	.ds-home-map li:nth-child(-n + 3) { grid-column: span 4; }
+}
+
+/* ---- the foundations on one sheet: six panels, hairlines between them, nothing boxed */
+.ds-sheet { display: grid; grid-template-columns: minmax(0, 1fr); border-top: var(--sw-line-width) solid var(--sw-line); }
+.ds-sheet-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-4); align-content: start; padding: var(--sw-space-5) 0; border-bottom: var(--sw-line-width) solid var(--sw-line); min-width: 0; }
+.ds-sheet-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.125rem 0.625rem; }
+.ds-sheet-head b { font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); }
+.ds-sheet-head small { font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+.ds-sheet-panel:hover .ds-sheet-head b { text-decoration: underline; text-underline-offset: 0.2em; }
+.ds-sheet code { font: var(--sw-size-caption)/1.2 var(--sw-mono); color: var(--sw-ink-3); }
+.ds-sheet-greys { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.5rem; }
+.ds-sheet-greys li { display: grid; gap: 0.375rem; min-width: 0; }
+.ds-sheet-greys i { display: block; aspect-ratio: 1; border-radius: var(--sw-radius-2); box-shadow: inset 0 0 0 var(--sw-line-width) var(--sw-line); }
+.ds-sheet-greys code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-sheet-type { display: flex; align-items: baseline; gap: clamp(0.5rem, 2vw, 1.125rem); min-width: 0; overflow: hidden; font-weight: var(--sw-weight-title); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+.ds-sheet-type span:nth-child(n + 5) { font-weight: var(--sw-weight-body); letter-spacing: 0; color: var(--sw-ink-2); }
+.ds-sheet-space { display: grid; gap: 0.3125rem; }
+.ds-sheet-space i { display: block; height: 0.5rem; max-width: 100%; border-radius: 0.125rem; background: var(--sw-ink); }
+.ds-sheet-corners { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.625rem; }
+.ds-sheet-corners li { display: grid; gap: 0.375rem; min-width: 0; }
+.ds-sheet-corners i { display: block; aspect-ratio: 1; max-width: 4.5rem; background: var(--sw-soft-2); }
+.ds-sheet-curves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.625rem; }
+.ds-sheet-curves li { display: grid; gap: 0.375rem; min-width: 0; }
+.ds-sheet-curves svg { display: block; width: 100%; max-width: 4.5rem; height: auto; }
+.ds-sheet-times { display: grid; gap: 0.4375rem; }
+.ds-sheet-times li { display: grid; grid-template-columns: minmax(0, 1fr) 2.75rem; align-items: center; gap: 0.625rem; }
+.ds-sheet-times i { display: block; height: 0.5rem; min-width: 0.25rem; border-radius: 0.125rem; background: var(--sw-ink); }
+@media (min-width: 48rem) {
+	.ds-sheet { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--sw-space-7); }
+	.ds-sheet-panel { grid-column: span 2; }
+}
+@media (min-width: 76rem) {
+	.ds-sheet-panel { grid-column: span 1; }
+	.ds-sheet-wide { grid-column: span 2; }
+}
+
+/* ---- six page shapes: three across, then two, then one, so that none is left hanging */
+.ds-home-shapes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-6) var(--sw-gap, var(--sw-space-5)); }
+.ds-home-shapes a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+.ds-home-shapes .ds-plan { margin-bottom: 0.5rem; transition: border-color var(--sw-time-2); }
+.ds-home-shapes a:hover .ds-plan { border-color: var(--sw-ink-3); }
+.ds-home-shapes b { font-size: var(--sw-size-body); font-weight: var(--sw-weight-strong); line-height: 1.3; }
+.ds-home-shapes small { font-size: var(--sw-size-ui); line-height: 1.45; color: var(--sw-ink-2); text-wrap: pretty; }
+@media (min-width: 40rem) { .ds-home-shapes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 60rem) { .ds-home-shapes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---- how a thing arrives: a specimen. The word is the example, and its classes sit beside it */
+.ds-arrive { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--sw-space-8); border-top: var(--sw-line-width) solid var(--sw-line); }
+.ds-arrive li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; padding: var(--sw-space-4) 0; border-bottom: var(--sw-line-width) solid var(--sw-line); min-width: 0; overflow: hidden; }
+.ds-arrive-word { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; min-width: 0; }
+.ds-arrive-word b { display: inline-block; font-size: var(--sw-size-h1); font-weight: var(--sw-weight-title); line-height: var(--sw-leading-title); letter-spacing: var(--sw-tracking-title); }
+.ds-arrive-word small { font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+.ds-arrive code { font: var(--sw-size-small)/1.3 var(--sw-mono); color: var(--sw-ink-2); }
+.ds-arrive-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sw-space-3) var(--sw-space-4); margin-top: var(--sw-space-5); }
+@media (min-width: 40rem) { .ds-arrive li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem var(--sw-space-4); } }
+@media (min-width: 60rem) { .ds-arrive { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
