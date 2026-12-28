@@ -1,0 +1,47 @@
+/* Board. Notes people left, pinned up on a ground that is wider and taller than its frame, so you
+   move about on it: it scrolls both ways, by touch, by wheel, and by the arrow keys once the
+   keyboard is on it. The notes are not in tidy rows on purpose. The same notes can be read as a
+   plain list, and the switch that does it needs no script. */
+@layer sw.parts {
+	.sw-board { position: relative; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; height: var(--sw-board-h, 27rem); border-radius: var(--sw-radius-3); background-color: var(--sw-soft); background-image: linear-gradient(var(--sw-line) var(--sw-line-width), transparent var(--sw-line-width)), linear-gradient(90deg, var(--sw-line) var(--sw-line-width), transparent var(--sw-line-width)); background-size: 2rem 2rem; background-attachment: local; }
+	.sw-board-in { display: grid; grid-template-columns: repeat(var(--sw-board-cols, 5), 16rem); align-items: start; gap: var(--sw-space-6) var(--sw-space-6); width: max-content; padding: var(--sw-space-7) var(--sw-space-7) var(--sw-space-8); }
+
+	/* a note: a small sheet in the page's colour. No shadow. */
+	.sw-board-note { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); align-content: start; padding: var(--sw-space-4); border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-2); background: var(--sw-bg); color: var(--sw-ink); font-size: var(--sw-size-ui); line-height: 1.5; }
+	.sw-board-note > :is(img, video) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--sw-radius-1); }
+	.sw-board-says { overflow-wrap: break-word; text-wrap: pretty; }
+	.sw-board-who { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; font-size: var(--sw-size-small); line-height: 1.4; }
+	.sw-board-who b { font-weight: var(--sw-weight-strong); }
+	.sw-board-who time, .sw-board-who small { color: var(--sw-ink-3); font-size: var(--sw-size-small); }
+	.sw-board-who time { margin-left: auto; }
+	.sw-board-who small { display: inline-flex; align-items: center; gap: 0.25rem; }
+	.sw-board-who small > .sw-icon { width: 0.8125rem; height: 0.8125rem; }
+	/* not in rows: each note hangs a little off the grid, and none of them the same way twice running */
+	.sw-board-in > :nth-child(4n + 1) { rotate: -1.25deg; margin-top: 0.75rem; }
+	.sw-board-in > :nth-child(4n + 2) { rotate: 0.75deg; margin-top: 2.75rem; }
+	.sw-board-in > :nth-child(4n + 3) { rotate: -0.5deg; margin-top: 0; }
+	.sw-board-in > :nth-child(4n + 4) { rotate: 1.5deg; margin-top: 1.75rem; }
+	.sw-board-in > :nth-child(3n) { margin-left: 1rem; }
+
+	/* the line above the board: what it is, how to move, and the switch */
+	.sw-board-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sw-space-2) var(--sw-space-5); margin-bottom: var(--sw-space-3); font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+
+	/* how to move it is said only where there is room to say it */
+	@media (max-width: 39.99rem) { .sw-board-hint { display: none; } }
+
+	/* read as a list: a tick box with data-sw-board-list anywhere inside the frame turns the board into rows */
+	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board { height: auto; overflow: visible; border-radius: 0; background: none; }
+	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board-in { grid-template-columns: minmax(0, 1fr); gap: 0; width: auto; padding: 0; }
+	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board-note { rotate: none; margin: 0; padding: var(--sw-space-4) 0; border: 0; border-top: var(--sw-line-width) solid var(--sw-line); border-radius: 0; background: none; color: inherit; color-scheme: inherit; }
+	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board-note > :is(img, video) { width: min(100%, 20rem); }
+	/* a note that keeps a ground of its own in the list keeps some room round its words */
+	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board-note.sw-flip { margin-block: var(--sw-space-3); padding: var(--sw-space-4); border-radius: var(--sw-radius-2); }
+	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board-hint { display: none; }
+}
+
+/* with the system's script a mouse can take hold of the board */
+@layer sw.parts {
+	.sw-board { cursor: grab; }
+	.sw-board[data-sw-held] { cursor: grabbing; user-select: none; }
+	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board { cursor: auto; }
+}

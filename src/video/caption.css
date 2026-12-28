@@ -1,0 +1,13 @@
+/* Captions. The words being said, low in the middle of the frame: the one thing on video that is
+   centred, because it belongs to the voice and not to the picture. Two lines at most, white on a
+   darkened plate, and never over a face. */
+@layer sw.video {
+	.sw-v-caption { position: absolute; left: 50%; bottom: var(--sw-v-title-y); z-index: 2; width: max-content; max-width: min(calc(100% - 2 * var(--sw-v-title-x)), calc(46 * var(--sw-v))); translate: -50% 0; padding: calc(0.625 * var(--sw-v)) calc(1.25 * var(--sw-v)); border-radius: calc(0.625 * var(--sw-v)); background: var(--sw-scrim); color: var(--sw-on-media); font-size: var(--sw-v-size-caption); font-weight: 500; line-height: 1.28; text-align: center; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+	/* the word being said, when captions follow the voice a word at a time */
+	.sw-v-caption > b { font-weight: var(--sw-weight-title); }
+	.sw-v-caption > span { color: var(--sw-on-media-2); }
+	/* raised clear of a lower third */
+	.sw-v-caption-up { bottom: calc(var(--sw-v-title-y) + 9.5 * var(--sw-v)); }
+	/* in a short the plate is narrower and sits above the app's own title */
+	.sw-v-frame-tall .sw-v-caption { max-width: calc(100% - 4 * var(--sw-v-title-x)); }
+}

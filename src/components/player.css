@@ -1,0 +1,44 @@
+/* Player. The frame a video sits in: sixteen by nine, a poster, one button to play it, and how long
+   it runs. The same frame holds a short at nine by sixteen. Beside it, the chapters with their times.
+   It is not a card: it plays here. Nothing else is written on the picture. */
+@layer sw.parts {
+	.sw-player { position: relative; isolation: isolate; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--sw-radius-3); background: var(--sw-soft); }
+	.sw-player > :is(img, video, iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+
+	/* the one button: a white disc with a dark mark, in the middle. The picture never changes
+	   with the theme, so neither does this. */
+	.sw-player-play { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; width: 4rem; height: 4rem; margin: auto; border-radius: var(--sw-radius-pill); background: var(--sw-on-media); color: var(--sw-media-ink); cursor: pointer; box-shadow: var(--sw-float); transition: transform var(--sw-time-1); }
+	/* it answers by going one step greyer, the way everything else goes one ground deeper */
+	.sw-player-play::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--sw-media-ink); opacity: 0; transition: opacity var(--sw-time-2); }
+	.sw-player-play:hover::before { opacity: 0.12; }
+	.sw-player-play:active { transform: scale(0.96); }
+	.sw-player-play:focus-visible { outline-color: var(--sw-on-media); border-radius: var(--sw-radius-pill); }
+	.sw-player-play > .sw-icon { width: 1.5rem; height: 1.5rem; margin-left: 0.125rem; fill: currentColor; }
+	/* how long it runs, low on the right */
+	.sw-player-length { position: absolute; right: var(--sw-space-3); bottom: var(--sw-space-3); z-index: 1; padding: 0.1875rem 0.4375rem; border-radius: var(--sw-radius-1); background: var(--sw-scrim); color: var(--sw-on-media); font-size: var(--sw-size-caption); font-weight: var(--sw-weight-strong); font-variant-numeric: tabular-nums; line-height: 1.3; }
+	/* once it plays, the frame is the video's own: the button and the length step aside */
+	.sw-player[data-sw-playing] > :is(.sw-player-play, .sw-player-length, img) { display: none; }
+	/* and without the script the browser's own controls are there, so the length is not written twice */
+	.sw-player:not([data-sw-set]) > video[controls] ~ .sw-player-length { display: none; }
+
+	/* a short: the same frame, upright. Its width is a length and not a share of its parent, so it
+	   keeps its shape inside a row that is sized by what it holds. */
+	.sw-player-short { width: var(--sw-short, 20rem); max-width: 100%; aspect-ratio: 9 / 16; }
+
+	/* a short on its own page: the frame in the middle of the window, as tall as the window allows,
+	   and what it is about beside it. The pair is centred as one group. */
+	.sw-short { --sw-short-height: clamp(26rem, 100svh - var(--sw-bar) - 7.5rem, 44rem); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--sw-space-5); }
+	.sw-short > .sw-player-short { --sw-short: calc(var(--sw-short-height) * 9 / 16); }
+	.sw-short-says { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); align-content: center; width: 100%; max-width: 25rem; min-width: 0; }
+	@media (min-width: 48rem) {
+		.sw-short { grid-template-columns: auto minmax(0, 25rem); justify-content: center; align-items: center; gap: var(--sw-space-7); }
+	}
+
+	/* ---- the chapters of a video: the time first, then what happens. The one playing is marked. */
+	.sw-chapters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.125rem; }
+	.sw-chapters :is(a, button) { display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-items: baseline; gap: var(--sw-space-3); width: 100%; padding: 0.5rem 0.625rem; border-radius: var(--sw-radius-2); font-size: var(--sw-size-ui); line-height: 1.4; text-align: left; color: var(--sw-ink-2); cursor: pointer; transition: background-color var(--sw-time-2), color var(--sw-time-2); }
+	.sw-chapters :is(a, button):hover { background: var(--sw-soft); color: var(--sw-ink); }
+	.sw-chapters time { font-size: var(--sw-size-small); color: var(--sw-ink-3); font-variant-numeric: tabular-nums; }
+	.sw-chapters [aria-current] { background: var(--sw-soft); color: var(--sw-ink); font-weight: var(--sw-weight-strong); }
+	.sw-chapters [aria-current] time { color: var(--sw-ink); }
+}

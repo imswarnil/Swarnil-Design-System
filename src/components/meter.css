@@ -1,0 +1,36 @@
+/* Meter. How far along, or how much of a whole: a bar of ink on the soft ground with the amount in
+   words beside it. Progress (a <progress>) is something on its way to finishing; a meter is an
+   amount that just is; steps are a count of a few. The bar never stands without its words. */
+@layer sw.parts {
+	.sw-meter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4375rem; font-size: var(--sw-size-ui); line-height: var(--sw-leading-ui); }
+	.sw-meter-top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sw-space-4); }
+	.sw-meter-name { font-weight: var(--sw-weight-strong); }
+	.sw-meter-says { font-size: var(--sw-size-small); color: var(--sw-ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+	/* the track is painted on the element and the browser's own track is made clear, so one rule serves them all */
+	.sw-meter > progress { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 0.5rem; border: 0; border-radius: var(--sw-radius-pill); background: var(--sw-soft-2); overflow: hidden; }
+	.sw-meter > progress::-webkit-progress-bar { background: transparent; }
+	.sw-meter > progress::-webkit-progress-value { border-radius: var(--sw-radius-pill); background: var(--sw-ink); }
+	.sw-meter > progress::-moz-progress-bar { border-radius: var(--sw-radius-pill); background: var(--sw-ink); }
+	/* not known how far: a third of the bar, standing in the middle, which moves when motion is allowed */
+	.sw-meter > progress:indeterminate { background: linear-gradient(var(--sw-ink), var(--sw-ink)) no-repeat 50% 0 / 34% 100% var(--sw-soft-2); }
+	.sw-meter > progress:indeterminate::-webkit-progress-value { background: transparent; }
+	.sw-meter > progress:indeterminate::-moz-progress-bar { background: transparent; }
+
+	/* an amount that is not on its way anywhere: role="meter", and --sw-at is how full */
+	.sw-meter-bar { height: 0.5rem; border-radius: var(--sw-radius-pill); background: linear-gradient(var(--sw-ink), var(--sw-ink)) no-repeat left / var(--sw-at, 0%) 100% var(--sw-soft-2); }
+	.sw-on-soft .sw-meter > progress, .sw-on-soft .sw-meter-bar { background-color: var(--sw-line); }
+
+	/* a count of a few: one short bar for each, ink up to and including where you are */
+	.sw-meter-steps { display: flex; gap: 0.25rem; }
+	.sw-meter-steps > li { flex: 1 1 0; height: 0.375rem; border-radius: var(--sw-radius-pill); background: var(--sw-soft-2); }
+	.sw-meter-steps > li[aria-current], .sw-meter-steps > li:has(~ [aria-current]) { background: var(--sw-ink); }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.sw-meter > progress::-webkit-progress-value { transition: inline-size var(--sw-time-4) var(--sw-ease); }
+		.sw-meter-bar { transition: background-size var(--sw-time-4) var(--sw-ease); }
+		.sw-meter-steps > li { transition: background-color var(--sw-time-3); }
+		.sw-meter > progress:indeterminate { animation: sw-meter-run calc(var(--sw-time-5) * 2) var(--sw-ease-cross) infinite alternate; }
+		@keyframes sw-meter-run { from { background-position: 0 0; } to { background-position: 100% 0; } }
+	}
+}

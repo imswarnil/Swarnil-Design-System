@@ -1,0 +1,11 @@
+/* Share. One row at the foot of a page that passes it on: copy the link, a few places by their
+   marks, and a menu that hands the page to an AI. It is a row of small buttons, not a box,
+   and a page has one of them. */
+@layer sw.parts {
+	.sw-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; font-size: var(--sw-size-ui); }
+	.sw-share-label { margin-right: var(--sw-space-2); color: var(--sw-ink-3); }
+	/* at the end of a post: a hairline above it and room to breathe */
+	.sw-share-end { margin-top: var(--sw-space-7); padding-top: var(--sw-space-5); border-top: var(--sw-line-width) solid var(--sw-line); }
+	/* what comes after the places, set off by a hairline of its own */
+	.sw-share-more { display: inline-flex; align-items: center; gap: 0.375rem; margin-left: 0.375rem; padding-left: 0.75rem; border-left: var(--sw-line-width) solid var(--sw-line); }
+}

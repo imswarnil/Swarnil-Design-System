@@ -1,0 +1,23 @@
+/* Widget. One block in a sidebar: a small title and one thing under it. A list of links, a few
+   facts, a short text with one button, a few small rows. Widgets are set apart by space, not by
+   boxes; the one that asks for something may stand on the soft ground. */
+@layer sw.parts {
+	.sw-widget { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-2); align-content: start; font-size: var(--sw-size-ui); line-height: 1.5; }
+	.sw-widget-title { display: flex; align-items: center; gap: 0.4375rem; margin-bottom: 0.125rem; font-size: var(--sw-size-small); font-weight: var(--sw-weight-title); line-height: 1.4; color: var(--sw-ink); }
+	.sw-widget-title > .sw-icon { width: 1rem; height: 1rem; color: var(--sw-ink-3); }
+	.sw-widget > p { color: var(--sw-ink-2); text-wrap: pretty; }
+	.sw-widget > .sw-btn, .sw-widget > .sw-btns { margin-top: var(--sw-space-2); }
+	.sw-widget > .sw-btn:not(.sw-btn-full) { justify-self: start; }
+
+	/* a list of links, each with a small count or note at its end */
+	.sw-widget-links { display: grid; grid-template-columns: minmax(0, 1fr); }
+	.sw-widget-links a { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sw-space-4); padding: 0.3125rem 0; line-height: 1.4; color: var(--sw-ink-2); transition: color var(--sw-time-2); }
+	.sw-widget-links a:hover, .sw-widget-links a[aria-current] { color: var(--sw-ink); }
+	.sw-widget-links a[aria-current] { font-weight: var(--sw-weight-strong); }
+	.sw-widget-links small { flex: none; font-size: var(--sw-size-small); font-weight: var(--sw-weight-body); color: var(--sw-ink-3); font-variant-numeric: tabular-nums; }
+
+	/* the one that asks for something: on the soft ground, with what is on it one step lighter */
+	.sw-widget-soft { padding: var(--sw-space-5); border-radius: var(--sw-radius-3); background: var(--sw-soft); }
+	.sw-widget-soft .sw-btn:not(.sw-btn-ink):not(.sw-btn-quiet), .sw-widget-soft .sw-tile:not(.sw-tile-ink), .sw-widget-soft .sw-face { background: var(--sw-bg); }
+	.sw-widget-soft .sw-btn:not(.sw-btn-ink):not(.sw-btn-quiet):hover { background: var(--sw-soft-2); }
+}

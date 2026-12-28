@@ -1,0 +1,28 @@
+/* Door. The page you sign in on. It has no bar and no footer: two halves, exactly one window tall.
+   The first half asks for one thing. The second stands on the soft ground and says what an account
+   is for. On a phone the second half goes away and the first is the whole page. */
+@layer sw.parts {
+	.sw-door { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+
+	/* the half that asks: the mark and a way back at the top, the form in the middle, small print at the foot */
+	.sw-door-ask { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--sw-space-5); min-width: 0; padding: var(--sw-space-5) var(--sw-pad); }
+	.sw-door-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sw-space-3) var(--sw-space-4); }
+	.sw-door-in { align-self: center; justify-self: center; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-5); width: min(100%, 24rem); padding-block: var(--sw-space-4); }
+	.sw-door-title { font-size: var(--sw-size-h1); font-weight: var(--sw-weight-title); line-height: var(--sw-leading-title); letter-spacing: var(--sw-tracking-title); }
+	.sw-door-line { margin-top: var(--sw-space-2); font-size: var(--sw-size-ui); line-height: 1.5; color: var(--sw-ink-2); text-wrap: pretty; }
+	.sw-door-in > .sw-steps { padding-top: var(--sw-space-5); border-top: var(--sw-line-width) solid var(--sw-line); gap: var(--sw-space-3); }
+	.sw-door-foot { display: flex; flex-wrap: wrap; gap: var(--sw-space-2) var(--sw-space-5); font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+	.sw-door-foot a { transition: color var(--sw-time-2); }
+	.sw-door-foot a:hover { color: var(--sw-ink); }
+
+	/* the other half: light, on the soft ground, and only where there is room for it */
+	.sw-door-side { display: none; }
+	@media (min-width: 60rem) {
+		.sw-door { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+		.sw-door-side { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; min-width: 0; padding: var(--sw-space-7) var(--sw-pad); background: var(--sw-soft); }
+		.sw-door-side > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-5); width: min(100%, 27rem); }
+	}
+	.sw-door-pic { overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--sw-radius-3); background: var(--sw-soft-2); }
+	.sw-door-pic > img { width: 100%; height: 100%; object-fit: cover; }
+	.sw-door-side .sw-tile, .sw-door-side .sw-face { background: var(--sw-bg); }
+}

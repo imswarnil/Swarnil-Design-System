@@ -1,0 +1,17 @@
+/* Tag. A word or two that sorts a thing: a topic, a kind, a state. Small, and never the loudest
+   thing in a row. As a link or a button it filters; chosen, it turns to ink. */
+@layer sw.parts {
+	.sw-tag { display: inline-flex; align-items: center; gap: 0.3125rem; height: 1.625rem; padding: 0 0.625rem; border-radius: var(--sw-radius-pill); background: var(--sw-soft); color: var(--sw-ink-2); font-size: var(--sw-size-caption); font-weight: 500; line-height: 1; white-space: nowrap; }
+	.sw-tag .sw-icon { width: 0.875rem; height: 0.875rem; }
+	a.sw-tag, button.sw-tag { cursor: pointer; transition: background-color var(--sw-time-2), color var(--sw-time-2); }
+	a.sw-tag:hover, button.sw-tag:hover { background: var(--sw-soft-2); color: var(--sw-ink); }
+	.sw-tag[aria-current], .sw-tag[aria-pressed='true'] { background: var(--sw-ink); color: var(--sw-bg); }
+	/* with an outline and no ground: for a tag that sits on the soft ground, or one that should whisper */
+	.sw-tag-line { background: transparent; border: var(--sw-line-width) solid var(--sw-line); }
+	a.sw-tag-line:hover, button.sw-tag-line:hover { background: var(--sw-soft); }
+	.sw-tags { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+
+	/* a count beside a word: how many, and nothing else */
+	.sw-count { display: inline-grid; place-items: center; min-width: 1.375rem; height: 1.375rem; padding: 0 0.375rem; border-radius: var(--sw-radius-pill); background: var(--sw-soft); color: var(--sw-ink-2); font-size: 0.6875rem; font-weight: var(--sw-weight-strong); font-variant-numeric: tabular-nums; line-height: 1; }
+	.sw-count-ink { background: var(--sw-ink); color: var(--sw-bg); }
+}

@@ -1,0 +1,33 @@
+/* Loader and skeleton. Two ways to say "this is coming". The loader is a small ring for a wait with
+   no shape: sending, saving. The skeleton is soft blocks in the shape of what will arrive, for a list
+   or a page. Both go with words, and neither is shown for a wait nobody would notice. */
+@layer sw.parts {
+	/* a faint ring with a quarter of it in the colour of the words; it turns when motion is allowed */
+	.sw-loader { display: inline-block; flex: none; width: 1.25rem; height: 1.25rem; border: 0.125rem solid color-mix(in srgb, currentColor 22%, transparent); border-top-color: currentColor; border-radius: var(--sw-radius-pill); vertical-align: -0.25em; }
+	.sw-loader-sm { width: 1rem; height: 1rem; }
+	.sw-loader-lg { width: 2rem; height: 2rem; border-width: 0.1875rem; }
+	/* the ring with what it is waiting for said beside it */
+	.sw-loading { display: flex; align-items: center; gap: 0.625rem; font-size: var(--sw-size-ui); line-height: var(--sw-leading-ui); color: var(--sw-ink-2); }
+
+	/* a skeleton is a few of these blocks. It is hidden from a screen reader, which is told "loading" in words. */
+	.sw-skeleton { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); }
+	.sw-skeleton-line, .sw-skeleton-title, .sw-skeleton-pic, .sw-skeleton-tile { display: block; border-radius: var(--sw-radius-1); background-color: var(--sw-soft-2); }
+	.sw-skeleton-line { height: 0.75rem; }
+	.sw-skeleton-line:last-child:not(:only-child) { width: 40%; }
+	.sw-skeleton-title { width: 70%; height: 1.125rem; }
+	.sw-skeleton-pic { aspect-ratio: 16 / 9; border-radius: var(--sw-radius-2); }
+	.sw-skeleton-tile { width: 2.5rem; height: 2.5rem; border-radius: var(--sw-radius-2); }
+	/* the shape of a row: a tile or a picture, and its lines beside it */
+	.sw-skeleton-row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--sw-space-4); }
+	.sw-skeleton-row > .sw-skeleton-pic { width: 9rem; }
+	.sw-skeleton-lines { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+	.sw-on-soft :is(.sw-skeleton-line, .sw-skeleton-title, .sw-skeleton-pic, .sw-skeleton-tile) { background-color: var(--sw-line); }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.sw-loader { animation: sw-loader-turn calc(var(--sw-time-5) * 1.2) linear infinite; }
+		@keyframes sw-loader-turn { to { rotate: 1turn; } }
+		/* a slow band of the lighter ground crosses each block, all of them in step */
+		.sw-skeleton-line, .sw-skeleton-title, .sw-skeleton-pic, .sw-skeleton-tile { background-image: linear-gradient(100deg, transparent 35%, var(--sw-soft) 50%, transparent 65%); background-size: 300% 100%; animation: sw-skeleton-pass calc(var(--sw-time-5) * 2.5) linear infinite; }
+		@keyframes sw-skeleton-pass { from { background-position: 100% 0; } to { background-position: 0 0; } }
+	}
+}

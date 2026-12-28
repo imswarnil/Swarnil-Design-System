@@ -1,0 +1,41 @@
+/* The ground everything stands on: a small reset, the page, the type roles, the ring for the
+   keyboard. Nothing here has a look of its own beyond the tokens. */
+@layer sw.base {
+	*, *::before, *::after { box-sizing: border-box; }
+	html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--sw-bar) + var(--sw-space-6)); }
+	body { margin: 0; background: var(--sw-bg); color: var(--sw-ink); font: var(--sw-weight-body) var(--sw-size-body) / var(--sw-leading-body) var(--sw-font); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+	h1, h2, h3, h4, p, ol, ul, dl, dd, figure, blockquote, pre { margin: 0; }
+	h1, h2, h3, h4 { font-size: inherit; font-weight: inherit; }
+	ol, ul { padding: 0; list-style: none; }
+	a { color: inherit; text-decoration: none; }
+	img, svg, video { display: block; }
+	img, video { max-width: 100%; height: auto; }
+	button, input, textarea, select { font: inherit; color: inherit; letter-spacing: inherit; }
+	button { padding: 0; border: 0; background: none; cursor: pointer; }
+	table { border-collapse: collapse; }
+	[hidden] { display: none !important; }
+
+	/* the keyboard's place on the page: one ring, the colour of the words, a little air round it */
+	:focus-visible { outline: var(--sw-ring) solid var(--sw-ink); outline-offset: var(--sw-ring-gap); border-radius: var(--sw-radius-1); }
+	::selection { background: color-mix(in srgb, var(--sw-ink) 16%, transparent); }
+
+	/* a theme can be forced on a page or on any part of one; with neither, the reader's own setting decides */
+	[data-sw-theme='light'] { color-scheme: light; }
+	[data-sw-theme='dark'] { color-scheme: dark; }
+	[data-sw-theme] { background: var(--sw-bg); color: var(--sw-ink); }
+
+	/* ---- the type roles. A role is a size, a weight and a leading that belong together. */
+	.sw-display { font-size: var(--sw-size-display); font-weight: var(--sw-weight-title); line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance; }
+	.sw-h1 { font-size: var(--sw-size-h1); font-weight: var(--sw-weight-title); line-height: var(--sw-leading-title); letter-spacing: var(--sw-tracking-title); text-wrap: balance; }
+	.sw-h2 { font-size: var(--sw-size-h2); font-weight: var(--sw-weight-title); line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
+	.sw-h3 { font-size: var(--sw-size-h3); font-weight: var(--sw-weight-strong); line-height: 1.3; letter-spacing: -0.015em; }
+	.sw-lead { font-size: var(--sw-size-lead); line-height: 1.45; letter-spacing: -0.01em; color: var(--sw-ink-2); text-wrap: pretty; }
+	.sw-body { font-size: var(--sw-size-body); line-height: var(--sw-leading-body); }
+	.sw-ui { font-size: var(--sw-size-ui); line-height: var(--sw-leading-ui); }
+	.sw-small { font-size: var(--sw-size-small); line-height: var(--sw-leading-ui); color: var(--sw-ink-3); }
+	.sw-caption { font-size: var(--sw-size-caption); line-height: var(--sw-leading-ui); color: var(--sw-ink-3); }
+	.sw-strong { font-weight: var(--sw-weight-strong); color: var(--sw-ink); }
+	.sw-quiet { color: var(--sw-ink-2); }
+	.sw-mono { font-family: var(--sw-mono); font-size: 0.9375em; }
+	.sw-num { font-variant-numeric: tabular-nums; }
+}

@@ -1,0 +1,110 @@
+// The frame every page of the documentation sits in: the bar across the top, the list of pages down
+// the side, the page, and what is on it down the other side. It is built from the system's own parts;
+// the few classes that start with ds- are the documentation's own and are not part of the system.
+import { esc } from './markdown.mjs';
+import { icon } from './icons.mjs';
+
+const mark = site => `<a class="sw-mark" href="/" aria-label="${esc(site.name)}, first page"><span class="sw-mark-tile">${esc(site.letter)}</span><span class="sw-mark-word">${esc(site.short)}</span><span class="sw-mark-of">${esc(site.of)}</span></a>`;
+
+// the S on its square, drawn as text so that it is the reader's own typeface here too
+export const favicon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#111112"/><text x="16" y="23.5" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-weight="800" font-size="22" fill="#ffffff">S</text></svg>')}`;
+
+// before the first paint: a theme the reader chose here earlier, so the page does not flash the other one
+const early = `(function(){try{var t=localStorage.getItem('sw-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-sw-theme',t)}catch(e){}document.documentElement.setAttribute('data-ds-js','')})()`;
+
+function head({ site, title, description, url, origin, md }) {
+	const full = title ? `${title} · ${site.name}` : `${site.name}: ${site.line}`;
+	return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(full)}</title>
+<meta name="description" content="${esc(description || site.says)}">
+<link rel="canonical" href="${origin}${url}">
+<meta property="og:title" content="${esc(full)}">
+<meta property="og:description" content="${esc(description || site.says)}">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="${favicon}">
+${md ? `<link rel="alternate" type="text/markdown" href="${md}" title="This page as Markdown">\n` : ''}<link rel="stylesheet" href="/system.css">
+<link rel="stylesheet" href="/site.css">
+<script>${early}</script>
+</head>`;
+}
+
+function bar({ site, nav, here }) {
+	const links = nav.map(s => `<a href="${s.url}"${s.id === here ? ' aria-current="true"' : ''}>${icon(s.icon, 16)}${esc(s.title)}</a>`).join('');
+	return `<a class="sw-skip" href="#main">Skip to the page</a>
+<header class="sw-bar"><div class="sw-wrap sw-wrap-wide sw-bar-in">
+${mark(site)}
+<nav class="sw-nav" aria-label="Parts of the system">${links}</nav>
+<div class="sw-bar-end">
+<button type="button" class="sw-bar-btn" data-ds-search aria-label="Search the documentation" title="Search ( / )">${icon('search', 18)}</button>
+<button type="button" class="sw-bar-btn" data-sw-theme-toggle aria-label="Change between light and dark" title="Light or dark">${icon('contrast', 18)}</button>
+<details class="sw-menu sw-menu-end sw-bar-menu" data-sw-menu><summary class="sw-bar-btn" aria-label="Menu">${icon('menu', 18)}</summary><div class="sw-menu-panel">${nav.map(s => `<a href="${s.url}"${s.id === here ? ' aria-current="true"' : ''}>${icon(s.icon, 18)}<span>${esc(s.title)}<small>${esc(s.short || '')}</small></span></a>`).join('')}</div></details>
+</div>
+</div></header>`;
+}
+
+const search = `<dialog class="ds-search" data-ds-search-box aria-label="Search the documentation">
+<form method="dialog" class="ds-search-top"><label class="sw-input-with"><span class="sw-sr">Search</span>${icon('search', 18)}<input class="sw-input" type="search" placeholder="A part, a token, a rule" autocomplete="off" data-ds-search-in></label><button class="sw-btn sw-btn-sm sw-btn-quiet" value="close">Close</button></form>
+<ol class="ds-search-list" data-ds-search-out></ol>
+<p class="ds-search-none sw-small" data-ds-search-none hidden>Nothing by that name. Try a part ("button"), a token ("ink") or a rule ("contrast").</p>
+</dialog>`;
+
+function foot({ site, nav }) {
+	return `<footer class="sw-foot"><div class="sw-wrap sw-wrap-wide">
+<div class="sw-foot-grid">
+${nav.map(s => `<div><p class="sw-foot-title">${esc(s.title)}</p><ul>${s.pages.slice(0, 7).map(p => `<li><a href="${p.url}">${esc(p.title)}</a></li>`).join('')}${s.pages.length > 7 ? `<li><a href="${s.url}">All ${s.pages.length}</a></li>` : ''}</ul></div>`).join('\n')}
+</div>
+<div class="sw-foot-end"><span class="sw-mark sw-mark-sm"><span class="sw-mark-tile">${esc(site.letter)}</span><span class="sw-mark-word">${esc(site.short)}</span></span><span>${esc(site.name)} ${esc(site.version)}. ${esc(site.line)}</span><span class="sw-cluster sw-cluster-4"><a href="/llms.txt">llms.txt</a><a href="/rules.md">rules.md</a><a href="/tokens.json">tokens.json</a><a href="${esc(site.site)}">${esc(site.site.replace(/^https?:\/\//, ''))}</a></span></div>
+</div></footer>
+${search}
+<script src="/system.js" defer></script>
+<script src="/site.js" defer></script>
+</body>
+</html>`;
+}
+
+const sideNav = (s, page) => `<nav class="sw-sidenav" aria-label="${esc(s.title)}">
+<div><ul><li><a href="${s.url}"${page.index ? ' aria-current="page"' : ''}>${icon(s.icon, 16)}${esc(s.title)}</a></li></ul></div>
+${s.groups.map(g => `<div>${g.title ? `<p class="sw-sidenav-label">${esc(g.title)}</p>` : ''}<ul>${g.pages.map(p => `<li><a href="${p.url}"${p === page ? ' aria-current="page"' : ''}>${esc(p.title)}${p.status === 'new' ? '<span class="sw-tag">New</span>' : ''}</a></li>`).join('')}</ul></div>`).join('\n')}
+</nav>`;
+
+export function layout({ site, nav, section, page, prev, next, origin }) {
+	const s = section;
+	const crumbs = `<nav class="sw-crumbs" aria-label="Where you are"><ol><li><a href="/">${icon('home', 14)}Home</a></li>${s ? (page.index ? `<li><span aria-current="page">${esc(s.title)}</span></li>` : `<li><a href="${s.url}">${esc(s.title)}</a></li><li><span aria-current="page">${esc(page.title)}</span></li>`) : `<li><span aria-current="page">${esc(page.title)}</span></li>`}</ol></nav>`;
+	const toc = page.heads.filter(h => h.level === 2 || h.level === 3);
+	const aside = `<aside class="ds-aside"><div class="ds-aside-in">
+${toc.length > 1 ? `<nav class="sw-toc" aria-label="On this page" data-ds-toc><p class="sw-toc-title">On this page</p><ol>${toc.map(h => `<li${h.level === 3 ? ' class="sw-toc-in"' : ''}><a href="#${h.id}">${esc(h.text)}</a></li>`).join('')}</ol></nav>` : ''}
+${page.md ? `<div class="ds-forai"><p class="sw-toc-title">For an AI tool</p><p class="sw-btns"><button type="button" class="sw-btn sw-btn-sm" data-ds-copy-page="${page.md}">${icon('copy', 14)}<span>Copy this page</span></button><a class="sw-btn sw-btn-sm sw-btn-quiet" href="${page.md}">${icon('filecode', 14)}Markdown</a></p></div>` : ''}
+</div></aside>`;
+	const pager = prev || next ? `<nav class="sw-pager ds-pager" aria-label="The page before and the page after">${prev ? `<a href="${prev.url}" rel="prev"><small>Before</small><b>${esc(prev.title)}</b></a>` : ''}${next ? `<a href="${next.url}" rel="next"><small>Next</small><b>${esc(next.title)}</b></a>` : ''}</nav>` : '';
+	return `${head({ site, title: page.title, description: page.summary, url: page.url, origin, md: page.md })}
+<body>
+${bar({ site, nav, here: s ? s.id : '' })}
+<div class="ds-shell sw-wrap sw-wrap-wide${s ? '' : ' ds-shell-plain'}">
+${s ? `<aside class="ds-side"><details class="ds-side-fold" open><summary>${icon(s.icon, 16)}<span>${esc(s.title)}: all pages</span>${icon('down', 16)}</summary>${sideNav(s, page)}</details></aside>` : ''}
+<main id="main" class="ds-main">
+${crumbs}
+<header class="ds-head"><h1 class="sw-h1">${esc(page.title)}</h1>${page.summary ? `<p class="sw-lead">${esc(page.summary)}</p>` : ''}</header>
+<div class="ds-body">
+${page.html}
+</div>
+${pager}
+</main>
+${aside}
+</div>
+${foot({ site, nav })}`;
+}
+
+export function homeLayout({ site, nav, origin, body }) {
+	return `${head({ site, title: '', description: site.says, url: '/', origin, md: '' })}
+<body class="ds-home">
+${bar({ site, nav, here: '' })}
+<main id="main">
+${body}
+</main>
+${foot({ site, nav })}`;
+}

@@ -1,0 +1,19 @@
+/* Scene. A band across the page with a few seconds of video, or a picture, as its ground, and one
+   sentence in white on it. It is the same in both themes, because the picture is.
+   This is the one block where words sit on a picture. It is not a hero, and a page gets one at most. */
+@layer sw.parts {
+	/* always dark: the greys inside it are read as their dark values, whatever the page is doing */
+	.sw-scene { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); place-items: end start; overflow: hidden; min-height: var(--sw-scene-height, clamp(17rem, 46svh, 28rem)); padding: clamp(1.5rem, 5vw, 3.5rem); border-radius: var(--sw-radius-3); color-scheme: dark; background: var(--sw-bg); color: var(--sw-on-media); }
+	/* the ground: greyed, so it sits back and belongs to a page with no colour in it */
+	.sw-scene > :is(video, img) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+	/* darkened all over, and once more towards the foot, where the words stand */
+	.sw-scene::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--sw-scrim), transparent 75%), var(--sw-scrim); }
+
+	.sw-scene-says { max-width: 44rem; }
+	.sw-scene-says p { font-size: clamp(1.5rem, 1rem + 2.4vw, 2.625rem); font-weight: var(--sw-weight-title); line-height: 1.14; letter-spacing: -0.03em; color: var(--sw-on-media); text-wrap: balance; }
+	.sw-scene-by { display: block; margin-top: var(--sw-space-4); font-size: var(--sw-size-ui); font-style: normal; color: var(--sw-on-media-2); }
+	.sw-scene :focus-visible { outline-color: var(--sw-on-media); }
+
+	/* from edge to edge of the page: no corners, and the words keep to the page's own width */
+	.sw-scene-full { border-radius: 0; padding-inline: max(var(--sw-pad), calc((100% - var(--sw-wrap)) / 2)); }
+}

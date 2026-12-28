@@ -1,0 +1,24 @@
+Swarnil Design System
+Copyright (c) 2026 Swarnil Singhai. All rights reserved.
+
+1. What this covers
+
+The stylesheets, scripts, tokens, documentation, build tools and examples in
+this repository, and the site built from them, are the work of Swarnil Singhai.
+Parts that came from elsewhere are listed in PROVENANCE.md and stay under their
+own licences; nothing here changes those.
+
+2. What you may do
+
+You may read the documentation, link to it, and quote short passages from it
+with a link back. The stylesheet and script are used on imswarnil.com and its
+sister sites. Any other use needs written permission first: copying, changing,
+republishing or selling the system or a part of it, or shipping it inside
+another product.
+
+3. No warranty
+
+This work is provided as it is, with no warranty of any kind. The author is not
+liable for any claim or damage that comes from it or from its use.
+
+To change what is allowed, replace section 2 and leave the rest as it is.

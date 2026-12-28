@@ -1,0 +1,29 @@
+/* Watch. The page a video is watched on: the player first, its chapters beside it, then the title
+   and what the video is about under the player, on the measure. It is cut like a post (the text,
+   a gap and the side, centred), so nothing empty sits beside the words.
+   It is not the split: on a phone the chapters come after the title and before the words. */
+@layer sw.parts {
+	.sw-watch { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-5) var(--sw-space-8); width: min(100% - 2 * var(--sw-pad), var(--sw-split, calc(var(--sw-measure) + var(--sw-space-8) + var(--sw-rail)))); margin-inline: auto; }
+	.sw-watch > * { min-width: 0; }
+	/* the title, who and when: directly under the player */
+	.sw-watch-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); align-content: start; }
+	/* what is looked up while watching: the chapters */
+	.sw-watch-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-6); align-content: start; }
+	/* what the video is about, and anything that goes with it */
+	.sw-watch-about { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-6); align-content: start; }
+	/* what comes after the video, across the whole page: an advert, more to watch */
+	.sw-watch-after { margin-top: var(--sw-space-6); }
+	.sw-watch-after + .sw-watch-after { margin-top: var(--sw-space-4); }
+
+	@media (min-width: 60rem) {
+		/* the side runs from the player down, and the last row takes whatever the side needs, so
+		   nothing opens between the player and its title */
+		.sw-watch { grid-template-columns: minmax(0, 1fr) var(--sw-rail); grid-template-rows: auto auto auto 1fr; grid-template-areas: 'trail trail' 'play side' 'head side' 'about side'; }
+		.sw-watch > .sw-crumbs { grid-area: trail; }
+		.sw-watch > .sw-player { grid-area: play; }
+		.sw-watch > .sw-watch-head { grid-area: head; }
+		.sw-watch > .sw-watch-side { grid-area: side; }
+		.sw-watch > .sw-watch-about { grid-area: about; }
+		.sw-watch > .sw-watch-after { grid-column: 1 / -1; }
+	}
+}

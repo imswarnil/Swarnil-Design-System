@@ -1,0 +1,24 @@
+/* Hero. The top of a page: where you are, the title, one line about it, and at most one row of
+   things to press. It is short on purpose. It can carry a picture beside it or a few numbers under
+   it, never a ground, never a picture behind the words, and it is not as tall as the window. */
+@layer sw.parts {
+	.sw-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3) var(--sw-space-8); align-content: start; padding-block: var(--sw-space-6) var(--sw-space-7); }
+	.sw-hero-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); align-content: start; }
+	.sw-hero-title { max-width: 48rem; font-size: var(--sw-size-h1); font-weight: var(--sw-weight-title); line-height: var(--sw-leading-title); letter-spacing: var(--sw-tracking-title); text-wrap: balance; }
+	.sw-hero-line { max-width: var(--sw-measure); font-size: var(--sw-size-lead); line-height: 1.45; letter-spacing: -0.01em; color: var(--sw-ink-2); text-wrap: pretty; }
+	.sw-hero .sw-crumbs, .sw-hero .sw-topline { margin-bottom: var(--sw-space-1); }
+	.sw-hero .sw-byline, .sw-hero .sw-btns, .sw-hero .sw-tags { margin-top: var(--sw-space-2); }
+	.sw-hero > .sw-stats { grid-column: 1 / -1; margin-top: var(--sw-space-5); }
+
+	/* the first page of a site: the title one size up */
+	.sw-hero-lg .sw-hero-title { font-size: var(--sw-size-display); line-height: 1.02; letter-spacing: -0.045em; }
+
+	/* with a picture beside the words */
+	.sw-hero-pic { overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--sw-radius-3); background: var(--sw-soft); }
+	.sw-hero-pic > img, .sw-hero-pic > video { width: 100%; height: 100%; object-fit: cover; }
+	.sw-hero-split > .sw-hero-pic { margin-top: var(--sw-space-4); }
+	@media (min-width: 60rem) {
+		.sw-hero-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+		.sw-hero-split > .sw-hero-pic { margin-top: 0; }
+	}
+}

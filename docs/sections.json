@@ -1,0 +1,9 @@
+[
+	{ "id": "start", "title": "Start", "short": "The idea, and how to use it", "icon": "start", "says": "What the system is, why it is this plain, and how to put it on a page." },
+	{ "id": "foundations", "title": "Foundations", "short": "Colour, type, space, shape", "icon": "layers", "says": "The few decisions everything else is made of: seven greys, one typeface, nine distances, three corners." },
+	{ "id": "components", "title": "Components", "short": "Every part a page is built from", "icon": "component", "says": "The parts a page is built from. Each is one stylesheet, plain HTML, and a short list of rules." },
+	{ "id": "patterns", "title": "Patterns", "short": "Whole pages and common jobs", "icon": "layout", "says": "How the parts go together: the shapes a page can take, and the jobs that come up again and again." },
+	{ "id": "motion", "title": "Motion", "short": "How things arrive and leave", "icon": "zap", "says": "How things arrive, answer and leave. Five lengths, four curves, and a small set of entrances that work on a page and on video." },
+	{ "id": "video", "title": "On video", "short": "The same look in a frame", "icon": "video", "says": "The same look in a video frame: lower thirds, cards, transitions, end screens and thumbnails, so a video and a page read as one person's work." },
+	{ "id": "ai", "title": "For AI", "short": "Rules a tool can follow", "icon": "ai", "says": "The system written so that a tool can follow it: one rule sheet, the tokens as data, every page as Markdown, and a checker." }
+]

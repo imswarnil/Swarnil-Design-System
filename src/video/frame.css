@@ -1,0 +1,72 @@
+/* The frame. Everything made for video sits in one: sixteen by nine, or nine by sixteen for a short.
+   It is the picture area and nothing else: not a player, and it has no controls. Every size inside it
+   is a share of its width, so a part drawn for 1920 pixels looks the same on a stage 300 pixels wide.
+
+   --sw-v is the unit: one hundredth of a 16:9 frame's width, which is 19.2px at 1080p and 38.4px at 4K.
+   The frame also carries the safe margins and the seven sizes of type a frame uses, so that no part
+   on video picks a number of its own. */
+@layer sw.video {
+	.sw-v-frame {
+		--sw-v: 1cqw;
+		/* action safe, 5% in from each edge: nothing that matters goes outside it */
+		--sw-v-safe-x: calc(5 * var(--sw-v));
+		--sw-v-safe-y: calc(2.8125 * var(--sw-v));
+		/* title safe, 10% in: where words stop */
+		--sw-v-title-x: calc(10 * var(--sw-v));
+		--sw-v-title-y: calc(5.625 * var(--sw-v));
+		--sw-v-title-top: var(--sw-v-title-y);
+		/* type in a frame, largest first */
+		--sw-v-size-number: calc(12 * var(--sw-v));
+		--sw-v-size-title: calc(6 * var(--sw-v));
+		--sw-v-size-head: calc(4 * var(--sw-v));
+		--sw-v-size-name: calc(2.75 * var(--sw-v));
+		--sw-v-size-caption: calc(2.25 * var(--sw-v));
+		--sw-v-size-line: calc(1.6 * var(--sw-v));
+		--sw-v-size-small: calc(1.35 * var(--sw-v));
+		/* corners, the rule, and the gap between two things */
+		--sw-v-radius: calc(1.25 * var(--sw-v));
+		--sw-v-radius-lg: calc(1.875 * var(--sw-v));
+		--sw-v-rule: max(1px, calc(0.15625 * var(--sw-v)));
+		--sw-v-gap: calc(1.6667 * var(--sw-v));
+		/* the drawn edge of a line reveal is as wide as the frame is large, not two pixels of a page */
+		--sw-ring: max(2px, calc(0.2083 * var(--sw-v)));
+		/* how far a thing travels and how soft it starts are measured in the frame too: 8 and 40 pixels, and 12 of blur, at 1080p */
+		--sw-shift-1: calc(0.4167 * var(--sw-v));
+		--sw-shift-2: calc(2.0833 * var(--sw-v));
+		--sw-blur: calc(0.625 * var(--sw-v));
+		position: relative;
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		container-type: inline-size;
+		overflow: hidden;
+		isolation: isolate;
+		background: var(--sw-soft);
+		color: var(--sw-ink);
+		line-height: 1.15;
+		text-align: left;
+	}
+	/* a short. The unit is made larger so that type is the same size in pixels as it is in the wide
+	   frame, and words stop a fifth up from the bottom, where the app draws its own title. */
+	.sw-v-frame-tall {
+		--sw-v: 1.7778cqw;
+		--sw-v-safe-x: calc(2.8125 * var(--sw-v));
+		--sw-v-safe-y: calc(5 * var(--sw-v));
+		--sw-v-title-x: calc(5.625 * var(--sw-v));
+		--sw-v-title-y: calc(20 * var(--sw-v));
+		--sw-v-title-top: calc(10 * var(--sw-v));
+		aspect-ratio: 9 / 16;
+	}
+	.sw-v-frame-page { background: var(--sw-bg); }
+	/* nothing behind: for a layer laid over live footage by a streaming tool */
+	.sw-v-frame-clear { background: none; }
+
+	/* what is behind: a photograph or a video, filling the frame */
+	.sw-v-ground { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+	/* a darkened lower edge, for the one case where white words go straight on the picture */
+	.sw-v-shade::before { content: ''; position: absolute; inset: 45% 0 0; z-index: -1; background: linear-gradient(to top, var(--sw-scrim), transparent); pointer-events: none; }
+
+	/* the two safe areas, drawn. For lining things up; it is never in the finished video. */
+	.sw-v-guides { position: absolute; inset: var(--sw-v-safe-y) var(--sw-v-safe-x); z-index: 2; border: var(--sw-line-width) dashed var(--sw-on-media); mix-blend-mode: difference; pointer-events: none; }
+	.sw-v-guides::after { content: ''; position: absolute; inset: calc(var(--sw-v-title-top) - var(--sw-v-safe-y)) calc(var(--sw-v-title-x) - var(--sw-v-safe-x)) calc(var(--sw-v-title-y) - var(--sw-v-safe-y)); border: var(--sw-line-width) dashed var(--sw-on-media); }
+}

@@ -1,0 +1,25 @@
+/* Marquee. A row that drifts sideways and comes round again: the places a thing was shown, the tools
+   it is made with, a strip of small pictures. It stops under the pointer and under the keyboard.
+   Ask for less motion and it is a plain row that wraps. It is for things nobody has to read in
+   order; anything that must be read, or pressed, belongs in a list or a carousel. */
+@layer sw.parts {
+	.sw-marquee { overflow: hidden; }
+	.sw-marquee-track { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sw-space-3) var(--sw-marquee-gap, var(--sw-space-6)); padding-block: var(--sw-space-1); }
+	/* the track can take the keyboard, which is how the keyboard stops it. Its ring is drawn inside, where it is not cut off. */
+	.sw-marquee-track:focus-visible { outline-offset: calc(-1 * var(--sw-ring)); }
+	.sw-marquee-track > * { display: inline-flex; align-items: center; gap: var(--sw-space-2); flex: none; font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); color: var(--sw-ink-2); white-space: nowrap; }
+	.sw-marquee-track img { width: auto; height: 4.5rem; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--sw-radius-2); background: var(--sw-soft); }
+	/* a copy of the items is what lets the row come round without a gap. Standing still it is put away. */
+	.sw-marquee-track > [aria-hidden='true'] { display: none; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* it only drifts when a copy is there, written by hand or added by the script */
+		.sw-marquee:has(.sw-marquee-track > [aria-hidden='true']) { -webkit-mask-image: linear-gradient(90deg, transparent, var(--sw-ink) 5%, var(--sw-ink) 95%, transparent); mask-image: linear-gradient(90deg, transparent, var(--sw-ink) 5%, var(--sw-ink) 95%, transparent); }
+		.sw-marquee-track:has(> [aria-hidden='true']) { flex-wrap: nowrap; width: max-content; animation: sw-marquee var(--sw-marquee-time, calc(var(--sw-marquee-n, 8) * var(--sw-hold))) linear infinite; }
+		.sw-marquee-track:has(> [aria-hidden='true']) > [aria-hidden='true'] { display: inline-flex; }
+		.sw-marquee-back > .sw-marquee-track { animation-direction: reverse; }
+		.sw-marquee:hover > .sw-marquee-track, .sw-marquee:focus-within > .sw-marquee-track { animation-play-state: paused; }
+		/* its length and one gap, shared between the copies: exactly one copy. Two copies unless the script wrote more. */
+		@keyframes sw-marquee { to { translate: calc((-100% - var(--sw-marquee-gap, var(--sw-space-6))) / var(--sw-marquee-copies, 2)) 0; } }
+	}
+}

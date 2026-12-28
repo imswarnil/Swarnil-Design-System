@@ -1,0 +1,40 @@
+/* Code. A word of it in a line, or a window of it. The window is always dark, in the colours of
+   VS Code's default dark theme, whichever way the page is set: it is the one place with colour,
+   because here the colour is information. */
+@layer sw.parts {
+	/* a word of code in running text: in prose a plain <code> is enough, anywhere else it takes the class */
+	.sw-code-word, .sw-kbd, :where(.sw-prose) :not(pre) > code { padding: 0.125em 0.375em; border-radius: var(--sw-radius-1); background: var(--sw-soft); font: 0.875em/1.4 var(--sw-mono); color: var(--sw-ink); }
+	/* a key you press */
+	.sw-kbd { display: inline-block; min-width: 1.5em; padding: 0.125em 0.4375em; text-align: center; border: var(--sw-line-width) solid var(--sw-line); border-bottom-width: 2px; background: var(--sw-bg); }
+
+	.sw-code { overflow: hidden; border-radius: var(--sw-radius-2); background: var(--sw-code-bg); color: var(--sw-code-ink); color-scheme: dark; }
+	.sw-code-bar { display: flex; align-items: center; gap: var(--sw-space-3); min-height: 2.5rem; padding: 0 0.375rem 0 1rem; background: var(--sw-code-bar); font: var(--sw-size-small) / 1.4 var(--sw-font); color: var(--sw-code-dim); }
+	.sw-code-name { color: var(--sw-code-ink); }
+	.sw-code-lang { margin-left: auto; font: 0.6875rem var(--sw-mono); }
+	.sw-code-copy { display: inline-flex; align-items: center; gap: 0.375rem; height: 1.875rem; margin-left: auto; padding: 0 0.625rem; border-radius: var(--sw-radius-1); font: 500 var(--sw-size-small) var(--sw-font); color: var(--sw-code-ink); transition: background-color var(--sw-time-2); }
+	.sw-code-lang + .sw-code-copy { margin-left: 0; }
+	.sw-code-copy:hover { background: color-mix(in srgb, var(--sw-code-ink) 12%, transparent); }
+	.sw-code-copy[data-sw-copied] { color: var(--sw-code-n); }
+	.sw-code-copy:focus-visible { outline-color: var(--sw-code-ink); }
+	.sw-code pre { overflow-x: auto; padding: 0.875rem 1.125rem 1rem 0; font: 0.875rem/1.6 var(--sw-mono); tab-size: 2; counter-reset: sw-line; scrollbar-color: var(--sw-code-p) transparent; scrollbar-width: thin; }
+	.sw-code code { font: inherit; white-space: pre; }
+	/* every line is numbered, and the number cannot be selected */
+	.sw-code .l::before { counter-increment: sw-line; content: counter(sw-line); display: inline-block; width: 2.75rem; margin-right: 1rem; text-align: right; color: var(--sw-code-dim); opacity: 0.7; user-select: none; -webkit-user-select: none; }
+	/* words, not code: a prompt, a message. No numbers, and the lines wrap. */
+	.sw-code-plain pre { padding-left: 1.125rem; }
+	.sw-code-plain code { white-space: pre-wrap; }
+	.sw-code-plain .l::before { content: none; }
+	.sw-code ::selection { background: var(--sw-code-pick); }
+
+	.t-c { color: var(--sw-code-c); }
+	.t-s { color: var(--sw-code-s); }
+	.t-n { color: var(--sw-code-n); }
+	.t-k, .t-g { color: var(--sw-code-k); }
+	.t-x { color: var(--sw-code-x); }
+	.t-f { color: var(--sw-code-f); }
+	.t-t { color: var(--sw-code-t); }
+	.t-o { color: var(--sw-code-o); }
+	.t-v, .t-a { color: var(--sw-code-v); }
+	.t-l { color: var(--sw-code-l); }
+	.t-p { color: var(--sw-code-p); }
+}

@@ -1,0 +1,52 @@
+/* Figure. A picture with what it shows written under it, and a few of them side by side as a gallery.
+   The picture is left alone: nothing is laid over it and it is never cut to a circle or a shape.
+   It is not a card (a card is a picture that leads somewhere, with a name under it). */
+@layer sw.parts {
+	/* ---- the shapes a picture is cut to. On the picture itself, or on a box that holds one. */
+	.sw-ratio-16x9 { aspect-ratio: 16 / 9; }
+	.sw-ratio-9x16 { aspect-ratio: 9 / 16; }
+	.sw-ratio-1x1 { aspect-ratio: 1; }
+	.sw-ratio-3x2 { aspect-ratio: 3 / 2; }
+	[class*='sw-ratio-'] { display: block; width: 100%; overflow: hidden; object-fit: cover; }
+	[class*='sw-ratio-'] > :is(img, video, iframe) { width: 100%; height: 100%; border: 0; object-fit: cover; }
+
+	/* ---- one picture and its caption */
+	.sw-figure { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-2); }
+	.sw-figure :is(img, video) { width: 100%; border-radius: var(--sw-radius-2); background: var(--sw-soft); }
+	.sw-figure > a { display: block; border-radius: var(--sw-radius-2); }
+	.sw-figure figcaption, .sw-gallery figcaption { font-size: var(--sw-size-small); line-height: 1.45; color: var(--sw-ink-3); text-wrap: pretty; }
+	.sw-figure figcaption a, .sw-gallery figcaption a { color: var(--sw-ink-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+
+	/* a picture that runs wider than the text it sits in: out to the page's width, the same on both
+	   sides. It measures against the nearest container, or against the window when there is none,
+	   so the column it sits in must be centred there. The caption stays on the text's own measure. */
+	.sw-figure-wide { --sw-figure-out: max(0px, (min(100cqw - 2 * var(--sw-pad), var(--sw-wrap)) - 100%) / 2); margin-inline: calc(-1 * var(--sw-figure-out)); }
+	/* and one that runs from edge to edge, with no corners */
+	.sw-figure-full { --sw-figure-out: max(0px, (100cqw - 100%) / 2); margin-inline: calc(-1 * var(--sw-figure-out)); }
+	.sw-figure-full :is(img, video) { border-radius: 0; }
+	.sw-figure-wide > figcaption { width: min(100%, var(--sw-measure)); margin-inline: auto; }
+	.sw-figure-full > figcaption { width: min(100% - 2 * var(--sw-pad), var(--sw-measure)); margin-inline: auto; }
+
+	/* a picture that opens larger says so with the pointer, and with nothing else */
+	[data-sw-zoom] { cursor: zoom-in; }
+
+	/* ---- a few pictures side by side, cut to one shape so the rows are level */
+	.sw-gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-2); }
+	.sw-gallery > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sw-space-2); }
+	.sw-gallery li > a { display: block; border-radius: var(--sw-radius-2); }
+	.sw-gallery img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--sw-radius-2); background: var(--sw-soft); }
+	.sw-gallery-square img { aspect-ratio: 1; }
+	.sw-gallery-tall img { aspect-ratio: 4 / 5; }
+	@media (min-width: 40rem) {
+		.sw-gallery > ul { gap: var(--sw-space-3); }
+		.sw-gallery-3 > ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.sw-gallery-4 > ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	}
+	/* with three, the first may lead: it takes the left half and the other two stand beside it */
+	@media (min-width: 40rem) {
+		.sw-gallery-lead > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+		.sw-gallery-lead > ul > li:first-child { grid-row: 1 / span 2; }
+		.sw-gallery-lead > ul > li:first-child :is(a, img) { height: 100%; }
+		.sw-gallery-lead > ul > li:first-child img { aspect-ratio: auto; }
+	}
+}

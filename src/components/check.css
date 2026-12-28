@@ -1,0 +1,46 @@
+/* Tick box and radio. A real <input> inside its <label>, so the words are part of the target and
+   the keyboard works with nothing added. A tick box is any number of yeses; a radio is one of a few.
+   Neither takes effect by itself: for something that happens at once, use a switch. */
+@layer sw.parts {
+	.sw-check, .sw-radio { display: inline-flex; align-items: flex-start; gap: 0.625rem; padding-block: calc((var(--sw-control) - 1.25rem) / 2); font-size: var(--sw-size-ui); line-height: 1.25rem; cursor: pointer; }
+	.sw-check > input, .sw-radio > input { -webkit-appearance: none; appearance: none; display: inline-grid; place-content: center; flex: none; width: 1.25rem; height: 1.25rem; margin: 0; border: 0.09375rem solid var(--sw-ink-3); background: var(--sw-bg); cursor: pointer; transition: border-color var(--sw-time-2), background-color var(--sw-time-2); }
+	.sw-check > input { border-radius: var(--sw-radius-1); }
+	.sw-radio > input { border-radius: var(--sw-radius-pill); }
+	.sw-check:hover > input, .sw-radio:hover > input { border-color: var(--sw-ink); }
+	.sw-check > span, .sw-radio > span { min-width: 0; }
+	.sw-check small, .sw-radio small { display: block; margin-top: 0.125rem; font-size: var(--sw-size-small); line-height: 1.4; color: var(--sw-ink-3); }
+
+	/* the tick is a shape cut out of the box, filled from the left: the short stroke first, then the long one */
+	.sw-check > input::before { content: ''; width: 0.875rem; height: 0.875rem; background: linear-gradient(var(--sw-bg), var(--sw-bg)) no-repeat left / 0% 100%; clip-path: polygon(10% 54%, 40% 84%, 92% 26%, 80% 16%, 40% 60%, 22% 42%); }
+	.sw-check > input:is(:checked, :indeterminate, [data-sw-mixed]:not(:checked)) { border-color: var(--sw-ink); background: var(--sw-ink); }
+	.sw-check > input:is(:checked, :indeterminate, [data-sw-mixed]:not(:checked))::before { background-size: 100% 100%; }
+	/* some of what is under it, not all: a bar. HTML has no attribute for this, so a box that arrives that way
+	   carries data-sw-mixed and the script tells the browser. */
+	.sw-check > input:is(:indeterminate, [data-sw-mixed]:not(:checked))::before { clip-path: polygon(14% 41%, 86% 41%, 86% 59%, 14% 59%); }
+
+	.sw-radio > input::before { content: ''; width: 0.625rem; height: 0.625rem; border-radius: var(--sw-radius-pill); background: var(--sw-ink); scale: 0; }
+	.sw-radio > input:checked { border-color: var(--sw-ink); }
+	.sw-radio > input:checked::before { scale: 1; }
+
+	/* one that has to be answered and was not: a heavier edge here, and the reason in words under the group */
+	.sw-check > input[aria-invalid='true'], .sw-radio > input[aria-invalid='true'] { border-width: 0.125rem; border-color: var(--sw-ink); }
+	.sw-check:has(> input:disabled), .sw-radio:has(> input:disabled) { opacity: 0.45; cursor: default; }
+	.sw-check > input:disabled, .sw-radio > input:disabled { cursor: default; }
+
+	/* several of them under one question: a <fieldset> with its <legend> */
+	.sw-checks { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; min-width: 0; margin: 0; padding: 0; border: 0; }
+	.sw-checks > legend { padding: 0; margin-bottom: 0.25rem; }
+	.sw-checks > .sw-help, .sw-checks > .sw-error { margin-top: 0.25rem; }
+	/* side by side, for two or three short answers */
+	.sw-checks-row { display: flex; flex-wrap: wrap; gap: 0 var(--sw-space-5); }
+	.sw-checks-row > legend { float: left; width: 100%; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.sw-check > input, .sw-radio > input { transition: border-color var(--sw-time-2), background-color var(--sw-time-2), scale var(--sw-time-1); }
+		.sw-check:active > input:not(:disabled), .sw-radio:active > input:not(:disabled) { scale: 0.9; }
+		/* drawn when it is ticked, and simply gone when it is not */
+		/* drawn like a stroke of a pen, so eased at both ends; unticking has no transition and is simply gone */
+		.sw-check > input:checked::before { transition: background-size var(--sw-time-3) var(--sw-ease-cross); }
+		.sw-radio > input:checked::before { transition: scale var(--sw-time-3) var(--sw-ease); }
+	}
+}

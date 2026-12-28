@@ -1,0 +1,17 @@
+/* Face. A person's picture, small, beside their name: who wrote this, who said that. It is round, the
+   one round picture in the system, and never a mask on a picture of anything but a person.
+   With no picture it shows a letter. */
+@layer sw.parts {
+	.sw-face { display: inline-grid; place-items: center; flex: none; overflow: hidden; width: 2.5rem; height: 2.5rem; border-radius: var(--sw-radius-pill); background: var(--sw-soft); color: var(--sw-ink-2); font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); line-height: 1; user-select: none; }
+	.sw-face > img { width: 100%; height: 100%; object-fit: cover; }
+	.sw-face-sm { width: 1.75rem; height: 1.75rem; font-size: var(--sw-size-caption); }
+	.sw-face-lg { width: 4rem; height: 4rem; font-size: var(--sw-size-h2); }
+	/* on the soft ground a face with no picture is the page's colour */
+	.sw-on-soft .sw-face { background: var(--sw-bg); }
+
+	/* a few people in a row, each a little over the one before; the last can be a count */
+	.sw-faces { display: inline-flex; align-items: center; }
+	.sw-faces > .sw-face { border: var(--sw-ring) solid var(--sw-bg); box-sizing: content-box; }
+	.sw-faces > .sw-face + .sw-face { margin-left: -0.625rem; }
+	.sw-faces > .sw-face-sm + .sw-face-sm { margin-left: -0.4375rem; }
+}

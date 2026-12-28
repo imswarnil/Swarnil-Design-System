@@ -1,0 +1,17 @@
+/* Table. For things that have the same few facts each. Rules between rows, none between columns,
+   no stripes. On a narrow screen the table scrolls sideways inside its own box; the page does not. */
+@layer sw.parts {
+	.sw-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+	.sw-table table { width: 100%; font-size: var(--sw-size-ui); line-height: 1.45; }
+	.sw-table th, .sw-table td { padding: 0.75rem 1rem 0.75rem 0; text-align: left; vertical-align: top; border-bottom: var(--sw-line-width) solid var(--sw-line); }
+	.sw-table th:last-child, .sw-table td:last-child { padding-right: 0; }
+	.sw-table thead th { padding-top: 0; font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); color: var(--sw-ink-3); white-space: nowrap; border-bottom-color: var(--sw-ink); }
+	.sw-table tbody th { font-weight: var(--sw-weight-strong); }
+	.sw-table tbody tr:last-child > * { border-bottom: 0; }
+	.sw-table td.sw-num, .sw-table th.sw-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.sw-table code { font: 0.8125rem/1.4 var(--sw-mono); padding: 0.125em 0.375em; border-radius: var(--sw-radius-1); background: var(--sw-soft); white-space: nowrap; }
+	/* rows you can press answer with the soft ground */
+	.sw-table-press tbody tr { transition: background-color var(--sw-time-2); }
+	.sw-table-press tbody tr:hover { background: var(--sw-soft); }
+	.sw-table-tight th, .sw-table-tight td { padding-block: 0.5rem; }
+}

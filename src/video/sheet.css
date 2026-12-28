@@ -1,0 +1,30 @@
+/* The change from one shot to the next. A cut needs nothing from here and is the right answer nearly
+   every time. The rest are one family: the next shot arrives with an entrance from the motion page, or
+   a single sheet of ink crosses and the cut happens under it. One sheet, one straight edge, one length
+   of time. Nothing in strips, nothing that turns, nothing that calls itself a wipe from 1998. */
+@layer sw.video {
+	/* two shots, one on the other. The second in the markup is the one you end on. */
+	.sw-v-cut { position: absolute; inset: 0; overflow: hidden; }
+	.sw-v-shot { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+	/* everything in a change takes one video beat, and what leaves moves on the curve of what arrives.
+	   --sw-at on the cut says when the change happens; with nothing said it happens at once. */
+	.sw-v-cut > * { --sw-in-time: var(--sw-time-5); --sw-in-delay: var(--sw-at, 0s); --sw-out-time: var(--sw-time-5); --sw-out-ease: var(--sw-in-ease, var(--sw-ease-glide)); }
+	.sw-v-cut > :not(.sw-v-sheet) { --sw-out-delay: var(--sw-at, 0s); }
+
+	/* the sheet: ink, or the page's colour. It crosses, stops for a moment, and goes on. */
+	.sw-v-sheet { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: calc(1.25 * var(--sw-v)); background: var(--sw-ink); color: var(--sw-bg); --sw-in-time: var(--sw-time-4); --sw-hold: var(--sw-time-1); --sw-out-ease: var(--sw-ease-glide); }
+	.sw-v-sheet-page { background: var(--sw-bg); color: var(--sw-ink); }
+	/* the mark on a sheet turns over, so the square is always seen against it */
+	.sw-v-sheet:not(.sw-v-sheet-page) .sw-v-sting-tile { background: var(--sw-bg); color: var(--sw-ink); }
+	/* the shot under a sheet: it is not seen arriving, it is simply there when the sheet moves on */
+	.sw-v-cut > .sw-v-shot-under { --sw-in-delay: calc(var(--sw-at, 0s) + var(--sw-time-4)); --sw-in-time: var(--sw-time-1); }
+
+	@media (prefers-reduced-motion: reduce) {
+		.sw-v-sheet { display: none; }
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		/* the shot you are leaving goes soft under the one that is coming into focus */
+		.sw-v-shot-soften { animation: sw-v-soften var(--sw-time-5) var(--sw-ease-cross) var(--sw-at, 0s) forwards; }
+		@keyframes sw-v-soften { to { filter: blur(var(--sw-blur)); } }
+	}
+}

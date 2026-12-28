@@ -1,0 +1,30 @@
+/* The foot of the page, the skip link at its very start, and the few helpers that are not parts. */
+@layer sw.parts {
+	.sw-foot { margin-top: var(--sw-space-9); padding-block: var(--sw-space-7) var(--sw-space-6); border-top: var(--sw-line-width) solid var(--sw-line); font-size: var(--sw-size-ui); color: var(--sw-ink-2); }
+	.sw-foot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: var(--sw-space-6) var(--sw-gap); }
+	.sw-foot-title { margin-bottom: 0.625rem; font-size: var(--sw-size-caption); font-weight: var(--sw-weight-strong); color: var(--sw-ink-3); }
+	.sw-foot ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4375rem; }
+	.sw-foot a { transition: color var(--sw-time-2); }
+	.sw-foot a:hover { color: var(--sw-ink); }
+	.sw-foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sw-space-3) var(--sw-space-5); margin-top: var(--sw-space-7); padding-top: var(--sw-space-5); border-top: var(--sw-line-width) solid var(--sw-line); font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+
+	/* the first thing a keyboard reaches on any page: a way past the bar */
+	.sw-skip { position: absolute; left: 0.5rem; top: 0.5rem; z-index: var(--sw-z-top); padding: 0.5rem 1rem; border-radius: var(--sw-radius-pill); background: var(--sw-ink); color: var(--sw-bg); font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); transform: translateY(-400%); }
+	.sw-skip:focus { transform: none; }
+}
+
+@layer sw.helpers {
+	/* words for a screen reader and nobody else. Inside something that scrolls, its parent must be
+	   positioned, or these words widen the page. */
+	.sw-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+	/* a block that reads the other way round: dark on a light page, light on a dark one. It asks for
+	   the other theme, so every grey inside follows without knowing and no value is written twice. */
+	.sw-flip { color-scheme: dark; background: var(--sw-bg); color: var(--sw-ink); }
+	@media (prefers-color-scheme: dark) { .sw-flip { color-scheme: light; } }
+	[data-sw-theme='light'] .sw-flip { color-scheme: dark; }
+	[data-sw-theme='dark'] .sw-flip { color-scheme: light; }
+	/* a ground of its own for a part of a page */
+	.sw-on-soft { background: var(--sw-soft); }
+	.sw-center { text-align: center; }
+	.sw-round { border-radius: var(--sw-radius-2); }
+}

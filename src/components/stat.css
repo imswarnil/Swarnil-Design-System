@@ -1,0 +1,22 @@
+/* Stat. One number and what it counts. A few of them make a row. The number is large and the label
+   is small print; there is no icon unless it says what is being counted, and no number that is not
+   true. */
+@layer sw.parts {
+	.sw-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: var(--sw-space-5) var(--sw-gap); }
+	/* written label first and number second (a <dt> then a <dd>), shown the other way up */
+	.sw-stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.125rem; min-width: 0; }
+	.sw-stat-num { font-size: 1.75rem; font-weight: var(--sw-weight-title); line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--sw-ink); }
+	.sw-stat-label { font-size: var(--sw-size-small); line-height: 1.35; color: var(--sw-ink-3); transition: color var(--sw-time-2); }
+	a.sw-stat:hover .sw-stat-label { color: var(--sw-ink); }
+	/* a rule above and below, for the row under the top of a page */
+	.sw-stats-ruled { padding-block: var(--sw-space-5); border-block: var(--sw-line-width) solid var(--sw-line); }
+	/* with a tile that says what is counted: the tile first, the number and label beside it */
+	.sw-stat-with { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--sw-space-3); }
+	.sw-stat-with > .sw-tile { grid-row: 1 / span 2; }
+	.sw-stat-with > .sw-stat-num { grid-column: 2; grid-row: 1; }
+	.sw-stat-with > .sw-stat-label { grid-column: 2; grid-row: 2; }
+	a.sw-stat-with:hover > .sw-tile { background: var(--sw-soft-2); color: var(--sw-ink); }
+	/* one number on its own, as large as a title */
+	.sw-stat-lg .sw-stat-num { font-size: var(--sw-size-h1); line-height: 1.05; letter-spacing: -0.04em; }
+	.sw-stat-lg .sw-stat-label { font-size: var(--sw-size-ui); }
+}

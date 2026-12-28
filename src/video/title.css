@@ -1,0 +1,30 @@
+/* The card. Words that have the frame to themselves for a moment: the title of a video, the name of a
+   chapter, one number, one sentence worth reading. It sits low on the left like everything else here,
+   inside the title-safe area. It is not a slide: one thought, a few words, and it is gone. */
+@layer sw.video {
+	.sw-v-card { position: absolute; inset: var(--sw-v-title-top) var(--sw-v-title-x) var(--sw-v-title-y); z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; justify-items: start; gap: calc(1.25 * var(--sw-v)); }
+	/* in the middle of the height, still on the left */
+	.sw-v-card-middle { align-content: center; }
+	/* the small line over a title: what kind of card this is */
+	.sw-v-card-kicker { display: inline-flex; align-items: center; gap: calc(0.625 * var(--sw-v)); font-size: var(--sw-v-size-line); font-weight: var(--sw-weight-strong); line-height: 1.2; color: var(--sw-ink-2); }
+	.sw-v-card-kicker > .sw-icon { width: calc(1.6 * var(--sw-v)); height: calc(1.6 * var(--sw-v)); }
+	.sw-v-card-title { max-width: 16ch; font-size: var(--sw-v-size-title); font-weight: var(--sw-weight-title); line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance; }
+	.sw-v-card-head { max-width: 22ch; font-size: var(--sw-v-size-head); font-weight: var(--sw-weight-title); line-height: 1.08; letter-spacing: var(--sw-tracking-title); text-wrap: balance; }
+	.sw-v-card-line { max-width: 34ch; font-size: var(--sw-v-size-caption); line-height: 1.3; color: var(--sw-ink-2); text-wrap: pretty; }
+	.sw-v-card-rule { display: block; width: calc(7.5 * var(--sw-v)); height: var(--sw-v-rule); background: currentColor; }
+	/* one number, as large as the frame takes */
+	.sw-v-card-no { font-size: var(--sw-v-size-number); font-weight: var(--sw-weight-mark); font-stretch: var(--sw-stretch-mark); font-variant-numeric: tabular-nums; line-height: 0.86; letter-spacing: -0.04em; }
+	/* a number and a name side by side: the number, a rule standing up, the words */
+	.sw-v-card-pair { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: end; gap: calc(2.5 * var(--sw-v)); }
+	.sw-v-card-pair > .sw-v-card-rule { width: var(--sw-v-rule); height: 100%; }
+	.sw-v-card-pair > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.8333 * var(--sw-v)); }
+	/* rows on a card: three at most, each a mark and a few words */
+	.sw-v-card-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(1.0417 * var(--sw-v)); font-size: var(--sw-v-size-caption); font-weight: var(--sw-weight-strong); line-height: 1.2; }
+	.sw-v-card-rows > li { display: grid; grid-template-columns: calc(3.3333 * var(--sw-v)) minmax(0, 1fr); align-items: center; gap: calc(1.0417 * var(--sw-v)); }
+	.sw-v-card-rows > li > :first-child { display: grid; place-items: center; height: calc(3.3333 * var(--sw-v)); border-radius: calc(0.7292 * var(--sw-v)); background: var(--sw-ink); color: var(--sw-bg); font-size: var(--sw-v-size-line); font-weight: var(--sw-weight-title); font-variant-numeric: tabular-nums; }
+	.sw-v-card-rows .sw-icon { width: 50%; height: 50%; }
+
+	/* over a picture: the frame is given sw-v-shade and the words turn white */
+	.sw-v-card-media { color: var(--sw-on-media); }
+	.sw-v-card-media .sw-v-card-kicker, .sw-v-card-media .sw-v-card-line { color: var(--sw-on-media-2); }
+}

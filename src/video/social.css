@@ -1,0 +1,11 @@
+/* Where to find me, on video. A place is said with the lower third (its mark in the square, the handle,
+   the place's name under it), so this file holds only the list: a few places stacked on one card, for
+   the end of a video. A handle is copied from the address. A count is never shown. */
+@layer sw.video {
+	.sw-v-places { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.8333 * var(--sw-v)); }
+	.sw-v-place { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 calc(1.25 * var(--sw-v)); }
+	.sw-v-place-tile { grid-row: span 2; display: grid; place-items: center; width: calc(3.75 * var(--sw-v)); height: calc(3.75 * var(--sw-v)); border-radius: calc(0.8333 * var(--sw-v)); background: var(--sw-ink); color: var(--sw-bg); }
+	.sw-v-place-tile > .sw-icon { width: 50%; height: 50%; }
+	.sw-v-place-name { font-size: var(--sw-v-size-line); font-weight: var(--sw-weight-strong); line-height: 1.15; letter-spacing: -0.02em; }
+	.sw-v-place-of { font-size: var(--sw-v-size-small); line-height: 1.2; color: var(--sw-ink-2); }
+}

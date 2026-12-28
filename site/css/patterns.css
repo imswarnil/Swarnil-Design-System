@@ -1,0 +1,19 @@
+/* Plans: a kind of page drawn small. Docs-only. */
+.ds-plan { display: grid; grid-auto-rows: minmax(1.375rem, 1fr); gap: 0.25rem; aspect-ratio: 16 / 10; padding: 0.375rem; border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-2); background: var(--sw-bg); overflow: hidden; }
+.ds-plan > i { display: grid; place-items: center; min-width: 0; min-height: 0; padding: 0.125rem 0.375rem; border-radius: 0.375rem; background: var(--sw-soft); font: var(--sw-size-caption)/1.25 var(--sw-font); font-style: normal; color: var(--sw-ink-2); text-align: center; overflow: hidden; }
+.ds-plan > i > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.ds-plan > .ds-plan-bar { background: transparent; border-bottom: var(--sw-line-width) solid var(--sw-line); border-radius: 0; color: var(--sw-ink-3); min-height: 1.25rem; }
+.ds-plan > .ds-plan-pic { background: var(--sw-soft-2); color: var(--sw-ink); }
+.ds-plan > .ds-plan-text { background: repeating-linear-gradient(to bottom, var(--sw-soft) 0 0.3125rem, transparent 0.3125rem 0.6875rem); color: var(--sw-ink); }
+.ds-plan > .ds-plan-text > span { padding: 0.0625rem 0.375rem; border-radius: 0.25rem; background: var(--sw-bg); }
+.ds-plan > .ds-plan-line { background: transparent; justify-items: start; text-align: left; font-weight: var(--sw-weight-strong); color: var(--sw-ink); }
+.ds-plan > .ds-plan-rail { background: transparent; box-shadow: inset 0 0 0 var(--sw-line-width) var(--sw-ink-3); color: var(--sw-ink-2); }
+.ds-plan > .ds-plan-ink { background: var(--sw-ink); color: var(--sw-bg); }
+.ds-shape-one { max-width: 34rem; }
+.ds-shape-one .ds-plan { grid-auto-rows: minmax(2rem, 1fr); gap: 0.375rem; padding: 0.625rem; }
+.ds-shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--sw-space-6) var(--sw-gap); }
+.ds-shapes a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+.ds-shapes .ds-plan { margin-bottom: 0.5rem; transition: border-color var(--sw-time-2); }
+.ds-shapes a:hover .ds-plan { border-color: var(--sw-ink-3); }
+.ds-shapes b { font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); }
+.ds-shapes small { font-size: var(--sw-size-small); line-height: 1.45; color: var(--sw-ink-2); }

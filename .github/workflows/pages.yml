@@ -1,0 +1,59 @@
+# Publishes the site. A push to main builds it, holds it to the rules, and puts dist/ on Pages.
+# Nothing is installed: the build, the checker and the tests are Node and the files in this repository.
+name: Site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://design.imswarnil.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The pages: stops on a link that leads nowhere, a class no stylesheet defines, a contrast under the line.
+      - name: Build
+        run: node site/build.mjs --strict
+
+      # The stylesheets: stops on a colour, a font, a shadow or a length of time that is not a token.
+      - name: Check
+        run: node tools/check.mjs src
+
+      # Everything else. The tests build into a temporary folder, so dist/ is still the build above.
+      - name: Test
+        run: node --test
+        env:
+          SW_STRICT: 1
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

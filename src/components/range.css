@@ -1,0 +1,21 @@
+/* Range. A value set by feel and not by typing: a volume, a size, how much. A thin line with a knob
+   on it, and the part before the knob drawn heavy. Not for anything that needs an exact number. */
+@layer sw.parts {
+	.sw-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 1.5rem; margin: 0; background: transparent; cursor: pointer; }
+	/* the line is a hairline of ink-3; up to the knob it is a bar of ink. --sw-at is where the knob is. */
+	.sw-range::-webkit-slider-runnable-track { height: 0.25rem; border-radius: var(--sw-radius-pill); background: linear-gradient(var(--sw-ink), var(--sw-ink)) no-repeat left / var(--sw-at, 0%) 100%, linear-gradient(var(--sw-ink-3), var(--sw-ink-3)) no-repeat center / 100% var(--sw-line-width); }
+	.sw-range::-moz-range-track { height: var(--sw-line-width); background: var(--sw-ink-3); }
+	.sw-range::-moz-range-progress { height: 0.25rem; border-radius: var(--sw-radius-pill); background: var(--sw-ink); }
+	.sw-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 1.25rem; height: 1.25rem; margin-top: -0.5rem; border: 0.1875rem solid var(--sw-bg); border-radius: var(--sw-radius-pill); background: var(--sw-ink); }
+	.sw-range::-moz-range-thumb { box-sizing: border-box; width: 1.25rem; height: 1.25rem; border: 0.1875rem solid var(--sw-bg); border-radius: var(--sw-radius-pill); background: var(--sw-ink); }
+	/* the keyboard's ring goes on the knob, which is the thing being moved */
+	.sw-range:focus-visible { outline: none; }
+	.sw-range:focus-visible::-webkit-slider-thumb { outline: var(--sw-ring) solid var(--sw-ink); outline-offset: 0; }
+	.sw-range:focus-visible::-moz-range-thumb { outline: var(--sw-ring) solid var(--sw-ink); outline-offset: 0; }
+	.sw-range:disabled { opacity: 0.45; cursor: default; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.sw-range::-webkit-slider-thumb { transition: scale var(--sw-time-1); }
+		.sw-range:active::-webkit-slider-thumb { scale: 1.12; }
+	}
+}

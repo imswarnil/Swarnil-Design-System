@@ -1,0 +1,42 @@
+/* Lightbox. A picture opened as large as the window allows, on the page's own colour, with its
+   caption under it. It opens from a picture that asks for it (data-sw-zoom) and closes on Escape,
+   on the cross, or on a press anywhere. Without the script the picture is a link to itself.
+   It is not a window for words or forms: that is a dialog. */
+@layer sw.parts {
+	.sw-lightbox { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: var(--sw-space-5); border: 0; background: none; color: var(--sw-ink); overflow: hidden; }
+	.sw-lightbox[open] { display: grid; place-items: center; }
+	.sw-lightbox::backdrop { background: var(--sw-bg); }
+
+	.sw-lightbox-figure { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--sw-space-3); min-width: 0; }
+	/* the picture is held in the window's own units: a share of an unsized box would come to nothing */
+	.sw-lightbox-figure > img { width: auto; height: auto; max-width: calc(100vw - 2 * var(--sw-space-5)); max-height: calc(100dvh - 9rem); border-radius: var(--sw-radius-2); background: var(--sw-soft); cursor: zoom-out; }
+	.sw-lightbox-figure > figcaption { max-width: var(--sw-measure); font-size: var(--sw-size-small); line-height: 1.45; color: var(--sw-ink-2); text-align: center; text-wrap: pretty; }
+	.sw-lightbox-figure > figcaption:empty { display: none; }
+
+	.sw-lightbox-close, .sw-lightbox-before, .sw-lightbox-next { position: fixed; z-index: var(--sw-z-top); display: grid; place-items: center; width: var(--sw-control); height: var(--sw-control); border-radius: var(--sw-radius-pill); background: var(--sw-soft); color: var(--sw-ink); transition: background-color var(--sw-time-2); }
+	.sw-lightbox-close:hover, .sw-lightbox-before:hover, .sw-lightbox-next:hover { background: var(--sw-soft-2); }
+	.sw-lightbox :is(.sw-lightbox-close, .sw-lightbox-before, .sw-lightbox-next):focus-visible { border-radius: var(--sw-radius-pill); }
+	.sw-lightbox-close { top: var(--sw-space-4); right: var(--sw-space-4); }
+	.sw-lightbox-before { left: var(--sw-space-4); top: calc(50% - var(--sw-control) / 2); }
+	.sw-lightbox-next { right: var(--sw-space-4); top: calc(50% - var(--sw-control) / 2); }
+	/* the two that move between pictures are only there when there is more than one picture */
+	.sw-lightbox:not([data-sw-many]) :is(.sw-lightbox-before, .sw-lightbox-next) { display: none; }
+	.sw-lightbox-count { position: fixed; left: 0; right: 0; bottom: var(--sw-space-4); font-size: var(--sw-size-small); color: var(--sw-ink-3); font-variant-numeric: tabular-nums; text-align: center; pointer-events: none; }
+	.sw-lightbox:not([data-sw-many]) .sw-lightbox-count { display: none; }
+	@media (max-width: 40rem) {
+		.sw-lightbox { padding: var(--sw-space-3); }
+		.sw-lightbox-figure > img { max-width: calc(100vw - 2 * var(--sw-space-3)); }
+		.sw-lightbox-before, .sw-lightbox-next { top: auto; bottom: var(--sw-space-4); }
+	}
+
+	/* it opens by clearing and coming up to its size, and closes the same way back. The browser does
+	   both ends itself (the window's own display is part of the change), so nothing waits on a timer. */
+	@media (prefers-reduced-motion: no-preference) {
+		.sw-lightbox { opacity: 0; scale: 0.97; transition: opacity var(--sw-time-3) var(--sw-ease), scale var(--sw-time-3) var(--sw-ease), overlay var(--sw-time-3) allow-discrete, display var(--sw-time-3) allow-discrete; }
+		.sw-lightbox[open] { opacity: 1; scale: 1; }
+		@starting-style { .sw-lightbox[open] { opacity: 0; scale: 0.97; } }
+		.sw-lightbox::backdrop { opacity: 0; transition: opacity var(--sw-time-3) var(--sw-ease), overlay var(--sw-time-3) allow-discrete, display var(--sw-time-3) allow-discrete; }
+		.sw-lightbox[open]::backdrop { opacity: 1; }
+		@starting-style { .sw-lightbox[open]::backdrop { opacity: 0; } }
+	}
+}

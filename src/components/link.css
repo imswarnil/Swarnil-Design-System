@@ -1,0 +1,22 @@
+/* Link. Words that take you somewhere. In running text a link is already underlined (see prose);
+   this is the same link standing on its own: under a form, in a row of facts, at the end of a section.
+   It is not a button: a link goes to a place, a button does a thing. */
+@layer sw.parts {
+	.sw-link { color: var(--sw-ink); text-decoration: underline; text-decoration-thickness: var(--sw-line-width); text-underline-offset: 0.2em; text-decoration-color: var(--sw-ink-3); transition: text-decoration-color var(--sw-time-2), color var(--sw-time-2); }
+	.sw-link:hover { text-decoration-color: var(--sw-ink); }
+	/* the second voice. It keeps its line, so it is still plainly a link. */
+	.sw-link-quiet { color: var(--sw-ink-2); }
+	.sw-link-quiet:hover { color: var(--sw-ink); }
+	/* a mark after the words: an arrow out for a link that leaves this site */
+	.sw-link > .sw-icon { display: inline-block; width: 0.875em; height: 0.875em; margin-left: 0.1875em; vertical-align: -0.0625em; color: var(--sw-ink-3); }
+
+	/* a link that leads on: heavier, no line until it answers, an arrow after it */
+	.sw-link-more { display: inline-flex; align-items: center; gap: 0.3125rem; font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); line-height: var(--sw-leading-ui); color: var(--sw-ink); text-decoration: underline transparent; text-decoration-thickness: var(--sw-line-width); text-underline-offset: 0.2em; transition: text-decoration-color var(--sw-time-2); }
+	.sw-link-more:hover { text-decoration-color: var(--sw-ink-3); }
+	.sw-link-more > .sw-icon { width: 1rem; height: 1rem; color: var(--sw-ink-3); transition: color var(--sw-time-2); }
+	.sw-link-more:hover > .sw-icon { color: var(--sw-ink); }
+	@media (prefers-reduced-motion: no-preference) {
+		.sw-link-more > .sw-icon { transition: color var(--sw-time-2), translate var(--sw-time-2) var(--sw-ease); }
+		.sw-link-more:hover > .sw-icon { translate: 0.1875rem 0; }
+	}
+}

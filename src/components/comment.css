@@ -1,0 +1,22 @@
+/* Comment. What one person said under a post: a face, a name, when, the words, and a way to answer.
+   An answer sits one step in from what it answers, and an answer to an answer goes no further in.
+   No box, no ground: comments are a list. */
+@layer sw.parts {
+	.sw-comments { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-5); }
+	.sw-comment { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--sw-space-3); align-items: start; }
+	.sw-comment-who { display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.5rem; min-height: 1.75rem; font-size: var(--sw-size-ui); line-height: 1.4; }
+	.sw-comment-who b { font-weight: var(--sw-weight-strong); }
+	.sw-comment-who time, .sw-comment-who small { font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+	.sw-comment-says { max-width: var(--sw-measure); margin-top: 0.125rem; font-size: var(--sw-size-ui); line-height: 1.55; overflow-wrap: break-word; }
+	.sw-comment-says > * + * { margin-top: 0.5rem; }
+	.sw-comment-says a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+	.sw-comment-says img, .sw-comment-says video { max-width: min(100%, 20rem); border-radius: var(--sw-radius-2); }
+	/* what you can do with it: the buttons are quiet and start level with the words */
+	.sw-comment-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem; margin: 0.25rem 0 0 -0.875rem; }
+	/* a comment that is waiting to be let through is shown, faintly, only to the person who wrote it */
+	.sw-comment[data-held] .sw-comment-says { color: var(--sw-ink-3); }
+
+	/* answers: one step in, and no further */
+	.sw-comment .sw-comments { margin-top: var(--sw-space-4); gap: var(--sw-space-4); }
+	.sw-comment .sw-comment .sw-comments { margin-left: calc(-1.75rem - var(--sw-space-3)); }
+}

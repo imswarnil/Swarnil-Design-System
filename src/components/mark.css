@@ -1,0 +1,20 @@
+/* The mark. The first letter on a square with soft corners, then the name. Both are live text in the
+   reader's own typeface, in its wide cut: there is no logo file. It is ink and the page's colour and
+   nothing else, it never tilts, and nothing is ever added to it. */
+@layer sw.parts {
+	.sw-mark { display: inline-flex; align-items: center; gap: 0.5625rem; flex: none; white-space: nowrap; color: var(--sw-ink); }
+	.sw-mark-tile { display: grid; place-items: center; flex: none; width: 1.875rem; height: 1.875rem; border-radius: 28%; background: var(--sw-ink); color: var(--sw-bg); font-size: 1.1875rem; font-weight: var(--sw-weight-mark); font-stretch: var(--sw-stretch-mark); line-height: 1; letter-spacing: 0; }
+	.sw-mark-word { font-size: 1.25rem; font-weight: var(--sw-weight-title); font-stretch: var(--sw-stretch-mark); letter-spacing: -0.03em; line-height: 1; }
+	/* what the mark is on, said small beside it: "Design system" */
+	.sw-mark-of { margin-left: 0.125rem; padding-left: 0.6875rem; border-left: var(--sw-line-width) solid var(--sw-line); font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+
+	.sw-mark-lg { gap: 0.875rem; }
+	.sw-mark-lg .sw-mark-tile { width: 3.5rem; height: 3.5rem; font-size: 2.25rem; }
+	.sw-mark-lg .sw-mark-word { font-size: 2.5rem; }
+	.sw-mark-sm .sw-mark-tile { width: 1.375rem; height: 1.375rem; font-size: 0.875rem; }
+	.sw-mark-sm { gap: 0.4375rem; }
+	.sw-mark-sm .sw-mark-word { font-size: 0.9375rem; }
+	/* on a photograph, which is the same in both themes: the mark takes its dark-theme greys and
+	   keeps them, so the square is light and the letter in it is dark */
+	.sw-mark-on { color-scheme: dark; }
+}

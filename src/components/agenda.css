@@ -1,0 +1,60 @@
+/* Agenda. What is coming and when: the next thing set large, then the days on one joined line, each
+   with a block for its date and a row for each thing, the hour first.
+   It is a list read from the top. It is never a table and never a grid of seven days. */
+@layer sw.parts {
+	/* the block a date stands in: the month small, the day large */
+	.sw-agenda-date { display: grid; justify-items: center; align-content: center; gap: 0.1875rem; flex: none; width: 3.75rem; height: 4.5rem; border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-2); background: var(--sw-bg); line-height: 1; }
+	.sw-agenda-date > small { font-size: var(--sw-size-caption); font-weight: var(--sw-weight-strong); color: var(--sw-ink-3); }
+	.sw-agenda-date > b { font-size: 1.625rem; font-weight: var(--sw-weight-title); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+
+	/* ---- the next thing: one of these on a page, on the soft ground */
+	.sw-agenda-next { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--sw-space-4) var(--sw-space-5); padding: var(--sw-space-5); border-radius: var(--sw-radius-3); background: var(--sw-soft); }
+	.sw-agenda-next > .sw-agenda-date { width: 5rem; height: 6rem; gap: 0.3125rem; border: 0; border-radius: var(--sw-radius-2); }
+	.sw-agenda-next > .sw-agenda-date > small { font-size: var(--sw-size-small); }
+	.sw-agenda-next > .sw-agenda-date > b { font-size: 2.5rem; }
+	.sw-agenda-next-says { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-2); min-width: 0; }
+	.sw-agenda-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem var(--sw-space-2); font-size: var(--sw-size-small); color: var(--sw-ink-2); }
+	.sw-agenda-kind > .sw-icon { width: 1rem; height: 1rem; }
+	.sw-agenda-kind > b { font-weight: var(--sw-weight-strong); color: var(--sw-ink); }
+	.sw-agenda-name { font-size: var(--sw-size-h2); font-weight: var(--sw-weight-title); line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+	.sw-agenda-at { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.125rem var(--sw-space-3); font-size: var(--sw-size-ui); color: var(--sw-ink-2); }
+	.sw-agenda-at > b { font-size: var(--sw-size-h3); font-weight: var(--sw-weight-title); letter-spacing: -0.02em; color: var(--sw-ink); font-variant-numeric: tabular-nums; }
+	/* how long until then, at the far end when there is room */
+	.sw-agenda-in { display: inline-flex; align-items: center; gap: var(--sw-space-2); font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); color: var(--sw-ink-2); white-space: nowrap; }
+	.sw-agenda-next > .sw-agenda-in { grid-column: 1 / -1; }
+	@media (min-width: 48rem) {
+		.sw-agenda-next { grid-template-columns: auto minmax(0, 1fr) auto; padding: var(--sw-space-5) var(--sw-space-6); }
+		.sw-agenda-next > .sw-agenda-in { grid-column: auto; }
+	}
+
+	/* ---- the days, on one line that joins their date blocks */
+	.sw-agenda { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+	.sw-agenda::before { content: ''; position: absolute; left: calc(1.875rem - var(--sw-line-width) / 2); top: var(--sw-space-2); bottom: var(--sw-space-2); width: var(--sw-line-width); background: var(--sw-line); }
+	/* a week named between two days: it stands clear of the line */
+	.sw-agenda-week { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sw-space-2); padding: var(--sw-space-2) 0 var(--sw-space-2) 5.25rem; font-size: var(--sw-size-ui); }
+	.sw-agenda-week > b { font-weight: var(--sw-weight-strong); }
+	.sw-agenda-week > small { font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+	.sw-agenda-day { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); align-items: start; gap: var(--sw-space-5); padding: 0.625rem 0; }
+	.sw-agenda-day > .sw-agenda-date { position: relative; }
+	.sw-agenda-day > ul, .sw-agenda-day > ol { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+	/* one thing on that day: the hour, what it is, and what kind of thing */
+	.sw-agenda-row { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; align-items: center; gap: var(--sw-space-4); min-height: 4.5rem; padding: var(--sw-space-2) 0; }
+	li + li > .sw-agenda-row, .sw-agenda-row + .sw-agenda-row { border-top: var(--sw-line-width) solid var(--sw-line); }
+	.sw-agenda-hour { font-size: 1.3125rem; font-weight: var(--sw-weight-title); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+	.sw-agenda-what { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.1875rem; min-width: 0; }
+	.sw-agenda-what > b { font-size: var(--sw-size-body); font-weight: var(--sw-weight-strong); line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }
+	.sw-agenda-what > span { font-size: var(--sw-size-small); line-height: 1.4; color: var(--sw-ink-3); }
+	.sw-agenda-row > .sw-agenda-in { color: var(--sw-ink-3); font-weight: var(--sw-weight-body); }
+	/* a day that has gone by is still there, and quieter */
+	.sw-agenda-day[data-sw-past] :is(.sw-agenda-date > b, .sw-agenda-hour, .sw-agenda-what > b) { color: var(--sw-ink-3); }
+	@media (max-width: 34rem) {
+		.sw-agenda::before { left: calc(1.5rem - var(--sw-line-width) / 2); }
+		.sw-agenda-week { padding-left: 4rem; }
+		.sw-agenda-day { grid-template-columns: 3rem minmax(0, 1fr); gap: var(--sw-space-4); }
+		.sw-agenda-day > .sw-agenda-date { width: 3rem; height: 3.75rem; }
+		.sw-agenda-day > .sw-agenda-date > b { font-size: 1.3125rem; }
+		.sw-agenda-row { grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0.25rem var(--sw-space-3); }
+		.sw-agenda-hour { font-size: 1.0625rem; }
+		.sw-agenda-row > .sw-agenda-in { grid-column: 2; }
+	}
+}

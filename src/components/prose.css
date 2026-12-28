@@ -1,0 +1,39 @@
+/* Prose. Running text: what a post, a page of documentation or a long answer is set in.
+   Put the class on the element that holds the text and write plain HTML inside it. */
+@layer sw.parts {
+	.sw-prose { max-width: var(--sw-measure); font-size: var(--sw-size-body); line-height: var(--sw-leading-body); color: var(--sw-ink); overflow-wrap: break-word; }
+	.sw-prose > * + * { margin-top: 1.25em; }
+	.sw-prose p, .sw-prose li { text-wrap: pretty; }
+	.sw-prose h2 { margin-top: 2.25em; font-size: var(--sw-size-h2); font-weight: var(--sw-weight-title); line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
+	.sw-prose h3 { margin-top: 1.75em; font-size: var(--sw-size-h3); font-weight: var(--sw-weight-strong); line-height: 1.3; letter-spacing: -0.015em; }
+	.sw-prose h4 { margin-top: 1.5em; font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); }
+	.sw-prose h2 + *, .sw-prose h3 + *, .sw-prose h4 + * { margin-top: 0.625em; }
+	.sw-prose > :first-child { margin-top: 0; }
+	.sw-prose strong, .sw-prose b { font-weight: var(--sw-weight-strong); }
+	/* a link in running text is underlined, because a colour cannot say it */
+	.sw-prose a:not([class]) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--sw-ink-3); transition: text-decoration-color var(--sw-time-2); }
+	.sw-prose a:not([class]):hover { text-decoration-color: var(--sw-ink); }
+	.sw-prose ul, .sw-prose ol { padding-left: 1.375em; }
+	.sw-prose ul { list-style: disc; }
+	.sw-prose ol { list-style: decimal; }
+	.sw-prose li + li { margin-top: 0.375em; }
+	.sw-prose li > ul, .sw-prose li > ol { margin-top: 0.375em; }
+	.sw-prose ul ul { list-style: circle; }
+	.sw-prose li::marker { color: var(--sw-ink-3); }
+	.sw-prose ol > li::marker { font-variant-numeric: tabular-nums; font-size: 0.875em; }
+	.sw-prose blockquote { padding-left: 1.25em; border-left: 2px solid var(--sw-ink); font-size: var(--sw-size-lead); line-height: 1.45; letter-spacing: -0.01em; }
+	.sw-prose blockquote > * + * { margin-top: 0.75em; }
+	.sw-prose blockquote cite, .sw-prose blockquote footer { display: block; font-size: var(--sw-size-small); font-style: normal; letter-spacing: 0; color: var(--sw-ink-3); }
+	.sw-prose hr { height: 0; border: 0; border-top: var(--sw-line-width) solid var(--sw-line); margin-block: 2.5em; }
+	.sw-prose img, .sw-prose video { border-radius: var(--sw-radius-2); }
+	.sw-prose figure > img, .sw-prose figure > video { width: 100%; }
+	.sw-prose figure, .sw-prose > .sw-table, .sw-prose > .sw-code { margin-block: 1.75em; }
+	.sw-prose mark { padding: 0.0625em 0.25em; border-radius: var(--sw-radius-1); background: var(--sw-soft-2); color: inherit; }
+	.sw-prose del { color: var(--sw-ink-3); }
+	.sw-prose sup { font-size: 0.75em; line-height: 0; }
+	.sw-prose figcaption { margin-top: 0.625em; font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+	.sw-prose small { font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+	/* text that may run the full width of what holds it: a page of documentation with wide tables */
+	.sw-prose-wide { max-width: none; }
+	.sw-prose-wide > p, .sw-prose-wide > ul, .sw-prose-wide > ol, .sw-prose-wide > blockquote, .sw-prose-wide > h2, .sw-prose-wide > h3, .sw-prose-wide > h4 { max-width: var(--sw-measure); }
+}

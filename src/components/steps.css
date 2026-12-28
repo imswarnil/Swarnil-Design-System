@@ -1,0 +1,21 @@
+/* Steps. A few things done in an order, the number first. The list counts itself, so a step can be
+   added in the middle without renumbering anything. For things that happened at a time, use the
+   timeline. */
+@layer sw.parts {
+	.sw-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-5); counter-reset: sw-step; }
+	.sw-steps > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.125rem var(--sw-space-4); align-content: start; counter-increment: sw-step; }
+	.sw-steps > li::before { content: counter(sw-step); grid-row: 1 / span 3; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: var(--sw-radius-1); background: var(--sw-soft); color: var(--sw-ink); font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); font-variant-numeric: tabular-nums; line-height: 1; }
+	.sw-steps > li > * { grid-column: 2; }
+	.sw-step-name { padding-top: 0.25rem; font-size: var(--sw-size-body); font-weight: var(--sw-weight-strong); line-height: 1.35; }
+	.sw-step-says { max-width: var(--sw-measure); font-size: var(--sw-size-ui); line-height: 1.5; color: var(--sw-ink-2); }
+	.sw-step-says + .sw-step-says, .sw-steps > li > .sw-code, .sw-steps > li > .sw-btns { margin-top: var(--sw-space-2); }
+	/* the step you are on is ink; the ones before it can be marked done */
+	.sw-steps > li[aria-current]::before { background: var(--sw-ink); color: var(--sw-bg); }
+	.sw-steps > li[data-done] .sw-step-name { color: var(--sw-ink-2); }
+	/* side by side, the number above: three or four steps said at a glance */
+	.sw-steps-across { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--sw-space-6) var(--sw-gap); }
+	.sw-steps-across > li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+	.sw-steps-across > li::before { grid-row: auto; margin-bottom: var(--sw-space-2); }
+	.sw-steps-across > li > * { grid-column: 1; }
+	.sw-steps-across .sw-step-name { padding-top: 0; }
+}

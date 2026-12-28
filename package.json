@@ -1,0 +1,15 @@
+{
+	"name": "swarnil-design-system",
+	"version": "0.1.0",
+	"description": "Swarnil Design System: seven greys, the reader's own typeface, and as little else as a page can get away with.",
+	"private": true,
+	"type": "module",
+	"engines": { "node": ">=22" },
+	"scripts": {
+		"dev": "node site/dev.mjs",
+		"build": "node site/build.mjs",
+		"check": "node site/build.mjs --strict && node tools/check.mjs src && node --test",
+		"test": "node --test",
+		"mcp": "node mcp/server.mjs"
+	}
+}

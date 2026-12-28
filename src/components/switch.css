@@ -1,0 +1,23 @@
+/* Switch. Something that is on or off and takes effect the moment it is pressed: no Save afterwards.
+   It is a tick box drawn as a track and a knob, and says so with role="switch".
+   If the choice waits for a button, it is a tick box. */
+@layer sw.parts {
+	.sw-switch { display: inline-flex; align-items: flex-start; gap: 0.75rem; padding-block: calc((var(--sw-control) - 1.5rem) / 2); font-size: var(--sw-size-ui); line-height: 1.5rem; cursor: pointer; }
+	.sw-switch > input { -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; flex: none; width: 2.625rem; height: 1.5rem; margin: 0; padding: 0 0.1875rem; border: 0.09375rem solid var(--sw-ink-3); border-radius: var(--sw-radius-pill); background: var(--sw-bg); cursor: pointer; transition: border-color var(--sw-time-2), background-color var(--sw-time-2); }
+	.sw-switch > input::before { content: ''; width: 1rem; height: 1rem; border-radius: var(--sw-radius-pill); background: var(--sw-ink-3); transition: background-color var(--sw-time-2); }
+	.sw-switch:hover > input { border-color: var(--sw-ink); }
+	.sw-switch:hover > input:not(:checked)::before { background: var(--sw-ink); }
+	/* on: the track fills with ink and the knob is at the far end. It reads without any colour. */
+	.sw-switch > input:checked { border-color: var(--sw-ink); background: var(--sw-ink); }
+	.sw-switch > input:checked::before { background: var(--sw-bg); translate: 1.0625rem 0; }
+	.sw-switch > span { min-width: 0; }
+	.sw-switch small { display: block; font-size: var(--sw-size-small); line-height: 1.4; color: var(--sw-ink-3); }
+	.sw-switch:has(> input:disabled) { opacity: 0.45; cursor: default; }
+	.sw-switch > input:disabled { cursor: default; }
+	/* the words first and the switch at the far end: a row in a list of settings */
+	.sw-switch-end { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: var(--sw-space-5); }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.sw-switch > input::before { transition: background-color var(--sw-time-2), translate var(--sw-time-3) var(--sw-ease); }
+	}
+}

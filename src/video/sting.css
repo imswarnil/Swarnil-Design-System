@@ -1,0 +1,27 @@
+/* The mark on video. Two things: the corner mark, which is the square with its letter, top right, for
+   the whole length of a video; and the sting, which is the same square and the name alone in the frame
+   for a second and a half at the start or the end. Both are live text. There is no logo file, and
+   there is no dot. */
+@layer sw.video {
+	/* ---- in the corner */
+	.sw-v-mark { position: absolute; top: var(--sw-v-safe-y); right: var(--sw-v-safe-x); z-index: 2; display: inline-flex; align-items: center; gap: calc(0.7292 * var(--sw-v)); background: none; color: var(--sw-ink); }
+	.sw-v-mark-tile { display: grid; place-items: center; width: calc(3.5417 * var(--sw-v)); height: calc(3.5417 * var(--sw-v)); border-radius: 28%; background: var(--sw-ink); color: var(--sw-bg); font-size: calc(2.1875 * var(--sw-v)); font-weight: var(--sw-weight-mark); font-stretch: var(--sw-stretch-mark); line-height: 1; }
+	.sw-v-mark-word { font-size: calc(2.1875 * var(--sw-v)); font-weight: var(--sw-weight-title); font-stretch: var(--sw-stretch-mark); line-height: 1; letter-spacing: -0.03em; }
+	/* when it is not in the corner: set in a line with other things (an end screen, a waiting scene) */
+	.sw-v-mark-here { position: static; }
+
+	/* ---- alone in the frame */
+	.sw-v-sting { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; gap: calc(1.6667 * var(--sw-v)); }
+	.sw-v-sting-tile { display: grid; place-items: center; flex: none; width: calc(12.5 * var(--sw-v)); height: calc(12.5 * var(--sw-v)); border-radius: 28%; background: var(--sw-ink); color: var(--sw-bg); font-size: calc(7.75 * var(--sw-v)); font-weight: var(--sw-weight-mark); font-stretch: var(--sw-stretch-mark); line-height: 1; overflow: hidden; }
+	.sw-v-sting-word { font-size: calc(8.3333 * var(--sw-v)); font-weight: var(--sw-weight-title); font-stretch: var(--sw-stretch-mark); line-height: 1.1; letter-spacing: -0.035em; white-space: nowrap; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* the one entrance that belongs to the mark alone: a hairline is drawn, and opens into the square */
+		.sw-v-sting-open { animation: sw-v-open calc(var(--sw-time-5) + var(--sw-time-4)) var(--sw-ease-glide) var(--sw-in-delay, 0s) backwards; }
+		@keyframes sw-v-open {
+			from { clip-path: inset(49% 100% 49% 0); }
+			45% { clip-path: inset(49% 0 49% 0); }
+			to { clip-path: inset(0); }
+		}
+	}
+}

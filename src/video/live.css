@@ -1,0 +1,40 @@
+/* A live stream. The pieces a stream needs that a finished video does not: the word Live, the comments,
+   a mat for the camera, a bar that says what is being talked about, and a line that keeps moving on a
+   waiting scene so nobody thinks it has frozen. The waiting scenes themselves are cards, and a guest is
+   named with the lower third. */
+@layer sw.video {
+	/* a word in a box. It does not blink and there is no light beside it. */
+	.sw-v-chip { display: inline-flex; align-items: center; height: calc(2.5 * var(--sw-v)); padding: 0 calc(1.0417 * var(--sw-v)); border-radius: calc(0.625 * var(--sw-v)); background: var(--sw-ink); color: var(--sw-bg); font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-title); line-height: 1; }
+	.sw-v-chip-corner { position: absolute; top: var(--sw-v-safe-y); left: var(--sw-v-safe-x); z-index: 2; }
+
+	/* the comments: a window low on the right, four at most, the newest at the bottom */
+	.sw-v-chat { position: absolute; right: var(--sw-v-safe-x); bottom: var(--sw-v-title-y); z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.8333 * var(--sw-v)); width: calc(30 * var(--sw-v)); padding: calc(1.25 * var(--sw-v)); border-radius: var(--sw-v-radius-lg); background: var(--sw-bg); color: var(--sw-ink); }
+	.sw-v-chat-head { display: flex; align-items: center; gap: calc(0.625 * var(--sw-v)); font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-strong); color: var(--sw-ink-2); }
+	.sw-v-chat-head > .sw-icon { width: calc(1.4583 * var(--sw-v)); height: calc(1.4583 * var(--sw-v)); }
+	.sw-v-chat-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.1042 * var(--sw-v)); padding: calc(0.7292 * var(--sw-v)) calc(0.9375 * var(--sw-v)); border-radius: calc(0.8333 * var(--sw-v)); background: var(--sw-soft); font-size: var(--sw-v-size-small); line-height: 1.3; }
+	.sw-v-chat-row > b { font-weight: var(--sw-weight-strong); }
+	.sw-v-chat-row > span { color: var(--sw-ink-2); }
+
+	/* the camera on a mat, with a name under it */
+	.sw-v-cam { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.8333 * var(--sw-v)); padding: calc(0.8333 * var(--sw-v)); border-radius: var(--sw-v-radius-lg); background: var(--sw-bg); color: var(--sw-ink); }
+	.sw-v-cam > img, .sw-v-cam > video { width: 100%; aspect-ratio: 16 / 9; max-width: none; object-fit: cover; border-radius: calc(1.0417 * var(--sw-v)); }
+	.sw-v-cam-name { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.1042 * var(--sw-v)); padding: 0 calc(0.625 * var(--sw-v)) calc(0.4167 * var(--sw-v)); font-size: var(--sw-v-size-line); font-weight: var(--sw-weight-title); line-height: 1.15; letter-spacing: -0.02em; }
+	.sw-v-cam-name > small { font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-body); letter-spacing: 0; color: var(--sw-ink-2); }
+	/* a screen with the camera beside it: the screen takes the room */
+	.sw-v-desk { position: absolute; inset: var(--sw-v-safe-y) var(--sw-v-safe-x); z-index: 1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: start; gap: var(--sw-v-gap); }
+	.sw-v-desk > .sw-v-slot { height: 100%; aspect-ratio: auto; }
+
+	/* along the bottom for the whole stream: Live, what is being talked about, what comes after */
+	.sw-v-topic { position: absolute; left: var(--sw-v-safe-x); right: var(--sw-v-safe-x); bottom: var(--sw-v-safe-y); z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: calc(1.6667 * var(--sw-v)); padding: calc(1.0417 * var(--sw-v)) calc(1.6667 * var(--sw-v)) calc(1.0417 * var(--sw-v)) calc(1.0417 * var(--sw-v)); border-radius: var(--sw-v-radius-lg); background: var(--sw-bg); color: var(--sw-ink); }
+	.sw-v-topic-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.1042 * var(--sw-v)); min-width: 0; font-size: var(--sw-v-size-line); font-weight: var(--sw-weight-title); line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+	.sw-v-topic-text > small { font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-body); letter-spacing: 0; color: var(--sw-ink-2); }
+	.sw-v-topic-text > b { overflow: hidden; text-overflow: ellipsis; }
+
+	/* a line that keeps moving on a waiting scene. It is the one thing here that goes round. */
+	.sw-v-wait { position: relative; display: block; width: calc(16.6667 * var(--sw-v)); height: var(--sw-v-rule); background: var(--sw-line); overflow: hidden; }
+	.sw-v-wait::after { content: ''; position: absolute; inset: 0 60% 0 0; background: currentColor; }
+	@media (prefers-reduced-motion: no-preference) {
+		.sw-v-wait::after { animation: sw-v-wait calc(var(--sw-time-5) * 3) var(--sw-ease-cross) infinite alternate; }
+		@keyframes sw-v-wait { to { translate: 150% 0; } }
+	}
+}

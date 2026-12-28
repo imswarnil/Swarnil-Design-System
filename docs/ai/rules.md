@@ -1,0 +1,162 @@
+---
+title: The rule sheet
+summary: One file to hand to a tool. It holds everything needed to build a page that belongs, and nothing else.
+order: 10
+icon: scale
+---
+
+You are building for the Swarnil Design System, the look of imswarnil.com. It is black, white and grey, set in the reader's own typeface, and as plain as a page can be. Follow this sheet exactly. Where it says nothing, take the plainer option, and add nothing it does not name.
+
+## Set up
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="https://design.imswarnil.com/system.css">
+<script src="https://design.imswarnil.com/system.js" defer></script>
+</head>
+<body>
+<a class="sw-skip" href="#main">Skip to the page</a>
+<header class="sw-bar">…</header>
+<main id="main">…</main>
+<footer class="sw-foot">…</footer>
+</body>
+</html>
+```
+
+The stylesheet is the whole system. The script is optional: it closes menus, opens dialogs, copies, and holds an entrance until it is seen. Write your own CSS outside any `@layer` and it wins over the system's. In it, use only the tokens below.
+
+## The ten rules
+
+1. **Seven greys, no eighth colour.** Every colour is one of the seven tokens. No link, error, success, tag, chart or hover gets a colour of its own. The only colour on a page is in its photographs and in a window of code.
+2. **The reader's own typeface.** `var(--sw-font)` for everything, `var(--sw-mono)` for code. Never name a font, load a font file or link a font service. Sizes come from `--sw-size-*` only.
+3. **Rows before boxes.** A list is rows with a hairline between them. A card is a picture with words under it. Nothing in the page gets an outline, a ground and a shadow to make it a card. A ground, `--sw-soft`, is for what must stand apart: a note, a field, a menu.
+4. **One ink button in a view.** `sw-btn sw-btn-ink` once, for the thing most wanted. The rest are `sw-btn` or `sw-btn-quiet`. Going somewhere is a link, not a button.
+5. **An icon says what a thing is.** A play mark on a video, a lock on a lesson for members. Never decoration, never to fill a gap, never in place of a word without an `aria-label`.
+6. **Pictures are left alone.** No overlay, tint, gradient, mask, circle crop or shape on a photograph. Words go on a picture only when that is the point of the block, and then they are `var(--sw-on-media)` over `var(--sw-scrim)` at its lower edge.
+7. **Every value is a token.** Colour, type size, distance, corner, length of time, curve and z-index all read a `--sw-*` token. No hex, no font size in pixels, no `0.3s`, no `cubic-bezier()`, no `z-index: 999`.
+8. **Motion is small and can be turned off.** A thing under the pointer takes the soft ground in `--sw-time-2`. An entrance, `sw-in-*`, is for what is new or was asked for. Every animation sits inside `@media (prefers-reduced-motion: no-preference)`. Nothing goes round for ever except a loader.
+9. **Plain words.** Sentence case everywhere, buttons included. A button is a verb. No em or en dashes, no emoji, no exclamation marks. Never write: seamless, elevate, robust, leverage, delve, effortless, powerful, stunning, unlock, crafted. Say "video", never "film". Write "Resume" with no accents.
+10. **Real HTML.** `button` for an action, `a` for a place, one `h1`, headings in order, a `label` on every field, `alt` on every picture. Never remove the focus ring. The page must work at 390 pixels wide with no sideways scroll, and in light and dark without a rule of yours.
+
+## The tokens
+
+**Colour.** Pick by job, never by look. Each has a light and a dark value and the browser chooses, so never write a rule for dark. To force one, put `data-sw-theme="dark"` or `"light"` on any element.
+
+::: tokens colour
+
+On a photograph only: `--sw-on-media` (white words), `--sw-on-media-2` (the second voice), `--sw-scrim` (what darkens the edge).
+
+**Type.** A role is a class: `sw-display`, `sw-h1`, `sw-h2`, `sw-h3`, `sw-lead`, `sw-body`, `sw-ui`, `sw-small`, `sw-caption`. Titles are weight 700, emphasis 600, text 400.
+
+::: tokens type
+
+**Space.** Nine distances. Nothing is spaced by eye.
+
+::: tokens space
+
+**Measure.** The widths a page is cut to, and the heights of what you press.
+
+::: tokens measure
+
+**Shape.** Three corners, one hairline, one ring, one shadow. The shadow is only for what floats over the page: a menu, a dialog.
+
+::: tokens shape
+
+**Motion.** Five lengths, four curves. `--sw-ease` to arrive on a page, `--sw-ease-leave` to go, `--sw-ease-glide` for a reveal on video, `--sw-ease-cross` for one thing changing into another.
+
+::: tokens motion
+
+**Layers.** Only for what sits over the page: `--sw-z-bar` (10), `--sw-z-menu` (20), `--sw-z-dialog` (30), `--sw-z-top` (40). Inside one part, -2 to 2 is enough.
+
+## How a page is put together
+
+| Job | Classes |
+| --- | --- |
+| The page's width | `sw-wrap`, `sw-wrap-wide` |
+| One column of text, centred | `sw-col` |
+| Text with a sidebar | `sw-split` (or `sw-split-left`), holding the text and a `sw-rail`; `sw-rail-stick` keeps part of it in view |
+| One thing under another | `sw-stack`, and `sw-stack-1` to `sw-stack-8` for the distance |
+| Things in a row that wrap | `sw-cluster`, `sw-between`, `sw-end` |
+| Equal columns | `sw-grid` (set `--sw-min`), `sw-grid-2`, `sw-grid-3`, `sw-grid-4` |
+| A part of a page | `sw-section`, `sw-section-ruled` |
+| Running text | `sw-prose` round the paragraphs, lists and headings of an article |
+| Quieter words | `sw-quiet` (second voice), `sw-small`, `sw-caption`; `sw-strong`, `sw-mono`, `sw-num` |
+
+```html
+<main id="main">
+<div class="sw-split">
+<article class="sw-stack">
+<h1 class="sw-h1">A flat in two weeks</h1>
+<p class="sw-lead">Eleven viewings and one question.</p>
+<div class="sw-prose"><p>Running text.</p></div>
+</article>
+<aside class="sw-rail"><div class="sw-rail-stick">What stays in view.</div></aside>
+</div>
+</main>
+```
+
+- A page with a sidebar is exactly its text, a gap and the sidebar, centred: that is `sw-split`. A page without one is centred on its measure: `sw-col`. Never leave empty space between the text and what is beside it.
+- Each kind of page has its own shape. Do not lay out a video, a list or a resume the way a post is laid out.
+- A page opens with a title, one line under it and at most two buttons. It is never as tall as the window.
+- Say state with attributes and the stylesheet follows: `aria-current="page"`, `aria-pressed="true"`, `aria-selected="true"`, `aria-invalid="true"`, `disabled`, `open`.
+- The script is driven by attributes: `data-sw-menu` on a `details`, `data-sw-open="#id"` and `data-sw-close` for a `dialog`, `data-sw-copy`, `data-sw-tabs`, `data-sw-theme-toggle`, `data-sw-reveal` to hold an entrance until it is seen, `data-sw-split="words"` to bring a title in word by word.
+- An icon comes from the sprite, kept on the page's own site: `<svg class="sw-icon" aria-hidden="true"><use href="/icons.svg#play"/></svg>`.
+
+## The parts
+
+Use a part that exists before writing one. Each is plain HTML with a class; variants add a second class.
+
+| Job | Classes to start from |
+| --- | --- |
+| Press something | `sw-btn` (`-ink`, `-quiet`, `-sm`, `-icon`, `-full`), in a `sw-btns` row; `sw-link` for a link standing alone |
+| Fill something in | `sw-form` of `sw-field`, each a `sw-label`, a `sw-input` and a `sw-help` or `sw-error`; `sw-check`, `sw-radio`, `sw-switch`, `sw-range`, `sw-choice`, `sw-upload` |
+| Say something back | `sw-note` (`-warn`, `-soft`), `sw-msg`, `sw-toast`, `sw-dialog`, `sw-tip`, `sw-meter`, `sw-loader`, `sw-skeleton`, `sw-empty` |
+| Find the way | `sw-bar` with `sw-nav`, `sw-sidenav`, `sw-crumbs`, `sw-tabs`, `sw-toc`, `sw-pager`, `sw-menu`, `sw-foot` |
+| Open a page | `sw-hero`, `sw-head` over a section, `sw-byline` under a title |
+| List things | `sw-rows` of `sw-row`, `sw-card`, `sw-facts`, `sw-table`, `sw-timeline`, `sw-steps`, `sw-fold`, `sw-agenda` |
+| Label things | `sw-tag`, `sw-count`, `sw-tile`, `sw-icon`, `sw-mark`, `sw-face`, `sw-stat`, `sw-quote` |
+| Show a picture, a video, a sound | `sw-figure`, `sw-gallery`, `sw-lightbox`, `sw-carousel`, `sw-player`, `sw-short`, `sw-audio`, `sw-scene`, `sw-chart`, `sw-marquee` |
+| Show code | `sw-code`, `sw-kbd` |
+| End a post | `sw-author`, `sw-share`, `sw-comments`; in a sidebar, `sw-widget` and `sw-ad` |
+| A whole kind of page | `sw-watch` (a video), `sw-lesson` (a course), `sw-letter`, `sw-trip`, `sw-cv` (a resume), `sw-door` (sign in), `sw-board`, `sw-podium` |
+| Bring something in | `sw-in-fade`, `-rise`, `-slide`, `-wipe`, `-line`, `-blur`, `-scale` with `sw-from-left`, `-right`, `-top`, `-bottom`; `sw-out-*` with `sw-to-*`; `sw-stagger` on a parent |
+| In a video frame | `sw-v-frame`, holding `sw-v-lower` (a lower third), `sw-v-card` (a title), `sw-v-caption`, `sw-v-end`, `sw-v-mark`, `sw-v-sting`, `sw-v-thumb`, `sw-v-places`; `sw-v-sheet` for a change of shot; for a stream, `sw-v-chat` and `sw-v-topic` |
+
+The whole list, each part with its classes and its HTML, is [components.json](/components.json). Read a part's page before you use it.
+
+## Never
+
+- A gradient, a glow, or a drop shadow on anything that sits in the page.
+- A colour on a link, a tag, a badge, a button or an icon. A "brand colour".
+- A card with a border and a shadow. A grid of boxed features.
+- A label in capitals, or letters spaced apart.
+- Emoji, in text or standing in for an icon.
+- Running text that is centred. A lower third that is centred.
+- A hero as tall as the window. A headline set over a photograph.
+- A circle crop, a mask or a shape on a picture. An illustration made to fill a gap.
+- A dot, a badge or a pulse as decoration.
+- A web font, or any font named in CSS.
+- An entrance on every element. Anything that follows the pointer. A transition that takes over the page.
+- A second look. Light and dark are the same page; there is no other theme.
+- A rating, a review, a count of followers or a quote that nobody gave you. An invented fact about the owner.
+- "Click here", "Submit", "Learn more", "Welcome to".
+
+## Before you finish
+
+- Search what you wrote for `#`, `rgb(`, a font name, a time such as `0.3s` and a bare `z-index`. Each should be a token.
+- One `h1`. One ink button in view. `alt` on every picture. A `label` on every field.
+- At 390 pixels wide, nothing scrolls sideways.
+- In dark, nothing was left behind in light.
+- With the keyboard alone, the ring shows on everything that can be pressed.
+- With less motion asked for, nothing moves and nothing is missing.
+- Read the words aloud, and cut what a person would not say.
+- If the checker is to hand, `node tools/check.mjs yourfile.css` prints nothing to fix.
+
+## Read more
+
+Every page of the documentation is plain Markdown, listed in [llms.txt](/llms.txt). The tokens as data are [tokens.json](/tokens.json). The stylesheet is [system.css](/system.css), and the icons are [icons.svg](/icons.svg).

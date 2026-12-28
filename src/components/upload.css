@@ -1,0 +1,22 @@
+/* Upload. Handing over a file. The plain way is the browser's own control with its button dressed
+   (sw-file): it says the file's name by itself. The other way is a place to drop one (sw-upload),
+   for a page where sending a picture is the point. */
+@layer sw.parts {
+	.sw-file { display: block; width: 100%; max-width: 100%; font-size: var(--sw-size-ui); line-height: var(--sw-leading-ui); color: var(--sw-ink-2); cursor: pointer; }
+	.sw-file::file-selector-button { height: var(--sw-control-sm); margin-right: 0.75rem; padding: 0 0.875rem; border: 0; border-radius: var(--sw-radius-pill); background: var(--sw-soft); color: var(--sw-ink); font: inherit; font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); cursor: pointer; transition: background-color var(--sw-time-2); }
+	.sw-file:hover::file-selector-button { background: var(--sw-soft-2); }
+	.sw-file:disabled { opacity: 0.45; cursor: default; }
+
+	/* the file input lies over the whole area, unseen, so a press or a drop anywhere on it works */
+	.sw-upload { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0.375rem; padding: var(--sw-space-6) var(--sw-space-5); border: 0.09375rem dashed var(--sw-ink-3); border-radius: var(--sw-radius-2); font-size: var(--sw-size-ui); line-height: var(--sw-leading-ui); text-align: center; color: var(--sw-ink-2); transition: background-color var(--sw-time-2), border-color var(--sw-time-2); }
+	.sw-upload > input[type='file'] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+	.sw-upload:hover, .sw-upload[data-sw-over] { border-color: var(--sw-ink); background: var(--sw-soft); }
+	.sw-upload:has(> input:focus-visible) { outline: var(--sw-ring) solid var(--sw-ink); outline-offset: var(--sw-ring-gap); }
+	.sw-upload > .sw-icon { margin-bottom: 0.25rem; color: var(--sw-ink); }
+	.sw-upload-title { font-weight: var(--sw-weight-strong); color: var(--sw-ink); }
+	.sw-upload-line { font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+	/* what was chosen, said back (the script writes it): the edge closes up to show the area holds something */
+	.sw-upload-says { font-weight: var(--sw-weight-strong); color: var(--sw-ink); overflow-wrap: anywhere; }
+	.sw-upload-says:empty { display: none; }
+	.sw-upload[data-sw-has] { border-style: solid; }
+}

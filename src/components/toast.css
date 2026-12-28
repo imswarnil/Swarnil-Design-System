@@ -1,0 +1,23 @@
+/* Toast. One line at the foot of the window that says a thing happened, and goes by itself:
+   "Link copied", "Saved". It may carry one action, such as Undo. It is never the only place
+   something important is said, because it leaves before everyone has read it. */
+@layer sw.parts {
+	/* where they appear: the script makes this, and it is the part that floats */
+	.sw-toasts { position: fixed; left: 50%; bottom: max(var(--sw-space-5), env(safe-area-inset-bottom)); z-index: var(--sw-z-top); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--sw-space-2); width: max-content; max-width: calc(100vw - 2 * var(--sw-space-4)); translate: -50% 0; pointer-events: none; }
+	.sw-toast { display: flex; align-items: center; gap: var(--sw-space-3); min-height: var(--sw-control); max-width: 100%; padding: 0.5rem 1.125rem; border-radius: var(--sw-radius-3); background: var(--sw-ink); color: var(--sw-bg); font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); line-height: 1.35; box-shadow: var(--sw-float); pointer-events: auto; }
+	.sw-toast > .sw-icon { margin-left: -0.25rem; }
+	.sw-toast > span { min-width: 0; }
+	/* its one action: the words in the page's colour, on a little of it */
+	.sw-toast > button, .sw-toast > a { display: inline-flex; align-items: center; flex: none; height: var(--sw-control-sm); margin: -0.25rem -0.75rem -0.25rem 0.25rem; padding: 0 0.875rem; border-radius: var(--sw-radius-pill); background: color-mix(in srgb, var(--sw-bg) 16%, transparent); color: inherit; font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); line-height: 1; cursor: pointer; transition: background-color var(--sw-time-2); }
+	.sw-toast > button:hover, .sw-toast > a:hover { background: color-mix(in srgb, var(--sw-bg) 28%, transparent); }
+	.sw-toast > :is(button, a):focus-visible { outline-color: var(--sw-bg); border-radius: var(--sw-radius-pill); }
+	/* gone, for anyone who asked for less motion: the script takes it away a moment later */
+	.sw-toast[data-sw-leaving] { visibility: hidden; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.sw-toast { animation: sw-toast-in var(--sw-time-3) var(--sw-ease) backwards; }
+		.sw-toast[data-sw-leaving] { visibility: visible; animation: sw-toast-out var(--sw-time-2) var(--sw-ease-leave) forwards; }
+		@keyframes sw-toast-in { from { opacity: 0; translate: 0 var(--sw-shift-1); } }
+		@keyframes sw-toast-out { to { opacity: 0; translate: 0 var(--sw-shift-1); } }
+	}
+}

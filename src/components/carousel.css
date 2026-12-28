@@ -1,0 +1,38 @@
+/* Carousel. A row of things you move sideways: pictures of one project, the videos of a series.
+   It scrolls by hand with no script, stops on every item, and says where you are (2 / 5).
+   It never moves by itself: a row that drifts is a marquee, and that is a different part. */
+@layer sw.parts {
+	/* it is measured by its own width, not the window's, so it behaves in a narrow column too */
+	.sw-carousel { --sw-carousel-gap: var(--sw-space-3); --sw-carousel-ring: calc(var(--sw-ring) + var(--sw-ring-gap)); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); container-type: inline-size; }
+
+	/* something that scrolls sideways also cuts off what pokes out above and below it, so the room
+	   for a keyboard ring is padding on the track and is taken back again with a margin */
+	.sw-carousel-track { display: flex; gap: var(--sw-carousel-gap); margin: calc(-1 * var(--sw-carousel-ring)); padding: var(--sw-carousel-ring); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--sw-carousel-ring); scrollbar-width: none; }
+	.sw-carousel-track::-webkit-scrollbar { display: none; }
+	.sw-carousel-track > * { --sw-carousel-n: 1; flex: 0 0 calc((100% - (var(--sw-carousel-n) - 1) * var(--sw-carousel-gap)) / var(--sw-carousel-n)); min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+	.sw-carousel-track img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--sw-radius-2); background: var(--sw-soft); }
+
+	/* how many are in view at once, when the carousel itself is wide enough for them */
+	@container (min-width: 30rem) {
+		.sw-carousel-2 > .sw-carousel-track > *, .sw-carousel-3 > .sw-carousel-track > *, .sw-carousel-4 > .sw-carousel-track > * { --sw-carousel-n: 2; }
+	}
+	@container (min-width: 44rem) {
+		.sw-carousel-3 > .sw-carousel-track > *, .sw-carousel-4 > .sw-carousel-track > * { --sw-carousel-n: 3; }
+	}
+	@container (min-width: 60rem) {
+		.sw-carousel-4 > .sw-carousel-track > * { --sw-carousel-n: 4; }
+	}
+	/* a little of the next one shows, which says there is more */
+	.sw-carousel-peek > .sw-carousel-track > * { flex-basis: calc((100% - var(--sw-carousel-n) * var(--sw-carousel-gap)) / (var(--sw-carousel-n) + 0.12)); }
+
+	/* before, where you are, next. The buttons do nothing without the script, so they wait for it. */
+	.sw-carousel-bar { display: none; align-items: center; justify-content: center; gap: var(--sw-space-3); }
+	.sw-carousel[data-sw-on] > .sw-carousel-bar { display: flex; }
+	.sw-carousel-bar > button { display: grid; place-items: center; width: var(--sw-control-sm); height: var(--sw-control-sm); border-radius: var(--sw-radius-pill); background: var(--sw-soft); color: var(--sw-ink); transition: background-color var(--sw-time-2), opacity var(--sw-time-2); }
+	.sw-carousel-bar > button:hover { background: var(--sw-soft-2); }
+	.sw-carousel-bar > button:focus-visible { border-radius: var(--sw-radius-pill); }
+	.sw-carousel-bar > button[disabled] { opacity: 0.4; cursor: default; pointer-events: none; }
+	.sw-carousel-count { min-width: 3.25rem; font-size: var(--sw-size-small); color: var(--sw-ink-3); font-variant-numeric: tabular-nums; text-align: center; }
+	/* the bar at the far end of a heading, for a carousel that is a section of a page */
+	.sw-carousel-bar-end { justify-content: flex-end; }
+}

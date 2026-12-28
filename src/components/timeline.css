@@ -1,0 +1,50 @@
+/* Timeline. Things that happened, in order, on one joined line: the jobs on a resume, the log of a
+   project. Each entry is a mark, when it was, and what it was; an entry with more to say can fold
+   open. For things to do in an order, use steps. */
+@layer sw.parts {
+	.sw-timeline { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); }
+	.sw-timeline > li { position: relative; padding-bottom: var(--sw-space-4); }
+	.sw-timeline > li:last-child { padding-bottom: 0; }
+	/* the line that joins one mark to the next, centre to centre, under the marks. The last entry has none, so one entry alone is just an entry. */
+	.sw-timeline > li:not(:last-child)::before { content: ''; position: absolute; left: calc(1rem - var(--sw-line-width) / 2); top: 1.375rem; bottom: -1.375rem; width: var(--sw-line-width); background: var(--sw-line); }
+
+	/* an entry's first line: the mark, when, and what. The same whether or not it opens. */
+	.sw-timeline-row { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; grid-template-areas: 'mark when open' 'mark head open'; gap: 0 var(--sw-space-4); align-items: start; margin-inline: -0.625rem; padding: 0.375rem 0.625rem; border-radius: var(--sw-radius-2); }
+	.sw-timeline-mark { position: relative; grid-area: mark; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: var(--sw-radius-1); color: var(--sw-ink); transition: background-color var(--sw-time-2); }
+	/* with nothing in it the mark is a small square of ink; with an icon it is a tile that says what kind of entry this is */
+	.sw-timeline-mark:empty::before { content: ''; width: 0.5rem; height: 0.5rem; background: var(--sw-ink); }
+	.sw-timeline-mark:not(:empty) { background: var(--sw-soft); }
+	.sw-timeline-mark > .sw-icon { width: 1rem; height: 1rem; }
+	.sw-timeline-when { grid-area: when; font-size: var(--sw-size-small); line-height: 1.4; color: var(--sw-ink-3); font-variant-numeric: tabular-nums; }
+	.sw-timeline-head { grid-area: head; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.0625rem; min-width: 0; }
+	.sw-timeline-name { font-size: var(--sw-size-body); font-weight: var(--sw-weight-strong); line-height: 1.35; }
+	.sw-timeline-at { display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.5rem; font-size: var(--sw-size-ui); line-height: 1.4; color: var(--sw-ink-2); }
+	.sw-timeline-row > .sw-icon { grid-area: open; align-self: center; color: var(--sw-ink-3); transition: rotate var(--sw-time-3) var(--sw-ease), color var(--sw-time-2); }
+
+	/* what an entry has to say: under its first line, level with its name */
+	.sw-timeline-more { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); max-width: var(--sw-measure); margin-left: 3rem; padding: 0.25rem 0 var(--sw-space-3); font-size: var(--sw-size-ui); line-height: 1.55; color: var(--sw-ink-2); }
+	.sw-timeline-more ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.375rem; padding-left: 1.125rem; list-style: disc; }
+	.sw-timeline-more li::marker { color: var(--sw-ink-3); }
+	.sw-timeline-more img { width: 100%; border-radius: var(--sw-radius-2); }
+
+	/* an entry that opens: its first line is the thing you press */
+	.sw-timeline details > summary { cursor: pointer; list-style: none; transition: background-color var(--sw-time-2); }
+	.sw-timeline details > summary::-webkit-details-marker { display: none; }
+	.sw-timeline details > summary:hover, .sw-timeline details[open] > summary { background: var(--sw-soft); }
+	.sw-timeline details > summary:hover .sw-timeline-mark:not(:empty), .sw-timeline details[open] > summary .sw-timeline-mark:not(:empty) { background: var(--sw-soft-2); }
+	.sw-timeline details > summary:hover > .sw-icon { color: var(--sw-ink); }
+	.sw-timeline details[open] > summary > .sw-icon { rotate: 180deg; }
+	@media (prefers-reduced-motion: no-preference) {
+		.sw-timeline details[open] > .sw-timeline-more { animation: sw-timeline-in var(--sw-time-3) var(--sw-ease) both; }
+		@keyframes sw-timeline-in { from { opacity: 0; translate: 0 -0.25rem; } }
+	}
+
+	/* with room, when it was moves into a column of its own before the line */
+	@container (min-width: 34rem) {
+		.sw-timeline > li:not(:last-child)::before { left: calc(6.5rem + var(--sw-space-4) + 1rem - var(--sw-line-width) / 2); }
+		.sw-timeline-row { grid-template-columns: 6.5rem 2rem minmax(0, 1fr) auto; grid-template-areas: 'when mark head open'; }
+		.sw-timeline-when { padding-top: 0.4375rem; text-align: right; }
+		.sw-timeline-head { padding-top: 0.25rem; }
+		.sw-timeline-more { margin-left: calc(6.5rem + 2rem + 2 * var(--sw-space-4)); }
+	}
+}

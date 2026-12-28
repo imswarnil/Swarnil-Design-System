@@ -1,0 +1,22 @@
+/* Form. How fields stand together: one under another, a group under its question, and the buttons
+   on one line at the end with the one that matters first. A form asks for as little as it can. */
+@layer sw.parts {
+	.sw-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-5); max-width: 32rem; }
+	.sw-form-wide { max-width: none; }
+	/* two short fields that belong together: a first name and a last, a date and a time */
+	.sw-form-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-5) var(--sw-space-4); }
+	@media (min-width: 30rem) { .sw-form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	/* a part of a long form with a name of its own: a <fieldset>, and the hairline belongs to its <legend> */
+	.sw-form-group { min-width: 0; margin: 0; padding: 0; border: 0; }
+	.sw-form-group > legend { display: block; width: 100%; padding: var(--sw-space-5) 0 0; border-top: var(--sw-line-width) solid var(--sw-line); font-size: var(--sw-size-h3); font-weight: var(--sw-weight-strong); line-height: 1.3; letter-spacing: -0.015em; }
+	.sw-form-group > legend small { display: block; margin-top: 0.1875rem; font-size: var(--sw-size-small); font-weight: var(--sw-weight-body); letter-spacing: 0; color: var(--sw-ink-3); }
+	.sw-form-group > * + * { margin-top: var(--sw-space-5); }
+	.sw-form-group > legend + * { margin-top: var(--sw-space-4); }
+	/* tick boxes, radios and switches straight inside a group stand one under another, close together */
+	.sw-form-group > :is(.sw-check, .sw-radio, .sw-switch) { display: flex; }
+	.sw-form-group > :is(.sw-check, .sw-radio, .sw-switch) + :is(.sw-check, .sw-radio, .sw-switch) { margin-top: 0; }
+	.sw-form-group > legend + :is(.sw-check, .sw-radio, .sw-switch) { margin-top: var(--sw-space-2); }
+	/* the line it ends on: the buttons, then anything that has to be said about pressing them */
+	.sw-form-end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sw-space-3) var(--sw-space-4); }
+	.sw-form-note { font-size: var(--sw-size-small); line-height: var(--sw-leading-ui); color: var(--sw-ink-3); }
+}

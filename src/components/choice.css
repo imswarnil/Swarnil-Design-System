@@ -1,0 +1,22 @@
+/* Choice. Two to five options side by side, one of them chosen: a view, a sort, a size.
+   Radios underneath, so the arrow keys move between them. More than five, or words that will not
+   fit on one line, is a select. */
+@layer sw.parts {
+	.sw-choice { display: inline-flex; gap: 0.125rem; max-width: 100%; padding: 0.25rem; border-radius: var(--sw-radius-pill); background: var(--sw-soft); overflow-x: auto; scrollbar-width: none; }
+	.sw-choice::-webkit-scrollbar { display: none; }
+	.sw-on-soft .sw-choice { background: var(--sw-soft-2); }
+	.sw-choice > label { position: relative; display: inline-flex; flex: none; cursor: pointer; }
+	/* the radio covers its option, so the ring is drawn round the whole of it */
+	.sw-choice input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; margin: 0; border-radius: var(--sw-radius-pill); cursor: pointer; }
+	.sw-choice input:focus-visible { outline-offset: calc(-1 * var(--sw-ring)); }
+	.sw-choice span, .sw-choice > a { display: inline-flex; align-items: center; justify-content: center; gap: 0.4375rem; flex: none; height: var(--sw-control-sm); padding: 0 0.9375rem; border-radius: var(--sw-radius-pill); font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); line-height: 1; color: var(--sw-ink-2); white-space: nowrap; transition: background-color var(--sw-time-2), color var(--sw-time-2); }
+	.sw-choice > label:hover span, .sw-choice > a:hover { color: var(--sw-ink); }
+	/* the chosen one stands on the page's own colour, with the heavier voice */
+	.sw-choice input:checked + span, .sw-choice > a[aria-current] { background: var(--sw-bg); color: var(--sw-ink); }
+	.sw-choice input:disabled + span { opacity: 0.45; }
+	.sw-choice input:disabled { cursor: default; }
+	/* as wide as what holds it, in equal parts */
+	.sw-choice-full { display: flex; }
+	.sw-choice-full > label, .sw-choice-full > a { flex: 1 1 0; }
+	.sw-choice-full span { flex: 1; }
+}

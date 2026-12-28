@@ -1,0 +1,23 @@
+/* The thumbnail. The photograph is the thumbnail: whole, large, with nothing laid over it and nothing
+   cut out of it. When words are wanted they stand beside the picture or under it, on the page's
+   colour. It is drawn in a frame, so 1280 by 720 comes out the same as it looks here. */
+@layer sw.video {
+	.sw-v-thumb { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--sw-bg); color: var(--sw-ink); }
+	.sw-v-thumb-pic { width: 100%; height: 100%; min-height: 0; max-width: none; object-fit: cover; }
+	.sw-v-thumb-words { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: start; gap: calc(1.25 * var(--sw-v)); min-width: 0; padding: calc(2.9167 * var(--sw-v)) calc(3.3333 * var(--sw-v)); }
+	.sw-v-thumb-title { font-size: calc(6.25 * var(--sw-v)); font-weight: var(--sw-weight-title); line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
+	.sw-v-thumb-kicker { font-size: calc(2.0833 * var(--sw-v)); font-weight: var(--sw-weight-strong); line-height: 1.2; color: var(--sw-ink-2); }
+	/* the number of a part, in the square the mark's letter usually sits in */
+	.sw-v-thumb-no { display: grid; place-items: center; flex: none; width: calc(9.375 * var(--sw-v)); height: calc(9.375 * var(--sw-v)); border-radius: 28%; background: var(--sw-ink); color: var(--sw-bg); font-size: calc(4.5833 * var(--sw-v)); font-weight: var(--sw-weight-mark); font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -0.03em; }
+
+	/* the picture, and the words beside it: the picture takes two thirds */
+	.sw-v-thumb-side { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+	.sw-v-thumb-side .sw-v-thumb-title { font-size: calc(5 * var(--sw-v)); }
+	/* the picture, and a strip under it, like a caption under a print */
+	.sw-v-thumb-under { grid-template-rows: minmax(0, 1fr) auto; }
+	.sw-v-thumb-under > .sw-v-thumb-words { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: calc(2.0833 * var(--sw-v)); padding-block: calc(2.0833 * var(--sw-v)); }
+	.sw-v-thumb-under > .sw-v-thumb-words > :only-child { grid-column: 1 / -1; }
+	.sw-v-thumb-under .sw-v-thumb-title { font-size: calc(5.4167 * var(--sw-v)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+	/* two pictures sharing the height, a strip of the page between them */
+	.sw-v-thumb-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(0.8333 * var(--sw-v)); min-height: 0; }
+}

@@ -1,0 +1,204 @@
+/* Motion: how a thing arrives and how it leaves.
+   An entrance is two classes, a family and a side:   class="sw-in-wipe sw-from-left"
+   An exit is the same the other way round:           class="sw-out-slide sw-to-right"
+   Put both on one element and it arrives, stays for --sw-hold, and leaves.
+
+   Families   fade   the thing clears; with a side it also travels a short way (a slide fade)
+              slide  the thing comes out from behind an edge, whole, the way a lower third does
+              wipe   the thing stays where it is and an edge crosses it
+              line   a wipe with the edge drawn: a hairline crosses and leaves the thing behind it
+              blur   the thing comes into focus; with a side it travels as it does
+              scale  the thing comes up to its size (a window, a picture)
+              rise   the page's own: a short way up, and clear
+
+   Sides      sw-from-left | right | top | bottom    where it comes FROM, so from-left moves left to right
+              sw-to-left | right | top | bottom      where it goes TO
+
+   Knobs      --sw-in-time  --sw-in-delay  --sw-in-ease  --sw-in-shift   (and --sw-out-*)
+              --sw-hold     how long it stays, when it has an entrance and an exit
+   Rows       sw-stagger on a parent: its children arrive one --sw-beat apart
+   After      sw-after-1 … sw-after-12: it starts that many beats later, and so does everything inside it.
+              --sw-at says the same thing as a length of time, for a wait that is not a whole beat
+              data-sw-split="words" | "letters": the script gives each word the entrance, a beat apart
+   Later      data-sw-reveal: the entrance waits until the thing is on screen (needs system.js)
+
+   Everything here sits inside the reduced-motion guard. Ask for less motion and a thing with an
+   entrance is simply there, and a thing with an exit is simply gone. */
+
+/* The drawn edge of a line reveal needs a box to be placed against. This sits in the lowest layer on
+   purpose: a part that is already placed (a lower third, say) keeps its own position. */
+@layer sw.base {
+	.sw-in-line { position: relative; }
+}
+
+@layer sw.motion {
+	/* The side is two numbers, and the names of the two animations are kept apart so that an element
+	   can carry an entrance and an exit. None of the four is handed down: a child with its own
+	   entrance must not pick up its parent's. */
+	@property --sw-dx { syntax: '<number>'; inherits: false; initial-value: 0; }
+	@property --sw-dy { syntax: '<number>'; inherits: false; initial-value: 0; }
+	@property --sw-in-name { syntax: '*'; inherits: false; }
+	@property --sw-out-name { syntax: '*'; inherits: false; }
+
+	/* an exit ends gone, whether or not anything moved */
+	[class*='sw-out-'] { pointer-events: none; }
+	.sw-word { display: inline-block; }
+	.sw-letters { display: inline-block; white-space: nowrap; }
+
+	@media (prefers-reduced-motion: reduce) {
+		[class*='sw-out-']:not([class*='sw-in-']) { visibility: hidden; }
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		[class*='sw-in-'], [class*='sw-out-'] {
+			animation-name: var(--sw-in-name, none), var(--sw-out-name, none);
+			animation-duration: var(--sw-in-time, var(--sw-time-4)), var(--sw-out-time, var(--sw-time-3));
+			animation-timing-function: var(--sw-in-ease, var(--sw-ease-glide)), var(--sw-out-ease, var(--sw-ease-leave));
+			animation-delay: var(--sw-in-delay, 0s), var(--sw-out-delay, 0s);
+			animation-fill-mode: backwards, forwards;
+		}
+		/* with both, the exit waits for the entrance and then for the hold */
+		[class*='sw-in-'][class*='sw-out-'] { --sw-out-delay: calc(var(--sw-in-delay, 0s) + var(--sw-in-time, var(--sw-time-4)) + var(--sw-hold)); }
+
+		/* ---- the families. Each names its animation and the side it comes from when none is given. */
+		.sw-in-fade { --sw-in-name: sw-in-fade; }
+		.sw-in-rise { --sw-in-name: sw-in-rise; --sw-in-ease: var(--sw-ease); }
+		.sw-in-slide { --sw-in-name: sw-in-slide; --sw-dx: -1; }
+		.sw-in-wipe { --sw-in-name: sw-in-wipe; --sw-dx: -1; }
+		.sw-in-line { --sw-in-name: sw-in-line; --sw-dx: -1; }
+		.sw-in-blur { --sw-in-name: sw-in-blur; }
+		.sw-in-scale { --sw-in-name: sw-in-scale; }
+
+		.sw-out-fade { --sw-out-name: sw-out-fade; }
+		.sw-out-slide { --sw-out-name: sw-out-slide; --sw-dx: -1; }
+		.sw-out-wipe { --sw-out-name: sw-out-wipe; --sw-dx: -1; }
+		.sw-out-blur { --sw-out-name: sw-out-blur; }
+		.sw-out-scale { --sw-out-name: sw-out-scale; }
+
+		/* ---- the sides, after the families so that a side given by name wins */
+		.sw-from-left, .sw-to-left { --sw-dx: -1; --sw-dy: 0; }
+		.sw-from-right, .sw-to-right { --sw-dx: 1; --sw-dy: 0; }
+		.sw-from-top, .sw-to-top { --sw-dx: 0; --sw-dy: -1; }
+		.sw-from-bottom, .sw-to-bottom { --sw-dx: 0; --sw-dy: 1; }
+
+		/* ---- tempo */
+		.sw-quick { --sw-in-time: var(--sw-time-3); --sw-out-time: var(--sw-time-2); }
+		.sw-slow { --sw-in-time: var(--sw-time-5); --sw-out-time: var(--sw-time-4); }
+		.sw-ease-cross { --sw-in-ease: var(--sw-ease-cross); --sw-out-ease: var(--sw-ease-cross); }
+
+		/* ---- one after another: the children of a row, or the words of a line */
+		.sw-stagger > *, .sw-word { --sw-in-delay: calc(var(--sw-at, 0s) + var(--sw-i, 0) * var(--sw-beat)); }
+		.sw-stagger > :nth-child(2) { --sw-i: 1; }
+		.sw-stagger > :nth-child(3) { --sw-i: 2; }
+		.sw-stagger > :nth-child(4) { --sw-i: 3; }
+		.sw-stagger > :nth-child(5) { --sw-i: 4; }
+		.sw-stagger > :nth-child(6) { --sw-i: 5; }
+		.sw-stagger > :nth-child(7) { --sw-i: 6; }
+		.sw-stagger > :nth-child(8) { --sw-i: 7; }
+		.sw-stagger > :nth-child(9) { --sw-i: 8; }
+		.sw-stagger > :nth-child(10) { --sw-i: 9; }
+		.sw-stagger > :nth-child(11) { --sw-i: 10; }
+		.sw-stagger > :nth-child(n + 12) { --sw-i: 11; }
+
+		/* ---- later: a thing waits a number of beats, and whatever is inside it waits with it. This is how
+		   a sequence is ordered: the ground, then the words a few beats after, then the detail. */
+		[class*='sw-after-'] { --sw-in-delay: calc(var(--sw-at, 0s) + var(--sw-i, 0) * var(--sw-beat)); }
+		.sw-after-1 { --sw-at: var(--sw-beat); }
+		.sw-after-2 { --sw-at: calc(2 * var(--sw-beat)); }
+		.sw-after-3 { --sw-at: calc(3 * var(--sw-beat)); }
+		.sw-after-4 { --sw-at: calc(4 * var(--sw-beat)); }
+		.sw-after-5 { --sw-at: calc(5 * var(--sw-beat)); }
+		.sw-after-6 { --sw-at: calc(6 * var(--sw-beat)); }
+		.sw-after-7 { --sw-at: calc(7 * var(--sw-beat)); }
+		.sw-after-8 { --sw-at: calc(8 * var(--sw-beat)); }
+		.sw-after-9 { --sw-at: calc(9 * var(--sw-beat)); }
+		.sw-after-10 { --sw-at: calc(10 * var(--sw-beat)); }
+		.sw-after-11 { --sw-at: calc(11 * var(--sw-beat)); }
+		.sw-after-12 { --sw-at: calc(12 * var(--sw-beat)); }
+
+		/* ---- waiting to be seen: held on its first frame until the script lets go */
+		[data-sw-wait], [data-sw-wait] *, [data-sw-wait]::after, [data-sw-wait] *::after { animation-play-state: paused !important; }
+
+		/* ---- the drawn edge of a line reveal: two pixels of ink, on the side that is opening */
+		.sw-in-line::after {
+			--sw-dx: inherit;
+			--sw-dy: inherit;
+			content: '';
+			position: absolute;
+			inset: 0;
+			pointer-events: none;
+			background: linear-gradient(currentColor, currentColor) no-repeat;
+			background-size: calc(var(--sw-ring) + max(var(--sw-dy), -1 * var(--sw-dy)) * 100%) calc(var(--sw-ring) + max(var(--sw-dx), -1 * var(--sw-dx)) * 100%);
+			opacity: 0;
+			animation: sw-in-line-edge var(--sw-in-time, var(--sw-time-4)) var(--sw-in-ease, var(--sw-ease-glide)) var(--sw-in-delay, 0s) backwards;
+		}
+
+		/* ---- the entrances. Only the first frame is written: the last is the thing as it is. */
+		@keyframes sw-in-fade {
+			from { opacity: 0; translate: calc(var(--sw-dx) * var(--sw-in-shift, var(--sw-shift-2))) calc(var(--sw-dy) * var(--sw-in-shift, var(--sw-shift-2))); }
+		}
+		@keyframes sw-in-rise {
+			from { opacity: 0; translate: 0 var(--sw-in-shift, var(--sw-shift-1)); }
+		}
+		/* it travels its own width and is cut along the edge it comes out of, so it needs no wrapper */
+		@keyframes sw-in-slide {
+			from {
+				translate: calc(var(--sw-dx) * 100%) calc(var(--sw-dy) * 100%);
+				clip-path: inset(calc(max(0, -1 * var(--sw-dy)) * 100%) calc(max(0, var(--sw-dx)) * 100%) calc(max(0, var(--sw-dy)) * 100%) calc(max(0, -1 * var(--sw-dx)) * 100%));
+			}
+			to { translate: 0 0; clip-path: inset(0); }
+		}
+		@keyframes sw-in-wipe {
+			from { clip-path: inset(calc(max(0, var(--sw-dy)) * 100%) calc(max(0, -1 * var(--sw-dx)) * 100%) calc(max(0, -1 * var(--sw-dy)) * 100%) calc(max(0, var(--sw-dx)) * 100%)); }
+			to { clip-path: inset(0); }
+		}
+		/* the wipe, opened by the width of the edge so that the edge is there from the first frame */
+		@keyframes sw-in-line {
+			from { clip-path: inset(calc(max(0, var(--sw-dy)) * (100% - var(--sw-ring))) calc(max(0, -1 * var(--sw-dx)) * (100% - var(--sw-ring))) calc(max(0, -1 * var(--sw-dy)) * (100% - var(--sw-ring))) calc(max(0, var(--sw-dx)) * (100% - var(--sw-ring)))); }
+			to { clip-path: inset(0); }
+		}
+		@keyframes sw-in-line-edge {
+			from { opacity: 1; background-position: calc(50% + 50% * var(--sw-dx)) calc(50% + 50% * var(--sw-dy)); }
+			80% { opacity: 1; }
+			to { opacity: 0; background-position: calc(50% - 50% * var(--sw-dx)) calc(50% - 50% * var(--sw-dy)); }
+		}
+		@keyframes sw-in-blur {
+			from { opacity: 0; filter: blur(var(--sw-blur)); translate: calc(var(--sw-dx) * var(--sw-in-shift, var(--sw-shift-2))) calc(var(--sw-dy) * var(--sw-in-shift, var(--sw-shift-2))); }
+		}
+		@keyframes sw-in-scale {
+			from { opacity: 0; scale: 0.96; }
+		}
+
+		/* ---- the exits. Only the last frame is written. */
+		@keyframes sw-out-fade {
+			to { opacity: 0; translate: calc(var(--sw-dx) * var(--sw-out-shift, var(--sw-shift-1))) calc(var(--sw-dy) * var(--sw-out-shift, var(--sw-shift-1))); }
+		}
+		@keyframes sw-out-slide {
+			from { translate: 0 0; clip-path: inset(0); }
+			to {
+				translate: calc(var(--sw-dx) * 100%) calc(var(--sw-dy) * 100%);
+				clip-path: inset(calc(max(0, -1 * var(--sw-dy)) * 100%) calc(max(0, var(--sw-dx)) * 100%) calc(max(0, var(--sw-dy)) * 100%) calc(max(0, -1 * var(--sw-dx)) * 100%));
+			}
+		}
+		@keyframes sw-out-wipe {
+			from { clip-path: inset(0); }
+			to { clip-path: inset(calc(max(0, var(--sw-dy)) * 100%) calc(max(0, -1 * var(--sw-dx)) * 100%) calc(max(0, -1 * var(--sw-dy)) * 100%) calc(max(0, var(--sw-dx)) * 100%)); }
+		}
+		@keyframes sw-out-blur {
+			to { opacity: 0; filter: blur(var(--sw-blur)); translate: calc(var(--sw-dx) * var(--sw-out-shift, var(--sw-shift-1))) calc(var(--sw-dy) * var(--sw-out-shift, var(--sw-shift-1))); }
+		}
+		@keyframes sw-out-scale {
+			to { opacity: 0; scale: 0.96; }
+		}
+
+		/* ---- the two things that are allowed to go round: something live, and something loading */
+		.sw-pulse { animation: sw-pulse calc(var(--sw-time-5) * 2) var(--sw-ease-cross) infinite alternate; }
+		.sw-spin { animation: sw-spin calc(var(--sw-time-5) * 1.5) linear infinite; }
+		@keyframes sw-pulse { to { opacity: 0.35; } }
+		@keyframes sw-spin { to { rotate: 1turn; } }
+
+		/* ---- between two pages: the browser's own cross-fade, at the page's own pace */
+		@view-transition { navigation: auto; }
+		::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--sw-time-3); animation-timing-function: var(--sw-ease-cross); }
+	}
+}
