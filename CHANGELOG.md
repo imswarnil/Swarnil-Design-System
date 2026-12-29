@@ -2,6 +2,24 @@
 
 Every version of the Swarnil Design System, newest first. This file is written from `docs/start/changes.md` by `npm run release`; the same list, with pictures, is at https://design.imswarnil.com/start/changes/.
 
+## 0.4.2
+
+29 December 2026. On a phone.
+
+### Added
+
+- **The phone's menu is a whole section.** Give the panel of the [bar](https://design.imswarnil.com/components/bar/#on-a-phone-a-whole-section)'s menu the class `sw-bar-sheet` and it opens under the bar, as wide as the window and as tall as what it holds: search first, then every place, then what the bar asks for. A place with pages under it is a `sw-bar-group` that folds open, one level and no deeper. What is left of the page is dimmed and stays where it is, and the button becomes a cross.
+- **A stage for adverts.** On [the advert's page](https://design.imswarnil.com/components/advert/#try-a-kind) each of the seven kinds can be seen at its size, empty or filled. Filled, the slot holds a stand-in the page draws, or a real advert where a site names an ad unit.
+- **Pages at a phone's width, side by side.** The pages for [a course](https://design.imswarnil.com/patterns/course/#on-a-phone), [a series](https://design.imswarnil.com/patterns/series/#on-a-phone) and [the videos page](https://design.imswarnil.com/patterns/videos/#on-a-phone) now show themselves as a phone draws them, without a button to press.
+- **`ads.txt`.** A site built from this repository says who may sell its advert space, from the account `site/site.json` names.
+
+### Changed
+
+- **Tabs beside the trail are one strip on a phone.** Under 40rem the tabs in `sw-topline` become a soft track as wide as the page, with a share of it each, and the one you are on stands on the page's own ground. They used to hang under the trail as loose words. Nothing changes in the markup.
+- **A page starts closer to the bar.** A `<main>` that is a `sw-section` now has two rem above it, not four and a half, so the trail sits at the same height on a post, a video or a project as it does on a list. On a phone the ground behind a course or a series takes two rem above its first word, not three.
+- **The navigation page no longer says "do not" to a menu that covers the page.** It said a short list was right and a section with a search field was wrong. A site with more places than fit a short list is better served by the section, so the rule is now: a whole section, one level of folds, never a drawer from the side with folds inside folds.
+- **Without `sw-bar-sheet` the menu is the short list it was.** Nothing that is already built changes.
+
 ## 0.4.1
 
 29 December 2026. Nil, the line figure, real adverts, and Tailwind.

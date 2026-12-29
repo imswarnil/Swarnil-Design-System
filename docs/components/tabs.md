@@ -57,6 +57,12 @@ Write every panel but the first with `hidden`, so the page is right before the s
 <div><div class="ds-window" style="min-height:0;width:min(100%,17rem);margin-inline:auto"><nav class="sw-tabs" aria-label="Example"><a href="#top" aria-current="page">All</a><a href="#top">Posts</a><a href="#top">Answers</a><a href="#top">Letters</a><a href="#top">Travel</a></nav></div><p class="sw-small"><b>Wrapped.</b> Without it, tabs go onto a second line, which is fine for three or four short ones</p></div>
 :::
 
+Beside the trail, in `sw-topline`, the tabs of a phone are one strip as wide as the page: a soft track, a share of it each, and the one you are on standing on the page's own ground. Nothing to add to the markup. With more than fit, the strip scrolls inside itself.
+
+::: phones 520
+patterns/videos/all videos | Three tabs | Each takes a third of the strip
+:::
+
 ## Do and do not
 
 ::: do

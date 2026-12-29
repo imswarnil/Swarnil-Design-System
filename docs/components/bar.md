@@ -38,11 +38,57 @@ The bar at the top of this page is the same part. Make the window narrow and thi
 ::: example grid nocode
 <div><div class="ds-window ds-window-bare"><header class="sw-bar"><div class="sw-bar-in"><span class="sw-mark"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span><span class="sw-bar-end"><span class="sw-bar-btn">{{icon search}}</span></span></div></header><div class="ds-window-text"><p class="sw-h3">Writing</p><span class="ds-lines ds-lines-short"></span></div></div><p class="sw-small"><b>At the top of a page.</b> No line between the bar and the title</p></div>
 <div><div class="ds-window ds-window-bare"><header class="sw-bar ds-bar-line"><div class="sw-bar-in"><span class="sw-mark"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span><span class="sw-bar-end"><span class="sw-bar-btn">{{icon search}}</span></span></div></header><div class="ds-window-text"><span class="ds-lines" style="min-height:7rem"></span></div></div><p class="sw-small"><b>Once the page has moved.</b> The bar is sticky. It draws its hairline, and the page shows through it a little</p></div>
-<div><div class="ds-window ds-window-bare"><header class="sw-bar"><div class="sw-bar-in"><span class="sw-mark"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span><span class="sw-bar-btn">{{icon search}}</span><span class="sw-bar-btn">{{icon menu}}</span></div></header><div class="ds-window-text"><p class="sw-h3">Writing</p><span class="ds-lines ds-lines-short"></span></div></div><p class="sw-small"><b>On a phone.</b> Under 60rem the places go into a <a class="sw-link" href="/components/menu/">menu</a> at the end. The mark and the buttons stay</p></div>
+<div><div class="ds-window ds-window-bare"><header class="sw-bar"><div class="sw-bar-in"><span class="sw-mark"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span><span class="sw-bar-btn">{{icon search}}</span><span class="sw-bar-btn">{{icon menu}}</span></div></header><div class="ds-window-text"><p class="sw-h3">Writing</p><span class="ds-lines ds-lines-short"></span></div></div><p class="sw-small"><b>On a phone.</b> Under 60rem the places go behind one button at the end, which opens <a class="sw-link" href="#on-a-phone-a-whole-section">a whole section</a>. The mark and the buttons stay</p></div>
 :::
 
 - Nothing else on a page is sticky at the top. A [sidebar](/components/widget/) that stays in view starts under the bar, at `--sw-bar` plus a little air.
 - The phone's menu is a `<details>`, so it opens with no script. With `data-sw-menu` and `system.js` it also closes on a press outside it or on Escape.
+
+## On a phone: a whole section
+
+Under 60rem the button at the end opens a section that hangs from the bar, as wide as the window and as tall as what it holds. It is never taller than the window: with more than fits, it scrolls inside itself. It holds what the bar had no room for, in one order: search, every place, and what the bar asks for.
+
+::: anatomy
+<details class="sw-menu sw-bar-menu" open style="display:block;width:min(100%,21rem)"><summary class="sw-sr">Menu</summary>
+<div class="sw-menu-panel sw-bar-sheet" style="position:static;height:auto;border:var(--sw-line-width) solid var(--sw-line);border-radius:var(--sw-radius-3)">
+<label class="sw-input-with">{{icon search}}<input class="sw-input" type="search" placeholder="Search" aria-label="Search the site"></label>
+<nav class="sw-bar-places" aria-label="Example">
+<details class="sw-bar-group" open><summary>{{icon play}}Videos{{icon down 16}}</summary><div><a href="#on-a-phone-a-whole-section" aria-current="page">All videos</a><a href="#on-a-phone-a-whole-section">Shorts</a><a href="#on-a-phone-a-whole-section">Series</a></div></details>
+<details class="sw-bar-group"><summary>{{icon pen}}Writing{{icon down 16}}</summary><div><a href="#on-a-phone-a-whole-section">All writing</a><a href="#on-a-phone-a-whole-section">Letters</a></div></details>
+<a href="#on-a-phone-a-whole-section">{{icon box}}Projects</a>
+</nav>
+<div class="sw-bar-asks"><a class="sw-btn sw-btn-ink sw-btn-full" href="#on-a-phone-a-whole-section">{{icon mail}}Subscribe</a><a class="sw-btn sw-btn-full" href="#on-a-phone-a-whole-section">Sign in</a></div>
+</div></details>
+---
+.sw-input-with | Search | The same [field](/components/field/) as anywhere, first, because a phone's keyboard is the quickest way to a page | right
+.sw-bar-group > summary | A place that folds | A `<details class="sw-bar-group">`. Its `<summary>` is the icon, the name and an arrow that turns. The one that holds the page you are on is written `open` | left
+.sw-bar-group > div | Its pages | Links in a `<div>`, set in under the name. The page you are on has `aria-current="page"` | right
+.sw-bar-places > a | A place with nothing under it | A plain link, the same height as a fold | left
+.sw-bar-asks | The asks | The one [button](/components/button/) the bar has, `sw-btn-full`, at the foot where a thumb is. Two sit side by side, a half each | bottom
+:::
+
+```html
+<details class="sw-menu sw-menu-end sw-bar-menu" data-sw-menu>
+	<summary class="sw-bar-btn" aria-label="Menu"><!-- the menu icon, then the close icon --></summary>
+	<div class="sw-menu-panel sw-bar-sheet">
+		<label class="sw-input-with"><!-- icon --><input class="sw-input" type="search" placeholder="Search" aria-label="Search the site"></label>
+		<nav class="sw-bar-places" aria-label="Every place">
+			<details class="sw-bar-group" open>
+				<summary><!-- icon -->Videos<!-- the down arrow --></summary>
+				<div><a href="/videos/" aria-current="page">All videos</a><a href="/shorts/">Shorts</a></div>
+			</details>
+			<a href="/shop/"><!-- icon -->Shop</a>
+		</nav>
+		<div class="sw-bar-asks"><a class="sw-btn sw-btn-ink sw-btn-full" href="/subscribe/">Subscribe</a></div>
+	</div>
+</details>
+```
+
+- Two icons in the `<summary>`: the first shows while the menu is shut, the second while it is open.
+- One level of folding, and no deeper. A page that would be a fold inside a fold belongs on the page of its place, not in the menu.
+- While it is open the page behind is dimmed and does not scroll. A press on a link closes it, and so does Escape.
+- Without `sw-bar-sheet` the panel is the short list it was before, which is still right for a site of four or five places.
+- See it in a whole page: [the menu, open](/patterns/navigation/#on-a-phone-the-menu).
 
 ## Where you are
 

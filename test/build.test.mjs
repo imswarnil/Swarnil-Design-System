@@ -246,6 +246,42 @@ test('the line figure has a page with every feeling, and a tool can read every l
 	assert.ok(read('404.html').includes('<svg class="sw-nil sw-nil-confused'), 'The documentation\'s own page for a wrong address has lost its figure.');
 });
 
+test('on a phone: the menu is a whole section, tabs beside the trail are one strip, and a page starts close to the bar', () => {
+	const css = read('system.css');
+	assert.ok(css.includes('.sw-bar-menu > .sw-menu-panel.sw-bar-sheet {'), 'The phone\'s menu is a section that hangs from the bar: sw-bar-sheet.');
+	assert.match(css, /@media \(max-width: 59\.99rem\) \{ :root:has\(\.sw-bar-menu\[open\] > \.sw-bar-sheet\) \{ overflow: hidden; \} \}/, 'While the section is open the page behind it does not scroll, and only where the menu is drawn.');
+	assert.match(css, /main\.sw-section \{ padding-top: var\(--sw-space-6\); \}/, 'A page\'s own main starts two rem under the bar.');
+	assert.match(css, /@media \(max-width: 39\.99rem\) \{\s*\.sw-topline \{[^}]*\}\s*\.sw-topline > \.sw-tabs \{[^}]*background: var\(--sw-soft\)/, 'On a phone the tabs beside the trail are one strip on a soft track.');
+	const wrong = [];
+	const sheetOf = html => (html.match(/<details class="sw-menu sw-menu-end sw-bar-menu" data-sw-menu(?: open)?>[\s\S]*?<div class="sw-bar-asks">[\s\S]*?<\/div><\/div><\/details>/) || [''])[0];
+	const pages = [...readdirSync(join(out, 'demos')).map(d => `demos/${d}/index.html`), 'index.html', 'components/bar/index.html'];
+	let withBar = 0;
+	for (const p of pages) {
+		const html = read(p);
+		if (!/<header class="sw-bar">/.test(html) || !html.includes('sw-bar-menu')) continue;
+		withBar++;
+		const sheet = sheetOf(html);
+		if (!sheet) { wrong.push(`${p}: its bar's menu is not the whole section (search, places, asks)`); continue; }
+		if (!/class="sw-menu-panel sw-bar-sheet"/.test(sheet)) wrong.push(`${p}: the panel has no sw-bar-sheet`);
+		if (!/class="sw-input[ "]/.test(sheet)) wrong.push(`${p}: the section does not start with search`);
+		const groups = sheet.match(/<details class="sw-bar-group"( open)?>/g) || [];
+		if (groups.length < 2) wrong.push(`${p}: the section has ${groups.length} places that fold`);
+		if (groups.filter(g => g.includes(' open')).length > 1) wrong.push(`${p}: more than one place starts open`);
+		if (/<details class="sw-bar-group"[^>]*>(?:(?!<\/details>)[\s\S])*<details/.test(sheet)) wrong.push(`${p}: a fold inside a fold`);
+		if ((sheet.match(/<summary class="sw-bar-btn"[^>]*>(<svg[\s\S]*?<\/svg>)+<\/summary>/) || [''])[0].split('<svg').length !== 3) wrong.push(`${p}: the button needs two icons, one for shut and one for open`);
+	}
+	assert.ok(withBar > 40, `Only ${withBar} pages with a bar were read.`);
+	assert.deepEqual(wrong, [], `The menu on a phone:${list(wrong)}`);
+	// the docs show it: the menu open in a frame that starts at a phone's width, and pages side by side
+	assert.match(read('demos/patterns-navigation-the-menu-open/index.html'), /<details class="sw-menu sw-menu-end sw-bar-menu" data-sw-menu open>/, 'The navigation page has a whole page with the menu written open.');
+	assert.match(read('patterns/navigation/index.html'), /data-ds-width="390" aria-pressed="true">[\s\S]{0,2000}?<div class="ds-stage ds-page" data-ds-page="390"[^>]*><iframe src="\/demos\/patterns-navigation-the-menu-open\/"/, 'That frame starts at a phone\'s width.');
+	for (const [page, n] of [['patterns/course', 2], ['patterns/series', 2], ['patterns/videos', 2], ['components/tabs', 1]]) {
+		const frames = [...read(`${page}/index.html`).matchAll(/<a class="ds-phone" href="(\/demos\/[a-z0-9-]+\/)"/g)].map(m => m[1]);
+		assert.equal(frames.length, n, `${page} shows ${n} of its pages as a phone draws them.`);
+		for (const f of frames) assert.ok(existsSync(join(out, f, 'index.html')), `${page} shows ${f} at a phone's width, and no such page was written.`);
+	}
+});
+
 test('an advert of the documentation\'s own is written only where a unit is named, and nowhere it may not go', () => {
 	// as the repository stands: whatever site/site.json names, and nothing else
 	const named = JSON.parse(readFileSync(fileURLToPath(new URL('../site/site.json', import.meta.url)), 'utf8')).advert || {};
@@ -265,6 +301,8 @@ test('an advert of the documentation\'s own is written only where a unit is name
 	assert.equal(real(btn), 2, 'A page of the documentation shows two adverts at most.');
 	assert.equal(real(at('index.html')), 1, 'The first page shows one advert.');
 	assert.equal(real(at('404.html')), 0, 'The page for a wrong address has one job, and it is not an advert\'s.');
+	assert.equal(at('ads.txt'), 'google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0\n', 'ads.txt names the one account that may sell this site\'s advert space: the publisher id without its "ca-".');
+	assert.equal(existsSync(join(out, 'ads.txt')) ? read('ads.txt') : '', /^ca-pub-\d+$/.test(named.client || '') ? `google.com, ${named.client.slice(3)}, DIRECT, f08c47fec0942fa0\n` : '', 'As the repository stands, ads.txt names the account in site/site.json.');
 	const wrong = [];
 	for (const p of made.pages) {
 		const html = at(p.url.slice(1) + 'index.html');
@@ -272,6 +310,12 @@ test('an advert of the documentation\'s own is written only where a unit is name
 		if (/sw-ad-says">(?!Advertisements<)/.test(html)) wrong.push(`${p.url}: an advert with another label. AdSense allows "Advertisements" and "Sponsored links" only`);
 	}
 	assert.deepEqual(wrong, [], `Adverts in the documentation:${list(wrong)}`);
+	// the stage on the advert's page: the sized kinds take the site's unit, the two kinds sold on their own take none unless one is named
+	const stage = at('components/advert/index.html');
+	assert.equal((stage.match(/data-ds-ad-unit="1111111111"/g) || []).length, 5, 'The stage hands its five sized slots the unit the site names.');
+	assert.ok(!/data-ds-ad-kind="(feed|article)"[^>]*data-ds-ad-unit/.test(stage), 'A slot in a list or in a post is its own kind of ad unit: it takes no number until one is named for it.');
+	assert.equal((read('components/advert/index.html').match(/data-ds-ad-unit=/g) || []).length, /^\d+$/.test(named.show || named.page || named.rail || named.home || '') ? 5 : 0, 'As the repository stands, the stage carries a unit only if site/site.json names one.');
+	assert.equal((stage.match(/data-ds-ad="[a-z]+"/g) || []).length, 7, 'The stage has a tag for each of the seven kinds of slot.');
 	const demos = readdirSync(join(dir, 'demos'));
 	assert.ok(demos.length > 20, 'The sample pages under /demos/ were not found.');
 	for (const d of demos) assert.equal(real(at(`demos/${d}/index.html`)), 0, `/demos/${d}/ is a sample page shown in a frame: no real advert goes in it.`);

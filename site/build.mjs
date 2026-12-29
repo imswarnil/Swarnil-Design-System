@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { page as renderPage, headings, parseFrontMatter, plain, esc, hooks, codeBlock, expand } from './markdown.mjs';
 import * as tokens from './tokens.mjs';
-import { layout, homeLayout, favicon } from './layout.mjs';
+import { layout, homeLayout, favicon, adverts } from './layout.mjs';
 import { home } from './home.mjs';
 import { icon, ICONS, drawing } from './icons.mjs';
 import { BRANDS, mark } from './brands.mjs';
@@ -85,7 +85,7 @@ export function build({ quiet = false, out = '', advert = null } = {}) {
 	}
 
 	// ---- the blocks a page can ask the build to draw (site/hooks.mjs)
-	install(hooks, { data, warn: w => warnings.push(w), sheetOf, classesIn, tokensIn, read });
+	install(hooks, { data, warn: w => warnings.push(w), sheetOf, classesIn, tokensIn, read, advert: () => adverts(site) });
 	// ::: release : the lines to copy for the newest kept version, each with what a browser checks the file against
 	const kb = n => `${(n / 1024).toFixed(n < 10240 ? 1 : 0)} kB`;
 	hooks.release = () => {
@@ -187,6 +187,10 @@ export function build({ quiet = false, out = '', advert = null } = {}) {
 	// a page can hold whole pages (::: page): each becomes a file of its own under /demos/
 	const demos = [];
 	let nowDrawing = null;
+	// a page somebody else wrote, asked for by name: 'a lesson' on this docs page, 'course/a lesson' on another
+	// of this section, 'patterns/course/a lesson' from another section
+	const asked = [];
+	hooks.demoAt = given => { const cut = String(given).split('/').map(x => x.trim()); const name = cut.pop(); const page = cut.pop() || nowDrawing.slug; const url = `/demos/${cut.pop() || nowDrawing.section}-${page}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/`; asked.push({ url, from: nowDrawing.file, given }); return url; };
 	hooks.demo = (name, html) => { const url = `/demos/${nowDrawing.section}-${nowDrawing.slug}-${String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-')}/`; if (!demos.some(d => d.url === url)) demos.push({ url, html, from: nowDrawing.file, title: `${nowDrawing.title}: ${name}` }); return url; };
 	for (const p of pages) {
 		const s = nav.find(x => x.id === p.section);
@@ -196,6 +200,8 @@ export function build({ quiet = false, out = '', advert = null } = {}) {
 		p.heads = headings(p.html);
 		p.text = plain(p.src);
 	}
+
+	for (const a of asked) if (!demos.some(d => d.url === a.url)) warnings.push(`${a.from} shows "${a.given}" at a phone's width, and no ::: page of that name is written (${a.url})`);
 
 	// every address a page may link to, to catch a link that leads nowhere
 	const known = new Set(['/', ...pages.map(p => p.url), ...pages.map(p => p.md), '/system.css', '/system.min.css', '/system.js', '/site.css', '/site.js', '/icons.svg', '/tokens.css', '/tokens.json', '/tailwind.css', '/llms.txt', '/llms-full.txt', '/rules.md', '/components.json', '/search.json', '/sitemap.xml', '/version.json', `/download/${pack}`, `/download/${STARTER}`, ...kept.flatMap(r => Object.keys(r.files).map(f => `/v/${r.version}/${f}`)), ...grade.LOOKS.map(l => `/luts/${grade.fileName(l)}`)]);
@@ -247,6 +253,10 @@ export function build({ quiet = false, out = '', advert = null } = {}) {
 	write(join(DIST, 'CNAME'), `${site.host}\n`);
 	write(join(DIST, '.nojekyll'), '');
 	write(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+	// Who may sell this site's advert space: the one account site/site.json names, and no other.
+	// The second word is the publisher id without its "ca-"; the last is Google's own, the same for everyone.
+	const seller = /^ca-(pub-\d+)$/.exec((site.advert || {}).client || '');
+	if (seller) write(join(DIST, 'ads.txt'), `google.com, ${seller[1]}, DIRECT, f08c47fec0942fa0\n`);
 	write(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', ...order.map(p => p.url)].map(u => `\t<url><loc>${origin}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 	write(join(DIST, 'search.json'), JSON.stringify(order.map(p => ({ t: p.title, s: nav.find(x => x.id === p.section).title, u: p.url, d: p.summary, h: p.heads.map(h => h.text), x: p.text.slice(0, 600) }))));
 

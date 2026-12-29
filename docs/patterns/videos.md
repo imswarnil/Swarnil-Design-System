@@ -133,7 +133,14 @@ Every series as a shelf, one under another. The page becomes five pages.
 
 ## On a phone
 
-The tabs drop under the trail and scroll sideways inside their own line. The newest video becomes an ordinary card. The grid is one card to a line, then two from forty rem. Shorts stay in one row, two in view and the edge of a third. Episodes keep their numbers. In the channel bar the button takes a line to itself. Press **Phone** on the frame above.
+The tabs under the trail become one strip as wide as the page, a third each, and the one you are on stands on the page's own ground. The newest video becomes an ordinary card. The grid is one card to a line, then two from forty rem. Shorts stay in one row, two in view and the edge of a third. Episodes keep their numbers. In the channel bar the button takes a line to itself.
+
+::: phones
+all videos | All videos | The trail, the strip of tabs, then the title
+video/a video | One video | The player sits just under the trail
+:::
+
+Press **Phone** on the frame above to scroll it.
 
 ## Related
 

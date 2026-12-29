@@ -12,7 +12,11 @@
 //   ::: tokens colour     (one line) and the other things the build draws from the system's own files:
 //                         classes btn, reads btn, contrast, swatches, icons, brands, type, space, measures,
 //                         radius, curves, times, breakpoints (see site/hooks.mjs)
-//   ::: page name [800]   a whole page in a frame of its own (the build writes it to /demos/…): for a pattern
+//   ::: page name [800]   a whole page in a frame of its own (the build writes it to /demos/…): for a pattern.
+//                          With the word  phone  after it, the frame starts at a phone's width
+//   ::: phones [760]      pages of this section side by side at a phone's width, a line each:
+//                           name of a ::: page | what to call it | a line about it
+//                          (a page of another docs page is  course/a lesson )
 //   ::: raw               HTML set between the runs of text, as it is
 import { icon } from './icons.mjs';
 import { SAMPLE } from './sample.mjs';
@@ -124,7 +128,7 @@ const ICON_SIZE = [[14, ' sw-icon-xs'], [16, ' sw-icon-sm'], [18, ''], [20, ' sw
 // {{nil hello}} is the line figure in one of its poses, written out as the <svg> a page really uses
 // (site/nil.mjs). After the pose: move, hidden, sm, lg, panel, and words in quotes for its label.
 export const expand = html => String(html)
-	.replace(/\{\{\s*(bar|foot|crumbs|share|ad|skip|app)\b([^}]*)\}\}/g, (all, part, rest) => SAMPLE[part](rest.trim()))
+	.replace(/\{\{\s*(bar|menu|foot|crumbs|share|ad|skip|app)\b([^}]*)\}\}/g, (all, part, rest) => SAMPLE[part](rest.trim()))
 	.replace(/\{\{\s*art\s+([a-z0-9-]+)\s*\}\}/g, (all, name) => art(name))
 	.replace(/\{\{\s*nil\s+([a-z]+)([^}]*)\}\}/g, (all, pose, rest) => nilFromWords(pose, rest))
 	.replace(/\{\{\s*(icon|brand)\s+([a-z0-9-]+)(?:\s+(\d+))?\s*\}\}/g, (all, kind, name, size) => `<svg class="sw-icon${kind === 'brand' ? ' sw-brand' : ''}${ICON_SIZE.find(([px]) => Number(size || 18) <= px)[1]}" aria-hidden="true"><use href="/icons.svg#${kind === 'brand' ? 'brand-' : ''}${name}"/></svg>`);
@@ -165,10 +169,22 @@ function block(kind, rest, body) {
 		const given = words(rest);
 		const name = given.find(w => !/^\d+$/.test(w)) || 'demo';
 		const tall = Number(given.find(w => /^\d+$/.test(w)) || 800);
+		const phone = given.indexOf('phone') > 0;
 		const html = expand(noScript(body)).trim();
 		const src = hooks.demo ? hooks.demo(name, html) : '';
 		if (!src) return '';
-		return `${RAW}<figure class="ds-ex ds-ex-page"><p class="ds-ex-tools"><button type="button" class="sw-btn sw-btn-sm sw-btn-quiet" data-ds-width="1280" aria-pressed="true">${icon('monitor', 14)}Wide</button><button type="button" class="sw-btn sw-btn-sm sw-btn-quiet" data-ds-width="390" aria-pressed="false">${icon('phone', 14)}Phone</button><a class="sw-btn sw-btn-sm sw-btn-quiet" href="${esc(src)}">${icon('external', 14)}Open</a></p><div class="ds-stage ds-page" data-ds-page style="--ds-h: ${tall}px"><iframe src="${esc(src)}" title="${esc(name)}, as a whole page" allowfullscreen></iframe></div>${exampleCode(html)}</figure>`;
+		return `${RAW}<figure class="ds-ex ds-ex-page"><p class="ds-ex-tools"><button type="button" class="sw-btn sw-btn-sm sw-btn-quiet" data-ds-width="1280" aria-pressed="${!phone}">${icon('monitor', 14)}Wide</button><button type="button" class="sw-btn sw-btn-sm sw-btn-quiet" data-ds-width="390" aria-pressed="${phone}">${icon('phone', 14)}Phone</button><a class="sw-btn sw-btn-sm sw-btn-quiet" href="${esc(src)}">${icon('external', 14)}Open</a></p><div class="ds-stage ds-page" data-ds-page${phone ? '="390"' : ''} style="--ds-h: ${tall}px"><iframe src="${esc(src)}" title="${esc(name)}, as a whole page" allowfullscreen></iframe></div>${exampleCode(html)}</figure>`;
+	}
+	// pages that are written elsewhere in this section, side by side as a phone draws them. Each is the
+	// real page in a frame 390 across, made smaller to fit, and a press opens it
+	if (kind === 'phones') {
+		const tall = Number(words(rest).find(w => /^\d+$/.test(w)) || 760);
+		const cell = line => {
+			const [name, title, says] = line.split('|').map(x => x.trim());
+			const src = hooks.demoAt ? hooks.demoAt(name) : '';
+			return src ? `<li><a class="ds-phone" href="${esc(src)}" aria-label="${esc(title || name)}, as a whole page"><span class="ds-page ds-framed" data-ds-page data-ds-fit="390" style="--ds-w:390px;--ds-h:${tall}px;--ds-ratio:390 / ${tall}"><iframe src="${esc(src)}" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></span></a><p><b>${inline(title || name)}.</b>${says ? ` ${inline(says)}` : ''}</p></li>` : '';
+		};
+		return `${RAW}<ul class="ds-phones">${body.split('\n').map(l => l.trim()).filter(Boolean).map(cell).join('')}</ul>`;
 	}
 	// a part with its pieces numbered: the thing itself, then a line for each piece as  selector | name | what it is
 	// and, if the pin should not sit on the piece's top left corner, where: | top | right | bottom | left

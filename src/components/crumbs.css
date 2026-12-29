@@ -14,6 +14,18 @@
 	.sw-topline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sw-space-3) var(--sw-space-5); }
 	.sw-topline > .sw-tabs { margin-inline: -0.8125rem; }
 	@media (min-width: 40rem) { .sw-topline > .sw-tabs { margin-inline: 0 -0.8125rem; } }
+	/* on a phone the tabs that share a line with the trail are one strip as wide as the page: a soft
+	   track, a share of it each, and the one you are on standing on the page's own ground. With more
+	   than fit, the strip scrolls inside itself. */
+	@media (max-width: 39.99rem) {
+		.sw-topline { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-4); }
+		.sw-topline > .sw-tabs { flex-wrap: nowrap; gap: 0.125rem; margin-inline: 0; padding: 0.1875rem; border-radius: var(--sw-radius-pill); background: var(--sw-soft); overflow-x: auto; scrollbar-width: none; }
+		.sw-topline > .sw-tabs::-webkit-scrollbar { display: none; }
+		.sw-topline > .sw-tabs > a, .sw-topline > .sw-tabs > button { flex: 1 0 auto; justify-content: center; height: 2.25rem; }
+		.sw-topline > .sw-tabs > a:hover, .sw-topline > .sw-tabs > button:hover { background: none; }
+		.sw-topline > .sw-tabs > [aria-current], .sw-topline > .sw-tabs > [aria-selected='true'], .sw-topline > .sw-tabs > [aria-current]:hover, .sw-topline > .sw-tabs > [aria-selected='true']:hover { background: var(--sw-bg); box-shadow: 0 0 0 var(--sw-line-width) var(--sw-line); }
+		.sw-topline > .sw-tabs > [aria-current] .sw-count, .sw-topline > .sw-tabs > [aria-selected='true'] .sw-count { background: var(--sw-soft); }
+	}
 
 	/* tabs: a few views of the same thing. The one you are on has the soft ground. */
 	.sw-tabs { display: flex; flex-wrap: wrap; gap: 0.125rem; }

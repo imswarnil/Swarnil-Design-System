@@ -31,4 +31,6 @@
 	.sw-ground-in { border-radius: var(--sw-radius-3); overflow: hidden; }
 	/* what a hero needs when it stands on one: the same room under it as over it */
 	.sw-ground > .sw-hero { padding-block: var(--sw-space-7); }
+	/* on a phone the ground needs less of itself above the first word */
+	@media (max-width: 39.99rem) { .sw-ground > .sw-hero { padding-block: var(--sw-space-6); } }
 }

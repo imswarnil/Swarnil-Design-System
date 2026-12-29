@@ -130,7 +130,14 @@ A second page of the series that plays every episode in turn by itself. One epis
 
 ## On a phone
 
-The band becomes one column: words, then the trailer. Episodes go one to a line and keep their numbers. Press **Phone** on the frame above. [An episode](/patterns/episode/) shows its own.
+The band becomes one column: words, then the trailer. Episodes go one to a line and keep their numbers.
+
+::: phones
+a series | The series | Words, the two ways in, then the trailer
+episode/an episode | An episode | The player first, then the run it belongs to
+:::
+
+Press **Phone** on the frame above to scroll it. [An episode](/patterns/episode/) shows its own.
 
 ## Related
 

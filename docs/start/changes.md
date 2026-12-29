@@ -7,6 +7,7 @@ icon: history
 
 ::: example column nocode
 <ol class="sw-timeline">
+<li><div class="sw-timeline-row"><span class="sw-timeline-mark"></span><span class="sw-timeline-when">0.4.2 · 29 December 2026</span><span class="sw-timeline-head"><span class="sw-timeline-name">On a phone</span><span class="sw-timeline-at">The menu as a whole section, tabs as one strip, less space above a page, and an advert you can see filled.</span></span></div></li>
 <li><div class="sw-timeline-row"><span class="sw-timeline-mark"></span><span class="sw-timeline-when">0.4.1 · 29 December 2026</span><span class="sw-timeline-head"><span class="sw-timeline-name">Nil, the line figure, real adverts, and Tailwind</span><span class="sw-timeline-at">One drawn character with thirty-six feelings that move, an advert slot that fills from AdSense, and the system under Tailwind step by step.</span></span></div></li>
 <li><div class="sw-timeline-row"><span class="sw-timeline-mark"></span><span class="sw-timeline-when">0.4.0 · 29 December 2026</span><span class="sw-timeline-head"><span class="sw-timeline-name">More to a video, more that moves, and versions that are kept</span><span class="sw-timeline-at">Thumbnails in three layers, asks as whole scenes, stings, an opener, pop-ups, slides and effects. Letters, a heading written by a pen, icons and pictures that move, a page that opens. A sixth curve. Every version kept at its own address.</span></span></div></li>
 <li><div class="sw-timeline-row"><span class="sw-timeline-mark"></span><span class="sw-timeline-when">0.3.0 · 29 December 2026</span><span class="sw-timeline-head"><span class="sw-timeline-name">The tools behind a site, and more to a video</span><span class="sw-timeline-at">An app frame and seven screens built on it, charts, asks and a look for video, a fifth curve, and the system from React, Vue, Svelte, Astro and Tailwind.</span></span></div></li>
@@ -23,6 +24,24 @@ The number is in `package.json` and nowhere else. The first page, the stylesheet
 - **From 1.0** a name that has shipped is kept. A new part can arrive in any version. A part only goes away in a version whose first number changes, and it is listed here two versions before it does.
 
 The [checker](/ai/check/) knows the current names, so running it after an update finds every place a page still uses an old one.
+
+## 0.4.2
+
+29 December 2026. On a phone.
+
+### Added
+
+- **The phone's menu is a whole section.** Give the panel of the [bar](/components/bar/#on-a-phone-a-whole-section)'s menu the class `sw-bar-sheet` and it opens under the bar, as wide as the window and as tall as what it holds: search first, then every place, then what the bar asks for. A place with pages under it is a `sw-bar-group` that folds open, one level and no deeper. What is left of the page is dimmed and stays where it is, and the button becomes a cross.
+- **A stage for adverts.** On [the advert's page](/components/advert/#try-a-kind) each of the seven kinds can be seen at its size, empty or filled. Filled, the slot holds a stand-in the page draws, or a real advert where a site names an ad unit.
+- **Pages at a phone's width, side by side.** The pages for [a course](/patterns/course/#on-a-phone), [a series](/patterns/series/#on-a-phone) and [the videos page](/patterns/videos/#on-a-phone) now show themselves as a phone draws them, without a button to press.
+- **`ads.txt`.** A site built from this repository says who may sell its advert space, from the account `site/site.json` names.
+
+### Changed
+
+- **Tabs beside the trail are one strip on a phone.** Under 40rem the tabs in `sw-topline` become a soft track as wide as the page, with a share of it each, and the one you are on stands on the page's own ground. They used to hang under the trail as loose words. Nothing changes in the markup.
+- **A page starts closer to the bar.** A `<main>` that is a `sw-section` now has two rem above it, not four and a half, so the trail sits at the same height on a post, a video or a project as it does on a list. On a phone the ground behind a course or a series takes two rem above its first word, not three.
+- **The navigation page no longer says "do not" to a menu that covers the page.** It said a short list was right and a section with a search field was wrong. A site with more places than fit a short list is better served by the section, so the rule is now: a whole section, one level of folds, never a drawer from the side with folds inside folds.
+- **Without `sw-bar-sheet` the menu is the short list it was.** Nothing that is already built changes.
 
 ## 0.4.1
 

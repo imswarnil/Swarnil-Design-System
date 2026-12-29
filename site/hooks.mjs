@@ -7,7 +7,7 @@ import { ratio } from './tokens.mjs';
 import { ART, artRow } from './art.mjs';
 import { NIL, POSES, nil, mark as nilMark } from './nil.mjs';
 
-export function install(hooks, { data, warn, sheetOf, classesIn, tokensIn, read }) {
+export function install(hooks, { data, warn, sheetOf, classesIn, tokensIn, read, advert = () => ({}) }) {
 	const group = id => data.groups.find(g => g.id === id);
 	const token = name => data.groups.flatMap(g => g.tokens).find(t => t.name === name);
 	const isColour = t => Boolean(t.light) || /^(#|rgb)/.test(t.value || '');
@@ -51,6 +51,29 @@ export function install(hooks, { data, warn, sheetOf, classesIn, tokensIn, read 
 			? `<li><div class="ds-nil-pic">${nil(id, { live: true, hidden: true, classes: 'sw-nil-panel' })}</div><b>${esc(NIL[id].name)}</b></li>`
 			: `<li><div class="ds-nil-pic">${nil(id, { hidden: true, classes: 'sw-nil-panel' })}</div><b>${esc(NIL[id].name)}</b><small>${esc(NIL[id].use)}</small><code data-sw-copy="sw-nil-${id}" title="Copy the class">sw-nil-${id}</code><button type="button" class="sw-btn sw-btn-sm sw-btn-quiet" data-sw-copy="${esc(nil(id))}">Copy the drawing</button></li>`);
 		return `<ul class="ds-nils${moving ? ' ds-nils-sm' : ''}">${POSES.map(cell).join('')}</ul>`;
+	};
+
+	// ::: ad try : every kind of advert slot on one stage, a tag for each, and a switch that fills it.
+	// Filled, the slot holds a stand-in drawn by the docs' own script (site/site.js). Where the site
+	// names an ad unit (site/site.json, "advert") the stage carries its number, and on the live site
+	// the system's script puts a real advert in the stand-in's place.
+	const AD_KINDS = [
+		['leaderboard', 'Leaderboard', '728 by 90, or 320 by 100 on a phone', 'Across the top or the foot of a page.'],
+		['rectangle', 'Rectangle', '300 by 250', 'In a sidebar, or between two sections.'],
+		['halfpage', 'Half page', '300 by 600', 'In a sidebar with room, on a long page.'],
+		['skyscraper', 'Skyscraper', '160 by 600', 'In a narrow sidebar.'],
+		['mobile', 'Mobile banner', '320 by 100', 'On a phone only.'],
+		['feed', 'In a list', 'As wide as the list', 'Between two rows of a list.'],
+		['article', 'In a post', 'As wide as the text', 'Between two paragraphs of a long post.']
+	];
+	hooks.ad = what => {
+		if (what !== 'try') return '';
+		const named = advert(), first = 'rectangle';
+		const unitOf = id => (id === 'feed' ? named.feed : id === 'article' ? named.article : named.show) || '';
+		const slot = ([id, name, size]) => `<aside class="sw-ad sw-ad-${id}" aria-label="Advertisements" data-ds-ad-kind="${id}"${id === first ? ' data-ds-ad-on' : ''}${unitOf(id) ? ` data-ds-ad-unit="${unitOf(id)}"` : ''}${id === 'feed' && named.feed && named.feedKey ? ` data-sw-ad-key="${esc(named.feedKey)}"` : ''}><span class="sw-ad-says">Advertisements</span><div class="sw-ad-slot"><span>${esc(name)}</span><small>${esc(size)}</small></div></aside>`;
+		const tag = ([id, name, size, where]) => `<button type="button" class="sw-tag" data-ds-ad="${id}" data-ds-ad-size="${esc(size)}" data-ds-ad-where="${esc(where)}" aria-pressed="${id === first}">${esc(name)}</button>`;
+		const one = AD_KINDS.find(k => k[0] === first);
+		return `<figure class="ds-ex ds-ad-try" data-ds-ad-try data-ds-ad-filled><div class="ds-stage"><div class="ds-nil-stage"><div class="ds-ad-stage">${AD_KINDS.map(slot).join('')}</div><p class="ds-nil-says" aria-live="polite"><b data-ds-ad-name>${esc(one[1])}</b><span data-ds-ad-for>${esc(one[2])}. ${esc(one[3])}</span><code data-ds-ad-class data-sw-copy="sw-ad-${first}" title="Copy the class">sw-ad-${first}</code></p></div></div><div class="ds-nil-pick"><p class="ds-nil-tags" role="group" aria-label="A kind of advert">${AD_KINDS.map(tag).join('')}</p><p class="ds-nil-opts"><label class="sw-switch"><input type="checkbox" role="switch" data-ds-ad-fill checked><span>Filled</span></label><small class="ds-ad-note" data-ds-ad-note>A stand-in, drawn by this page.</small></p></div></figure>`;
 	};
 
 	// ::: icons : every icon the system carries, by the name it is asked for

@@ -275,7 +275,14 @@ A name cut short with no way to read the rest of it. This is drawn wrong on purp
 
 ## On a phone
 
-The band becomes one column: the words, then the picture. The rail of facts moves under the lessons. In a lesson, the lesson comes first and the list is under it, after the pager; "All lessons" at the top jumps down to it. The list is never hidden behind a button, its names are whole, and its units still fold. No tooltip shows on a touch screen, so the line under the list says what the lock means. Press **Phone** on a frame above.
+The band becomes one column: the words, then the picture. The rail of facts moves under the lessons. In a lesson, the lesson comes first and the list is under it, after the pager; "All lessons" at the top jumps down to it. The list is never hidden behind a button, its names are whole, and its units still fold. No tooltip shows on a touch screen, so the line under the list says what the lock means.
+
+::: phones
+a course | The course | The words, the way in, then the picture, then every lesson
+a lesson | A lesson | The lesson first. Its list is under it, and the units still fold
+:::
+
+The same two pages are in the frames above: press **Phone** on either to scroll it.
 
 ## Related
 

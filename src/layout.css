@@ -49,6 +49,9 @@
 	/* a part of a page, and the room between two of them */
 	.sw-section { padding-block: var(--sw-space-8); }
 	.sw-section + .sw-section { padding-top: 0; }
+	/* a page's own main is the first thing under the bar: it starts as close as a hero does, so the
+	   trail sits at the same height on every page, a list or one post */
+	main.sw-section { padding-top: var(--sw-space-6); }
 	.sw-section-ruled { border-top: var(--sw-line-width) solid var(--sw-line); padding-top: var(--sw-space-8); }
 	/* a ruled section keeps its room under the hairline when it follows another section */
 	.sw-section + .sw-section-ruled { padding-top: var(--sw-space-8); }

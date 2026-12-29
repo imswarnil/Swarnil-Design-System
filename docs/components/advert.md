@@ -16,11 +16,19 @@ icon: megaphone
 
 Wherever an advert from an advert network will be shown, and only there. A link to something of your own is a [row](/components/rows/) or a [note](/components/note/), and it does not say "Advertisements".
 
+## Try a kind
+
+Seven kinds of slot. Press one to see it at its size, and turn **Filled** off to see the place it holds before anything arrives.
+
+::: ad try
+
+Filled, the slot here holds a stand-in that this page draws, so the size and the label can be judged with something in them. On the live site, once an ad unit is named in `site/site.json`, a real advert takes the stand-in's place. On this machine it never does: an advert network does not serve a page on `localhost`.
+
 ## Three promises
 
 ::: anatomy
 <aside class="sw-ad sw-ad-rectangle" aria-label="Advertisements">
-<span class="sw-ad-says" style="width:fit-content">Advert</span>
+<span class="sw-ad-says" style="width:fit-content">Advertisements</span>
 <div class="sw-ad-slot"><span>Rectangle</span><small>300 by 250</small></div>
 </aside>
 ---

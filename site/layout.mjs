@@ -15,7 +15,15 @@ const early = `(function(){try{var t=localStorage.getItem('sw-theme');if(t==='li
 // ---- the documentation's own adverts. site/site.json names the account and a unit for each of three
 // places; a place with no unit is not written at all (a page with no adverts has no slots).
 const UNIT = /^\d+$/, CLIENT = /^ca-pub-\d+$/;
-export const adverts = site => { const a = site.advert || {}; return CLIENT.test(a.client || '') ? { client: a.client, page: UNIT.test(a.page || '') ? a.page : '', rail: UNIT.test(a.rail || '') ? a.rail : '', home: UNIT.test(a.home || '') ? a.home : '' } : { client: '', page: '', rail: '', home: '' }; };
+export const adverts = site => {
+	const a = site.advert || {}, ok = CLIENT.test(a.client || ''), unit = k => (ok && UNIT.test(a[k] || '') ? a[k] : '');
+	// page, rail, home: the documentation's own three places. show: the unit the advert page's stage fills its
+	// sized slots from (the page's own, if none is named). article, feed and feedKey: the two kinds AdSense
+	// sells as units of their own, for that stage.
+	const out = { client: ok ? a.client : '', page: unit('page'), rail: unit('rail'), home: unit('home'), article: unit('article'), feed: unit('feed'), feedKey: ok && /^[-+\w]{4,}$/.test(a.feedKey || '') ? a.feedKey : '' };
+	out.show = unit('show') || out.page || out.rail || out.home;
+	return out;
+};
 const SIZES = { leaderboard: 'class="sw-ad sw-ad-leaderboard"', square: 'class="sw-ad" style="--w:200;--h:200"' };
 function advert(site, place, size) {
 	const unit = adverts(site)[place];
@@ -31,7 +39,7 @@ function head({ site, title, description, url, origin, md }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description || site.says)}">
-<link rel="canonical" href="${origin}${url}">${adverts(site).client && (adverts(site).page || adverts(site).rail || adverts(site).home) ? `\n<meta name="sw-ad-client" content="${adverts(site).client}">` : ''}
+<link rel="canonical" href="${origin}${url}">${adverts(site).client && (adverts(site).show || adverts(site).article || adverts(site).feed) ? `\n<meta name="sw-ad-client" content="${adverts(site).client}">` : ''}
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(description || site.says)}">
 <meta property="og:type" content="website">
@@ -49,7 +57,11 @@ ${md ? `<link rel="alternate" type="text/markdown" href="${md}" title="This page
 </head>`;
 }
 
-function bar({ site, nav, here }) {
+function bar({ site, nav, here, at = '' }) {
+	// on a phone the menu is a whole section: search, each part of the system folding open to its
+	// first pages (the part you are in starts open), then the one thing the site asks for
+	const fold = s => `<details class="sw-bar-group"${s.id === here ? ' open' : ''}><summary>${icon(s.icon, 18)}${esc(s.title)}${icon('down', 16)}</summary><div>${s.pages.slice(0, 7).map(p => `<a href="${p.url}"${p.url === at ? ' aria-current="page"' : ''}>${esc(p.title)}</a>`).join('')}<a href="${s.url}"${s.url === at ? ' aria-current="page"' : ''}>${s.pages.length > 7 ? `All ${s.pages.length}` : `All of ${esc(s.title)}`}</a></div></details>`;
+	const sheet = `<div class="sw-menu-panel sw-bar-sheet"><span class="sw-input-with">${icon('search', 18)}<button type="button" class="sw-input ds-find" data-ds-search>Search the documentation</button></span><nav class="sw-bar-places" aria-label="Every part of the system">${nav.map(fold).join('')}</nav><div class="sw-bar-asks"><a class="sw-btn sw-btn-ink sw-btn-full" href="/start/use/">Use it</a>${site.repo ? `<a class="sw-btn sw-btn-full" href="${esc(site.repo)}">GitHub</a>` : ''}</div></div>`;
 	const links = nav.map(s => `<a href="${s.url}"${s.id === here ? ' aria-current="true"' : ''}>${icon(s.icon, 16)}${esc(s.title)}</a>`).join('');
 	return `<a class="sw-skip" href="#main">Skip to the page</a>
 <header class="sw-bar"><div class="sw-wrap sw-wrap-wide sw-bar-in">
@@ -59,7 +71,7 @@ ${mark(site)}
 <a class="ds-version" href="/start/changes/" title="What changed in ${esc(site.version)}">${esc(site.version)}</a>
 <button type="button" class="sw-bar-btn" data-ds-search aria-label="Search the documentation" title="Search ( / )">${icon('search', 18)}</button>
 <button type="button" class="sw-bar-btn" data-sw-theme-toggle aria-label="Change between light and dark" title="Light or dark">${icon('contrast', 18)}</button>
-<details class="sw-menu sw-menu-end sw-bar-menu" data-sw-menu><summary class="sw-bar-btn" aria-label="Menu">${icon('menu', 18)}</summary><div class="sw-menu-panel">${nav.map(s => `<a href="${s.url}"${s.id === here ? ' aria-current="true"' : ''}>${icon(s.icon, 18)}<span>${esc(s.title)}<small>${esc(s.short || '')}</small></span></a>`).join('')}</div></details>
+<details class="sw-menu sw-menu-end sw-bar-menu" data-sw-menu><summary class="sw-bar-btn" aria-label="Menu">${icon('menu', 18)}${icon('close', 18)}</summary>${sheet}</details>
 </div>
 </div></header>`;
 }
@@ -106,7 +118,7 @@ ${lost ? '' : advert(site, 'rail', 'square')}
 	const pager = prev || next ? `<nav class="sw-pager ds-pager" aria-label="The page before and the page after">${prev ? `<a href="${prev.url}" rel="prev"><small>Before</small><b>${esc(prev.title)}</b></a>` : ''}${next ? `<a href="${next.url}" rel="next"><small>Next</small><b>${esc(next.title)}</b></a>` : ''}</nav>` : '';
 	return `${head({ site, title: page.title, description: page.summary, url: page.url, origin, md: page.md })}
 <body>
-${bar({ site, nav, here: s ? s.id : '' })}
+${bar({ site, nav, here: s ? s.id : '', at: page.url })}
 <div class="ds-shell sw-wrap sw-wrap-wide${s ? '' : ' ds-shell-plain'}">
 ${s ? `<aside class="ds-side"><details class="ds-side-fold" open><summary>${icon(s.icon, 16)}<span>${esc(s.title)}: all pages</span>${icon('down', 16)}</summary>${sideNav(s, page)}</details></aside>` : ''}
 <main id="main" class="ds-main">

@@ -29,8 +29,38 @@ const MORE = [['Shorts', 'phone'], ['Series', 'series'], ['Answers', 'ask'], ['T
 
 // a page that is not in the bar marks the entry it lives under
 const UNDER = { letters: 'Writing', schedule: 'Videos', prompts: 'Courses', snippets: 'Courses', resume: 'Projects', membership: 'About', 'your page': 'About' };
-const FLAGS = new Set(['wide', 'in']);
+const FLAGS = new Set(['wide', 'in', 'menu']);
 const ME = [['Your page', 'account'], ['Saved', 'save'], ['Settings', 'sliders'], ['Sign out', 'leave']];
+// on a phone the menu is a whole section: every place, and under each the pages it holds
+const PLACES = [
+	['Videos', 'play', ['All videos', 'Shorts', 'Series', 'Schedule']],
+	['Writing', 'pen', ['All writing', 'Letters', 'Answers', 'Travel']],
+	['Courses', 'cap', ['All courses', 'Prompts', 'Snippets']],
+	['Projects', 'box', ['All projects', 'Resume', 'Things I use', 'Shop']],
+	['About', 'person', ['About me', 'Now', 'Guestbook', 'Membership']]
+];
+const sheet = (here, at, signedIn) => {
+	const raw = here.trim().toLowerCase();
+	const groups = PLACES.map(([name, icon, pages]) => {
+		const inside = pages.find(p => p.toLowerCase() === raw);
+		const open = inside || name.toLowerCase() === at;
+		const cur = p => (inside ? p === inside : open && p === pages[0]);
+		return `<details class="sw-bar-group"${open ? ' open' : ''}><summary>{{icon ${icon}}}${name}{{icon down 16}}</summary><div>${pages.map(p => `<a href="#main"${cur(p) ? ' aria-current="page"' : ''}>${p}</a>`).join('')}</div></details>`;
+	}).join('');
+	const asks = signedIn
+		? '<a class="sw-btn sw-btn-full" href="#main">{{icon account}}Your page</a>'
+		: '<a class="sw-btn sw-btn-ink sw-btn-full" href="#main">{{icon mail}}Subscribe</a><a class="sw-btn sw-btn-full" href="#main">Sign in</a>';
+	return `<div class="sw-menu-panel sw-bar-sheet"><label class="sw-input-with">{{icon search}}<input class="sw-input" type="search" placeholder="Search" aria-label="Search the site"></label><nav class="sw-bar-places" aria-label="Every place">${groups}</nav><div class="sw-bar-asks">${asks}</div></div>`;
+};
+const menuOf = (here, at, flags) => `<details class="sw-menu sw-menu-end sw-bar-menu" data-sw-menu${flags.has('menu') ? ' open' : ''}><summary class="sw-bar-btn" aria-label="Menu">{{icon menu}}{{icon close}}</summary>${sheet(here, at, flags.has('in'))}</details>`;
+// {{menu Writing}}: the phone's menu alone, for a bar that is written out by hand
+const menu = (given = '') => {
+	const words = given.trim().split(/\s+/).filter(Boolean);
+	const flags = new Set();
+	while (words.length && FLAGS.has(words[words.length - 1])) flags.add(words.pop());
+	const here = words.join(' ');
+	return menuOf(here, (UNDER[here.trim().toLowerCase()] || here).trim().toLowerCase(), flags);
+};
 const bar = (given = '') => {
 	// the last words may be flags; what is left is the part of the site you are in
 	const words = given.trim().split(/\s+/).filter(Boolean);
@@ -46,7 +76,7 @@ const bar = (given = '') => {
 	return `<header class="sw-bar"><div class="sw-wrap${flags.has('wide') ? ' sw-wrap-wide' : ''} sw-bar-in">
 <a class="sw-mark" href="#main" aria-label="swarnil, first page"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></a>
 <nav class="sw-nav" aria-label="Main">${NAV.map(([n, i]) => `<a href="#main"${cur(n)}>{{icon ${i} 16}}${n}</a>`).join('')}<details class="sw-menu sw-menu-end" data-sw-menu><summary${inMore ? ' aria-current="true"' : ''}>{{icon more 16}}More{{icon down 14}}</summary><div class="sw-menu-panel">${MORE.map(([n, i]) => `<a href="#main"${cur(n)}>{{icon ${i}}}${n}</a>`).join('')}</div></details></nav>
-<div class="sw-bar-end"><button type="button" class="sw-bar-btn" aria-label="Search">{{icon search}}</button><button type="button" class="sw-bar-btn" aria-label="Light or dark" data-sw-theme-toggle>{{icon contrast}}</button>${ask}<details class="sw-menu sw-menu-end sw-bar-menu" data-sw-menu><summary class="sw-bar-btn" aria-label="Menu">{{icon menu}}</summary><div class="sw-menu-panel">${[...NAV, ...MORE].map(([n, i]) => `<a href="#main"${cur(n)}>{{icon ${i}}}${n}</a>`).join('')}</div></details></div>
+<div class="sw-bar-end"><button type="button" class="sw-bar-btn" aria-label="Search">{{icon search}}</button><button type="button" class="sw-bar-btn" aria-label="Light or dark" data-sw-theme-toggle>{{icon contrast}}</button>${ask}${menuOf(here, at, flags)}</div>
 </div></header>`;
 };
 
@@ -106,4 +136,4 @@ const app = (given = '') => {
 
 const skip = () => '<a class="sw-skip" href="#main">Skip to the page</a>';
 
-export const SAMPLE = { bar, foot, crumbs, share, ad, skip, app };
+export const SAMPLE = { bar, menu, foot, crumbs, share, ad, skip, app };

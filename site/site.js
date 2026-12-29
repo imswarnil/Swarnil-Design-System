@@ -29,8 +29,35 @@
 		}, { threshold: 0.3 });
 		for (const ex of movers) watch.observe(ex);
 	}
+	// the advert stage: the slot that is shown is filled or emptied. Filled, it holds a stand-in this
+	// page draws. Where the site names an ad unit the slot is then handed to the system's script, which
+	// puts a real advert in the stand-in's place (never on this machine, never in a frame). A slot is
+	// asked for once: emptied, what it holds is only put out of sight.
+	const AD_SAYS = { empty: 'An empty slot: a box and a word, and nothing asked of anyone.', sample: 'A stand-in, drawn by this page.', real: 'A real advert, from the ad unit this site names.' };
+	const adFill = box => {
+		const on = box.hasAttribute('data-ds-ad-filled'), el = $('.sw-ad[data-ds-ad-on]', box), note = $('[data-ds-ad-note]', box);
+		const slot = el && $('.sw-ad-slot', el);
+		if (!slot) return;
+		if (on && !$('.ds-ad-fill, ins', slot)) {
+			const fill = doc.createElement('div');
+			fill.className = 'ds-ad-fill';
+			fill.setAttribute('role', 'img');
+			fill.setAttribute('aria-label', 'A stand-in for an advert');
+			fill.innerHTML = '<img src="/assets/photos/desk-coffee.jpg" alt="" loading="lazy"><span><b>A stand-in advert</b><small>What arrives fills the slot, edge to edge.</small></span>';
+			slot.append(fill);
+			const unit = el.getAttribute('data-ds-ad-unit');
+			if (unit && window.SwarnilSystem && window.SwarnilSystem.ad) { el.setAttribute('data-sw-ad', unit); window.SwarnilSystem.ad(); }
+		}
+		if (note) note.textContent = !on ? AD_SAYS.empty : el.hasAttribute('data-sw-ad-on') ? AD_SAYS.real : AD_SAYS.sample;
+	};
+	for (const box of doc.querySelectorAll('[data-ds-ad-try]')) {
+		box.addEventListener('sw-ad', () => adFill(box));
+		adFill(box);
+	}
 	// the line figure's stage: the switch lets it do the one thing its feeling does, or holds it still
 	doc.addEventListener('change', e => {
+		const filled = e.target instanceof Element ? e.target.closest('[data-ds-ad-fill]') : null;
+		if (filled) { const box = filled.closest('[data-ds-ad-try]'); box.toggleAttribute('data-ds-ad-filled', filled.checked); adFill(box); }
 		const sw = e.target instanceof Element ? e.target.closest('[data-ds-nil-live]') : null;
 		if (sw) $('[data-ds-nil-stage]', sw.closest('[data-ds-nil-try]')).classList.toggle('sw-nil-live', sw.checked);
 	});
@@ -38,6 +65,18 @@
 		const t = e.target instanceof Element ? e.target : null;
 		if (!t) return;
 		// the line figure's stage: a tag is a feeling (its class, and the mark that is written after the figure)
+		const kind = t.closest('[data-ds-ad]');
+		if (kind) {
+			const box = kind.closest('[data-ds-ad-try]'), id = kind.getAttribute('data-ds-ad');
+			for (const a of box.querySelectorAll('[data-ds-ad-kind]')) a.toggleAttribute('data-ds-ad-on', a.getAttribute('data-ds-ad-kind') === id);
+			for (const b of box.querySelectorAll('[data-ds-ad]')) b.setAttribute('aria-pressed', String(b === kind));
+			$('[data-ds-ad-name]', box).textContent = kind.textContent;
+			$('[data-ds-ad-for]', box).textContent = `${kind.dataset.dsAdSize}. ${kind.dataset.dsAdWhere}`;
+			const cls = $('[data-ds-ad-class]', box);
+			cls.textContent = `sw-ad-${id}`; cls.setAttribute('data-sw-copy', `sw-ad-${id}`);
+			adFill(box);
+			return;
+		}
 		const feel = t.closest('[data-ds-nil]');
 		if (feel) {
 			const box = feel.closest('[data-ds-nil-try]'), fig = $('[data-ds-nil-stage]', box);

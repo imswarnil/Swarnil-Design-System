@@ -1,0 +1,96 @@
+/* Swarnil Design System for Tailwind 4: the tokens under Tailwind's names.
+   Save system.css and this file into the project, then paste these lines into the stylesheet Tailwind builds:
+
+   @layer theme, sw, components, utilities;
+
+   @import "tailwindcss/theme.css" layer(theme);
+   @import "tailwindcss/utilities.css" layer(utilities);
+   @import "./swarnil/system.css";
+   @import "./swarnil/tailwind.css";
+
+   The first line puts the system after Tailwind's theme and before its utilities, so a utility on a
+   part wins: class="sw-btn px-8". Tailwind's own reset is left out on purpose. The system has its own,
+   and with both a few bare elements change (the size of small, the face of code, the margins of a tick
+   box). The steps, and the same for Vite, Next and Nuxt: https://design.imswarnil.com/start/tailwind/
+
+   For the utilities and none of the parts: @import "tailwindcss"; then tokens.css and this file. */
+@theme inline {
+	--color-*: initial;
+	--color-page: var(--sw-bg);
+	--color-ink: var(--sw-ink);
+	--color-ink-2: var(--sw-ink-2);
+	--color-ink-3: var(--sw-ink-3);
+	--color-line: var(--sw-line);
+	--color-soft: var(--sw-soft);
+	--color-soft-2: var(--sw-soft-2);
+	--font-sans: var(--sw-font);
+	--font-mono: var(--sw-mono);
+	--text-caption: var(--sw-size-caption);
+	--text-small: var(--sw-size-small);
+	--text-ui: var(--sw-size-ui);
+	--text-body: var(--sw-size-body);
+	--text-h3: var(--sw-size-h3);
+	--text-lead: var(--sw-size-lead);
+	--text-h2: var(--sw-size-h2);
+	--text-h1: var(--sw-size-h1);
+	--text-display: var(--sw-size-display);
+	--font-weight-strong: var(--sw-weight-strong);
+	--font-weight-title: var(--sw-weight-title);
+	--leading-title: var(--sw-leading-title);
+	--leading-ui: var(--sw-leading-ui);
+	--leading-body: var(--sw-leading-body);
+	--tracking-title: var(--sw-tracking-title);
+	--spacing-sw-1: var(--sw-space-1);
+	--spacing-sw-2: var(--sw-space-2);
+	--spacing-sw-3: var(--sw-space-3);
+	--spacing-sw-4: var(--sw-space-4);
+	--spacing-sw-5: var(--sw-space-5);
+	--spacing-sw-6: var(--sw-space-6);
+	--spacing-sw-7: var(--sw-space-7);
+	--spacing-sw-8: var(--sw-space-8);
+	--spacing-sw-9: var(--sw-space-9);
+	--spacing-pad: var(--sw-pad);
+	--spacing-bar: var(--sw-bar);
+	--spacing-control: var(--sw-control);
+	--spacing-control-sm: var(--sw-control-sm);
+	--radius-1: var(--sw-radius-1);
+	--radius-2: var(--sw-radius-2);
+	--radius-3: var(--sw-radius-3);
+	--radius-pill: var(--sw-radius-pill);
+	--transition-duration-sw-1: var(--sw-time-1);
+	--transition-duration-sw-2: var(--sw-time-2);
+	--transition-duration-sw-3: var(--sw-time-3);
+	--transition-duration-sw-4: var(--sw-time-4);
+	--transition-duration-sw-5: var(--sw-time-5);
+	--ease-arrive: var(--sw-ease);
+	--ease-leave: var(--sw-ease-leave);
+	--ease-glide: var(--sw-ease-glide);
+	--ease-cross: var(--sw-ease-cross);
+	--ease-over: var(--sw-ease-over);
+	--ease-spring: var(--sw-ease-spring);
+	--container-measure: var(--sw-measure);
+	--container-rail: var(--sw-rail);
+	--container-wrap: var(--sw-wrap);
+	--container-wrap-wide: var(--sw-wrap-wide);
+	--z-index-bar: var(--sw-z-bar);
+	--z-index-menu: var(--sw-z-menu);
+	--z-index-dialog: var(--sw-z-dialog);
+	--z-index-top: var(--sw-z-top);
+}
+
+/* The widths at which the system's own layouts change, as variants: rail:flex, max-tablet:hidden.
+   A media query cannot read a custom property, so these are the one place a value is written out. */
+@theme {
+	--breakpoint-phone: 30rem;
+	--breakpoint-grid: 40rem;
+	--breakpoint-tablet: 48rem;
+	--breakpoint-rail: 60rem;
+	--breakpoint-page: 76rem;
+	--breakpoint-margins: 94rem;
+}
+
+/* dark: follows the theme a page was given with data-sw-theme, and the reader's machine where it was given none. */
+@custom-variant dark {
+	&:where([data-sw-theme='dark'], [data-sw-theme='dark'] *) { @slot; }
+	@media (prefers-color-scheme: dark) { &:not([data-sw-theme='light'], [data-sw-theme='light'] *) { @slot; } }
+}

@@ -228,6 +228,35 @@ li.ds-thing { display: flex; width: fit-content; }
 .ds-page > iframe { display: block; width: var(--ds-w); height: var(--ds-h, 800px); border: 0; background: var(--sw-bg); transform-origin: 0 0; transform: scale(var(--ds-zoom)); }
 .ds-ex-page > .ds-page[data-ds-page='390'] { --ds-w: 390px; --ds-zoom: 1; height: min(var(--ds-h, 800px), 44rem); }
 .ds-page[data-ds-page='390'] > iframe { height: 100%; margin-inline: auto; transform: none; border-inline: var(--sw-line-width) solid var(--sw-line); max-width: 100%; }
+/* the advert stage: one kind shown at a time, and what a filled slot holds */
+.ds-ad-stage { display: grid; justify-items: center; width: 100%; min-height: 17rem; align-content: center; }
+.ds-ad-stage > .sw-ad:not([data-ds-ad-on]) { display: none; }
+.ds-ad-stage > :is(.sw-ad-feed, .sw-ad-article) { width: min(100%, 34rem); }
+.ds-ad-try[data-ds-ad-filled] .sw-ad-slot:has(> .ds-ad-fill, > ins) > :is(span, small) { display: none; }
+.ds-ad-try:not([data-ds-ad-filled]) .sw-ad-slot > .ds-ad-fill { display: none; }
+/* a real advert carries its own display, so it is put out of sight and its place stays */
+.ds-ad-try:not([data-ds-ad-filled]) .sw-ad-slot > ins { visibility: hidden; }
+.ds-ad-try[data-ds-ad-filled] .sw-ad-slot:has(> .ds-ad-fill) { display: block; }
+.ds-ad-fill { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; width: 100%; height: 100%; min-height: inherit; overflow: hidden; border: var(--sw-line-width) solid var(--sw-line); border-radius: inherit; background: var(--sw-bg); text-align: left; color: var(--sw-ink); }
+.ds-ad-fill > img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.ds-ad-fill > span { display: grid; gap: 0.125rem; align-content: center; min-width: 0; padding: 0.625rem 0.75rem; }
+.ds-ad-fill b { font-size: var(--sw-size-small); line-height: 1.25; }
+.ds-ad-fill small { font-size: var(--sw-size-caption); line-height: 1.35; color: var(--sw-ink-3); }
+/* a wide, low slot sets the picture beside the words */
+:is(.sw-ad-leaderboard, .sw-ad-mobile, .sw-ad-feed) .ds-ad-fill { grid-template-columns: var(--ds-ad-pic, 5.625rem) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.sw-ad-feed .ds-ad-fill { --ds-ad-pic: 7rem; }
+.sw-ad-article .ds-ad-fill { grid-template-rows: minmax(9rem, 1fr) auto; }
+.ds-ad-note { font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+/* in the phone's menu, search is a button dressed as the field it opens */
+.ds-find { text-align: left; color: var(--sw-ink-3); cursor: pointer; }
+.ds-find:hover { border-color: var(--sw-ink); }
+/* pages side by side as a phone draws them: the real page 390 across, made smaller to fit */
+.ds-phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 18rem)); gap: var(--sw-space-5) var(--sw-space-4); margin: var(--sw-space-5) 0 0; padding: 0; list-style: none; }
+.ds-phones > li { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--sw-space-3); min-width: 0; }
+.ds-phone { display: block; overflow: hidden; border: var(--sw-line-width) solid var(--sw-line); border-radius: 1.75rem; background: var(--sw-bg); transition: border-color var(--sw-time-2); }
+.ds-phone:hover { border-color: var(--sw-ink-3); }
+.ds-phones p { margin: 0; font-size: var(--sw-size-small); line-height: 1.45; color: var(--sw-ink-2); }
+.ds-phones p > b { color: var(--sw-ink); }
 
 /* the documentation's own advert at the foot of a page: after the page's words, before the pages before and after */
 .ds-ad { margin-top: var(--sw-space-8); }

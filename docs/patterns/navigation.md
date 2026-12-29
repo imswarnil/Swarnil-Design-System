@@ -8,7 +8,7 @@ group: The site
 
 ::: page "a page in a section" 980
 <a class="sw-skip" href="#main">Skip to the page</a>
-<header class="sw-bar"><div class="sw-wrap sw-bar-in"><a class="sw-mark" href="#" aria-label="swarnil, first page"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></a><nav class="sw-nav" aria-label="Main"><a href="#">{{icon play 16}}Videos</a><a href="#" aria-current="true">{{icon pen 16}}Writing</a><a href="#">{{icon cap 16}}Courses</a><a href="#">{{icon box 16}}Projects</a><a href="#">{{icon person 16}}About</a></nav><div class="sw-bar-end"><button type="button" class="sw-bar-btn" aria-label="Search" data-sw-open="#nav-search">{{icon search}}</button><button type="button" class="sw-bar-btn" aria-label="Light or dark" data-sw-theme-toggle>{{icon contrast}}</button><details class="sw-menu sw-menu-end sw-bar-menu" data-sw-menu><summary class="sw-bar-btn" aria-label="Menu">{{icon menu}}</summary><div class="sw-menu-panel"><a href="#">{{icon play}}Videos</a><a href="#" aria-current="true">{{icon pen}}Writing</a><a href="#">{{icon cap}}Courses</a><a href="#">{{icon box}}Projects</a><a href="#">{{icon person}}About</a><hr><a href="#">{{icon enter}}Sign in</a></div></details></div></div></header>
+<header class="sw-bar"><div class="sw-wrap sw-bar-in"><a class="sw-mark" href="#" aria-label="swarnil, first page"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></a><nav class="sw-nav" aria-label="Main"><a href="#">{{icon play 16}}Videos</a><a href="#" aria-current="true">{{icon pen 16}}Writing</a><a href="#">{{icon cap 16}}Courses</a><a href="#">{{icon box 16}}Projects</a><a href="#">{{icon person 16}}About</a></nav><div class="sw-bar-end"><button type="button" class="sw-bar-btn" aria-label="Search" data-sw-open="#nav-search">{{icon search}}</button><button type="button" class="sw-bar-btn" aria-label="Light or dark" data-sw-theme-toggle>{{icon contrast}}</button>{{menu Writing}}</div></div></header>
 <main id="main" class="sw-split sw-section">
 <article class="sw-stack sw-stack-4">
 <div class="sw-topline"><nav class="sw-crumbs" aria-label="Where you are"><ol><li><a href="#">{{icon home 14}}Home</a></li><li><a href="#">Writing</a></li><li><a href="#">A year without a car</a></li><li><span aria-current="page">Part 2</span></li></ol></nav><nav class="sw-tabs" aria-label="Ways to take this in"><a href="#" aria-current="page">{{icon text 16}}Read</a><a href="#">{{icon audio 16}}Listen</a></nav></div>
@@ -84,18 +84,45 @@ Seven small parts, each with one job, each in the same place on every page. Pres
 
 ## On a phone: the menu
 
-Under 60rem the words leave the bar and go behind one button at its end. The mark stays at the start, and search and the theme stay beside the button.
+Under 60rem the words leave the bar and go behind one button at its end. Pressing it opens a whole section under the bar, as wide as the window and as tall as what it holds. The button becomes a cross, and what is left of the page is dimmed and stays where it was.
+
+::: page "the menu, open" 780 phone
+{{skip}}
+{{bar Videos menu}}
+<main id="main">
+<div class="sw-wrap">
+<header class="sw-hero">
+<div class="sw-topline">{{crumbs Home / Videos}}<nav class="sw-tabs sw-tabs-run" aria-label="Kinds of video"><a href="#main" aria-current="page">{{icon play 16}}Videos</a><a href="#main">{{icon phone 16}}Shorts</a><a href="#main">{{icon series 16}}Series</a></nav></div>
+<h1 class="sw-h1">Videos</h1>
+<p class="sw-lead">Builds, roads and the honest version of the numbers.</p>
+</header>
+<ul class="sw-rows">
+<li><a class="sw-row" href="#main"><span class="sw-tile">{{icon play}}</span><span class="sw-row-text"><span class="sw-row-name">Why I switched the camera back on</span><span class="sw-row-line">A year of screen recordings, and the afternoon that ended it.</span></span><span class="sw-row-end">12:04</span></a></li>
+<li><a class="sw-row" href="#main"><span class="sw-tile">{{icon play}}</span><span class="sw-row-text"><span class="sw-row-name">What the move cost</span><span class="sw-row-line">Every receipt, added up.</span></span><span class="sw-row-end">12:40</span></a></li>
+</ul>
+</div>
+</main>
+{{foot}}
+:::
+
+Three things, in this order:
+
+- **Search.** One field at the top, because on a phone the keyboard is the quickest way anywhere.
+- **Every place.** A place with pages under it folds open, the way a [unit of a course](/patterns/course/#beside-a-lesson-the-units-fold) does, and the place you are in starts open. One level: never a fold inside a fold. A place with nothing under it is a plain line.
+- **What the bar asks for.** The one button the bar has, at the foot where a thumb is, with signing in beside it.
 
 ::: do
-{{art menu-list}}
+{{art menu-sheet}}
 ---
-One button at the end of the bar that opens a short list, one place to a line, in the same order as the bar. It is a `<details>`, so it opens with no script.
+A whole section under the bar. Everything the site has is one or two presses away, and what is left of the page is dimmed.
 :::
 ::: dont
-{{art menu-drawer}}
+{{art menu-deep}}
 ---
-A drawer that covers the page, with sections that open inside sections and a search field at the top of it.
+A drawer from the side, with folds inside folds. A place is three presses down, and the page beside it still asks to be read.
 :::
+
+It is still a `<details>`, so it opens with no script. The panel is the section when it carries `sw-bar-sheet`; the parts are on the [bar](/components/bar/#on-a-phone-a-whole-section)'s page. Above 60rem none of it is drawn.
 
 ## Breadcrumbs sit with the content
 
@@ -184,7 +211,7 @@ The first thing a keyboard reaches on any page is a link that jumps past the bar
 
 ## On a phone
 
-The bar keeps the mark and three buttons. The trail wraps to a second line if it must, and the tabs drop under it. The sidebar's contents follow the text and stop being sticky. The pager's two links stay side by side and wrap their titles. The footer's columns go two to a line.
+The bar keeps the mark and three buttons, and its menu is a whole section. The trail wraps to a second line if it must, and the tabs under it become one strip as wide as the page. The sidebar's contents follow the text and stop being sticky. The pager's two links stay side by side and wrap their titles. The footer's columns go two to a line.
 
 ## Related
 
