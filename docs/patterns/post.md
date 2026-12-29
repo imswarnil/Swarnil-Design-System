@@ -13,11 +13,11 @@ icon: pen
 <article class="sw-stack sw-stack-6">
 <header class="sw-stack sw-stack-3">
 {{crumbs Home / Writing / A flat in two weeks}}
-<h1 class="sw-h1">A flat in two weeks</h1>
+<h1 class="sw-h1" data-sw-shared="title">A flat in two weeks</h1>
 <p class="sw-lead">Eleven viewings, one question, and what the first month cost.</p>
 <p class="sw-byline"><a href="#main"><span class="sw-face sw-face-sm"><img src="/assets/owner/me.jpg" alt="" width="480" height="480"></span><b>Swarnil</b></a><time datetime="2026-11-12">12 Nov 2026</time><span>{{icon clock 14}}6 min read</span><a class="sw-tag" href="#main">Moving</a></p>
 </header>
-<figure class="sw-figure"><img class="sw-ratio-16x9" src="/assets/photos/street-laundry.jpg" alt="Washing hung on lines across a street between red houses" width="1600" height="1067"><figcaption>The street the fourth flat was on. The flat itself faced a wall.</figcaption></figure>
+<figure class="sw-figure"><img class="sw-ratio-16x9" data-sw-shared="picture" src="/assets/photos/street-laundry.jpg" alt="Washing hung on lines across a street between red houses" width="1600" height="1067"><figcaption>The street the fourth flat was on. The flat itself faced a wall.</figcaption></figure>
 <div class="sw-prose">
 <p>The first viewing was on a Tuesday, in the rain, and it set the pattern for the other ten: a stairwell, a stranger with keys, and four minutes to decide whether a room could be lived in.</p>
 <h2 id="the-question">The one question</h2>
@@ -43,7 +43,7 @@ icon: pen
 <aside class="sw-rail" aria-label="Beside the post"><div class="sw-rail sw-rail-stick">
 <nav class="sw-toc" aria-label="On this page"><p class="sw-toc-title">On this page</p><ol><li><a href="#the-question" aria-current="true">The one question</a></li><li><a href="#the-list">The list that came out of it</a></li><li><a href="#the-cost">What it cost</a></li></ol></nav>
 <section class="sw-widget"><h2 class="sw-widget-title">{{icon series}}The move, in three parts</h2><ul class="sw-widget-links"><li><a href="#main">The first month, in receipts<small>1</small></a></li><li><a href="#main" aria-current="true">A flat in two weeks<small>2</small></a></li><li><a href="#main">What the boiler taught me<small>3</small></a></li></ul></section>
-<section class="sw-widget sw-widget-soft"><h2 class="sw-widget-title">{{icon mail}}The next one by mail</h2><p>One letter when there is something worth sending.</p><a class="sw-btn sw-btn-full" href="#main">Send it to me</a></section>
+<section class="sw-widget sw-widget-soft"><h2 class="sw-widget-title">{{icon mail}}The next one by mail</h2><p>One letter when there is something worth sending.</p><form class="sw-ask" method="dialog" data-sw-then="#post-mail-in"><label class="sw-sr" for="post-mail">Your email address</label><input class="sw-input" id="post-mail" type="email" placeholder="you@example.com" autocomplete="email" required><button class="sw-btn sw-btn-icon sw-tip" type="submit" aria-label="Send it to me" data-sw-tip="Send it to me">{{icon send}}</button></form><p class="sw-widget-done" id="post-mail-in" role="status" hidden>{{icon check 16}}<b>You are in</b><small>One letter, when there is one.</small></p></section>
 {{ad rectangle}}
 </div></aside>
 </main>
@@ -67,6 +67,8 @@ The page is exactly its text, a gap and the sidebar, and that whole is centred. 
 
 A short post has nothing to list beside it. Then the text stands alone on its measure, in the middle. It does not keep the gap where a sidebar would have been.
 
+With no sidebar to carry the letter, the page ends in one [centred ask](/components/cta/) in the text's own column: a face, a line, a field, a name. Beside a sidebar the same thing is a [widget](/components/widget/), and the page has no ask at its foot.
+
 ::: page "without a sidebar" 1500
 {{skip}}
 {{bar Writing}}
@@ -74,7 +76,7 @@ A short post has nothing to list beside it. Then the text stands alone on its me
 <article class="sw-col sw-stack sw-stack-6">
 <header class="sw-stack sw-stack-3">
 {{crumbs Home / Writing / What the boiler taught me}}
-<h1 class="sw-h1">What the boiler taught me</h1>
+<h1 class="sw-h1" data-sw-shared="title">What the boiler taught me</h1>
 <p class="sw-lead">It takes the whole morning to heat. That turned out to be useful.</p>
 <p class="sw-byline"><a href="#main"><span class="sw-face sw-face-sm"><img src="/assets/owner/me.jpg" alt="" width="480" height="480"></span><b>Swarnil</b></a><time datetime="2026-10-28">28 Oct 2026</time><span>{{icon clock 14}}3 min read</span></p>
 </header>
@@ -86,6 +88,14 @@ A short post has nothing to list beside it. Then the text stands alone on its me
 </div>
 {{share}}
 <nav class="sw-pager" aria-label="The post before and the post after"><a href="#main" rel="prev"><small>Before</small><b>A flat in two weeks</b></a><a href="#main" rel="next"><small>Next</small><b>A week by the canal</b></a></nav>
+<section class="sw-cta" data-sw-reveal aria-labelledby="post-ask">
+<span class="sw-face sw-face-lg"><img src="/assets/owner/me.jpg" alt="" width="480" height="480"></span>
+<h2 class="sw-cta-title" id="post-ask">Thank you for reading</h2>
+<p class="sw-cta-line">The next one can come to you. One letter, when there is something worth sending.</p>
+<form class="sw-ask" method="dialog" data-sw-then="#post-ask-in"><label class="sw-sr" for="post-ask-at">Your email address</label><input class="sw-input" id="post-ask-at" type="email" placeholder="you@example.com" autocomplete="email" required><button class="sw-btn sw-btn-ink" type="submit">Send it to me</button></form>
+<p class="sw-cta-done" id="post-ask-in" role="status" hidden>{{icon check 20}}<b>You are in</b><small>One letter, when there is one.</small></p>
+<p class="sw-cta-sign"><b>Swarnil</b><small>Wrote it by the canal</small></p>
+</section>
 </article>
 </main>
 {{foot short}}

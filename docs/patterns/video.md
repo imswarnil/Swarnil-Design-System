@@ -13,14 +13,14 @@ css: watch
 <main id="main" class="sw-section">
 <div class="sw-watch">
 {{crumbs Home / Videos / What the move cost}}
-<div class="sw-player">
+<div class="sw-player" data-sw-shared="picture">
 <img src="/assets/photos/city-sunset.jpg" alt="A city at sunset, seen from above" width="1600" height="1067">
 <button type="button" class="sw-player-play" aria-label="Play: What the move cost">{{icon start}}</button>
 <span class="sw-player-length">12:40</span>
 </div>
 <header class="sw-watch-head">
 <p class="sw-tags"><span class="sw-tag">{{icon video}}Video</span><a class="sw-tag" href="#main">Money</a></p>
-<h1 class="sw-h1">What the move cost</h1>
+<h1 class="sw-h1" data-sw-shared="title">What the move cost</h1>
 <p class="sw-byline"><a href="#main"><span class="sw-face sw-face-sm"><img src="/assets/owner/me.jpg" alt="" width="480" height="480"></span><b>Swarnil</b></a><time datetime="2026-11-03">3 Nov 2026</time><span>{{icon clock 14}}12 min</span></p>
 </header>
 <aside class="sw-watch-side" aria-label="Beside the video">
@@ -35,14 +35,7 @@ css: watch
 <li><a href="#main"><time>11:30</time>The total</a></li>
 </ol>
 </section>
-<section class="sw-follow" aria-label="On YouTube">
-<span class="sw-tile">{{brand youtube}}</span>
-<div class="sw-follow-text">
-<p class="sw-follow-name">On YouTube</p>
-<p class="sw-follow-line">Every video is there first.</p>
-</div>
-<a class="sw-btn sw-btn-ink" href="#main">{{icon bell 16}}Subscribe</a>
-</section>
+<section class="sw-widget"><h2 class="sw-widget-title">{{icon date}}Next video<a href="#main">The schedule</a></h2><div class="sw-widget-when"><time class="sw-agenda-date" datetime="2026-11-17"><small>Nov</small><b>17</b></time><span><b>What the first winter cost</b><small>Tuesday, 18:00</small></span></div><p class="sw-agenda-count" role="timer" aria-label="In 2 days, 4 hours and 10 minutes"><span><b>2</b><small>days</small></span><span><b>4</b><small>hours</small></span><span><b>10</b><small>min</small></span></p></section>
 </div>
 </aside>
 <div class="sw-watch-about">
@@ -75,21 +68,28 @@ css: watch
 <a class="sw-card" href="#main"><span class="sw-card-pic"><img src="/assets/photos/mountain-road.jpg" alt="A road bending along the side of a mountain" width="1600" height="1067" loading="lazy"></span><span><span class="sw-card-name">Two hours for forty kilometres</span><span class="sw-card-notes"><span>9:40</span><span>4 Sep 2026</span></span></span></a>
 </div>
 </section>
+<section class="sw-watch-after sw-cta" data-sw-reveal aria-labelledby="video-ask">
+<span class="sw-tile sw-tile-lg">{{brand youtube 24}}</span>
+<h2 class="sw-cta-title" id="video-ask">Every video is on YouTube first</h2>
+<p class="sw-cta-line">Subscribe there and the next one finds you.</p>
+<p class="sw-btns"><a class="sw-btn sw-btn-ink" href="#main">{{icon bell 16}}Subscribe</a><button class="sw-btn sw-btn-quiet" type="button" aria-pressed="false" data-sw-press data-sw-alt="Liked">{{icon heart 16}}<span>Like</span></button></p>
+</section>
 </div>
 </main>
 {{foot short}}
 :::
 
-The names and comments in the frame are samples.
+The names, the comments and the day of the next video in the frame are samples.
 
 ## What the page holds
 
 1. **The trail**, on the player's left edge, where the page starts.
 2. **The [player](/components/player/)**, first and largest. Nothing is on the picture but the one button and the length.
-3. **Beside it, what is used while watching**: the chapters, level with the player, and under them [the channel](/components/follow/). The pair stays in view while the words go by.
+3. **Beside it, what is used while watching**: the chapters, level with the player, and under them what comes next, as a [widget](/components/widget/). The pair stays in view while the words go by.
 4. **Under it, the kind, the title and the [byline](/components/byline/)**. Nothing comes between the picture and its title.
 5. **The words**: what the video is about, what it was made with as [rows](/components/rows/), what people wrote back as [comments](/components/comment/), then [share](/components/share/).
 6. **After all of that, across the page**: one [advert](/components/advert/), then more to watch as [cards](/components/card/).
+7. **Last, one [centred ask](/components/cta/)**: the channel, with the page's one ink button.
 
 ::: shape video
 
@@ -103,11 +103,12 @@ The names and comments in the frame are samples.
   <div class="sw-player">…</div>
   <header class="sw-watch-head">…</header>
   <aside class="sw-watch-side">
-    <div class="sw-rail sw-rail-stick">chapters, the channel</div>
+    <div class="sw-rail sw-rail-stick">chapters, the next video</div>
   </aside>
   <div class="sw-watch-about">…</div>
   <div class="sw-watch-after">an advert</div>
   <section class="sw-watch-after">more to watch</section>
+  <section class="sw-watch-after sw-cta">the one ask</section>
 </div>
 ```
 
@@ -138,7 +139,7 @@ More to watch after the video and its words, across the page, under an advert th
 A column of other videos beside the player. It competes with the one the reader came for, and it pushes the chapters out.
 :::
 ::: do
-One ink button on the page: the one that subscribes.
+One ink button on the page: the one that subscribes, in the ask the page ends on.
 :::
 ::: dont
 Subscribe under the title, again beside the player, and again in a box before the comments.
@@ -152,11 +153,11 @@ A box of products with pictures, prices and stars beside the player.
 
 ## On a phone
 
-One column, in the order of the markup: the trail, the player at the full width, the kind, the title and the byline, then the chapters and the channel, then the words. The chapters come before the description, because they are used while the video plays. The advert becomes the mobile banner. More to watch is one card to a line. Past eight or so chapters, put them in a [fold](/components/fold/). Press **Phone** on the frame above.
+One column, in the order of the markup: the trail, the player at the full width, the kind, the title and the byline, then the chapters and what comes next, then the words. The chapters come before the description, because they are used while the video plays. The advert becomes the mobile banner. More to watch is one card to a line. Past eight or so chapters, put them in a [fold](/components/fold/). Press **Phone** on the frame above.
 
 ## Related
 
 - [The videos page](/patterns/videos/): where this one is found.
-- [A series and an episode](/patterns/series/): the same page with the run of episodes in place of the chapters.
+- [An episode](/patterns/episode/): the same cut with the run of its [series](/patterns/series/) in place of the chapters.
 - [A short](/patterns/short/): the upright one, which has a different shape.
-- [Player](/components/player/), [follow](/components/follow/), [comment](/components/comment/), [card](/components/card/), [advert](/components/advert/).
+- [Player](/components/player/), [widget](/components/widget/), [comment](/components/comment/), [card](/components/card/), [advert](/components/advert/), [a centred ask](/components/cta/).

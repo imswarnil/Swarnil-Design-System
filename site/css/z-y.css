@@ -1,0 +1,74 @@
+/* Docs-only dress for Icons that move, Pictures that move and Effects. None of this is part of the system. */
+
+/* ---- a large icon: sixty-four pixels, so that what it does can be seen */
+.sw-icon.ds-y-big { width: 4rem; height: 4rem; stroke-width: 1.5; }
+/* the row that opens the icons page: nothing but the icons */
+/* five in one line at any width: on a phone they are smaller, and none is left on a line of its own */
+.ds-y-lead { display: grid; grid-template-columns: repeat(5, minmax(0, 4rem)); justify-content: center; gap: clamp(var(--sw-space-3), 5%, var(--sw-space-7)); width: 100%; }
+.ds-y-lead > .sw-icon.ds-y-big { width: 100%; height: auto; aspect-ratio: 1; }
+
+/* ---- a sheet of cells: the thing, the class to copy under it, and a line. A line of cells shares
+   its three rows, so the classes are level and so are the words */
+/* never more than four in a line, and never narrower than a class can be read in: twelve cells make
+   lines of four, three or two with none left over, and six make lines of three or two */
+.ds-y-grid { --ds-y-most: 4; display: grid; grid-template-columns: repeat(auto-fill, minmax(max(8.25rem, (100% - (var(--ds-y-most) - 1) * var(--sw-space-4)) / var(--ds-y-most)), 1fr)); gap: var(--sw-space-6) var(--sw-space-4); width: 100%; margin: 0; padding: 0; list-style: none; }
+.ds-y-grid-six { --ds-y-most: 3; }
+.ds-y-grid > li { display: grid; grid-template-rows: subgrid; grid-row: span 3; justify-items: center; align-items: start; row-gap: var(--sw-space-2); min-width: 0; margin: 0; text-align: center; }
+.ds-y-grid > li > p { margin: 0; font-size: var(--sw-size-small); line-height: 1.4; color: var(--sw-ink-2); text-wrap: balance; }
+/* wider cells, for a picture or a frame */
+.ds-y-grid-wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); gap: var(--sw-space-6) var(--sw-gap); }
+.ds-y-grid-wide > li { justify-items: stretch; text-align: left; }
+.ds-y-grid-wide > li > :is(.ds-y-copy, .ds-y-class) { justify-self: start; }
+.ds-y-grid-two { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+/* where the thing stands. Nothing is drawn round it */
+.ds-y-box { display: grid; place-items: center; width: 100%; height: 6rem; }
+/* one that leaves: a faint dashed ring stays where it was, so the cell is not empty when it has gone */
+.ds-y-gone { position: relative; }
+.ds-y-gone::before { content: ''; position: absolute; inset: 50% auto auto 50%; width: 4.5rem; height: 4.5rem; translate: -50% -50%; border: var(--sw-line-width) dashed var(--sw-line); border-radius: var(--sw-radius-2); }
+
+/* the class under a thing is a button: a press copies it, and its mark turns into a tick and back */
+.ds-y-copy { display: inline-flex; align-items: center; gap: 0.375rem; max-width: 100%; min-height: 1.75rem; padding: 0.1875rem 0.5rem; border: 0; border-radius: var(--sw-radius-1); background: var(--sw-soft); color: var(--sw-ink); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--sw-time-2); }
+.ds-y-copy:hover { background: var(--sw-soft-2); }
+.ds-y-copy > code { padding: 0; background: none; font-family: var(--sw-mono); font-size: 0.75rem; line-height: 1.35; overflow-wrap: anywhere; }
+.ds-y-copy > code > i { font-style: normal; white-space: nowrap; }
+.ds-y-copy > .sw-on-swap { color: var(--sw-ink-3); }
+
+/* ---- a picture's box on these pages: the system's corner and the soft ground behind it */
+.ds-y-pic { border-radius: var(--sw-radius-2); background: var(--sw-soft); }
+.ds-y-pic-43 { display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
+.ds-y-pic-43 > img { width: 100%; height: 100%; object-fit: cover; }
+.ds-y-pic-face { width: min(100%, 9rem); margin-inline: auto; }
+/* three shapes side by side, level along their feet */
+.ds-y-shapes { display: grid; grid-template-columns: 16fr 12fr 9fr; align-items: end; gap: var(--sw-gap); width: 100%; }
+.ds-y-shapes > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-2); min-width: 0; }
+.ds-y-shapes p { margin: 0; }
+@media (max-width: 40rem) { .ds-y-shapes { grid-template-columns: minmax(0, 1fr); } }
+/* a small contact sheet */
+.ds-y-sheet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.25rem; width: 100%; margin: 0; padding: 0; list-style: none; }
+.ds-y-sheet > li { margin: 0; }
+.ds-y-sheet img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--sw-radius-1); background: var(--sw-soft); }
+.ds-y-sheet-wide { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sw-space-2); }
+.ds-y-sheet-wide img { border-radius: var(--sw-radius-2); }
+@media (min-width: 40rem) { .ds-y-sheet-wide { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* ---- a control on these pages that is a label with a tick box in it: the box is out of sight, so the ring goes on the label */
+label.sw-btn:has(> input.sw-sr:focus-visible) { outline: var(--sw-ring) solid var(--sw-ink); outline-offset: var(--sw-ring-gap); }
+label.sw-btn:has(> input:checked) { background: var(--sw-ink); color: var(--sw-bg); }
+.ds-y-ways { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(min(100%, 11.5rem), (100% - 2 * var(--sw-space-4)) / 3), 1fr)); gap: var(--sw-space-6) var(--sw-space-4); width: 100%; margin: 0; padding: 0; list-style: none; }
+.ds-y-ways > li { display: grid; grid-template-rows: subgrid; grid-row: span 3; justify-items: start; align-items: center; row-gap: var(--sw-space-2); min-width: 0; margin: 0; }
+.ds-y-ways > li > p { margin: 0; font-size: var(--sw-size-small); line-height: 1.4; color: var(--sw-ink-2); }
+.ds-y-ways > li > :first-child { min-height: 3.5rem; display: flex; align-items: center; gap: var(--sw-space-2); }
+
+/* ---- in a video frame: one thing in the middle with a word under it */
+.ds-y-scene { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: calc(3 * var(--sw-v)); margin: 0; font-size: calc(5 * var(--sw-v)); font-weight: var(--sw-weight-title); line-height: 1.1; letter-spacing: -0.02em; text-align: center; }
+.ds-y-scene > .sw-icon, .ds-y-scene > span > .sw-icon { width: calc(17 * var(--sw-v)); height: calc(17 * var(--sw-v)); stroke-width: 1.5; }
+.ds-y-scene-tile { display: grid; place-items: center; width: calc(23 * var(--sw-v)); height: calc(23 * var(--sw-v)); border-radius: var(--sw-v-radius-lg); background: var(--sw-ink); color: var(--sw-bg); }
+/* a frame in a cell keeps the system's corner */
+.ds-y-grid .sw-v-frame { border-radius: var(--sw-radius-2); }
+.ds-y-grid-wide > li > p > b { color: var(--sw-ink); }
+/* with no script the class is words to read, in the same place */
+code.ds-y-class { display: inline-block; max-width: 100%; padding: 0.3125rem 0.5rem; border-radius: var(--sw-radius-1); background: var(--sw-soft); font-family: var(--sw-mono); font-size: 0.75rem; line-height: 1.35; overflow-wrap: anywhere; }
+/* a large icon that is pressed: the whole box is the control */
+label.ds-y-box { cursor: pointer; border-radius: var(--sw-radius-2); transition: background-color var(--sw-time-2); }
+label.ds-y-box:hover { background: var(--sw-soft); }
+label.ds-y-box:has(> input:focus-visible) { outline: var(--sw-ring) solid var(--sw-ink); outline-offset: calc(-1 * var(--sw-ring)); }

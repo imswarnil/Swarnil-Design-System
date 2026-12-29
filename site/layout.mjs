@@ -25,10 +25,16 @@ function head({ site, title, description, url, origin, md }) {
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(description || site.says)}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://${site.host}/assets/site/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(site.name)}. ${esc(site.line)}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="${favicon}">
 ${md ? `<link rel="alternate" type="text/markdown" href="${md}" title="This page as Markdown">\n` : ''}<link rel="stylesheet" href="/system.css">
 <link rel="stylesheet" href="/site.css">
+<script src="/system.js" defer blocking="render"></script>
 <script>${early}</script>
 </head>`;
 }
@@ -40,6 +46,7 @@ function bar({ site, nav, here }) {
 ${mark(site)}
 <nav class="sw-nav" aria-label="Parts of the system">${links}</nav>
 <div class="sw-bar-end">
+<a class="ds-version" href="/start/changes/" title="What changed in ${esc(site.version)}">${esc(site.version)}</a>
 <button type="button" class="sw-bar-btn" data-ds-search aria-label="Search the documentation" title="Search ( / )">${icon('search', 18)}</button>
 <button type="button" class="sw-bar-btn" data-sw-theme-toggle aria-label="Change between light and dark" title="Light or dark">${icon('contrast', 18)}</button>
 <details class="sw-menu sw-menu-end sw-bar-menu" data-sw-menu><summary class="sw-bar-btn" aria-label="Menu">${icon('menu', 18)}</summary><div class="sw-menu-panel">${nav.map(s => `<a href="${s.url}"${s.id === here ? ' aria-current="true"' : ''}>${icon(s.icon, 18)}<span>${esc(s.title)}<small>${esc(s.short || '')}</small></span></a>`).join('')}</div></details>
@@ -54,14 +61,16 @@ const search = `<dialog class="ds-search" data-ds-search-box aria-label="Search 
 </dialog>`;
 
 function foot({ site, nav }) {
+	const short = d => d.replace(/^(\d+ [A-Z][a-z]{2})[a-z]* \d+$/, '$1');
+	const changed = (site.changes || []).slice(0, 4);
 	return `<footer class="sw-foot"><div class="sw-wrap sw-wrap-wide">
 <div class="sw-foot-grid">
 ${nav.map(s => `<div><p class="sw-foot-title">${esc(s.title)}</p><ul>${s.pages.slice(0, 7).map(p => `<li><a href="${p.url}">${esc(p.title)}</a></li>`).join('')}${s.pages.length > 7 ? `<li><a href="${s.url}">All ${s.pages.length}</a></li>` : ''}</ul></div>`).join('\n')}
+${changed.length ? `<div class="ds-foot-changes"><p class="sw-foot-title">What changed</p><ul>${changed.map(c => `<li><a href="/start/changes/#${c.id}"><b>${esc(c.version)}</b> ${esc(c.name || short(c.date))}${c.name && c.date ? `<small>${esc(short(c.date))}</small>` : ''}</a></li>`).join('')}<li><a href="/start/changes/"><b>Changelog</b> Every version, with what it renamed</a></li></ul></div>` : ''}
 </div>
-<div class="sw-foot-end"><span class="sw-mark sw-mark-sm"><span class="sw-mark-tile">${esc(site.letter)}</span><span class="sw-mark-word">${esc(site.short)}</span></span><span>${esc(site.name)} ${esc(site.version)}. ${esc(site.line)}</span><span class="sw-cluster sw-cluster-4"><a href="/llms.txt">llms.txt</a><a href="/rules.md">rules.md</a><a href="/tokens.json">tokens.json</a><a href="${esc(site.site)}">${esc(site.site.replace(/^https?:\/\//, ''))}</a></span></div>
+<div class="sw-foot-end"><span class="sw-mark sw-mark-sm"><span class="sw-mark-tile">${esc(site.letter)}</span><span class="sw-mark-word">${esc(site.short)}</span></span><span><a href="/start/changes/">${esc(site.name)} ${esc(site.version)}</a>${site.date ? `, ${esc(site.date)}` : ''}. ${esc(site.line)}</span><span class="sw-cluster sw-cluster-4"><a href="/start/changes/">Changelog</a><a href="/start/use/#one-version-kept">Download</a>${site.repo ? `<a href="${esc(site.repo)}">GitHub</a>` : ''}<a href="/llms.txt">llms.txt</a><a href="/rules.md">rules.md</a><a href="/version.json">version.json</a><a href="${esc(site.site)}">${esc(site.site.replace(/^https?:\/\//, ''))}</a></span></div>
 </div></footer>
 ${search}
-<script src="/system.js" defer></script>
 <script src="/site.js" defer></script>
 </body>
 </html>`;
@@ -88,7 +97,7 @@ ${bar({ site, nav, here: s ? s.id : '' })}
 ${s ? `<aside class="ds-side"><details class="ds-side-fold" open><summary>${icon(s.icon, 16)}<span>${esc(s.title)}: all pages</span>${icon('down', 16)}</summary>${sideNav(s, page)}</details></aside>` : ''}
 <main id="main" class="ds-main">
 ${crumbs}
-<header class="ds-head"><h1 class="sw-h1">${esc(page.title)}</h1>${page.summary ? `<p class="sw-lead">${esc(page.summary)}</p>` : ''}</header>
+<header class="ds-head"><h1 class="sw-h1" data-sw-shared="title">${esc(page.title)}</h1>${page.summary ? `<p class="sw-lead">${esc(page.summary)}</p>` : ''}</header>
 <div class="ds-body">
 ${page.html}
 </div>

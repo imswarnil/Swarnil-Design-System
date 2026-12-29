@@ -13,21 +13,21 @@ icon: box
 <article class="sw-stack sw-stack-7">
 <header class="sw-stack sw-stack-3">
 {{crumbs Home / Projects / Receipts}}
-<h1 class="sw-h1">Receipts</h1>
+<h1 class="sw-h1" data-sw-shared="title">Receipts</h1>
 <p class="sw-lead">A small tool that adds up a folder of receipts and says where the month went.</p>
 <p class="sw-btns"><a class="sw-btn sw-btn-ink" href="#main">{{icon external 16}}Try it</a><a class="sw-btn" href="#main">{{brand github 16}}Repository</a><a class="sw-btn sw-btn-quiet" href="#log">{{icon history 16}}The log</a></p>
 <p class="sw-tags"><span class="sw-tag">{{brand node 14}}Node</span><span class="sw-tag">{{brand sqlite 14}}SQLite</span><span class="sw-tag">{{brand markdown 14}}Markdown</span></p>
 </header>
 <div class="sw-carousel" data-sw-carousel>
 <ul class="sw-carousel-track" tabindex="0" aria-label="Four pictures of the tool">
-<li id="shot-1"><img src="/assets/photos/desk-notebook.jpg" alt="A notebook open on a desk beside a laptop" width="1600" height="1067"></li>
-<li id="shot-2"><img src="/assets/photos/desk-hands.jpg" alt="A person typing on a laptop at a wooden table" width="1600" height="1067" loading="lazy"></li>
+<li id="shot-1"><img data-sw-shared="picture" src="/assets/photos/desk-hands.jpg" alt="A person typing on a laptop at a wooden table" width="1600" height="1067"></li>
+<li id="shot-2"><img src="/assets/photos/desk-notebook.jpg" alt="A notebook open on a desk beside a laptop" width="1600" height="1067" loading="lazy"></li>
 <li id="shot-3"><img src="/assets/photos/desk-coffee.jpg" alt="A laptop open beside a cup of coffee" width="1600" height="1067" loading="lazy"></li>
 <li id="shot-4"><img src="/assets/photos/desk-minimal.jpg" alt="A closed laptop and a pair of glasses on a wooden desk" width="1600" height="1067" loading="lazy"></li>
 </ul>
 <ul class="sw-carousel-thumbs" aria-label="Go to a picture">
-<li><a href="#shot-1" aria-label="Picture 1, the notebook"><img src="/assets/photos/desk-notebook.jpg" alt="" width="1600" height="1067" loading="lazy"></a></li>
-<li><a href="#shot-2" aria-label="Picture 2, typing"><img src="/assets/photos/desk-hands.jpg" alt="" width="1600" height="1067" loading="lazy"></a></li>
+<li><a href="#shot-1" aria-label="Picture 1, typing"><img src="/assets/photos/desk-hands.jpg" alt="" width="1600" height="1067" loading="lazy"></a></li>
+<li><a href="#shot-2" aria-label="Picture 2, the notebook"><img src="/assets/photos/desk-notebook.jpg" alt="" width="1600" height="1067" loading="lazy"></a></li>
 <li><a href="#shot-3" aria-label="Picture 3, the desk with coffee"><img src="/assets/photos/desk-coffee.jpg" alt="" width="1600" height="1067" loading="lazy"></a></li>
 <li><a href="#shot-4" aria-label="Picture 4, the laptop closed"><img src="/assets/photos/desk-minimal.jpg" alt="" width="1600" height="1067" loading="lazy"></a></li>
 </ul>
@@ -88,7 +88,8 @@ icon: box
 </section>
 <section class="sw-widget"><h2 class="sw-widget-title">{{icon bell}}New versions</h2>
 <p>One line by mail when a version goes out. Three so far.</p>
-<form class="sw-ask" method="dialog"><label class="sw-sr" for="pr-mail">Your email address</label><input class="sw-input" id="pr-mail" type="email" placeholder="you@example.com" autocomplete="email"><button class="sw-btn sw-btn-full" type="submit">Tell me</button></form>
+<form class="sw-ask" method="dialog" data-sw-then="#pr-mail-in"><label class="sw-sr" for="pr-mail">Your email address</label><input class="sw-input" id="pr-mail" type="email" placeholder="you@example.com" autocomplete="email" required><button class="sw-btn sw-btn-full" type="submit">Tell me</button></form>
+<p class="sw-widget-done" id="pr-mail-in" role="status" hidden>{{icon check 16}}<b>You are in</b><small>One line when version 4 goes out.</small></p>
 </section>
 <section class="sw-widget"><h2 class="sw-widget-title">{{icon work}}Work with me</h2>
 <p>Want something like this built?</p>
@@ -157,7 +158,8 @@ The facts come first and scroll away with the top of the page. What stays in vie
 </section>
 <section class="sw-widget"><h3 class="sw-widget-title">{{icon bell}}New versions</h3>
 <p>One line by mail when a version goes out.</p>
-<form class="sw-ask" method="dialog"><label class="sw-sr" for="pr-mail-2">Your email address</label><input class="sw-input" id="pr-mail-2" type="email" placeholder="you@example.com" autocomplete="email"><button class="sw-btn sw-btn-full" type="submit">Tell me</button></form>
+<form class="sw-ask" method="dialog" data-sw-then="#pr-mail-2-in"><label class="sw-sr" for="pr-mail-2">Your email address</label><input class="sw-input" id="pr-mail-2" type="email" placeholder="you@example.com" autocomplete="email" required><button class="sw-btn sw-btn-full" type="submit">Tell me</button></form>
+<p class="sw-widget-done" id="pr-mail-2-in" role="status" hidden>{{icon check 16}}<b>You are in</b><small>One line when version 4 goes out.</small></p>
 </section>
 <section class="sw-widget"><h3 class="sw-widget-title">{{icon work}}Work with me</h3>
 <p>Want something like this built?</p>

@@ -87,6 +87,103 @@
 	.sw-v-frame-tall .sw-v-ask-sub > .sw-v-ask-bell { margin-left: 0; }
 	.sw-v-frame-tall .sw-v-ask-comment { max-width: calc(100% - var(--sw-v-safe-x) - var(--sw-v-title-end)); }
 
+	/* ---- the ask as a whole scene. A plain ground and one piece in the middle of the frame, large: for
+	   the end of a video, or the pause between two parts, when there is nothing else to look at. The
+	   ground is the page's colour, and data-sw-theme on the frame says which: "light" for white, "dark"
+	   for ink. --sw-v-ask-big is the size of the words in the piece, and everything in the piece is
+	   measured from it. */
+	.sw-v-ask-scene { --sw-v-ask-big: var(--sw-v-size-title); position: absolute; inset: 0; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: calc(2.5 * var(--sw-v)); padding: var(--sw-v-title-top) var(--sw-v-title-end) var(--sw-v-title-y) var(--sw-v-title-x); background: var(--sw-bg); color: var(--sw-ink); text-align: center; }
+	/* the one line of words a scene may have beside its piece */
+	.sw-v-ask-says { font-size: var(--sw-v-size-name); font-weight: var(--sw-weight-strong); line-height: 1.2; letter-spacing: -0.02em; color: var(--sw-ink-2); }
+	/* who is asking: the face and the name, small, over the piece */
+	.sw-v-ask-who { display: inline-flex; align-items: center; gap: calc(1.25 * var(--sw-v)); font-size: var(--sw-v-size-name); font-weight: var(--sw-weight-title); line-height: 1.2; letter-spacing: -0.03em; }
+	.sw-v-ask-who > .sw-v-ask-tile { --sw-v-ask-tile: calc(4.5833 * var(--sw-v)); }
+	/* several pieces side by side, a size smaller so that three fit */
+	.sw-v-ask-row { --sw-v-ask-big: var(--sw-v-size-head); display: flex; align-items: center; justify-content: center; gap: calc(1.6667 * var(--sw-v)); max-width: 100%; }
+
+	/* ---- the morph: an icon alone, which opens into its word. Shut, it is a round button of ink; open,
+	   a pill with the icon at its head. It opens from its own middle, so the icon slides to the start. */
+	.sw-v-ask-morph { display: inline-flex; align-items: center; padding: 0.2em; border-radius: var(--sw-radius-pill); background: var(--sw-ink); color: var(--sw-bg); font-size: var(--sw-v-ask-big, var(--sw-v-size-title)); font-weight: var(--sw-weight-title); line-height: 1.15; letter-spacing: var(--sw-tracking-title); text-align: left; white-space: nowrap; }
+	.sw-v-ask-morph > .sw-v-ask-tile { width: 1.4em; height: 1.4em; border-radius: var(--sw-radius-pill); background: none; color: inherit; font-size: inherit; }
+	.sw-v-ask-morph > .sw-v-ask-tile > .sw-icon { width: 56%; height: 56%; stroke-width: 2.25; }
+	/* the word, in a window that is shut while the button is round. The window is a grid of one column,
+	   because a column counted in fr is the one width that can be opened from nothing to "as wide as the
+	   word"; the room after the word is part of the word, so that shut is exactly round. */
+	.sw-v-ask-word { display: grid; grid-template-columns: 1fr; min-width: 0; overflow: hidden; }
+	.sw-v-ask-word > b { min-width: 0; font-weight: inherit; }
+	.sw-v-ask-word > b::before, .sw-v-ask-word > b::after { content: ''; display: inline-block; width: 0.08em; }
+	.sw-v-ask-word > b::after { width: 0.6em; }
+
+	/* ---- written: the icon is drawn, alone and twice the size; its lines run back, and the word is
+	   written where it stood. The icon is written out in the page, each line with pathLength="1". Still,
+	   it is the word. */
+	.sw-v-ask-write { display: inline-grid; place-items: center; font-size: calc(2 * var(--sw-v-ask-big, var(--sw-v-size-title))); font-weight: var(--sw-weight-title); line-height: 1.1; letter-spacing: -0.04em; white-space: nowrap; }
+	.sw-v-ask-write > * { grid-area: 1 / 1; }
+	.sw-v-ask-write > svg { width: 1.3em; height: 1.3em; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+	.sw-v-ask-write > b { font-weight: inherit; }
+
+	/* ---- pressed: the button alone, large, with the bell beside it. It holds two words in one place,
+	   "Subscribe" and what it says once it has been pressed, and the second is out of sight until then. */
+	.sw-v-ask-tap { display: inline-flex; align-items: center; gap: 0.3em; font-size: var(--sw-v-ask-big, var(--sw-v-size-title)); }
+	.sw-v-ask-tap > .sw-v-ask-btn { display: inline-grid; place-items: center; height: 1.8em; padding: 0 0.85em; overflow: hidden; font-size: inherit; font-weight: var(--sw-weight-title); letter-spacing: var(--sw-tracking-title); }
+	.sw-v-ask-tap > .sw-v-ask-btn > * { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 0.22em; }
+	.sw-v-ask-tap > .sw-v-ask-btn > :nth-child(2) { opacity: 0; }
+	.sw-v-ask-tap > .sw-v-ask-btn svg { width: 0.8em; height: 0.8em; overflow: visible; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+	.sw-v-ask-tap > .sw-v-ask-bell { width: 1.8em; height: 1.8em; }
+	.sw-v-ask-tap > .sw-v-ask-bell > .sw-icon { width: 46%; height: 46%; stroke-width: 2; }
+
+	/* ---- an address: the bar a browser has, with the address in it and a round button at its end, and a
+	   pointer on the button. The address is written a letter to an element, so that it can be typed. */
+	.sw-v-ask-url { position: relative; display: inline-grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.3em; width: 11em; max-width: 100%; padding: 0.2em 0.2em 0.2em 0.6em; border-radius: var(--sw-radius-pill); background: var(--sw-soft-2); font-size: var(--sw-v-ask-big, var(--sw-v-size-title)); font-weight: var(--sw-weight-title); line-height: 1.15; letter-spacing: var(--sw-tracking-title); text-align: left; }
+	.sw-v-ask-url > .sw-icon { width: 0.7em; height: 0.7em; color: var(--sw-ink-3); stroke-width: 2; }
+	.sw-v-ask-url > .sw-v-ask-tile { width: 1.4em; height: 1.4em; border-radius: var(--sw-radius-pill); font-size: inherit; }
+	.sw-v-ask-url > .sw-v-ask-tile > .sw-icon { stroke-width: 2; }
+	.sw-v-ask-type { position: relative; justify-self: start; white-space: nowrap; }
+	.sw-v-ask-type > * { position: relative; display: inline-block; font-style: normal; }
+	/* the caret: an upright line after the letter typed last. It shows only while the address is being typed */
+	.sw-v-ask-type::before, .sw-v-ask-type > ::after { content: ''; position: absolute; left: calc(100% + 0.04em); top: 0.1em; bottom: 0.1em; width: 0.05em; border-radius: var(--sw-radius-pill); background: currentColor; opacity: 0; }
+	.sw-v-ask-type::before { left: 0; }
+	.sw-v-ask-type > :nth-child(2) { --sw-k: 1; }
+	.sw-v-ask-type > :nth-child(3) { --sw-k: 2; }
+	.sw-v-ask-type > :nth-child(4) { --sw-k: 3; }
+	.sw-v-ask-type > :nth-child(5) { --sw-k: 4; }
+	.sw-v-ask-type > :nth-child(6) { --sw-k: 5; }
+	.sw-v-ask-type > :nth-child(7) { --sw-k: 6; }
+	.sw-v-ask-type > :nth-child(8) { --sw-k: 7; }
+	.sw-v-ask-type > :nth-child(9) { --sw-k: 8; }
+	.sw-v-ask-type > :nth-child(10) { --sw-k: 9; }
+	.sw-v-ask-type > :nth-child(11) { --sw-k: 10; }
+	.sw-v-ask-type > :nth-child(12) { --sw-k: 11; }
+	.sw-v-ask-type > :nth-child(13) { --sw-k: 12; }
+	.sw-v-ask-type > :nth-child(14) { --sw-k: 13; }
+	.sw-v-ask-type > :nth-child(15) { --sw-k: 14; }
+	.sw-v-ask-type > :nth-child(16) { --sw-k: 15; }
+	.sw-v-ask-type > :nth-child(17) { --sw-k: 16; }
+	.sw-v-ask-type > :nth-child(18) { --sw-k: 17; }
+	.sw-v-ask-type > :nth-child(19) { --sw-k: 18; }
+	.sw-v-ask-type > :nth-child(20) { --sw-k: 19; }
+	.sw-v-ask-type > :nth-child(n + 21) { --sw-k: 20; }
+	/* the pointer: the arrow, and the four short lines of a press. Its tip stands on the button */
+	.sw-v-ask-pointer { position: absolute; right: -0.12em; top: calc(50% - 0.12em); z-index: 1; width: 1.15em; height: 1.15em; overflow: visible; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transform-origin: 39% 39%; pointer-events: none; }
+	.sw-v-ask-pointer > * { stroke: var(--sw-bg); }
+	.sw-v-ask-pointer > :first-child { fill: var(--sw-ink); }
+	/* the short lines round its tip are the press itself, and are only there while it presses */
+	.sw-v-ask-pointer > :not(:first-child) { opacity: 0; }
+
+	/* ---- the next one, as a scene: its picture as a frame in the middle, its name under it, and the line that runs out */
+	.sw-v-ask-scene > .sw-v-ask-pic { width: calc(44 * var(--sw-v)); max-width: 100%; border-radius: var(--sw-v-radius-lg); }
+	.sw-v-ask-scene > .sw-v-ask-text { justify-items: center; gap: calc(0.4167 * var(--sw-v)); }
+	.sw-v-ask-scene > .sw-v-ask-text > small { justify-content: center; font-size: var(--sw-v-size-caption); font-weight: var(--sw-weight-strong); }
+	.sw-v-ask-scene > .sw-v-ask-text > b { font-size: var(--sw-v-size-head); letter-spacing: var(--sw-tracking-title); white-space: normal; text-wrap: balance; }
+	.sw-v-ask-scene > .sw-v-ask-time { width: calc(44 * var(--sw-v)); max-width: 100%; margin: 0; }
+
+	/* upright, square and four by five there is half the width: every piece is a size smaller, and a row is a column */
+	:is(.sw-v-frame-tall, .sw-v-frame-square, .sw-v-frame-feed) .sw-v-ask-scene { --sw-v-ask-big: calc(5 * var(--sw-v)); }
+	:is(.sw-v-frame-tall, .sw-v-frame-square, .sw-v-frame-feed) .sw-v-ask-write { font-size: calc(1.4 * var(--sw-v-ask-big)); }
+	:is(.sw-v-frame-tall, .sw-v-frame-square, .sw-v-frame-feed) .sw-v-ask-tap { font-size: var(--sw-v-size-head); }
+	:is(.sw-v-frame-tall, .sw-v-frame-square, .sw-v-frame-feed) .sw-v-ask-row { flex-direction: column; }
+	:is(.sw-v-frame-tall, .sw-v-frame-square, .sw-v-frame-feed) .sw-v-ask-url { font-size: calc(3.5 * var(--sw-v)); }
+
 	/* ---- the builds: sw-in-build means something different to each of them */
 	@media (prefers-reduced-motion: no-preference) {
 		/* a pill or a bar keeps its own corner while it opens, and what stands in it travels a short way */
@@ -163,5 +260,81 @@
 			80% { opacity: 1; clip-path: inset(0 var(--sw-v-ask-r) 0 var(--sw-v-ask-l) round var(--sw-in-round)); }
 			to { opacity: 0; clip-path: inset(0 var(--sw-v-ask-r) 0 var(--sw-v-ask-l) round var(--sw-in-round)); }
 		}
+	}
+
+	/* ---- the scenes. Each piece is given sw-in-build to play, and counts from --sw-in-delay. A scene
+	   ends on a cut; only the morph has a way out of its own. */
+	@media (prefers-reduced-motion: no-preference) {
+		/* the morph: the round button lands. --sw-v-ask-wait later it opens from its middle into the pill, and
+		   the word is uncovered as it goes. With sw-out-build it stays for --sw-hold, closes, and goes. */
+		.sw-v-ask-morph:is(.sw-in-build, .sw-out-build) {
+			--sw-v-ask-wait: calc(var(--sw-time-4) * 2);
+			--sw-v-ask-at: calc(var(--sw-in-delay, 0s) + var(--sw-v-ask-wait) + var(--sw-v-ask-i, 0) * var(--sw-v-ask-step, 0s));
+			--sw-in-x: 1;
+			--sw-out-x: 1;
+			animation-delay: calc(var(--sw-in-delay, 0s) + var(--sw-v-ask-i, 0) * var(--sw-beat)), calc(var(--sw-out-delay, 0s) + var(--sw-time-4));
+		}
+		.sw-v-ask-morph.sw-in-build { --sw-in-name: sw-in-pop; --sw-in-ease: var(--sw-ease-over); }
+		.sw-v-ask-morph.sw-out-build { --sw-out-name: sw-v-ask-fold; }
+		.sw-v-ask-morph.sw-in-build.sw-out-build { --sw-out-delay: calc(var(--sw-v-ask-at) + var(--sw-time-5) + var(--sw-hold)); }
+		.sw-v-ask-morph:is(.sw-in-build, .sw-out-build) > * { --sw-in-name: none; --sw-out-name: none; }
+		.sw-v-ask-morph:is(.sw-in-build, .sw-out-build) > .sw-v-ask-word { animation-duration: var(--sw-time-5), var(--sw-time-4); animation-timing-function: var(--sw-ease-glide), var(--sw-ease-cross); animation-delay: var(--sw-v-ask-at), var(--sw-out-delay, 0s); }
+		.sw-v-ask-morph.sw-in-build > .sw-v-ask-word { --sw-in-name: sw-v-ask-widen; }
+		.sw-v-ask-morph.sw-out-build > .sw-v-ask-word { --sw-out-name: sw-v-ask-narrow; }
+		/* in a row the buttons land a beat apart, and then open one after another */
+		.sw-v-ask-row { --sw-v-ask-step: var(--sw-time-4); }
+		.sw-v-ask-row > :nth-child(2) { --sw-v-ask-i: 1; }
+		.sw-v-ask-row > :nth-child(3) { --sw-v-ask-i: 2; }
+		.sw-v-ask-row > :nth-child(n + 4) { --sw-v-ask-i: 3; }
+
+		/* written: the icon is drawn and stands alone for --sw-v-ask-wait; then its lines run back while the word is uncovered from the left */
+		.sw-v-ask-write.sw-in-build { --sw-in-name: none; --sw-v-ask-wait: calc(var(--sw-time-5) + var(--sw-time-4)); }
+		.sw-v-ask-write.sw-in-build > svg { animation: sw-v-ask-seen calc(var(--sw-v-ask-wait) + var(--sw-time-4)) linear var(--sw-in-delay, 0s); }
+		.sw-v-ask-write.sw-in-build > svg > * { animation: sw-in-draw var(--sw-time-4) var(--sw-ease-cross) calc(var(--sw-in-delay, 0s) + var(--sw-k, 0) * var(--sw-beat)) backwards, sw-out-draw var(--sw-time-3) var(--sw-ease-leave) calc(var(--sw-in-delay, 0s) + var(--sw-v-ask-wait)) forwards; }
+		.sw-v-ask-write.sw-in-build > svg > :nth-child(2) { --sw-k: 1; }
+		.sw-v-ask-write.sw-in-build > svg > :nth-child(n + 3) { --sw-k: 2; }
+		.sw-v-ask-write.sw-in-build > b { --sw-dx: -1; animation: sw-in-wipe var(--sw-time-5) var(--sw-ease-glide) calc(var(--sw-in-delay, 0s) + var(--sw-v-ask-wait) + var(--sw-time-2)) backwards; }
+
+		/* pressed: the button lands, and the bell a moment after. Two beats later it is pressed: it sinks a
+		   little and goes quiet, its second word comes up into it, the tick draws itself, and the bell
+		   takes the ink, rings, and a ring leaves it */
+		.sw-v-ask-tap.sw-in-build { --sw-in-name: none; --sw-v-ask-then: calc(var(--sw-in-delay, 0s) + var(--sw-time-5) * 2); }
+		.sw-v-ask-tap.sw-in-build > .sw-v-ask-btn { animation: sw-v-ask-land var(--sw-time-4) var(--sw-ease-over) var(--sw-in-delay, 0s) backwards, sw-v-ask-sink var(--sw-time-4) var(--sw-ease-over) var(--sw-v-ask-then) forwards; }
+		.sw-v-ask-tap.sw-in-build > .sw-v-ask-btn > :first-child { animation: sw-v-ask-off var(--sw-time-2) var(--sw-ease-leave) calc(var(--sw-v-ask-then) + var(--sw-time-1)) forwards; }
+		.sw-v-ask-tap.sw-in-build > .sw-v-ask-btn > :nth-child(2) { animation: sw-v-ask-on var(--sw-time-4) var(--sw-ease-glide) calc(var(--sw-v-ask-then) + var(--sw-time-1) + var(--sw-time-2)) forwards; }
+		.sw-v-ask-tap.sw-in-build > .sw-v-ask-btn svg > * { animation: sw-in-draw var(--sw-time-4) var(--sw-ease-cross) calc(var(--sw-v-ask-then) + var(--sw-time-4)) backwards; }
+		.sw-v-ask-tap.sw-in-build > .sw-v-ask-bell { --sw-shift-1: 0.22em; animation: sw-in-pop var(--sw-time-4) var(--sw-ease-over) calc(var(--sw-in-delay, 0s) + var(--sw-beat) * 2) backwards, sw-v-ask-lit var(--sw-time-4) var(--sw-ease-over) calc(var(--sw-v-ask-then) + var(--sw-time-4)) forwards, sw-once-pulse var(--sw-time-5) var(--sw-ease) calc(var(--sw-v-ask-then) + var(--sw-time-5)); }
+		.sw-v-ask-tap.sw-in-build > .sw-v-ask-bell > .sw-icon { transform-origin: 50% 12%; animation: sw-v-ask-ring calc(var(--sw-time-5) * 1.5) var(--sw-ease-cross) calc(var(--sw-v-ask-then) + var(--sw-time-5)) backwards; }
+
+		/* an address: the bar opens from the left. The address is typed into it, --sw-v-ask-n letters and one
+		   every --sw-time-1, which is three frames. Then the pointer comes and presses the button at the end */
+		.sw-v-ask-url.sw-in-build { --sw-in-round: var(--sw-radius-pill); --sw-v-ask-go: calc(var(--sw-in-delay, 0s) + var(--sw-time-5)); --sw-v-ask-then: calc(var(--sw-v-ask-go) + var(--sw-v-ask-n, 13) * var(--sw-time-1) + var(--sw-time-4)); animation: sw-in-build var(--sw-time-5) var(--sw-ease-glide) var(--sw-in-delay, 0s) backwards, sw-v-ask-dip var(--sw-time-3) var(--sw-ease-cross) var(--sw-v-ask-then); }
+		.sw-v-ask-url.sw-in-build > .sw-icon { animation: sw-in-fade var(--sw-time-4) var(--sw-ease-glide) calc(var(--sw-in-delay, 0s) + var(--sw-time-3)) backwards; }
+		.sw-v-ask-url.sw-in-build > .sw-v-ask-type { animation: none; }
+		.sw-v-ask-url.sw-in-build > .sw-v-ask-type::before { animation: sw-v-ask-seen calc(var(--sw-time-5) - var(--sw-time-3)) linear calc(var(--sw-in-delay, 0s) + var(--sw-time-3)); }
+		.sw-v-ask-url.sw-in-build > .sw-v-ask-type > * { animation: sw-v-ask-key var(--sw-time-1) step-start calc(var(--sw-v-ask-go) + var(--sw-k, 0) * var(--sw-time-1)) backwards; }
+		.sw-v-ask-url.sw-in-build > .sw-v-ask-type > ::after { animation: sw-v-ask-seen var(--sw-time-1) linear calc(var(--sw-v-ask-go) + var(--sw-k, 0) * var(--sw-time-1)); }
+		.sw-v-ask-url.sw-in-build > .sw-v-ask-type > :last-child::after { animation-duration: calc(var(--sw-time-1) + var(--sw-time-4)); }
+		.sw-v-ask-url.sw-in-build > .sw-v-ask-tile { --sw-shift-1: 0.2em; animation: sw-in-pop var(--sw-time-4) var(--sw-ease-over) calc(var(--sw-in-delay, 0s) + var(--sw-time-4)) backwards, sw-once-pulse var(--sw-time-5) var(--sw-ease) calc(var(--sw-v-ask-then) + var(--sw-time-1)); }
+		.sw-v-ask-url.sw-in-build > .sw-v-ask-pointer { animation: sw-v-ask-come var(--sw-time-5) var(--sw-ease-glide) calc(var(--sw-v-ask-then) - var(--sw-time-5)) backwards, sw-v-ask-click var(--sw-time-3) var(--sw-ease-cross) var(--sw-v-ask-then); }
+		.sw-v-ask-url.sw-in-build > .sw-v-ask-pointer > :not(:first-child) { animation: sw-v-ask-seen calc(var(--sw-time-4) + var(--sw-time-2)) linear calc(var(--sw-v-ask-then) + var(--sw-time-1)), sw-in-draw var(--sw-time-2) var(--sw-ease-cross) calc(var(--sw-v-ask-then) + var(--sw-time-1)) backwards, sw-out-draw var(--sw-time-3) var(--sw-ease-leave) calc(var(--sw-v-ask-then) + var(--sw-time-4)) forwards; }
+
+		/* the next one: its picture lands as a small square tile, waits, and grows into the frame it is.
+		   The line under it runs out for as long as the scene is held */
+		.sw-v-ask-scene > .sw-v-ask-pic.sw-in-build { animation: sw-v-ask-swell var(--sw-time-5) var(--sw-ease-cross) calc(var(--sw-in-delay, 0s) + var(--sw-time-5)) backwards, sw-v-ask-seed var(--sw-time-4) var(--sw-ease-over) var(--sw-in-delay, 0s) backwards; }
+		.sw-v-ask-scene > .sw-v-ask-time[class*='sw-in-']::after { animation: sw-v-ask-run var(--sw-hold) linear calc(var(--sw-in-delay, 0s) + var(--sw-time-4)) forwards; }
+
+		@keyframes sw-v-ask-widen { from { grid-template-columns: 0fr; } }
+		@keyframes sw-v-ask-narrow { to { grid-template-columns: 0fr; } }
+		@keyframes sw-v-ask-seen { from, to { opacity: 1; } }
+		@keyframes sw-v-ask-sink { 30% { scale: 0.95; background-color: var(--sw-ink); color: var(--sw-bg); } 45% { background-color: var(--sw-soft-2); color: var(--sw-ink); } to { background-color: var(--sw-soft-2); color: var(--sw-ink); } }
+		@keyframes sw-v-ask-off { to { opacity: 0; translate: 0 -45%; } }
+		@keyframes sw-v-ask-on { from { opacity: 0; translate: 0 45%; } to { opacity: 1; translate: 0 0; } }
+		@keyframes sw-v-ask-key { from { opacity: 0; } }
+		@keyframes sw-v-ask-dip { 45% { scale: 0.975; } }
+		@keyframes sw-v-ask-come { from { opacity: 0; translate: 2.4em 1.7em; } 30% { opacity: 1; } }
+		@keyframes sw-v-ask-click { 45% { scale: 0.84; } }
+		@keyframes sw-v-ask-swell { from { scale: 0.26; clip-path: inset(0 21.875% round calc(6 * var(--sw-v))); } to { scale: 1; clip-path: inset(0 0% round var(--sw-v-radius-lg)); } }
+		@keyframes sw-v-ask-seed { from { opacity: 0; scale: 0.1; } to { scale: 0.26; } }
 	}
 }

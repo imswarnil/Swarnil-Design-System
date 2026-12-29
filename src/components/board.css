@@ -24,6 +24,24 @@
 	.sw-board-in > :nth-child(4n + 4) { rotate: 1.5deg; margin-top: 1.75rem; }
 	.sw-board-in > :nth-child(3n) { margin-left: 1rem; }
 
+	/* ---- a board whose notes can be put in another order: each has a handle at the end of its last
+	   line, drawn only once the script that moves them is there. In the hand a note lifts, squares
+	   up and follows the pointer (the script keeps --sw-move-x and --sw-move-y on it), and the place
+	   it would land in stays open under it. */
+	.sw-board-grip { display: none; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; margin: -0.25rem -0.25rem -0.25rem auto; border-radius: var(--sw-radius-1); color: var(--sw-ink-3); cursor: grab; touch-action: none; transition: color var(--sw-time-2), background-color var(--sw-time-2); }
+	.sw-board-who > time + .sw-board-grip { margin-left: 0; }
+	.sw-board[data-sw-board-on] .sw-board-grip { display: grid; }
+	.sw-board-grip:hover { background: var(--sw-soft); color: var(--sw-ink); }
+	.sw-board-note:has(.sw-board-grip) { transition: scale var(--sw-time-2); }
+	/* two sheets lie behind its words: the place it left, and over that its own ground, lifted */
+	.sw-board-note[data-sw-moving] { position: relative; z-index: 2; translate: var(--sw-move-x, 0px) var(--sw-move-y, 0px); rotate: none; scale: 1.03; border-color: transparent; background: none; pointer-events: none; }
+	.sw-board-note[data-sw-moving]::before, .sw-board-note[data-sw-moving]::after { content: ''; position: absolute; inset: calc(-1 * var(--sw-line-width)); z-index: -1; border-radius: inherit; }
+	.sw-board-note[data-sw-moving]::before { translate: calc(var(--sw-move-x, 0px) / -1.03) calc(var(--sw-move-y, 0px) / -1.03); scale: calc(1 / 1.03); background: var(--sw-soft-2); }
+	.sw-board-note[data-sw-moving]::after { border: var(--sw-line-width) solid var(--sw-line); background: var(--sw-bg); box-shadow: var(--sw-float); }
+	.sw-board:has([data-sw-moving]) { cursor: grabbing; }
+	/* just moved: it travels over the others */
+	.sw-board-note[data-sw-moved] { z-index: 1; }
+
 	/* the frame may be narrower than the sheet it holds: as a flex or grid item it would otherwise be as wide as every note side by side */
 	.sw-board-frame { min-width: 0; }
 	/* the line above the board: what it is, how to move, and the switch */
@@ -61,6 +79,8 @@
 	/* a note that keeps a ground of its own in the list keeps some room round its words */
 	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board-note.sw-flip { margin-block: var(--sw-space-3); padding: var(--sw-space-4); border-radius: var(--sw-radius-2); }
 	.sw-board-frame:has([data-sw-board-list]:checked) :is(.sw-board-hint, .sw-board-tools) { display: none; }
+	/* in the hand a row is a sheet again, a little wider than its words */
+	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board-note[data-sw-moving] { padding-inline: var(--sw-space-4); margin-inline: calc(-1 * var(--sw-space-4)); border-radius: var(--sw-radius-2); }
 
 	/* a step taken with a button or a key is eased. A drag, a pinch and the wheel are not: they follow the hand. */
 	@media (prefers-reduced-motion: no-preference) {

@@ -1,7 +1,21 @@
 {
 	"name": "swarnil-design-system",
-	"version": "0.3.0",
+	"version": "0.4.0",
 	"description": "Swarnil Design System: seven greys, the reader's own typeface, and as little else as a page can get away with.",
+	"homepage": "https://design.imswarnil.com",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/imswarnil/Swarnil-Design-System.git"
+	},
+	"bugs": "https://github.com/imswarnil/Swarnil-Design-System/issues",
+	"license": "SEE LICENSE IN LICENSE",
+	"keywords": [
+		"design-system",
+		"css",
+		"no-build",
+		"tokens",
+		"video"
+	],
 	"private": true,
 	"type": "module",
 	"engines": { "node": ">=22" },
@@ -10,6 +24,7 @@
 		"build": "node site/build.mjs",
 		"check": "node site/build.mjs --strict && node tools/check.mjs src && node --test",
 		"test": "node --test",
-		"mcp": "node mcp/server.mjs"
+		"mcp": "node mcp/server.mjs",
+		"release": "node tools/release.mjs"
 	}
 }

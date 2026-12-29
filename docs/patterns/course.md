@@ -15,12 +15,12 @@ css: lesson
 <div class="sw-hero-text">
 {{crumbs Home / Courses / A website from an empty folder}}
 <p class="sw-tags"><span class="sw-tag sw-tag-line">{{icon cap}}Course</span><span class="sw-tag sw-tag-line">{{icon gauge}}From nothing</span></p>
-<h1 class="sw-hero-title">A website from an empty folder</h1>
+<h1 class="sw-hero-title" data-sw-shared="title">A website from an empty folder</h1>
 <p class="sw-hero-line">Eight short lessons that end with a small site of your own, on the web, that you understand every line of.</p>
 <p class="sw-byline"><span>{{icon list 14}}8 lessons</span><span>{{icon clock 14}}1 h 12 min</span><span>{{icon open 14}}The first four are open</span></p>
 <p class="sw-btns"><a class="sw-btn sw-btn-ink" href="#main">{{icon start 16}}Carry on with lesson 3</a><a class="sw-btn sw-btn-quiet" href="#c-need">What you need first</a></p>
 </div>
-<div class="sw-hero-pic"><img src="/assets/photos/desk-notebook.jpg" alt="A notebook of sketches open beside a laptop" width="1600" height="1067"></div>
+<div class="sw-hero-pic" data-sw-shared="picture"><img src="/assets/photos/desk-notebook.jpg" alt="A notebook of sketches open beside a laptop" width="1600" height="1067"></div>
 </div></header>
 <div class="sw-split sw-course sw-section">
 <div class="sw-stack sw-stack-7">

@@ -1,0 +1,237 @@
+/* A pop-up. A small thing that stands beside the person for a few seconds while they go on talking:
+   a note, a link, a correction, a word and what it means, a shortcut, one figure, a line from a
+   comment, the name of a thing, the chapter, the step, a reminder, a choice of two. A lower third says
+   who and an ask wants something; a pop-up adds one fact to what is being said. Each kind has a shape
+   of its own, so that it is known before it is read, and each arrives in its own way:
+   class="sw-v-pop sw-v-pop-note sw-in-build sw-out-build". Built, it arrives, stays for --sw-hold, and
+   leaves the way it came. It stands in the upper part of the frame on the side the person is not,
+   never over a face and never on the line a lower third and an ask stand on. One at a time. */
+@layer sw.video {
+	.sw-v-pop {
+		--sw-v-pop-tile: calc(4.1667 * var(--sw-v));
+		position: absolute;
+		left: var(--sw-v-safe-x);
+		top: calc(var(--sw-v-title-top) + 5.625 * var(--sw-v));
+		z-index: 1;
+		display: inline-grid;
+		grid-auto-flow: column;
+		align-items: center;
+		gap: calc(1.0417 * var(--sw-v));
+		max-width: calc(36 * var(--sw-v));
+		padding: calc(0.8333 * var(--sw-v));
+		border-radius: var(--sw-v-radius);
+		background: var(--sw-bg);
+		color: var(--sw-ink);
+		font-size: var(--sw-v-size-line);
+		font-weight: 500;
+		line-height: 1.2;
+	}
+	/* the square: an icon that says what kind of thing this is, a letter, or a face (an img with sw-v-face) */
+	.sw-v-pop-tile { position: relative; display: grid; place-items: center; flex: none; width: var(--sw-v-pop-tile); height: var(--sw-v-pop-tile); border-radius: calc(0.8333 * var(--sw-v)); background: var(--sw-ink); color: var(--sw-bg); font-size: calc(var(--sw-v-pop-tile) * 0.5); font-weight: var(--sw-weight-title); line-height: 1; overflow: hidden; }
+	.sw-v-pop-tile > .sw-icon { width: 54%; height: 54%; }
+	/* the words: one line, and at most one more under it */
+	.sw-v-pop-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.2083 * var(--sw-v)); min-width: 0; }
+	.sw-v-pop-text > b { font-size: var(--sw-v-size-caption); font-weight: var(--sw-weight-title); line-height: 1.15; letter-spacing: -0.03em; }
+	.sw-v-pop-text > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+	.sw-v-pop-text > small { font-size: var(--sw-v-size-line); color: var(--sw-ink-2); }
+
+	/* ---- a note: a square with an icon in it, and one line */
+	.sw-v-pop-note { padding-right: calc(2.0833 * var(--sw-v)); }
+
+	/* ---- a link: a pill of ink that ends in an arrow pointing down, to where the description is */
+	.sw-v-pop-link { padding: calc(0.625 * var(--sw-v)) calc(0.625 * var(--sw-v)) calc(0.625 * var(--sw-v)) calc(1.6667 * var(--sw-v)); border-radius: var(--sw-radius-pill); background: var(--sw-ink); color: var(--sw-bg); }
+	.sw-v-pop-link > .sw-icon { width: calc(2.5 * var(--sw-v)); height: calc(2.5 * var(--sw-v)); }
+	.sw-v-pop-link > .sw-v-pop-tile { --sw-v-pop-tile: calc(3.75 * var(--sw-v)); border-radius: var(--sw-radius-pill); background: var(--sw-bg); color: var(--sw-ink); }
+	.sw-v-pop-link .sw-v-pop-text > small { color: inherit; opacity: 0.72; }
+
+	/* ---- a correction: a thick rule of ink down its left edge, what was said struck through, and what is right */
+	.sw-v-pop-fix { grid-auto-flow: row; gap: calc(0.4167 * var(--sw-v)); padding: calc(1.0417 * var(--sw-v)) calc(2.0833 * var(--sw-v)) calc(1.25 * var(--sw-v)) calc(1.4583 * var(--sw-v)); border-left: calc(0.8333 * var(--sw-v)) solid var(--sw-ink); border-radius: calc(0.4167 * var(--sw-v)) var(--sw-v-radius) var(--sw-v-radius) calc(0.4167 * var(--sw-v)); }
+	.sw-v-pop-fix > small { font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-strong); color: var(--sw-ink-2); }
+	.sw-v-pop-fix > b { display: flex; align-items: baseline; gap: calc(1.0417 * var(--sw-v)); font-size: var(--sw-v-size-caption); font-weight: var(--sw-weight-title); line-height: 1.15; letter-spacing: -0.03em; white-space: nowrap; }
+	.sw-v-pop-fix s { position: relative; font-weight: 500; color: var(--sw-ink-3); text-decoration: none; }
+	.sw-v-pop-fix s::after { content: ''; position: absolute; left: -4%; right: -4%; top: 54%; height: calc(2 * var(--sw-v-rule)); border-radius: var(--sw-radius-pill); background: var(--sw-ink); transform-origin: 0 50%; }
+	.sw-v-pop-fix s + * { display: inline-block; }
+
+	/* ---- a word defined: the word, how it is said, and under a hairline what it means, the way a dictionary sets them */
+	.sw-v-pop-word { grid-auto-flow: row; gap: calc(0.8333 * var(--sw-v)); width: calc(30 * var(--sw-v)); padding: calc(1.4583 * var(--sw-v)) calc(1.875 * var(--sw-v)) calc(1.6667 * var(--sw-v)); border-radius: var(--sw-v-radius-lg); }
+	.sw-v-pop-word > b { display: flex; align-items: baseline; gap: calc(1.0417 * var(--sw-v)); font-size: var(--sw-v-size-name); font-weight: var(--sw-weight-title); line-height: 1.1; letter-spacing: var(--sw-tracking-title); }
+	.sw-v-pop-word > b > small { font-size: var(--sw-v-size-line); font-weight: 500; letter-spacing: 0; color: var(--sw-ink-2); }
+	.sw-v-pop-word > span { padding-top: calc(0.8333 * var(--sw-v)); border-top: var(--sw-v-rule) solid var(--sw-line); line-height: 1.3; text-wrap: pretty; }
+
+	/* ---- a shortcut: the keys, drawn as keys, and what they do */
+	.sw-v-pop-keys { gap: calc(0.625 * var(--sw-v)); max-width: calc(42 * var(--sw-v)); padding-right: calc(2.0833 * var(--sw-v)); }
+	.sw-v-pop-key { display: grid; place-items: center; min-width: calc(4.1667 * var(--sw-v)); height: calc(4.1667 * var(--sw-v)); padding: 0 calc(1.0417 * var(--sw-v)); border: var(--sw-v-rule) solid var(--sw-ink-3); border-bottom-width: calc(0.5208 * var(--sw-v)); border-radius: calc(0.8333 * var(--sw-v)); background: var(--sw-bg); font-family: inherit; font-size: var(--sw-v-size-line); font-weight: var(--sw-weight-title); line-height: 1; }
+	.sw-v-pop-keys > .sw-v-pop-text { padding-left: calc(0.8333 * var(--sw-v)); }
+
+	/* ---- one figure: the number, its unit, and one line that says what was counted */
+	.sw-v-pop-figure { grid-auto-flow: row; gap: calc(0.625 * var(--sw-v)); padding: calc(1.25 * var(--sw-v)) calc(2.0833 * var(--sw-v)) calc(1.4583 * var(--sw-v)) calc(1.875 * var(--sw-v)); border-radius: var(--sw-v-radius-lg); }
+	.sw-v-pop-figure > b { display: flex; align-items: baseline; gap: calc(0.625 * var(--sw-v)); font-size: var(--sw-v-size-title); font-weight: var(--sw-weight-mark); font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -0.04em; }
+	.sw-v-pop-figure > b > :first-child { display: inline-block; }
+	.sw-v-pop-figure > b > small { font-size: var(--sw-v-size-caption); font-weight: var(--sw-weight-title); letter-spacing: -0.02em; }
+	.sw-v-pop-figure > span { color: var(--sw-ink-2); white-space: nowrap; }
+
+	/* ---- a line from a comment: a speech bubble with the corner under the writer left sharp, and who wrote it */
+	.sw-v-pop-quote { grid-auto-flow: row; gap: calc(1.0417 * var(--sw-v)); max-width: calc(30 * var(--sw-v)); padding: calc(1.4583 * var(--sw-v)) calc(1.875 * var(--sw-v)); border-radius: var(--sw-v-radius-lg); border-bottom-left-radius: calc(0.3125 * var(--sw-v)); transform-origin: 0 100%; }
+	.sw-v-pop-quote > b { font-size: var(--sw-v-size-caption); font-weight: var(--sw-weight-title); line-height: 1.2; letter-spacing: -0.03em; text-wrap: balance; }
+	.sw-v-pop-by { display: flex; align-items: center; gap: calc(0.8333 * var(--sw-v)); font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-strong); color: var(--sw-ink-2); white-space: nowrap; }
+	.sw-v-pop-by > .sw-v-pop-tile { --sw-v-pop-tile: calc(2.9167 * var(--sw-v)); border-radius: calc(0.625 * var(--sw-v)); background: var(--sw-soft-2); color: var(--sw-ink); }
+
+	/* ---- a thing named: a small label, and a line that runs from it to the thing and ends in a short
+	   bar across. --sw-v-pop-lead is how long the line is. It is placed by hand: right and top on the
+	   element put the end of the line on the thing. The line lies on the picture itself, so it and its
+	   label are the white that words over a picture are, whichever way the page is lit */
+	.sw-v-pop-name { --sw-v-pop-lead: calc(8.3333 * var(--sw-v)); gap: 0; max-width: none; padding: 0; border-radius: 0; background: none; }
+	.sw-v-pop-name > b { padding: calc(0.8333 * var(--sw-v)) calc(1.6667 * var(--sw-v)); border-radius: var(--sw-radius-pill); background: var(--sw-on-media); color: var(--sw-media-ink); font-weight: var(--sw-weight-title); letter-spacing: -0.02em; white-space: nowrap; }
+	.sw-v-pop-lead { position: relative; display: block; width: var(--sw-v-pop-lead); height: calc(2 * var(--sw-v-rule)); background: var(--sw-on-media); transform-origin: 100% 50%; }
+	.sw-v-pop-lead::after { content: ''; position: absolute; right: 0; top: 50%; width: calc(2 * var(--sw-v-rule)); height: calc(1.6667 * var(--sw-v)); margin-top: calc(-0.8333 * var(--sw-v)); border-radius: var(--sw-radius-pill); background: inherit; }
+
+	/* ---- the chapter: a tab that hangs from the top edge of the frame, its words inside the safe margin */
+	.sw-v-pop-chapter { left: var(--sw-v-title-x); top: 0; grid-auto-flow: row; gap: calc(0.2083 * var(--sw-v)); padding: var(--sw-v-safe-y) calc(2.0833 * var(--sw-v)) calc(1.25 * var(--sw-v)); border-radius: 0 0 var(--sw-v-radius-lg) var(--sw-v-radius-lg); }
+	.sw-v-pop-chapter > small { font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-strong); color: var(--sw-ink-2); }
+	.sw-v-pop-chapter > b { font-size: var(--sw-v-size-caption); font-weight: var(--sw-weight-title); line-height: 1.15; letter-spacing: -0.03em; white-space: nowrap; }
+
+	/* ---- a step: which one this is, what it is, and a line cut into as many pieces as there are steps.
+	   In the line a <b> is a step done or being done, and an <i> is one still to come */
+	.sw-v-pop-step { grid-auto-flow: row; gap: calc(0.3125 * var(--sw-v)); min-width: calc(24 * var(--sw-v)); padding: calc(1.0417 * var(--sw-v)) calc(1.6667 * var(--sw-v)) calc(1.4583 * var(--sw-v)); }
+	.sw-v-pop-step > small { font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-strong); color: var(--sw-ink-2); }
+	.sw-v-pop-step > b { font-size: var(--sw-v-size-caption); font-weight: var(--sw-weight-title); line-height: 1.15; letter-spacing: -0.03em; white-space: nowrap; }
+	.sw-v-pop-bar { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: calc(0.4167 * var(--sw-v)); margin-top: calc(0.8333 * var(--sw-v)); }
+	.sw-v-pop-bar > * { position: relative; height: calc(3 * var(--sw-v-rule)); border-radius: var(--sw-radius-pill); background: var(--sw-line); overflow: hidden; }
+	.sw-v-pop-bar > b::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--sw-ink); transform-origin: 0 50%; }
+
+	/* ---- a reminder: the card a phone shows, top right, under where the mark is */
+	.sw-v-pop-alert { left: auto; right: var(--sw-v-safe-x); top: calc(var(--sw-v-safe-y) + 5.2083 * var(--sw-v)); grid-auto-flow: row; grid-template-columns: auto minmax(0, 1fr) auto; width: calc(31 * var(--sw-v)); padding: calc(1.0417 * var(--sw-v)) calc(1.6667 * var(--sw-v)) calc(1.0417 * var(--sw-v)) calc(1.0417 * var(--sw-v)); border-radius: var(--sw-v-radius-lg); }
+	.sw-v-pop-alert > .sw-v-pop-tile { --sw-v-pop-tile: calc(5 * var(--sw-v)); border-radius: calc(1.0417 * var(--sw-v)); }
+	.sw-v-pop-alert > small { align-self: start; padding-top: calc(0.3125 * var(--sw-v)); font-size: var(--sw-v-size-small); color: var(--sw-ink-3); }
+
+	/* ---- a choice of two: the question, and under each answer a bar that fills to its share. --sw-v-pop-part
+	   on an answer is its share, from 0 to 1 */
+	.sw-v-pop-choice { grid-auto-flow: row; gap: calc(1.0417 * var(--sw-v)); width: calc(28 * var(--sw-v)); padding: calc(1.4583 * var(--sw-v)) calc(1.875 * var(--sw-v)) calc(1.875 * var(--sw-v)); border-radius: var(--sw-v-radius-lg); }
+	.sw-v-pop-choice > b { font-size: var(--sw-v-size-caption); font-weight: var(--sw-weight-title); line-height: 1.15; letter-spacing: -0.03em; }
+	.sw-v-pop-opt { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: calc(0.5208 * var(--sw-v)) calc(1.0417 * var(--sw-v)); font-weight: var(--sw-weight-strong); }
+	.sw-v-pop-opt > small { font-size: inherit; font-variant-numeric: tabular-nums; color: var(--sw-ink-2); }
+	.sw-v-pop-opt > i { position: relative; grid-column: 1 / -1; height: calc(1.0417 * var(--sw-v)); border-radius: var(--sw-radius-pill); background: var(--sw-soft-2); overflow: hidden; }
+	.sw-v-pop-opt > i::after { content: ''; position: absolute; inset: 0 calc((1 - var(--sw-v-pop-part, 0.5)) * 100%) 0 0; border-radius: inherit; background: var(--sw-ink); transform-origin: 0 50%; }
+	.sw-v-pop-opt + .sw-v-pop-opt > i::after { background: var(--sw-ink-3); }
+
+	/* ---- where it stands. Upper left, beside the head, unless the person is there. */
+	/* on the right: the sharp corner of a bubble and the line of a named thing change ends with it */
+	.sw-v-pop-right { left: auto; right: var(--sw-v-safe-x); }
+	.sw-v-pop-right.sw-v-pop-quote { border-bottom-left-radius: var(--sw-v-radius-lg); border-bottom-right-radius: calc(0.3125 * var(--sw-v)); transform-origin: 100% 100%; }
+	.sw-v-pop-right.sw-v-pop-name > b { order: 1; }
+	.sw-v-pop-right > .sw-v-pop-lead { transform-origin: 0 50%; }
+	.sw-v-pop-right > .sw-v-pop-lead::after { right: auto; left: 0; }
+	/* lower, beside the shoulder, when the head is high in the frame */
+	.sw-v-pop-mid { top: calc(var(--sw-v-title-top) + 16.875 * var(--sw-v)); }
+	/* upright: the app covers the top and the right, so a pop-up stops short of its buttons, the tab
+	   comes away from the edge, and the reminder stands where the words may start */
+	.sw-v-frame-tall .sw-v-pop { max-width: calc(100% - var(--sw-v-safe-x) - var(--sw-v-title-end)); }
+	.sw-v-frame-tall .sw-v-pop-right { right: var(--sw-v-title-end); }
+	.sw-v-frame-tall .sw-v-pop-chapter { left: var(--sw-v-safe-x); top: var(--sw-v-title-top); padding-top: calc(1.0417 * var(--sw-v)); border-radius: var(--sw-v-radius-lg); }
+	.sw-v-frame-tall .sw-v-pop-alert { right: var(--sw-v-title-end); top: var(--sw-v-title-top); }
+
+	/* ---- the builds: sw-in-build means something different to each kind */
+	@media (prefers-reduced-motion: no-preference) {
+		/* a pop-up is small: what is in it travels a short way. A bar on the right opens from the right */
+		.sw-v-pop:is(.sw-in-build, .sw-out-build) { --sw-in-round: var(--sw-v-radius); --sw-in-shift: calc(1.25 * var(--sw-v)); --sw-out-shift: calc(0.625 * var(--sw-v)); }
+		:is(.sw-v-pop-word, .sw-v-pop-figure, .sw-v-pop-quote, .sw-v-pop-alert, .sw-v-pop-choice):is(.sw-in-build, .sw-out-build) { --sw-in-round: var(--sw-v-radius-lg); }
+		:is(.sw-v-pop-note, .sw-v-pop-keys, .sw-v-pop-step).sw-v-pop-right:is(.sw-in-build, .sw-out-build):not(.sw-from-left, .sw-to-left) { --sw-dx: 1; }
+
+		/* a note: the bar opens from the end its square is at; the square lands in it, a little past its size and back; the line follows */
+		.sw-v-pop-note.sw-in-build > .sw-v-pop-tile { --sw-in-name: sw-v-pop-land; animation-timing-function: var(--sw-ease-over), var(--sw-ease-leave); animation-delay: calc(var(--sw-in-delay, 0s) + var(--sw-time-2)), var(--sw-out-delay, 0s); }
+
+		/* a link: the pill comes up from below, and its arrow nods down once */
+		.sw-v-pop-link:is(.sw-in-build, .sw-out-build) { --sw-dx: 0; --sw-dy: 1; --sw-in-x: 1; --sw-out-x: 1; --sw-in-time: var(--sw-time-5); }
+		.sw-v-pop-link.sw-in-build { --sw-in-name: sw-in-slide; }
+		.sw-v-pop-link.sw-out-build { --sw-out-name: sw-out-slide; }
+		.sw-v-pop-link:is(.sw-in-build, .sw-out-build) > * { --sw-in-name: none; --sw-out-name: none; }
+		.sw-v-pop-link.sw-in-build > .sw-v-pop-tile > .sw-icon { --sw-dy: 1; animation: sw-once-nudge var(--sw-time-4) var(--sw-ease) calc(var(--sw-in-delay, 0s) + var(--sw-time-5)) backwards; }
+
+		/* a correction: the rule of ink is there first and the bar opens out of it; then a line is drawn through what was said, and what is right comes up beside it */
+		.sw-v-pop-fix:is(.sw-in-build, .sw-out-build) { --sw-v-pop-stub: calc(0.8333 * var(--sw-v)); --sw-in-x: 1; --sw-out-x: 1; --sw-in-time: var(--sw-time-5); }
+		.sw-v-pop-fix.sw-in-build { --sw-in-name: sw-v-pop-open; }
+		.sw-v-pop-fix.sw-out-build { --sw-out-name: sw-v-pop-shut; }
+		.sw-v-pop-fix:is(.sw-in-build, .sw-out-build) > * { --sw-in-name: none; --sw-out-name: none; }
+		.sw-v-pop-fix.sw-in-build s::after { animation: sw-v-pop-fill var(--sw-time-4) var(--sw-ease-cross) calc(var(--sw-in-delay, 0s) + var(--sw-time-5)) backwards; }
+		.sw-v-pop-fix.sw-in-build s + * { animation: sw-once-count var(--sw-time-4) var(--sw-ease-over) calc(var(--sw-in-delay, 0s) + var(--sw-time-5) + var(--sw-time-3)) backwards; }
+
+		/* a word: the card opens downward from its first line, and the meaning follows the word */
+		.sw-v-pop-word:is(.sw-in-build, .sw-out-build) { --sw-dx: 0; --sw-dy: -1; }
+
+		/* a shortcut: the bar opens, the keys land one after another, and then each is pressed once, in order */
+		.sw-v-pop-keys.sw-in-build > .sw-v-pop-key {
+			animation-name: sw-v-pop-land, var(--sw-out-name, none), sw-v-pop-press;
+			animation-duration: var(--sw-time-4), var(--sw-out-time, var(--sw-time-3)), var(--sw-time-3);
+			animation-timing-function: var(--sw-ease-over), var(--sw-ease-leave), var(--sw-ease-cross);
+			animation-delay: calc(var(--sw-in-delay, 0s) + var(--sw-time-3) + var(--sw-k, 0) * var(--sw-beat)), var(--sw-out-delay, 0s), calc(var(--sw-in-delay, 0s) + var(--sw-time-5) * 1.5 + var(--sw-k, 0) * var(--sw-time-2));
+			animation-fill-mode: backwards, forwards, none;
+		}
+
+		/* a figure: the card comes into focus, and the number comes up from under its own foot */
+		.sw-v-pop-figure:is(.sw-in-build, .sw-out-build) { --sw-dx: 0; --sw-dy: 0; --sw-in-x: 1; --sw-out-x: 1; }
+		.sw-v-pop-figure.sw-in-build { --sw-in-name: sw-in-blur; }
+		.sw-v-pop-figure.sw-out-build { --sw-out-name: sw-out-blur; }
+		.sw-v-pop-figure:is(.sw-in-build, .sw-out-build) > * { --sw-in-name: none; --sw-out-name: none; }
+		.sw-v-pop-figure.sw-in-build > b > :first-child { animation: sw-once-count var(--sw-time-5) var(--sw-ease-over) calc(var(--sw-in-delay, 0s) + var(--sw-time-3)) backwards; }
+
+		/* a line from a comment: the bubble grows out of its sharp corner, and the words come up into it */
+		.sw-v-pop-quote:is(.sw-in-build, .sw-out-build) { --sw-dx: 0; --sw-dy: 1; --sw-in-x: 1; --sw-out-x: 1; }
+		.sw-v-pop-quote.sw-in-build { --sw-in-name: sw-v-pop-grow; --sw-in-ease: var(--sw-ease-over); }
+		.sw-v-pop-quote.sw-out-build { --sw-out-name: sw-v-pop-fold; }
+
+		/* a thing named: the line runs out from the thing, and the label opens from the end of the line */
+		.sw-v-pop-name:is(.sw-in-build, .sw-out-build) { --sw-in-x: 1; --sw-out-x: 1; --sw-in-name: none; --sw-out-name: none; }
+		.sw-v-pop-name:is(.sw-in-build, .sw-out-build) > b { --sw-dx: 1; animation-timing-function: var(--sw-ease-glide), var(--sw-ease-leave); animation-delay: calc(var(--sw-in-delay, 0s) + var(--sw-time-4) - var(--sw-beat)), var(--sw-out-delay, 0s); }
+		.sw-v-pop-right.sw-v-pop-name:is(.sw-in-build, .sw-out-build) > b { --sw-dx: -1; }
+		.sw-v-pop-name.sw-in-build > b { --sw-in-name: sw-in-wipe; }
+		.sw-v-pop-name.sw-out-build > b { --sw-out-name: sw-out-wipe; }
+		.sw-v-pop-name:is(.sw-in-build, .sw-out-build) > .sw-v-pop-lead { animation-timing-function: var(--sw-ease-cross), var(--sw-ease-leave); animation-delay: var(--sw-in-delay, 0s), calc(var(--sw-out-delay, 0s) + var(--sw-time-2)); }
+		.sw-v-pop-name.sw-in-build > .sw-v-pop-lead { --sw-in-name: sw-v-pop-fill; }
+		.sw-v-pop-name.sw-out-build > .sw-v-pop-lead { --sw-out-name: sw-v-pop-empty; }
+
+		/* the chapter: the tab slides down out of the top edge */
+		.sw-v-pop-chapter:is(.sw-in-build, .sw-out-build) { --sw-dx: 0; --sw-dy: -1; --sw-in-x: 1; --sw-out-x: 1; --sw-in-time: var(--sw-time-5); }
+		.sw-v-pop-chapter.sw-in-build { --sw-in-name: sw-in-slide; }
+		.sw-v-pop-chapter.sw-out-build { --sw-out-name: sw-out-slide; }
+		.sw-v-pop-chapter:is(.sw-in-build, .sw-out-build) > * { --sw-in-name: none; --sw-out-name: none; }
+
+		/* a step: the bar is built, and the piece of the line that is this step fills as it arrives */
+		.sw-v-pop-step.sw-in-build > .sw-v-pop-bar > b:last-of-type::after { animation: sw-v-pop-fill var(--sw-time-5) var(--sw-ease-cross) calc(var(--sw-in-delay, 0s) + var(--sw-time-5)) backwards; }
+
+		/* a reminder: the card slides in from beyond the right-hand edge, and its bell rings once */
+		.sw-v-pop-alert:is(.sw-in-build, .sw-out-build) { --sw-in-x: 1; --sw-out-x: 1; --sw-in-time: var(--sw-time-5); --sw-out-time: var(--sw-time-4); }
+		.sw-v-pop-alert.sw-in-build { --sw-in-name: sw-v-pop-arrive; }
+		.sw-v-pop-alert.sw-out-build { --sw-out-name: sw-v-pop-depart; }
+		.sw-v-pop-alert:is(.sw-in-build, .sw-out-build) > * { --sw-in-name: none; --sw-out-name: none; }
+		.sw-v-pop-alert.sw-in-build > .sw-v-pop-tile > .sw-icon { transform-origin: 50% 12%; animation: sw-v-pop-ring var(--sw-time-5) var(--sw-ease-cross) calc(var(--sw-in-delay, 0s) + var(--sw-time-5)) backwards; }
+
+		/* a choice: the card comes up to its size, and the two bars fill one after the other */
+		.sw-v-pop-choice:is(.sw-in-build, .sw-out-build) { --sw-in-x: 1; --sw-out-x: 1; }
+		.sw-v-pop-choice.sw-in-build { --sw-in-name: sw-in-scale; }
+		.sw-v-pop-choice.sw-out-build { --sw-out-name: sw-out-scale; }
+		.sw-v-pop-choice:is(.sw-in-build, .sw-out-build) > * { --sw-in-name: none; --sw-out-name: none; }
+		.sw-v-pop-choice.sw-in-build .sw-v-pop-opt > i::after { animation: sw-v-pop-fill var(--sw-time-5) var(--sw-ease-glide) calc(var(--sw-in-delay, 0s) + var(--sw-time-4)) backwards; }
+		.sw-v-pop-choice.sw-in-build .sw-v-pop-opt + .sw-v-pop-opt > i::after { animation-delay: calc(var(--sw-in-delay, 0s) + var(--sw-time-4) + var(--sw-time-2)); }
+
+		@keyframes sw-v-pop-land { from { opacity: 0; scale: 0.6; } }
+		@keyframes sw-v-pop-press { 50% { translate: 0 calc(0.3125 * var(--sw-v)); background-color: var(--sw-soft-2); } }
+		@keyframes sw-v-pop-fill { from { scale: 0 1; } }
+		@keyframes sw-v-pop-empty { to { scale: 0 1; } }
+		@keyframes sw-v-pop-grow { from { opacity: 0; scale: 0.6; } }
+		@keyframes sw-v-pop-fold { to { opacity: 0; scale: 0.6; } }
+		@keyframes sw-v-pop-ring { 20% { rotate: 16deg; } 45% { rotate: -12deg; } 70% { rotate: 7deg; } }
+		@keyframes sw-v-pop-arrive { from { translate: calc(100% + var(--sw-v-safe-x)) 0; } }
+		@keyframes sw-v-pop-depart { to { translate: calc(100% + var(--sw-v-safe-x)) 0; } }
+		/* shut, the bar is cut down to the rule at its left edge */
+		@keyframes sw-v-pop-open {
+			from { opacity: 0; clip-path: inset(0 calc(100% - var(--sw-v-pop-stub)) 0 0 round var(--sw-in-round)); }
+			22% { opacity: 1; clip-path: inset(0 calc(100% - var(--sw-v-pop-stub)) 0 0 round var(--sw-in-round)); }
+			to { clip-path: inset(0 round var(--sw-in-round)); }
+		}
+		@keyframes sw-v-pop-shut {
+			from { opacity: 1; clip-path: inset(0 round var(--sw-in-round)); }
+			80% { opacity: 1; clip-path: inset(0 calc(100% - var(--sw-v-pop-stub)) 0 0 round var(--sw-in-round)); }
+			to { opacity: 0; clip-path: inset(0 calc(100% - var(--sw-v-pop-stub)) 0 0 round var(--sw-in-round)); }
+		}
+	}
+}

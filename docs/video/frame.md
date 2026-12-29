@@ -75,13 +75,13 @@ Each thing has a place, and in the same situation it is the same place in every 
 </div><p class="sw-small"><b>A video.</b> The mark top right, a lower third low on the left, captions low in the middle</p></div>
 <div><div class="sw-v-frame">
 <img class="sw-v-ground" src="/assets/owner/hero.jpg" alt="" loading="lazy">
-<span class="sw-v-chip sw-v-chip-corner">Live</span>
+<span class="sw-v-chip sw-v-chip-corner"><i class="sw-v-live-on sw-pulse"></i>Live</span>
 <span class="sw-v-mark"><span class="sw-v-mark-tile">S<img class="sw-v-face" src="/assets/owner/me.jpg" alt="" loading="lazy"></span></span>
 <div class="sw-v-lower"><span class="sw-v-lower-tile">S<img class="sw-v-face" src="/assets/owner/me.jpg" alt="" loading="lazy"></span><span class="sw-v-lower-text"><b class="sw-v-lower-name">Swarnil Singhai</b><small class="sw-v-lower-line">imswarnil.com</small></span></div>
 <div class="sw-v-chat">
 <span class="sw-v-chat-head">{{icon talk}}Comments</span>
-<p class="sw-v-chat-row"><b>Asha</b><span>Which microphone is that?</span></p>
-<p class="sw-v-chat-row"><b>Mei</b><span>Can you show the folder again?</span></p>
+<p class="sw-v-chat-row"><b>A. Reader</b><span>Which microphone is that?</span></p>
+<p class="sw-v-chat-row"><b>J. Lane</b><span>Can you show the folder again?</span></p>
 </div>
 </div><p class="sw-small"><b>A stream.</b> The word Live takes the top left, and comments the one corner still free</p></div>
 :::
@@ -201,4 +201,4 @@ A frame follows the theme like everything else. To fix it one way, because the f
 - One frame, one unit. Never a pixel value inside a frame.
 - Words inside title safe. Faces inside action safe.
 - A place for each thing, and in the same situation the same place every time.
-- The guides come off before you render.
+- The guides come off before you render. [Framing](/video/framing/) has six of them (thirds, the eye line, the centre, title safe, where a lower third goes, where a feed cuts), how to crop a ground, and the one line that may go round a picture.

@@ -1,0 +1,13 @@
+/* ---- a release: the version beside the search button, the lines to copy, and the change log in the foot */
+.ds-version { display: inline-flex; align-items: center; height: 1.5rem; padding-inline: 0.5rem; border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-pill); font-size: var(--sw-size-caption); font-variant-numeric: tabular-nums; color: var(--sw-ink-2); transition: color var(--sw-time-2), border-color var(--sw-time-2); }
+.ds-version:hover { color: var(--sw-ink); border-color: var(--sw-ink-3); }
+@media (max-width: 30rem) { .ds-version { display: none; } }
+.ds-release { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-4); margin-block: var(--sw-space-5); }
+.ds-release > p { margin: 0; }
+.ds-release td:first-child { white-space: nowrap; }
+/* the change log runs across the foot under the sections, so it never sits alone on a line of its own */
+.sw-foot .ds-foot-changes { grid-column: 1 / -1; padding-top: var(--sw-space-5); border-top: var(--sw-line-width) solid var(--sw-line); }
+.sw-foot .ds-foot-changes ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--sw-space-4) var(--sw-gap); align-items: start; }
+.ds-foot-changes a { display: block; }
+.ds-foot-changes b { display: block; font-weight: var(--sw-weight-strong); font-variant-numeric: tabular-nums; color: var(--sw-ink); }
+.ds-foot-changes small { display: block; font-size: var(--sw-size-caption); color: var(--sw-ink-3); }

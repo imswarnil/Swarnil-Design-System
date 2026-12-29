@@ -1,6 +1,6 @@
 ---
 title: Curves and lengths
-summary: Five lengths of time, five curves, one beat and one hold. Every movement in the system is made from these.
+summary: Five lengths of time, six curves, one beat and one hold. Every movement in the system is made from these.
 order: 20
 icon: spline
 ---
@@ -11,13 +11,13 @@ A movement takes one of five lengths of time. The bar under each crosses in that
 
 There is no sixth, and nobody types a number of milliseconds into a part. Why so short: an answer that takes longer than a fifth of a second stops feeling like the thing you touched. Only an entrance may take longer, because an entrance is meant to be seen.
 
-## Five curves
+## Six curves
 
 A curve says how the time is spent: where a movement is fast and where it is slow. Each graph runs from the start, bottom left, to the end, top right, and the square under it moves on that curve.
 
 ::: curves
 
-The same five, drawn as where a thing is at each tenth of its time. Marks close together mean it is moving slowly there. Three of them are for arriving:
+Five of them, drawn as where a thing is at each tenth of its time. Marks close together mean it is moving slowly there. Three of them are for arriving:
 
 ::: art strobe-glide strobe-arrive strobe-over
 
@@ -52,6 +52,19 @@ It is for **one small thing that wants one look**: a tick, a square, a count. Th
 - **Never on video for a whole bar.** The square of a lower third may land on it. The bar and the name may not: on a wide frame a bar that goes past its place reads as a wobble.
 - **Never on an exit.** Nothing goes past on its way out, and `sw-ease-over` changes the entrance only.
 
+### The sixth curve
+
+`--sw-ease-spring` is a spring: it goes past where it lands, comes back a little under it, and is still. It is the best known movement on a phone, where a thing let go of settles like something with weight. It is written as a list of points (`linear()`), because four numbers cannot go past a place twice.
+
+::: example replay two nocode
+<div><div class="ds-once"><span class="sw-mark sw-mark-lg"><span class="sw-mark-tile sw-in-pop sw-ease-spring sw-slow">S</span></span></div><p class="sw-small"><b>Do.</b> One thing with weight, let go of: a square, a sticker, a like, a face</p></div>
+<div><div class="ds-once"><p class="sw-h3 sw-in-rise sw-ease-spring sw-slow" style="margin:0">A heading that bounces</p></div><p class="sw-small"><b>Do not.</b> A heading, a row, a card. The ordinary parts of a page arrive and stay</p></div>
+:::
+
+- **`--sw-ease-over` or the spring?** Over goes past once and is for a small thing on a page that should be noticed and no more. The spring goes past and back and reads as play: use it where play is meant, mostly [on video](/video/asks/) and for [letters](/motion/type/) and [icons](/motion/icons/).
+- **Give it time.** A spring needs `--sw-time-4` or `--sw-time-5` to be seen: in a fifth of a second it is a twitch.
+- **Never on an exit, and never on something read.**
+
 ## Which one for what
 
 | If it is | Length | Curve |
@@ -68,6 +81,7 @@ It is for **one small thing that wants one look**: a tick, a square, a count. Th
 | Two things changing places: a cross-fade, a push | the length of the slower one | `--sw-ease-cross` |
 | A line being drawn | `--sw-time-4` | `--sw-ease-cross` |
 | One small thing landing: a tick, a square, a count | `--sw-time-3` or `--sw-time-4` | `--sw-ease-over` |
+| Something playful landing: a sticker, a like, a letter | `--sw-time-4` or `--sw-time-5` | `--sw-ease-spring` |
 | A thing asking for one look: a nudge, a shake, a pulse | `--sw-time-4` (a pulse: `--sw-time-5`) | See [Once](/motion/once/) |
 
 Leaving is always shorter than arriving. Nobody needs to watch a thing go.

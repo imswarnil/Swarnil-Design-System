@@ -1,0 +1,55 @@
+/* Stings and openers, round of 2026-12-29: the documentation's own dress for the two pages that show
+   them. Not part of the system. */
+
+/* ---- the track under a sting or an opener. Its beats are counted in frames, written in the name of
+   each line as code; here the frames stand at the end of the name, the seconds the build writes are
+   left out, and the rule under the lanes is the one thing in seconds. */
+.ds-ex:has(> .ds-stage > .sw-v-frame > :is(.sw-v-sting, .sw-v-open)) + .ds-track > ol > li > small { display: none; }
+.ds-ex:has(> .ds-stage > .sw-v-frame > :is(.sw-v-sting, .sw-v-open)) + .ds-track > ol > li > b { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sw-space-3); min-width: 0; }
+.ds-ex:has(> .ds-stage > .sw-v-frame > :is(.sw-v-sting, .sw-v-open)) + .ds-track > ol > li > b > code { flex: none; padding: 0; border: 0; background: none; font: inherit; font-weight: var(--sw-weight-body); font-variant-numeric: tabular-nums; color: var(--sw-ink-3); white-space: nowrap; }
+@media (min-width: 40.0625rem) {
+	.ds-ex:has(> .ds-stage > .sw-v-frame > :is(.sw-v-sting, .sw-v-open)) + .ds-track > ol > li { grid-template-columns: 17rem minmax(0, 1fr); }
+	.ds-ex:has(> .ds-stage > .sw-v-frame > :is(.sw-v-sting, .sw-v-open)) + .ds-track > .ds-track-rule { grid-template-columns: 17rem minmax(0, 1fr) auto; }
+}
+
+/* ---- a piece and its track side by side. On a wide page a frame that is not the first thing on the
+   page takes the left and its track the right, so that ten of them are not ten windows tall. The
+   track is then plain rows beside the frame, with no ground of its own, and too narrow for a name
+   beside a lane: the name goes over its lane. */
+@media (min-width: 72rem) {
+	.ds-body > .ds-ex-flush:not(:first-child):has(> .ds-stage > .sw-v-frame > :is(.sw-v-sting, .sw-v-open)):has(+ .ds-track) { float: left; width: calc(58% - var(--sw-gap) / 2); margin-right: var(--sw-gap); margin-bottom: var(--sw-space-6); }
+	.ds-body > .ds-ex-flush:not(:first-child):has(> .ds-stage > .sw-v-frame > :is(.sw-v-sting, .sw-v-open)) + .ds-track { overflow: hidden; margin-bottom: 0; padding: var(--sw-space-1) 0 0; border-radius: 0; background: none; }
+	.ds-body > .ds-ex-flush:not(:first-child):has(> .ds-stage > .sw-v-frame > :is(.sw-v-sting, .sw-v-open)) + .ds-track + * { clear: both; }
+	.ds-body > .ds-ex-flush:not(:first-child):has(> .ds-stage > .sw-v-frame > :is(.sw-v-sting, .sw-v-open)) + .ds-track > ol { gap: 0.625rem; }
+	.ds-body > .ds-ex-flush:not(:first-child):has(> .ds-stage > .sw-v-frame > :is(.sw-v-sting, .sw-v-open)) + .ds-track > ol > li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+	.ds-body > .ds-ex-flush:not(:first-child):has(> .ds-stage > .sw-v-frame > :is(.sw-v-sting, .sw-v-open)) + .ds-track > ol > li > .ds-track-lane { height: 0.625rem; }
+	.ds-body > .ds-ex-flush:not(:first-child):has(> .ds-stage > .sw-v-frame > :is(.sw-v-sting, .sw-v-open)) + .ds-track > .ds-track-rule { grid-template-columns: minmax(0, 1fr) auto; }
+	.ds-body > .ds-ex-flush:not(:first-child):has(> .ds-stage > .sw-v-frame > :is(.sw-v-sting, .sw-v-open)) + .ds-track > .ds-track-rule > span:first-child { display: none; }
+}
+
+/* ---- an opener laid out as stills: one small frame to a cut, in a row, each with its frames under it */
+.ds-s-board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sw-space-4) var(--sw-space-3); width: 100%; }
+.ds-s-board > div { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.5rem; min-width: 0; }
+.ds-s-board > div > p { margin: 0; line-height: var(--sw-leading-ui); color: var(--sw-ink-2); }
+.ds-s-board > div > p > b { display: block; color: var(--sw-ink); font-variant-numeric: tabular-nums; }
+.ds-s-board .sw-v-frame { border-radius: var(--sw-radius-1); }
+@media (max-width: 52rem) { .ds-s-board { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 26rem) { .ds-s-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---- which sting: a line for each. Its name, its class, how long it is and what it is for. On a
+   narrow page the name and the length share a line and the rest goes under. */
+.ds-s-pick { margin-bottom: 0; padding: 0; list-style: none; border-top: 1px solid var(--sw-ink); }
+.ds-s-pick > li { display: grid; grid-template-columns: 7rem 10.5rem 5rem minmax(0, 1fr); gap: var(--sw-space-1) var(--sw-space-4); align-items: baseline; margin: 0; padding: var(--sw-space-3) 0; border-bottom: 1px solid var(--sw-line); }
+.ds-s-pick > li:not(:has(> code)) { grid-template-columns: 7rem 7rem minmax(0, 1fr); }
+.ds-s-pick > li > b { font-weight: var(--sw-weight-strong); }
+.ds-s-pick > li > b > a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--sw-ink-3); text-underline-offset: 0.22em; }
+.ds-s-pick > li > b > a:hover { text-decoration-color: currentColor; }
+.ds-s-pick > li > code { justify-self: start; font-size: var(--sw-size-small); white-space: nowrap; color: var(--sw-ink-2); }
+.ds-s-pick > li > span { font-size: var(--sw-size-small); font-variant-numeric: tabular-nums; color: var(--sw-ink-3); white-space: nowrap; }
+.ds-s-pick > li > p { margin: 0; max-width: none; color: var(--sw-ink-2); }
+@media (max-width: 52rem) {
+	.ds-s-pick > li, .ds-s-pick > li:not(:has(> code)) { grid-template-columns: minmax(0, 1fr) auto; }
+	.ds-s-pick > li > span { grid-area: 1 / 2; }
+	.ds-s-pick > li > code { grid-area: 2 / 1 / 3 / 3; }
+	.ds-s-pick > li > p { grid-column: 1 / -1; }
+}

@@ -1,0 +1,266 @@
+/* Icons that move: how a small drawing arrives, how it leaves, what it does while it waits, and
+   what it does when the thing it stands for changes. See docs/motion/icons.md.
+
+   In and out   Five more families. Each is two classes like any other entrance (a family and, where
+                it has one, a side), takes sw-quick, sw-slow and sw-after-N, and waits with data-sw-reveal.
+                land    up from small, on the spring: past its size, a little under, and still
+                turn    a quarter turn into place. sw-from-right turns it the other way
+                drop    it falls a short way, lands with a little give, and comes to rest. From the
+                        top unless a side says otherwise
+                grow    out of a point. With a side, the point is on that side: sw-from-bottom
+                        grows it up from its own foot
+                stamp   down from large, pressed in, and let go. What it lands on gives once if it
+                        says sw-fx-thud. A stamp stays, so it has no way out
+                The pen (sw-in-draw, sw-out-draw) is in motion.css.
+
+   Loops        A loop is a class put there on purpose, because the thing is waiting, working or
+                live. It goes round until the class is taken off. With an entrance on the same
+                element it starts when the entrance is done.
+                sw-loop-float    a thing waiting: a short way up and back
+                sw-loop-turn     working: one turn, a rest, and again. sw-spin is the steady one
+                sw-loop-ping     live, recording, listening: one ring leaves it and clears
+                sw-loop-ring     something new: a bell swings from its top and comes to rest
+                sw-loop-nod      yes, go on: two small dips
+                sw-loop-beat     a heart: two beats and a rest
+                sw-loop-nudge    this way: it keeps leaning the way it points. sw-to-left and so on
+                sw-loop-blink    an eye: shut and open, then twice, at no steady pace
+                sw-loop-wave     a hand: from its wrist
+                sw-loop-bars     on an <svg> or a <g> of upright lines: each rises and falls
+                sw-loop-signal   on a <g> of arcs, nearest first: they light in turn, going out
+                Knobs: --sw-loop-time (one whole round), --sw-loop-reach (how far a ping goes)
+
+   On change    For an icon that is the state of a button. The thing that holds it says it is on:
+                aria-pressed="true", aria-checked="true", aria-expanded="true", a <label> with a
+                ticked box in it, an open <details>, or data-sw-copied (which the script puts on a
+                copy button for a moment). Nothing here plays as the page arrives.
+                sw-on-swap   holds two icons in one place and shows the second when on
+                sw-on-fill   the icon fills, and jumps once as it does
+                sw-on-tick   the icon is not there until on, and then draws itself
+                sw-on-turn   the icon turns half way round (--sw-on-turn: 45deg for a plus)
+
+   Every animation here sits inside the reduced-motion guard. With less motion asked for an icon is
+   simply there, a loop is still, and a change of state is shown at once. */
+@layer sw.motion {
+	/* what a loop is made of. None of it is handed down: an icon inside something that floats does not float twice */
+	@property --sw-loop-name { syntax: '*'; inherits: false; }
+	@property --sw-loop-len { syntax: '*'; inherits: false; }
+	@property --sw-loop-ease { syntax: '*'; inherits: false; }
+	@property --sw-loop-way { syntax: '*'; inherits: false; }
+	/* how far through its jump a filling icon is, so that it can jump and land where it began */
+	@property --sw-on-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+	/* a ping's ring: how far out it is, and how much of it is left */
+	@property --sw-loop-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+	@property --sw-loop-a { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+
+	/* ---- on change: what each state is. How it gets there is further down, inside the guard. */
+	.sw-on-swap { display: inline-grid; flex: none; place-items: center; vertical-align: middle; }
+	.sw-on-swap > * { grid-area: 1 / 1; }
+	.sw-on-swap > :nth-child(2) { opacity: 0; }
+	:is([aria-pressed='true'], [aria-checked='true'], [aria-expanded='true'], [data-sw-copied], label:has(input:checked), details[open] > summary) .sw-on-swap > :first-child { opacity: 0; }
+	:is([aria-pressed='true'], [aria-checked='true'], [aria-expanded='true'], [data-sw-copied], label:has(input:checked), details[open] > summary) .sw-on-swap > :nth-child(2) { opacity: 1; }
+	.sw-on-fill { fill: currentColor; fill-opacity: 0; }
+	:is([aria-pressed='true'], [aria-checked='true'], [aria-expanded='true'], [data-sw-copied], label:has(input:checked), details[open] > summary) .sw-on-fill { fill-opacity: 1; }
+	/* one dash as long as the line, set back by its length. Each shape says pathLength="1", as it does to be drawn */
+	.sw-on-tick { stroke-dasharray: 1 2; stroke-dashoffset: 1.02; }
+	:is([aria-pressed='true'], [aria-checked='true'], [aria-expanded='true'], [data-sw-copied], label:has(input:checked), details[open] > summary) .sw-on-tick { stroke-dashoffset: 0; }
+	:is([aria-pressed='true'], [aria-checked='true'], [aria-expanded='true'], [data-sw-copied], label:has(input:checked), details[open] > summary) .sw-on-turn { rotate: var(--sw-on-turn, 0.5turn); }
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* ---- five more ways in, and the way out of four of them. A side given by name has to win, and
+		   so do sw-quick, sw-slow and the curve classes, so what a family starts with weighs nothing. */
+		.sw-in-land { --sw-in-name: sw-in-land; }
+		.sw-in-turn { --sw-in-name: sw-in-turn; }
+		.sw-in-drop { --sw-in-name: sw-in-drop; }
+		.sw-in-grow { --sw-in-name: sw-in-grow; }
+		.sw-in-stamp { --sw-in-name: sw-in-stamp; }
+		.sw-out-land { --sw-out-name: sw-out-land; }
+		.sw-out-turn { --sw-out-name: sw-out-turn; }
+		.sw-out-drop { --sw-out-name: sw-out-drop; }
+		.sw-out-grow { --sw-out-name: sw-out-grow; }
+		:where(.sw-in-land) { --sw-in-ease: var(--sw-ease-spring); --sw-in-x: 1.75; }
+		:where(.sw-in-turn, .sw-in-grow) { --sw-in-ease: var(--sw-ease-over); --sw-in-x: 1.25; }
+		:where(.sw-in-turn, .sw-out-turn) { --sw-dx: -1; }
+		:where(.sw-in-drop, .sw-out-drop) { --sw-dy: -1; }
+		:where(.sw-in-drop) { --sw-in-x: 1.75; }
+		:where(.sw-in-stamp) { --sw-in-x: 1.25; }
+
+		/* up from under a third of its size. The spring does the rest */
+		@keyframes sw-in-land {
+			from { opacity: 0; scale: 0.3; }
+		}
+		/* a quarter turn, from the left unless a side is given: sw-from-right and sw-from-bottom turn it the other way */
+		@keyframes sw-in-turn {
+			from { opacity: 0; rotate: calc((var(--sw-dx) + var(--sw-dy)) * 90deg); scale: 0.6; }
+		}
+		/* it falls faster as it goes, gives where it lands (flatter and wider, measured from the edge it
+		   lands on), comes a little way back and settles. The curves are its own: a fall is not eased */
+		@keyframes sw-in-drop {
+			from { opacity: 0; translate: calc(var(--sw-dx) * var(--sw-in-shift, var(--sw-shift-2))) calc(var(--sw-dy) * var(--sw-in-shift, var(--sw-shift-2))); transform-origin: calc(50% - 50% * var(--sw-dx)) calc(50% - 50% * var(--sw-dy)); animation-timing-function: var(--sw-ease-leave); }
+			25% { opacity: 1; }
+			50% { translate: 0 0; scale: calc(1 + 0.1 * max(var(--sw-dy), -1 * var(--sw-dy)) - 0.12 * max(var(--sw-dx), -1 * var(--sw-dx))) calc(1 + 0.1 * max(var(--sw-dx), -1 * var(--sw-dx)) - 0.12 * max(var(--sw-dy), -1 * var(--sw-dy))); animation-timing-function: var(--sw-ease); }
+			72% { translate: calc(var(--sw-dx) * var(--sw-in-shift, var(--sw-shift-2)) * 0.12) calc(var(--sw-dy) * var(--sw-in-shift, var(--sw-shift-2)) * 0.12); scale: 1 1; animation-timing-function: var(--sw-ease-leave); }
+			to { translate: 0 0; transform-origin: calc(50% - 50% * var(--sw-dx)) calc(50% - 50% * var(--sw-dy)); }
+		}
+		/* out of a point. The point is the middle, or the middle of the side it is said to come from */
+		@keyframes sw-in-grow {
+			from { scale: 0; transform-origin: calc(50% + 50% * var(--sw-dx)) calc(50% + 50% * var(--sw-dy)); }
+			to { transform-origin: calc(50% + 50% * var(--sw-dx)) calc(50% + 50% * var(--sw-dy)); }
+		}
+		/* down from more than twice its size and a little askew, faster as it comes; pressed in; let go */
+		@keyframes sw-in-stamp {
+			from { opacity: 0; scale: 2; rotate: -8deg; animation-timing-function: var(--sw-ease-leave); }
+			30% { opacity: 1; }
+			55% { scale: 0.9; rotate: 0deg; animation-timing-function: var(--sw-ease); }
+		}
+		/* what a stamp lands on: it gives once, at the moment the stamp is pressed in. sw-slow and
+		   sw-after-N go here, on the ground, and the stamp inside takes them from it */
+		.sw-fx-thud { animation: sw-fx-thud var(--sw-time-4) var(--sw-ease) calc(var(--sw-in-delay, 0s) + var(--sw-in-time, var(--sw-time-4)) * 0.6875) backwards; }
+		@keyframes sw-fx-thud {
+			30% { translate: 0 calc(var(--sw-shift-1) * 0.375); }
+			65% { translate: 0 calc(var(--sw-shift-1) * -0.125); }
+		}
+
+		/* the ways out are the ways in, the other way round, and none of them winds up first */
+		@keyframes sw-out-land {
+			to { opacity: 0; scale: 0.3; }
+		}
+		@keyframes sw-out-turn {
+			to { opacity: 0; rotate: calc((var(--sw-dx) + var(--sw-dy)) * 90deg); scale: 0.6; }
+		}
+		/* back the way it came unless it is given a side: sw-to-bottom lets it fall through */
+		@keyframes sw-out-drop {
+			to { opacity: 0; translate: calc(var(--sw-dx) * var(--sw-out-shift, var(--sw-shift-2))) calc(var(--sw-dy) * var(--sw-out-shift, var(--sw-shift-2))); }
+		}
+		@keyframes sw-out-grow {
+			from { transform-origin: calc(50% + 50% * var(--sw-dx)) calc(50% + 50% * var(--sw-dy)); }
+			to { scale: 0; transform-origin: calc(50% + 50% * var(--sw-dx)) calc(50% + 50% * var(--sw-dy)); }
+		}
+
+		/* ---- loops. A loop names its animation, the length of one round, its curve, and whether it
+		   comes back the way it went. One rule plays it. */
+		[class*='sw-loop-'] { animation: var(--sw-loop-name, none) var(--sw-loop-time, var(--sw-loop-len, var(--sw-time-5))) var(--sw-loop-ease, var(--sw-ease-cross)) var(--sw-in-delay, 0s) infinite var(--sw-loop-way, normal); }
+		/* with an entrance or an exit on the same element, the loop is the third thing it does: it
+		   starts when the entrance is done */
+		[class*='sw-loop-']:is([class*='sw-in-'], [class*='sw-out-']) {
+			animation-name: var(--sw-in-name, none), var(--sw-out-name, none), var(--sw-loop-name, none);
+			animation-duration: calc(var(--sw-in-time, var(--sw-time-4)) * var(--sw-in-x)), calc(var(--sw-out-time, var(--sw-time-3)) * var(--sw-out-x)), var(--sw-loop-time, var(--sw-loop-len, var(--sw-time-5)));
+			animation-timing-function: var(--sw-in-ease, var(--sw-ease-glide)), var(--sw-out-ease, var(--sw-ease-leave)), var(--sw-loop-ease, var(--sw-ease-cross));
+			animation-delay: var(--sw-in-delay, 0s), var(--sw-out-delay, 0s), calc(var(--sw-in-delay, 0s) + var(--sw-in-time, var(--sw-time-4)) * var(--sw-in-x));
+			animation-iteration-count: 1, 1, infinite;
+			animation-direction: normal, normal, var(--sw-loop-way, normal);
+			animation-fill-mode: backwards, forwards, none;
+		}
+
+		.sw-loop-float { --sw-loop-name: sw-loop-float; --sw-loop-len: calc(var(--sw-time-5) * 3); --sw-loop-way: alternate; }
+		.sw-loop-turn { --sw-loop-name: sw-loop-turn; --sw-loop-len: calc(var(--sw-time-5) * 3); }
+		.sw-loop-ping { --sw-loop-name: sw-loop-ping; --sw-loop-len: calc(var(--sw-time-5) * 2.5); --sw-loop-ease: var(--sw-ease); }
+		.sw-loop-ring { --sw-loop-name: sw-loop-ring; --sw-loop-len: calc(var(--sw-time-5) * 4); transform-origin: 50% 8%; }
+		.sw-loop-nod { --sw-loop-name: sw-loop-nod; --sw-loop-len: calc(var(--sw-time-5) * 4); }
+		.sw-loop-beat { --sw-loop-name: sw-loop-beat; --sw-loop-len: calc(var(--sw-time-5) * 2); --sw-loop-ease: var(--sw-ease); }
+		.sw-loop-nudge { --sw-loop-name: sw-loop-nudge; --sw-loop-len: calc(var(--sw-time-5) * 2); --sw-loop-ease: var(--sw-ease); }
+		.sw-loop-blink { --sw-loop-name: sw-loop-blink; --sw-loop-len: calc(var(--sw-time-5) * 8); }
+		.sw-loop-wave { --sw-loop-name: sw-loop-wave; --sw-loop-len: calc(var(--sw-time-5) * 4); transform-origin: 70% 90%; }
+		/* a nudge leans to the right unless it is given a side */
+		:where(.sw-loop-nudge) { --sw-dx: 1; }
+		/* a ring is round on an icon, which is a square with nothing at its corners; on anything else
+		   it has the corners of the thing */
+		svg.sw-loop-ping { border-radius: var(--sw-radius-pill); overflow: visible; }
+
+		@keyframes sw-loop-float {
+			to { translate: 0 calc(var(--sw-shift-1) * -0.75); }
+		}
+		/* once round in a little over half the time, then it rests */
+		@keyframes sw-loop-turn {
+			55%, to { rotate: 1turn; }
+		}
+		/* the ring is in the colour of the thing, whatever that is. How far out it is and how much of it is
+		   left are two numbers, and it is the numbers that move */
+		.sw-loop-ping { box-shadow: 0 0 0 var(--sw-loop-r) color-mix(in srgb, currentColor var(--sw-loop-a), transparent); }
+		@keyframes sw-loop-ping {
+			from { --sw-loop-r: 0px; --sw-loop-a: 55%; }
+			60%, to { --sw-loop-r: var(--sw-loop-reach, calc(var(--sw-shift-1) * 1.5)); --sw-loop-a: 0%; }
+		}
+		/* side to side from where it hangs, less each time, and then it hangs still for twice as long */
+		@keyframes sw-loop-ring {
+			5% { rotate: 14deg; }
+			10% { rotate: -12deg; }
+			15% { rotate: 10deg; }
+			20% { rotate: -7deg; }
+			25% { rotate: 4deg; }
+			30% { rotate: -2deg; }
+			34%, to { rotate: 0deg; }
+		}
+		@keyframes sw-loop-nod {
+			7% { translate: 0 calc(var(--sw-shift-1) * 0.5); }
+			14% { translate: 0 0; }
+			21% { translate: 0 calc(var(--sw-shift-1) * 0.5); }
+			30%, to { translate: 0 0; }
+		}
+		@keyframes sw-loop-beat {
+			10% { scale: 1.18; }
+			22% { scale: 1; }
+			32% { scale: 1.12; }
+			48%, to { scale: 1; }
+		}
+		/* off quickly, back gently, and a rest */
+		@keyframes sw-loop-nudge {
+			18% { translate: calc(var(--sw-dx) * var(--sw-shift-1) * 0.75) calc(var(--sw-dy) * var(--sw-shift-1) * 0.75); animation-timing-function: var(--sw-ease-cross); }
+			45%, to { translate: 0 0; }
+		}
+		/* shut and open in a fifth of a second: once, a long look, then twice */
+		@keyframes sw-loop-blink {
+			2% { scale: 1 0.1; }
+			4% { scale: 1 1; }
+			46% { scale: 1 1; }
+			48% { scale: 1 0.1; }
+			50% { scale: 1 1; }
+			52% { scale: 1 0.1; }
+			54%, to { scale: 1 1; }
+		}
+		@keyframes sw-loop-wave {
+			6% { rotate: 16deg; }
+			14% { rotate: -10deg; }
+			22% { rotate: 16deg; }
+			30% { rotate: -6deg; }
+			38%, to { rotate: 0deg; }
+		}
+
+		/* ---- loops made of an icon's own lines. These need the lines in the page (an icon out of the
+		   sprite keeps them out of reach), and they go by the order the lines are written in. */
+		/* upright lines, each rising and falling about its own middle and none in step with the next */
+		.sw-loop-bars > * { transform-box: fill-box; transform-origin: 50% 50%; animation: sw-loop-bars var(--sw-loop-time, calc(var(--sw-time-5) * 1.25)) var(--sw-ease-cross) calc(var(--sw-loop-time, calc(var(--sw-time-5) * 1.25)) * var(--sw-loop-at, 0) * -1) infinite alternate; }
+		.sw-loop-bars > :nth-child(5n + 2) { --sw-loop-at: 0.37; }
+		.sw-loop-bars > :nth-child(5n + 3) { --sw-loop-at: 0.71; }
+		.sw-loop-bars > :nth-child(5n + 4) { --sw-loop-at: 0.13; }
+		.sw-loop-bars > :nth-child(5n + 5) { --sw-loop-at: 0.55; }
+		@keyframes sw-loop-bars {
+			to { scale: 1 0.3; }
+		}
+		/* arcs, nearest first: faint, then each lights a beat after the one inside it, stays, and they go faint together */
+		.sw-loop-signal > * { animation: sw-loop-signal var(--sw-loop-time, calc(var(--sw-time-5) * 3)) var(--sw-ease-cross) calc(var(--sw-in-delay, 0s) + var(--sw-loop-at, 0) * var(--sw-time-4)) infinite backwards; }
+		.sw-loop-signal > :nth-child(2) { --sw-loop-at: 1; }
+		.sw-loop-signal > :nth-child(3) { --sw-loop-at: 2; }
+		.sw-loop-signal > :nth-child(n + 4) { --sw-loop-at: 3; }
+		@keyframes sw-loop-signal {
+			from { opacity: 0.2; }
+			18% { opacity: 1; }
+			60% { opacity: 1; }
+			85%, to { opacity: 0.2; }
+		}
+
+		/* ---- on change: how each state is got to. These are transitions, so they play when the state
+		   changes and never as the page arrives. */
+		/* two icons in one place: the one that goes turns away as it clears, the one that comes turns in a little past and back */
+		.sw-on-swap > * { transition: opacity var(--sw-time-2) var(--sw-ease-cross), scale var(--sw-time-3) var(--sw-ease-over), rotate var(--sw-time-3) var(--sw-ease-over); }
+		.sw-on-swap > :nth-child(2):not(.sw-on-tick) { scale: 0.4; rotate: -90deg; }
+		:is([aria-pressed='true'], [aria-checked='true'], [aria-expanded='true'], [data-sw-copied], label:has(input:checked), details[open] > summary) .sw-on-swap > :first-child { scale: 0.4; rotate: 90deg; }
+		:is([aria-pressed='true'], [aria-checked='true'], [aria-expanded='true'], [data-sw-copied], label:has(input:checked), details[open] > summary) .sw-on-swap > :nth-child(2) { scale: 1; rotate: 0deg; }
+		/* what fills it clears in, and it jumps: up by a third, a little under, and back to the size it
+		   was. Going off it only clears */
+		.sw-on-fill { scale: calc(1 + sin(var(--sw-on-p) * 180deg) * 0.3); transition: fill-opacity var(--sw-time-2) var(--sw-ease-cross); }
+		:is([aria-pressed='true'], [aria-checked='true'], [aria-expanded='true'], [data-sw-copied], label:has(input:checked), details[open] > summary) .sw-on-fill { --sw-on-p: 1; transition: fill-opacity var(--sw-time-2) var(--sw-ease-cross), --sw-on-p var(--sw-time-5) var(--sw-ease-spring); }
+		/* the pen starts a moment after the press, and the line goes at once when it is off again */
+		:is([aria-pressed='true'], [aria-checked='true'], [aria-expanded='true'], [data-sw-copied], label:has(input:checked), details[open] > summary) .sw-on-tick { transition: stroke-dashoffset var(--sw-time-4) var(--sw-ease-cross) var(--sw-time-1); }
+		.sw-on-turn { transition: rotate var(--sw-time-3) var(--sw-ease-over); }
+	}
+}

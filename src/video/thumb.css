@@ -1,12 +1,15 @@
-/* The thumbnail. The photograph is the thumbnail: whole, large, with nothing laid over it and nothing
-   cut out of it. When words are wanted they stand beside the picture or under it, on the page's
-   colour. It is drawn in a frame, so 1280 by 720 comes out the same as it looks here. */
+/* The thumbnail. The photograph is the thumbnail: whole and large. A word may stand in it, behind its
+   subject: the photograph, the word, and the subject cut out of the same photograph and laid exactly
+   over it. Nothing else goes on the picture. When more words are wanted they stand beside the picture
+   or under it, on the page's colour. It is drawn in a frame, so 1280 by 720 comes out the same as it
+   looks here. */
 @layer sw.video {
-	.sw-v-thumb { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--sw-bg); color: var(--sw-ink); overflow: hidden; }
+	.sw-v-thumb { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--sw-v-thumb-ground, var(--sw-bg)); color: var(--sw-ink); overflow: hidden; }
 	/* the photograph, and its crop: --sw-v-thumb-at is the point of the picture that is kept where it is
 	   (across and down), and --sw-v-thumb-zoom is how close to come to it. The crop is how a weak
-	   picture becomes a strong one, so it is two numbers and not a new file. */
-	.sw-v-thumb-pic { width: 100%; height: 100%; min-height: 0; max-width: none; object-fit: cover; object-position: var(--sw-v-thumb-at, 50% 50%); transform-origin: var(--sw-v-thumb-at, 50% 50%); transform: scale(var(--sw-v-thumb-zoom, 1)); }
+	   picture becomes a strong one, so it is two numbers and not a new file. Written on the thumbnail
+	   itself, the two numbers reach the photograph and its cut-out alike. */
+	.sw-v-thumb-pic { width: 100%; height: 100%; min-height: 0; max-width: none; object-fit: cover; object-position: var(--sw-v-thumb-at, 50% 50%); transform-origin: var(--sw-v-thumb-at, 50% 50%); transform: scale(var(--sw-v-thumb-zoom, 1)); translate: var(--sw-v-thumb-move, 0 0); }
 	.sw-v-thumb-words { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: start; gap: calc(1.25 * var(--sw-v)); min-width: 0; padding: calc(2.9167 * var(--sw-v)) calc(3.3333 * var(--sw-v)); background: inherit; }
 	.sw-v-thumb-title { font-size: calc(6.25 * var(--sw-v)); font-weight: var(--sw-weight-title); line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
 	.sw-v-thumb-kicker { font-size: calc(2.0833 * var(--sw-v)); font-weight: var(--sw-weight-strong); line-height: 1.2; color: var(--sw-ink-2); }
@@ -23,6 +26,34 @@
 	.sw-v-thumb-under .sw-v-thumb-title { font-size: calc(5.4167 * var(--sw-v)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 	/* two pictures sharing the height, a strip of the page between them */
 	.sw-v-thumb-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(0.8333 * var(--sw-v)); min-height: 0; }
+
+	/* ---- a word in the picture, behind its subject. Three layers in one frame: the photograph, the
+	   word, and the subject cut out of that photograph and laid exactly over it. The word is the heavy
+	   face, white, and stands where --sw-v-thumb-x and --sw-v-thumb-y put its middle (across, down);
+	   --sw-v-thumb-size is its size in the frame's unit. No outline, no glow, no shadow, no colour. */
+	.sw-v-thumb-word { position: absolute; left: var(--sw-v-thumb-x, 50%); top: var(--sw-v-thumb-y, 32%); z-index: 1; translate: -50% -50%; font-size: calc(var(--sw-v-thumb-size, 20) * var(--sw-v)); font-weight: var(--sw-weight-mark); line-height: 0.88; letter-spacing: -0.055em; white-space: nowrap; color: var(--sw-on-media); pointer-events: none; }
+	/* the subject, cut out: the same file size and the same crop as the photograph, so it lands on itself */
+	.sw-v-thumb-cut { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--sw-v-thumb-at, 50% 50%); transform-origin: var(--sw-v-thumb-at, 50% 50%); transform: scale(var(--sw-v-thumb-zoom, 1)); translate: var(--sw-v-thumb-move, 0 0); pointer-events: none; }
+	/* the part of the photograph that is kept, as a box: top, right, bottom, left in --sw-v-thumb-box.
+	   The rest is the ground, and the cut-out stands over both, so the subject steps out of its own picture. */
+	.sw-v-thumb-box { position: absolute; inset: var(--sw-v-thumb-box, 14% 6% -8% 46%); border-radius: var(--sw-v-radius-lg); box-shadow: 0 0 0 calc(200 * var(--sw-v)) var(--sw-v-thumb-ground, var(--sw-bg)); pointer-events: none; }
+
+	/* the ground, when it is not the page's: each one fixes its own light or dark, because a thumbnail
+	   is a picture and does not turn with the reader's settings */
+	/* pale, for a pale picture too: the word is ink */
+	.sw-v-thumb-pale { color-scheme: light; --sw-v-thumb-ground: var(--sw-soft-2); }
+	.sw-v-thumb-pale .sw-v-thumb-word { color: var(--sw-media-ink); }
+	/* the middle grey, and the dark one: the word stays white. The dark one is a step up from the
+	   darkest, so that on a dark page the thumbnail still has an edge */
+	.sw-v-thumb-grey { color-scheme: light; --sw-v-thumb-ground: var(--sw-ink-3); }
+	.sw-v-thumb-dark { color-scheme: dark; --sw-v-thumb-ground: var(--sw-soft-2); }
+
+	/* two halves, one dark and one pale, each with its own word and its own subject */
+	.sw-v-thumb-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.sw-v-thumb-half { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; min-height: 0; overflow: hidden; background: var(--sw-soft-2); }
+	.sw-v-thumb-half:first-child { color-scheme: dark; }
+	.sw-v-thumb-half:last-child { color-scheme: light; }
+	.sw-v-thumb-half > .sw-v-thumb-word { color: var(--sw-ink); }
 
 	/* ---- for checking, never in the file you upload */
 	/* the length of the video, as a platform draws it over the low right corner of every thumbnail */

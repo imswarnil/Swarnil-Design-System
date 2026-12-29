@@ -1,7 +1,10 @@
 /* Widget. One block in a sidebar: a small title and one thing under it. Who wrote the page, a list
    of links, the most read as a numbered list, a few facts, a short text with one button. Widgets
    are set apart by space, not by boxes; the one that asks for something may stand on the soft
-   ground, and only one in a rail does. */
+   ground, and only one in a rail does.
+   Most kinds are another part under the title (rows, tags, a cloud, a meter, a quote, columns, what
+   is playing). The pieces here are the few a rail needs that nothing else has: one video, what is
+   next, the days of a week, the line that says a form worked. And a poll. */
 @layer sw.parts {
 	.sw-widget { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-2); align-content: start; font-size: var(--sw-size-ui); line-height: 1.5; }
 	.sw-widget-title { display: flex; align-items: center; gap: 0.4375rem; margin-bottom: 0.125rem; font-size: var(--sw-size-small); font-weight: var(--sw-weight-title); line-height: 1.4; color: var(--sw-ink); }
@@ -14,8 +17,9 @@
 	.sw-widget > .sw-btn, .sw-widget > .sw-btns, .sw-widget > .sw-ask { margin-top: var(--sw-space-2); }
 	.sw-widget > .sw-btn:not(.sw-btn-full) { justify-self: start; }
 	.sw-widget > .sw-tags { margin-top: 0.125rem; }
-	/* a field in a widget: its hidden label stays inside it */
+	/* a field in a widget: its hidden label stays inside it, and a button that is only a mark fits on its line */
 	.sw-widget > .sw-ask { position: relative; }
+	.sw-widget > .sw-ask > .sw-input { flex-basis: 9rem; min-width: 0; }
 
 	/* who wrote it: the face, the name and one line beside it */
 	.sw-widget-who { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--sw-space-3); margin-bottom: 0.125rem; }
@@ -46,4 +50,104 @@
 	.sw-widget-soft { padding: var(--sw-space-5); border-radius: var(--sw-radius-3); background: var(--sw-soft); }
 	.sw-widget-soft .sw-btn:not(.sw-btn-ink):not(.sw-btn-quiet), .sw-widget-soft .sw-tile:not(.sw-tile-ink), .sw-widget-soft .sw-face { background: var(--sw-bg); }
 	.sw-widget-soft .sw-btn:not(.sw-btn-ink):not(.sw-btn-quiet):hover { background: var(--sw-soft-2); }
+
+	/* ---- more kinds, each still a title and one thing */
+
+	/* where a field was, the line that says it worked: a tick on ink, a word, one short line */
+	.sw-widget-done { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--sw-space-3); min-height: var(--sw-control); margin-top: var(--sw-space-2); line-height: 1.35; }
+	.sw-widget-done > .sw-icon { grid-row: 1 / span 2; width: 2rem; height: 2rem; padding: 0.5rem; border-radius: var(--sw-radius-pill); background: var(--sw-ink); color: var(--sw-bg); stroke-width: 2.5; }
+	.sw-widget-done > b { align-self: end; font-weight: var(--sw-weight-title); color: var(--sw-ink); }
+	.sw-widget-done > small { align-self: start; font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+
+	/* one video: its picture the width of the rail with the length on it, then its name and one line */
+	.sw-widget-clip { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.125rem; line-height: 1.35; }
+	.sw-widget-pic { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; margin-bottom: var(--sw-space-2); border-radius: var(--sw-radius-2); background: var(--sw-soft); }
+	.sw-widget-pic > img { width: 100%; height: 100%; object-fit: cover; }
+	.sw-widget-pic > small { position: absolute; right: 0.375rem; bottom: 0.375rem; padding: 0.125rem 0.375rem; border-radius: var(--sw-radius-1); background: var(--sw-scrim); color: var(--sw-on-media); font-size: var(--sw-size-caption); font-weight: var(--sw-weight-strong); font-variant-numeric: tabular-nums; line-height: 1.3; }
+	.sw-widget-clip > b { font-weight: var(--sw-weight-strong); color: var(--sw-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: transparent; transition: text-decoration-color var(--sw-time-2); }
+	a.sw-widget-clip:hover > b { text-decoration-color: currentColor; }
+	.sw-widget-clip > small { font-size: var(--sw-size-small); color: var(--sw-ink-3); font-variant-numeric: tabular-nums; }
+
+	/* what is next: the day as a tile, what it is and the hour beside it. Under it, the schedule's
+	   countdown at the width of the rail. */
+	.sw-widget-when { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--sw-space-3); line-height: 1.35; }
+	.sw-widget-when > .sw-agenda-date { width: 3.25rem; height: 3.75rem; }
+	.sw-widget-when > .sw-agenda-date > b { font-size: 1.375rem; }
+	.sw-widget-when > span { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.0625rem; }
+	.sw-widget-when > span > b { font-weight: var(--sw-weight-strong); color: var(--sw-ink); }
+	.sw-widget-when > span > small { font-size: var(--sw-size-small); color: var(--sw-ink-3); font-variant-numeric: tabular-nums; }
+	.sw-widget > .sw-agenda-count { margin-top: var(--sw-space-2); }
+	.sw-widget > .sw-agenda-count > span { flex: 1 1 0; width: auto; height: 3.5rem; }
+	.sw-widget > .sw-agenda-count b { font-size: var(--sw-size-h2); }
+	.sw-widget:not(.sw-widget-soft) > .sw-agenda-count > span { background: var(--sw-soft); }
+
+	/* this week: a short day, what is on it, and the hour at the end. Today is on the soft ground,
+	   and a day that has gone is said more quietly. */
+	.sw-widget-days { display: grid; grid-template-columns: minmax(0, 1fr); }
+	.sw-widget-days > li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; align-items: baseline; gap: var(--sw-space-2); margin-inline: -0.5rem; padding: 0.375rem 0.5rem; border-radius: var(--sw-radius-1); line-height: 1.35; }
+	.sw-widget-days time:first-child { font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); color: var(--sw-ink-3); }
+	.sw-widget-days b { min-width: 0; font-weight: var(--sw-weight-body); color: var(--sw-ink); }
+	.sw-widget-days small { font-size: var(--sw-size-small); color: var(--sw-ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.sw-widget-days > li[aria-current] { background: var(--sw-soft); }
+	.sw-widget-days > li[aria-current] :is(time:first-child, small) { color: var(--sw-ink); }
+	.sw-widget-days > li[aria-current] b { font-weight: var(--sw-weight-strong); }
+	.sw-widget-days > li[data-sw-past] b { color: var(--sw-ink-3); }
+
+	/* other parts, cut to the rail: a quote at the size of the rail's text, columns half as tall,
+	   a meter and a field with a little air under the title */
+	.sw-widget > .sw-quote { gap: var(--sw-space-2); padding-left: var(--sw-space-3); }
+	.sw-widget > .sw-quote blockquote { font-size: var(--sw-size-body); line-height: 1.5; letter-spacing: 0; }
+	.sw-widget > .sw-quote .sw-quote-by { font-size: var(--sw-size-small); }
+	.sw-widget > .sw-cols { --sw-cols-height: 5.5rem; margin-top: var(--sw-space-2); }
+	.sw-widget > .sw-meter { margin-block: 0.125rem var(--sw-space-2); }
+	.sw-widget > form > .sw-input-with { display: flex; }
+
+	/* ---- Poll. One question, a few answers, one of them pressed. Radios in a form, so it works with
+	   a keyboard and with no script. Once the form carries data-sw-sent (the page that comes back
+	   writes it, or the script does), every answer is a bar as long as its share, --v out of a
+	   hundred, with the figure at the end of its line, and the one that was chosen is in ink. */
+	.sw-poll { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); min-width: 0; }
+	.sw-poll > fieldset { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.375rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+	.sw-poll legend { padding: 0; margin-bottom: var(--sw-space-2); font-size: var(--sw-size-body); font-weight: var(--sw-weight-strong); line-height: 1.35; color: var(--sw-ink); text-wrap: balance; }
+	.sw-poll-pick { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.375rem 0.625rem; min-height: var(--sw-control); padding: 0.375rem 0.75rem; border-radius: var(--sw-radius-2); background: var(--sw-soft); font-size: var(--sw-size-ui); line-height: 1.3; color: var(--sw-ink-2); cursor: pointer; transition: background-color var(--sw-time-2), color var(--sw-time-2); }
+	.sw-poll-pick:hover { background: var(--sw-soft-2); color: var(--sw-ink); }
+	.sw-poll-pick:has(:checked) { color: var(--sw-ink); }
+	.sw-poll-pick > input { -webkit-appearance: none; appearance: none; display: inline-grid; place-content: center; width: 1.125rem; height: 1.125rem; margin: 0; border: 0.09375rem solid var(--sw-ink-3); border-radius: var(--sw-radius-pill); background: var(--sw-bg); cursor: pointer; transition: border-color var(--sw-time-2); }
+	.sw-poll-pick > input::before { content: ''; width: 0.5625rem; height: 0.5625rem; border-radius: var(--sw-radius-pill); background: var(--sw-ink); scale: 0; }
+	.sw-poll-pick > input:checked { border-color: var(--sw-ink); }
+	.sw-poll-pick > input:checked::before { scale: 1; }
+	.sw-poll-pick > small { display: none; font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); font-variant-numeric: tabular-nums; color: var(--sw-ink-2); }
+	.sw-poll > .sw-btn { justify-self: start; }
+	/* the line that says thank you, and how many answered: there once the vote is in */
+	.sw-poll-says { display: none; font-size: var(--sw-size-small); line-height: 1.4; color: var(--sw-ink-3); }
+	.sw-widget-soft .sw-poll-pick { background: var(--sw-bg); }
+
+	/* after the vote: the row becomes a name, a figure and a bar under both */
+	.sw-poll[data-sw-sent] .sw-poll-pick { grid-template-columns: minmax(0, 1fr) auto; min-height: 0; padding: 0.25rem 0; border-radius: 0; background: none; cursor: default; }
+	.sw-poll[data-sw-sent] .sw-poll-pick > input { position: absolute; opacity: 0; pointer-events: none; }
+	.sw-poll[data-sw-sent] .sw-poll-pick > small { display: block; }
+	.sw-poll[data-sw-sent] .sw-poll-pick::before, .sw-poll[data-sw-sent] .sw-poll-pick::after { content: ''; grid-area: 2 / 1 / 3 / -1; height: 0.375rem; border-radius: var(--sw-radius-pill); }
+	.sw-poll[data-sw-sent] .sw-poll-pick::before { background: var(--sw-soft-2); }
+	.sw-poll[data-sw-sent] .sw-poll-pick::after { width: max(0.375rem, var(--v, 0) * 1%); background: var(--sw-ink-3); transform-origin: left center; }
+	.sw-poll[data-sw-sent] .sw-poll-pick:has(:checked) { font-weight: var(--sw-weight-strong); color: var(--sw-ink); }
+	.sw-poll[data-sw-sent] .sw-poll-pick:has(:checked) > small { color: var(--sw-ink); }
+	.sw-poll[data-sw-sent] .sw-poll-pick:has(:checked)::after { background: var(--sw-ink); }
+	.sw-poll[data-sw-sent] > .sw-btn { display: none; }
+	.sw-poll[data-sw-sent] > .sw-poll-says { display: block; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.sw-widget-done { animation: sw-widget-rise var(--sw-time-3) var(--sw-ease) backwards; }
+		.sw-widget-done > .sw-icon { animation: sw-widget-land var(--sw-time-5) var(--sw-ease-spring) backwards, sw-widget-tick var(--sw-time-4) var(--sw-ease-cross) var(--sw-time-3) backwards; }
+		/* the bars open from the left, one a beat after another */
+		.sw-poll[data-sw-sent] .sw-poll-pick::after { animation: sw-poll-grow var(--sw-time-5) var(--sw-ease-glide) calc(var(--sw-poll-i, 0) * var(--sw-beat)) backwards; }
+		.sw-poll-pick:nth-of-type(2) { --sw-poll-i: 1; }
+		.sw-poll-pick:nth-of-type(3) { --sw-poll-i: 2; }
+		.sw-poll-pick:nth-of-type(4) { --sw-poll-i: 3; }
+		.sw-poll-pick:nth-of-type(5) { --sw-poll-i: 4; }
+		@keyframes sw-widget-rise { from { opacity: 0; translate: 0 var(--sw-shift-1); } }
+		@keyframes sw-widget-land { from { opacity: 0; scale: 0.4; } }
+		/* every line in the sprite counts its own length as 1: one dash that long, set back and let forward */
+		@keyframes sw-widget-tick { from { stroke-dasharray: 1 2; stroke-dashoffset: 1.02; } to { stroke-dasharray: 1 2; stroke-dashoffset: 0; } }
+		@keyframes sw-poll-grow { from { scale: 0 1; } }
+	}
 }

@@ -69,7 +69,7 @@ icon: cap
 </div>
 :::
 
-Move a lesson: drag it by its handle, or put the keyboard on it, hold Alt and press an arrow. The order changes on the page and nothing is saved, because the system draws this screen and keeps nothing. The list is the [outline](/components/outline/), and it stands in the [app frame](/components/app/). The learner's side of the same course is [a course](/patterns/course/).
+Move a lesson: drag it by its handle, or put the keyboard on it, hold Alt and press an arrow. It lifts, the others make room, and it settles where it is let go ([Moving things](/motion/moving/)). The order changes on the page and nothing is saved, because the system draws this screen and keeps nothing. The list is the [outline](/components/outline/), and it stands in the [app frame](/components/app/). The learner's side of the same course is [a course](/patterns/course/).
 
 ## What the screen holds
 

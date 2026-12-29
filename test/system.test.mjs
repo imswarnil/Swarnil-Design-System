@@ -13,7 +13,9 @@ const at = (...p) => join(ROOT, ...p);
 const read = p => readFileSync(p, 'utf8');
 const files = (dir, ext) => (existsSync(dir) ? readdirSync(dir, { recursive: true }).map(String).filter(f => f.endsWith(ext)).sort().map(f => join(dir, f)) : []);
 const sheets = [...files(at('src', 'components'), '.css'), ...files(at('src', 'video'), '.css')];
-const allCss = [at('src', 'base.css'), at('src', 'layout.css'), at('src', 'motion.css'), ...sheets].filter(existsSync);
+// more motion, a file to a family: joined after motion.css, and held to every rule a stylesheet is held to
+const motion = files(at('src', 'motion'), '.css');
+const allCss = [at('src', 'base.css'), at('src', 'layout.css'), at('src', 'motion.css'), ...motion, ...sheets].filter(existsSync);
 const docs = files(at('docs'), '.md');
 const data = tokens.load();
 const all = tokens.flat(data);
@@ -31,7 +33,7 @@ test('every stylesheet has a page that documents it', () => {
 });
 
 test('every page that names a stylesheet names one that exists', () => {
-	const names = new Set([...sheets, at('src', 'motion.css'), at('src', 'base.css'), at('src', 'layout.css')].map(f => f.split('/').pop().replace(/\.css$/, '')));
+	const names = new Set([...sheets, ...motion, at('src', 'motion.css'), at('src', 'base.css'), at('src', 'layout.css')].map(f => f.split('/').pop().replace(/\.css$/, '')));
 	const wrong = docs.map(f => [relative(ROOT, f), parseFrontMatter(read(f)).data.css]).filter(([, css]) => css && !names.has(css)).map(([f, css]) => `${f}: css: ${css}`);
 	assert.deepEqual(wrong, [], list(wrong));
 });
@@ -64,7 +66,7 @@ test('every token a stylesheet reads is a token, or a knob a stylesheet declares
 // The rule sheet is the one file a tool is handed, so what it names has to be there, and what is there has to be named.
 test('the rule sheet names only classes that exist, and names every stylesheet', () => {
 	const sheet = read(at('docs', 'ai', 'rules.md'));
-	const every = [at('src', 'base.css'), at('src', 'layout.css'), at('src', 'motion.css'), ...sheets].filter(existsSync).map(read).join('\n');
+	const every = allCss.map(read).join('\n');
 	const has = c => new RegExp(`\\.${c}(?![\\w-])`).test(every);
 	const named = [...new Set([...sheet.matchAll(/`(sw-[a-z0-9-]+)`/g)].map(m => m[1]))];
 	const gone = named.filter(c => !has(c));

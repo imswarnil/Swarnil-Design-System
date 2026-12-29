@@ -29,6 +29,8 @@
               --sw-at says the same thing as a length of time, for a wait that is not a whole beat
               data-sw-split="words" | "letters": the script gives each word the entrance, a beat apart
    Later      data-sw-reveal: the entrance waits until the thing is on screen (needs system.js)
+   Scroll     sw-with-scroll: the entrance follows the scroll while the thing comes into the window, and
+              runs back when the reader goes back up. On the thing, or on something that holds a few
    Once       sw-once-nudge | pulse | shake | count: a thing that is already there asks for one look, one
               time, and is then still. It plays when the class is put on. A nudge takes a side: sw-to-right
 
@@ -332,8 +334,50 @@
 		@keyframes sw-pulse { to { opacity: 0.35; } }
 		@keyframes sw-spin { to { rotate: 1turn; } }
 
+		/* ---- with the scroll: sw-with-scroll on a thing with an entrance, or on something that holds a few,
+		   takes the entrance off the clock. It follows the thing as the reader brings it into the window:
+		   none of it as its top edge comes in, all of it a short way after the whole of it is in, and back
+		   again on the way down. A wait (sw-after-N, a row's stagger, the lines of a drawing) keeps its
+		   share of the way: what waited longest starts last, and everything is there together.
+		   --sw-in-range says where it starts and ends. The way is measured from the thing coming in, and
+		   never as a share of the window, so that the last thing on a page can always get to the end of it:
+		   it needs 12rem of page under it, which a footer is. A browser that cannot do this plays the
+		   entrance as it always did; with data-sw-reveal as well, it waits there to be seen. */
+		@supports (animation-timeline: view()) {
+			.sw-with-scroll { view-timeline: --sw-with-scroll block; }
+			:is(.sw-with-scroll, .sw-with-scroll *):is([class*='sw-in-'], :is(.sw-in-build, .sw-in-draw) > *), :is(.sw-with-scroll, .sw-with-scroll *).sw-in-line::after {
+				animation-timeline: --sw-with-scroll, auto;
+				animation-range: var(--sw-in-range, entry 0% entry calc(100% + 12rem)), normal;
+				animation-timing-function: linear, var(--sw-out-ease, var(--sw-ease-leave));
+			}
+			/* and here there is nothing to wait for: the scroll is the clock. data-sw-reveal beside it is for
+			   the browser that cannot do this */
+			:is(.sw-with-scroll, .sw-with-scroll *):is([data-sw-wait], [data-sw-wait] *):is([class*='sw-in-'], :is(.sw-in-build, .sw-in-draw) > *), :is(.sw-with-scroll, .sw-with-scroll *):is([data-sw-wait], [data-sw-wait] *).sw-in-line::after { animation-play-state: running !important; }
+		}
+
 		/* ---- between two pages: the browser's own cross-fade, at the page's own pace */
 		@view-transition { navigation: auto; }
 		::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--sw-time-3); animation-timing-function: var(--sw-ease-cross); }
+
+		/* ---- what travels from one page to the next. A link marks a picture and a title
+		   (data-sw-shared="picture", data-sw-shared="title"), the page it opens marks its own, and pages.js
+		   gives the two of a pair one name (sw-picture, sw-title) for as long as the pages change over, and
+		   the class sw-shared. The browser then moves the one to where the other is, and the rest crosses
+		   over under them. With no script nothing has a name, and this is the cross-fade above.
+		   Knobs, on the page:  --sw-shared-time  --sw-shared-ease  --sw-shared-round */
+		::view-transition-group(.sw-shared) { animation-duration: var(--sw-shared-time, var(--sw-time-4)); animation-timing-function: var(--sw-shared-ease, var(--sw-ease)); }
+		/* a picture fills the box that is travelling and is cut to it, as it is cut on the page: two shapes
+		   of the same photograph never squash on the way, and the box keeps a corner while it is between two */
+		::view-transition-old(.sw-shared), ::view-transition-new(.sw-shared) { block-size: 100%; overflow: clip; border-radius: var(--sw-shared-round, var(--sw-radius-2)); object-fit: cover; }
+		/* words are never stretched to a width. Each of the two keeps its own shape and is as tall as the
+		   box, from the edge a line starts on, so a name on one line grows into a title on one line. Two
+		   sizes of the same words do not sit over each other for long: they change over at the start,
+		   while the box is moving fastest */
+		::view-transition-old(sw-title.sw-shared), ::view-transition-new(sw-title.sw-shared) { inset-inline-start: 0; inline-size: auto; overflow: visible; animation-duration: var(--sw-time-2); }
+		/* and where the two cross on the way, the words go over the picture, so that they can be followed */
+		::view-transition-group(sw-title) { z-index: 1; }
+		/* one that has no partner on the other page (a post left for a page that has no card for it) goes
+		   or comes with the rest of its page, at the cross-fade's pace */
+		::view-transition-old(.sw-shared):only-child, ::view-transition-new(.sw-shared):only-child, ::view-transition-old(sw-title.sw-shared):only-child, ::view-transition-new(sw-title.sw-shared):only-child { animation-duration: var(--sw-time-3); animation-timing-function: var(--sw-ease-cross); }
 	}
 }

@@ -46,10 +46,20 @@ function sheet(data) {
 	const sizes = group('type').filter(t => /^--sw-size-/.test(t.name)).reverse().map(t => `<span style="font-size: var(${t.name})" title="${esc(short(t.name))}">Aa</span>`).join('');
 	const steps = group('space').map(t => `<li><i style="width: var(${t.name})"></i></li>`).join('');
 	const corners = group('shape').filter(t => /radius/.test(t.name)).map(t => `<li><i style="border-radius: var(${t.name})"></i><code>${short(t.name).replace('radius-', '')}</code></li>`).join('');
-	const curves = group('motion').filter(t => /cubic-bezier/.test(t.value)).map(t => {
-		const [a, b, c, d] = t.value.match(/[\d.]+/g).map(Number);
-		const x = v => (6 + v * 52).toFixed(1), y = v => (58 - v * 52).toFixed(1);
-		return `<li><svg viewBox="0 0 64 64" aria-hidden="true"><path class="a-rule" d="M6 6V58H58"/><path class="a-stroke" d="M6 58C${x(a)} ${y(b)} ${x(c)} ${y(d)} 58 6"/></svg><code>${short(t.name).replace('ease-', '') === 'ease' ? 'arrive' : short(t.name).replace('ease-', '')}</code></li>`;
+	const curves = group('motion').filter(t => /^--sw-ease/.test(t.name)).map(t => {
+		const x = v => (6 + v * 52).toFixed(1);
+		const called = short(t.name).replace('ease-', '') === 'ease' ? 'arrive' : short(t.name).replace('ease-', '');
+		let line;
+		if (/^linear\(/.test(t.value)) {
+			// a curve written as points: every point has its place written beside it but the first and the last
+			const pts = t.value.replace(/^linear\(|\)$/g, '').split(',').map(p => p.trim().split(/\s+/)).map(([v, at], i, all) => [at ? parseFloat(at) / 100 : i ? 1 : 0, Number(v)]);
+			const top = Math.max(...pts.map(p => p[1])), y = v => (58 - v * 52 / top).toFixed(1);
+			line = `M${pts.map(([at, v]) => `${x(at)} ${y(v)}`).join('L')}`;
+		} else {
+			const [a, b, c, d] = t.value.match(/[\d.]+/g).map(Number), y = v => (58 - v * 52).toFixed(1);
+			line = `M6 58C${x(a)} ${y(b)} ${x(c)} ${y(d)} 58 6`;
+		}
+		return `<li><svg viewBox="0 0 64 64" aria-hidden="true"><path class="a-rule" d="M6 6V58H58"/><path class="a-stroke" d="${line}"/></svg><code>${called}</code></li>`;
 	}).join('');
 	const longest = Math.max(...group('motion').filter(t => /^--sw-time-/.test(t.name)).map(t => parseFloat(t.value)));
 	const times = group('motion').filter(t => /^--sw-time-/.test(t.name)).map(t => `<li><i style="width: ${(parseFloat(t.value) / longest * 100).toFixed(1)}%"></i><code>${esc(t.value)}</code></li>`).join('');
@@ -59,7 +69,7 @@ ${panel('Seven greys', 'and no other colour', '/foundations/colour/', `<ul class
 ${panel('One typeface', 'nine sizes, yours', '/foundations/typography/', `<p class="ds-sheet-type">${sizes}</p>`, 'ds-sheet-wide')}
 ${panel('Nine distances', 'on a base of four', '/foundations/space/', `<ul class="ds-sheet-space">${steps}</ul>`)}
 ${panel('Three corners', 'and a round end', '/foundations/shape/', `<ul class="ds-sheet-corners">${corners}</ul>`)}
-${panel('Five curves', 'how a thing moves', '/motion/timing/', `<ul class="ds-sheet-curves">${curves}</ul>`)}
+${panel('Six curves', 'how a thing moves', '/motion/timing/', `<ul class="ds-sheet-curves">${curves}</ul>`)}
 ${panel('Five lengths of time', 'from a press to a beat', '/motion/timing/', `<ul class="ds-sheet-times">${times}</ul>`)}
 </div>`;
 }
@@ -68,7 +78,7 @@ ${panel('Five lengths of time', 'from a press to a beat', '/motion/timing/', `<u
 const framed = (url, wide, tall) => `<span class="ds-page ds-framed" data-ds-page data-ds-fit="${wide}" style="--ds-w:${wide}px;--ds-h:${tall}px;--ds-ratio:${wide} / ${tall}"><iframe src="${url}" title="" tabindex="-1" aria-hidden="true"></iframe></span>`;
 
 // The whole pages shown in a row, and the parts shown in the grid: [slug, which example, how wide a cell, a class].
-const PAGES = ['videos', 'video', 'series', 'short', 'schedule', 'list', 'answers', 'letter', 'course', 'project', 'resume', 'trip'];
+const PAGES = ['videos', 'video', 'series', 'episode', 'short', 'schedule', 'list', 'answers', 'letter', 'course', 'project', 'resume', 'trip'];
 // the tools behind a site, each of them the same frame (sw-app) with other parts in it
 const APPS = ['admin', 'dashboard', 'writing-a-post', 'media-library', 'chat', 'course-builder', 'account'];
 const PARTS = [
@@ -83,9 +93,30 @@ const PARTS = [
 	['tabs', 0, 4],
 	['prompt', 0, 7, 'ds-cell-fill'],
 	['stat', 0, 5, 'ds-cell-fill'],
+	['chart', 0, 7, 'ds-cell-fill'],
+	['cta', 3, 5, 'ds-cell-fill'],
 ];
 
-export function home({ site, pages, counts, data, show, tile }) {
+// The pieces of a video on the first page: the first block of each page, by position, like the parts above.
+const ONVIDEO = [
+	['thumbnails', 0, 7],
+	['asks', 0, 5],
+	['stings', 0, 5],
+	['effects', 0, 7],
+	['pop-ups', 0, 7],
+	['opener', 0, 5],
+	['titles', 0, 7],
+	['slides', 0, 5],
+];
+// More that moves: a heading written by a pen, letters, icons and a picture.
+const MOVES = [
+	['sketch', 0, 7, 'ds-cell-fill'],
+	['type', 0, 5, 'ds-cell-fill'],
+	['icons', 0, 7, 'ds-cell-fill'],
+	['pictures', 0, 5, 'ds-cell-fill'],
+];
+
+export function home({ site, nav = [], pages, counts, data, show, tile }) {
 	const page = (section, slug) => pages.find(p => p.section === section && p.slug === slug);
 	const principles = page('start', 'principles');
 	const rules = page('ai', 'rules');
@@ -106,7 +137,9 @@ export function home({ site, pages, counts, data, show, tile }) {
 		[0, 'things to install'],
 	];
 
-	const cell = ([slug, n, span, cls = '']) => { const p = page('components', slug); const html = show('components', slug, n); return p && html ? `<li class="ds-cell ds-cell-${span} ${cls}"><div class="ds-cell-stage" inert aria-hidden="true"><div>${html}</div></div><a href="${p.url}"><b>${esc(p.title)}</b><small>${esc(p.summary)}</small></a></li>` : ''; };
+	// what is inside a cell and already has an entrance waits, like the cell, until it is reached; a chart's lines are wiped on
+	const alive = html => html.replace(/<svg viewBox="0 0 100 100" preserveAspectRatio="none"/g, '<svg class="sw-in-wipe sw-from-left sw-slow" data-sw-reveal viewBox="0 0 100 100" preserveAspectRatio="none"').replace(/(<[a-z]+\b(?![^>]*data-sw-reveal)[^>]*class="[^"]*\bsw-in-[a-z]+)/g, m => m.replace(/^<([a-z]+)/, '<$1 data-sw-reveal'));
+	const cell = ([slug, n, span, cls = ''], i, all, section = 'components') => { const p = page(section, slug); const html = alive(show(section, slug, n)); return p && html ? `<li class="ds-cell ds-cell-${span} ${cls} sw-in-rise" data-sw-reveal style="--sw-in-delay: calc(var(--sw-beat) * ${i % 3})"><div class="ds-cell-stage" inert aria-hidden="true"><div>${html}</div></div><a href="${p.url}"><b data-sw-shared="title">${esc(p.title)}</b><small>${esc(p.summary)}</small></a></li>` : ''; };
 
 	// one bar, arriving the same way in a video and on a page: the lower third, and the bar that leads to the channel
 	const lower = `<div class="sw-v-lower" data-ds-play><span class="sw-v-lower-tile">${esc(site.letter)}<img class="sw-v-face" src="/assets/owner/me.jpg" alt=""></span><span class="sw-v-lower-text"><b class="sw-v-lower-name">Swarnil Singhai</b><small class="sw-v-lower-line">imswarnil.com</small></span></div>`;
@@ -119,7 +152,7 @@ export function home({ site, pages, counts, data, show, tile }) {
 	return `<section class="ds-hero sw-wrap">
 <div class="ds-hero-words">
 <p class="sw-small">${esc(site.name)} · ${esc(site.version)}</p>
-<h1 class="sw-display sw-in-slide sw-from-bottom" data-sw-split="words">${esc(site.line)}</h1>
+<h1 class="sw-display sw-sketch" data-sw-sketch>${esc(site.line)}</h1>
 <p class="sw-lead sw-in-fade" style="--sw-in-delay: 0.35s">The look of imswarnil.com, written down: seven greys, the typeface already on your machine, one stylesheet. What you see on this page is the system running, not a picture of it.</p>
 <p class="sw-btns sw-in-fade" style="--sw-in-delay: 0.45s"><a class="sw-btn sw-btn-ink" href="/start/">Start here</a><a class="sw-btn" href="/patterns/">See whole pages</a><a class="sw-btn sw-btn-quiet" href="/ai/rules/">${icon('ai', 18)}The rule sheet for AI</a></p>
 </div>
@@ -136,6 +169,11 @@ export function home({ site, pages, counts, data, show, tile }) {
 
 <section class="sw-wrap ds-home-facts" aria-label="The system in six numbers">
 <ul>${facts.map(([n, says]) => `<li><b class="sw-num">${esc(n)}</b><span>${esc(says)}</span></li>`).join('')}</ul>
+</section>
+
+<section class="sw-wrap sw-section">
+<header class="sw-head"><h2 class="sw-head-title">What is in it</h2><span class="sw-head-says">Seven sections, and each one's icon is drawn as you reach it</span></header>
+<ul class="ds-drawn">${nav.map((s, i) => `<li><a href="${s.url}"><span class="ds-drawn-pic" style="--ds-i:${i}">${icon(s.icon, 64).replace('class="sw-icon', 'data-sw-reveal class="sw-in-draw sw-slow sw-with-scroll sw-icon').replace(/<(path|line|circle|rect|ellipse|polyline|polygon)\b/g, '<$1 pathLength="1"')}</span><b>${esc(s.title)}</b><small>${esc(s.short || '')}</small><span class="ds-drawn-n">${s.pages.length} ${s.pages.length === 1 ? 'page' : 'pages'}</span></a></li>`).join('')}</ul>
 </section>
 
 <section class="sw-wrap sw-section">
@@ -167,6 +205,8 @@ ${data ? sheet(data) : ''}
 <section class="sw-wrap sw-section ds-home-move">
 <header class="sw-head"><h2 class="sw-head-title">One way of arriving, on a page and in a video</h2><span class="sw-head-says">A family and a side. Pick one and both bars take it</span><a class="sw-more" href="/motion/entrances/">Entrances and exits${icon('right', 16)}</a></header>
 ${playground}
+<header class="sw-head sw-head-sm"><h3 class="sw-head-title">And more that moves</h3><span class="sw-head-says">A heading written by a pen, letters that each go their own way, icons that land and keep going, a still that never quite stands still</span><a class="sw-more" href="/motion/">Motion${icon('right', 16)}</a></header>
+<ul class="ds-bento">${MOVES.map((v, i, all) => cell(v, i, all, 'motion')).join('')}</ul>
 </section>
 
 ${board ? `<section class="sw-wrap sw-section ds-home-video">
@@ -175,6 +215,11 @@ ${markdown(board)}
 <header class="sw-head sw-head-sm"><h3 class="sw-head-title">Before any of that, the camera</h3><span class="sw-head-says">Where you sit, where you look, and where the light comes from</span><a class="sw-more" href="/video/framing/">Framing and light${icon('right', 16)}</a></header>
 ${artRow(['eyes', 'look-room', 'light-side', 'depth'])}
 </section>` : ''}
+
+<section class="sw-wrap sw-section">
+<header class="sw-head"><h2 class="sw-head-title">The pieces of a video</h2><span class="sw-head-says">A thumbnail with its word behind you, an ask, a sting, an effect, a note beside you, an opener, a card, a slide. Each plays as you reach it</span><a class="sw-more" href="/video/">On video${icon('right', 16)}</a></header>
+<ul class="ds-bento ds-bento-video">${ONVIDEO.map((v, i, all) => cell([v[0], v[1], v[2], 'ds-cell-fill ds-cell-frame'], i, all, 'video')).join('')}</ul>
+</section>
 
 <section class="sw-wrap sw-section">
 <header class="sw-head"><h2 class="sw-head-title">What was taken out</h2><span class="sw-head-says">Start with what a template gives you and remove five things. Nine rules are what is left</span><a class="sw-more" href="/start/principles/">The nine rules${icon('right', 16)}</a></header>

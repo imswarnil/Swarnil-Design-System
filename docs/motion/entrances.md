@@ -33,6 +33,8 @@ An entrance is on the glide curve: it starts fast and takes a long time to settl
 
 ## The ten families
 
+These ten are for anything. An icon has five more of its own and a picture six, with loops for a thing that is waiting, working or live: see [icons that move](/motion/icons/) and [pictures that move](/motion/pictures/). A line of words can arrive [letter by letter](/motion/type/), and a heading can be [written by a pen](/motion/sketch/).
+
 | Family | What happens | Use it for |
 | --- | --- | --- |
 | `sw-in-fade` | It clears. With a side it also travels a short way: a slide fade | Anything, when in doubt |
@@ -128,7 +130,7 @@ An entrance takes `--sw-time-4` unless told otherwise. Two classes change that, 
 <p class="sw-h3 sw-in-wipe sw-slow">sw-slow: seven tenths, the video beat</p>
 :::
 
-Two more classes change the curve and nothing else. `sw-ease-cross` is even at both ends, for two things changing places. `sw-ease-over` goes a little past and back, for one small thing on a family that does not already have it.
+Three more classes change the curve and nothing else. `sw-ease-cross` is even at both ends, for two things changing places. `sw-ease-over` goes a little past and back, for one small thing on a family that does not already have it. `sw-ease-spring` goes past, comes back under and settles, for something playful: a sticker, a like, a letter.
 
 | Knob | What it sets | Default |
 | --- | --- | --- |

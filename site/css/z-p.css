@@ -1,0 +1,73 @@
+/* Docs-only dress for Pages, and for the part of Drawing a line that follows the scroll (2026-12-29).
+   None of this is part of the system. */
+
+/* ---- the live frame at the top of Pages. It is written by hand so that the frame has a name and a link
+   outside it can send it back to the list. The page inside it comes from the page block that follows,
+   and of that block only the code is shown: its own frame would be the same page a second time. */
+.ds-pg-live > .ds-ex-tools > :first-child { margin-inline-end: auto; }
+.ds-pg-live > .ds-page { border-radius: var(--sw-radius-3) var(--sw-radius-3) 0 0; }
+.ds-body > .ds-pg-live + .ds-ex-page { margin-top: 0; }
+.ds-pg-live + .ds-ex-page > :is(.ds-ex-tools, .ds-page) { display: none; }
+
+/* ---- two pages side by side: the one with the list, and the one a card on it opens */
+.ds-pg-pair { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--sw-space-7) var(--sw-gap); width: 100%; text-align: left; }
+@media (min-width: 44rem) { .ds-pg-pair { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+.ds-pg-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); min-width: 0; }
+.ds-pg-side > small { font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+.ds-pg-side > :is(p, figure) { margin: 0; }
+/* a name and a heading hug their words, so that a pin can stand beside them */
+.ds-pg-title { width: fit-content; }
+.ds-pg-pic { width: 100%; border-radius: var(--sw-radius-2); object-fit: cover; }
+
+/* ---- what is marked to travel, with a line drawn round it */
+.ds-pg-ring { outline: var(--sw-ring) dashed var(--sw-ink); outline-offset: 0.3125rem; border-radius: var(--sw-radius-1); }
+.sw-card-pic.ds-pg-ring { border-radius: var(--sw-radius-2); }
+.sw-card-name.ds-pg-ring { width: fit-content; outline-offset: 0.1875rem; }
+.ds-pg-card .sw-card-line { margin-top: 0.5rem; }
+.ds-pg-card { width: min(100%, 15rem); padding: 0.5rem; text-align: left; }
+
+/* ---- one thing, and what it becomes on the next page: small on the left, large on the right */
+.ds-pg-go { display: flex; align-items: center; gap: var(--sw-space-3); width: 100%; text-align: left; }
+.ds-pg-go > .sw-icon { flex: none; color: var(--sw-ink-3); }
+.ds-pg-go > .sw-card-pic:first-child { flex: 0 0 30%; }
+.ds-pg-go > .sw-card-pic:last-child { flex: 1 1 0; }
+.ds-pg-go > .sw-card-pic.ds-pg-wide { aspect-ratio: 3 / 2; }
+.ds-pg-go > .sw-card-name { flex: none; }
+.ds-pg-go > .sw-h2 { min-width: 0; margin: 0; }
+@media (max-width: 30rem) { .ds-pg-go > .sw-h2 { font-size: var(--sw-size-h3); } }
+
+/* ---- two settings of the same words over each other: what a block of text does half way */
+.ds-pg-over { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; overflow: hidden; text-align: left; }
+.ds-pg-over > * { grid-area: 1 / 1; margin: 0; }
+.ds-pg-over > :first-child { width: 58%; opacity: 0.6; scale: 1.5; transform-origin: 0 0; }
+.ds-pg-over > :last-child { opacity: 0.45; }
+
+/* ---- a tall page in a small window, to scroll inside. What is in it follows this box, not the page */
+.ds-pg-scroll { --sw-in-range: entry 0% entry calc(100% + 4rem); width: 100%; height: 24rem; overflow-y: auto; padding: var(--sw-space-5) var(--sw-space-6) 7rem; text-align: left; }
+.ds-pg-scroll:focus-visible { outline-offset: calc(-1 * var(--sw-ring)); }
+.ds-pg-hint { display: flex; align-items: center; gap: 0.375rem; margin: 0; font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+.ds-pg-step { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: center; gap: var(--sw-space-5); margin-top: 10rem; }
+.ds-pg-hint + .ds-pg-step { margin-top: 17.5rem; }
+.ds-pg-step > .sw-icon { width: 5rem; height: 5rem; stroke-width: 1.25; }
+.ds-pg-step > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; min-width: 0; }
+.ds-pg-step p { margin: 0; }
+.ds-pg-step .sw-cluster { margin: var(--sw-space-2) 0 0; padding: 0; list-style: none; }
+.ds-pg-step .ds-thing { min-height: 2.25rem; padding: 0.375rem 0.875rem; }
+.ds-pg-shot { width: min(100%, 17rem); margin-top: var(--sw-space-2); }
+.ds-pg-end { margin-top: 7rem; }
+@media (max-width: 30rem) {
+	.ds-pg-scroll { padding-inline: var(--sw-space-4); }
+	.ds-pg-step { grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--sw-space-4); }
+	.ds-pg-step > .sw-icon { width: 3.5rem; height: 3.5rem; }
+}
+
+/* ---- Drawing a line, with the scroll: icons large enough to follow, and a diagram the width of its stage */
+.sw-icon.ds-pg-big { width: 6rem; height: 6rem; stroke-width: 1.125; color: var(--sw-ink); }
+.ds-pg-plan { max-width: 44rem; margin-inline: auto; stroke-width: 2; }
+.ds-pg-plan text { fill: var(--sw-ink-2); stroke: none; font-family: var(--sw-font); font-size: 13px; font-weight: var(--sw-weight-strong); text-anchor: middle; }
+.ds-pg-plan .ds-pg-thin { stroke-width: 1.25; stroke: var(--sw-ink-3); }
+/* four large icons in a line, each over its name */
+.ds-pg-icons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sw-space-6) var(--sw-gap); width: 100%; }
+@media (min-width: 40rem) { .ds-pg-icons { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ds-pg-icons > div { display: grid; justify-items: center; gap: var(--sw-space-3); min-width: 0; }
+.ds-pg-icons p { margin: 0; text-align: center; }

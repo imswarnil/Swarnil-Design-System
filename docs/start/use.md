@@ -22,6 +22,14 @@ Link one stylesheet. That is the whole system.
 
 That is what the line gives the HTML under it: the reader's own typeface, a column of text at the measure, light or dark to match the machine, and right on a phone.
 
+## One version, kept
+
+The line above always gives the newest version. A site that should not change until you say so links one version by its number. Those files are kept as they were, and the `integrity` value lets a browser refuse a file that is not the one you chose.
+
+::: release
+
+To move to a newer version, change the number and the two values. [What changed](/start/changes/) lists every rename, and the [checker](/ai/check/) finds each place a page still uses an old name. The newest version as data, with the same values, is at [`/version.json`](/version.json).
+
 ## The smallest page
 
 ::: details The whole file, to save and open
@@ -89,6 +97,10 @@ Every part is its own file, and it needs two others under it: the tokens, and th
 - **Put the tokens first.** That file carries the line that sets the order of the layers, and everything after it falls into place whatever order it arrives in.
 - **Add `/src/layout.css`** for the wrap, the split, stacks and grids, and `/src/motion.css` for entrances. Each part's page names its file at the top.
 - **The base sheet is a reset.** It takes the margins off headings and paragraphs and sets the page's ground and ink. On a page that already has a look of its own, link only the tokens and write the part yourself from them.
+
+## Which browsers
+
+Chrome and Edge 123, Safari 17.5 and Firefox 121, or newer: every browser out since the first half of 2024. The colours are written with `light-dark()`, and there is no second set for a browser that does not know it. Newer things, such as the fade between two pages and an entrance that follows the scroll, are extras: where a browser lacks one, the page is simply still.
 
 ## The files
 
@@ -216,7 +228,7 @@ If you want the utilities and none of the parts, import `tokens.css` in place of
 | `--spacing-control`, `-control-sm`, `-bar`, `-pad` | Four sizes the parts share | `h-control`, `h-control-sm`, `top-bar`, `scroll-mt-bar`, `px-pad` |
 | `--radius-*` | The three corners and the pill | `rounded-1`, `rounded-2`, `rounded-3`, `rounded-pill` |
 | `--transition-duration-sw-1` to `-sw-5` | The five lengths of time | `duration-sw-1` to `duration-sw-5` |
-| `--ease-*` | The five curves | `ease-arrive`, `ease-leave`, `ease-glide`, `ease-cross`, `ease-over` |
+| `--ease-*` | The six curves | `ease-arrive`, `ease-leave`, `ease-glide`, `ease-cross`, `ease-over`, `ease-spring` |
 | `--container-*` | Four widths | `max-w-measure`, `w-rail`, `max-w-wrap`, `max-w-wrap-wide` |
 | `--z-index-*` | The four levels | `z-bar`, `z-menu`, `z-dialog`, `z-top` |
 | `--breakpoint-*` | The six widths at which a layout changes | `phone:`, `grid:`, `tablet:`, `rail:`, `page:`, `margins:`, and `max-rail:` for under one |

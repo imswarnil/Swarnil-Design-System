@@ -279,9 +279,12 @@ The page above puts **the person first**: a face, a name, one line, and a few se
 </div>
 </section>
 <section class="sw-section sw-section-ruled" aria-labelledby="h-letter">
-<div class="sw-grid-2">
-<div class="sw-stack sw-stack-2"><h2 class="sw-h2" id="h-letter">A letter, every other Sunday</h2><p class="sw-quiet">One picture and four paragraphs about what was made that fortnight. Nothing else is sent to this address.</p></div>
-<form class="sw-ask" method="dialog" aria-label="Get the letter"><input class="sw-input" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Your address"><button class="sw-btn" type="submit">{{icon send 16}}Send it to me</button></form>
+<div class="sw-cta" data-sw-reveal>
+<span class="sw-tile sw-tile-lg">{{icon mail 24}}</span>
+<h2 class="sw-cta-title" id="h-letter">A letter, every other Sunday</h2>
+<p class="sw-cta-line">One picture and four paragraphs about what was made that fortnight. Nothing else is sent to this address.</p>
+<form class="sw-ask" method="dialog" aria-label="Get the letter" data-sw-then="#h-letter-in"><input class="sw-input" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Your address" required><button class="sw-btn" type="submit">{{icon send 16}}Send it to me</button></form>
+<p class="sw-cta-done" id="h-letter-in" role="status" hidden>{{icon check 20}}<b>You are in</b><small>The next one goes out on Sunday.</small></p>
 </div>
 </section>
 </div>
@@ -307,7 +310,7 @@ A home page is many lists, and many lists drawn the same way look like one long 
 | One line worth stopping for | A band from edge to edge, once | [Scene](/components/scene/) |
 | Projects | Rows with a tile, the last one leading to the Resume | [Rows](/components/rows/) |
 | Now, and notes left by readers | Two small lists side by side | [Now](/components/now/) and [rows](/components/rows/) |
-| The letter | One line and one field | [Field](/components/field/) |
+| The letter | One line and one field, side by side or as [a centred ask](/components/cta/) | [Field](/components/field/) |
 
 Seven or eight sections is a full page. If there are more kinds of thing than that, the smallest are a line with a link, not a section.
 

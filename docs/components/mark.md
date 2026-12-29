@@ -18,7 +18,7 @@ There is no logo file. Both pieces are text, so the mark is sharp at any size an
 ::: anatomy
 <span class="sw-mark sw-mark-lg"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span><span class="sw-mark-of">Design system</span></span>
 ---
-.sw-mark-tile | The square | A capital S, heavy, in the wide cut of the reader's own typeface, on ink with soft corners | left
+.sw-mark-tile | The square | A capital S, heavy, in the reader's own typeface, on ink with soft corners | left
 .sw-mark-word | The name | Lower case, in the same face. It never appears without the square | top
 .sw-mark-of | What it is the mark of | Small, after a hairline: which thing of Swarnil's this is. It can be left out | bottom
 :::

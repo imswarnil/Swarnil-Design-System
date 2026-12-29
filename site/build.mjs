@@ -14,6 +14,7 @@ import { BRANDS, mark } from './brands.mjs';
 import { install } from './hooks.mjs';
 import { art } from './art.mjs';
 import * as grade from './grade.mjs';
+import * as release from './release.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const at = (...p) => join(ROOT, ...p);
@@ -41,6 +42,8 @@ export function build({ quiet = false, out = '' } = {}) {
 		...['base.css', 'layout.css'].map(f => at('src', f)),
 		...list(at('src', 'components'), '.css').map(f => at('src', 'components', f)),
 		...['motion.css'].map(f => at('src', f)).filter(existsSync),
+		// more motion, a file to a family (type, sketch, loops): after motion.css, in the same layer
+		...(existsSync(at('src', 'motion')) ? list(at('src', 'motion'), '.css').map(f => at('src', 'motion', f)) : []),
 		...list(at('src', 'video'), '.css').map(f => at('src', 'video', f)),
 	];
 	const banner = `/* Swarnil Design System ${pkg.version}. ${site.line} https://${site.host} */\n`;
@@ -55,6 +58,13 @@ export function build({ quiet = false, out = '' } = {}) {
 	write(join(DIST, 'tailwind.css'), tokens.tailwind(data));
 	// the looks as files an editor loads: the same numbers the classes in src/video/grade.css carry
 	for (const look of grade.LOOKS) write(join(DIST, 'luts', grade.fileName(look)), grade.cube(look));
+	// every release kept in releases/ is served as it was, under /v/<version>/, for a site that links one version
+	const kept = release.frozen(ROOT);
+	for (const r of kept) for (const f of Object.keys(r.files)) cpSync(join(r.dir, f), join(DIST, 'v', r.version, f));
+	const pack = `swarnil-design-system-${pkg.version}.zip`;
+	const changesMd = read(at('docs', 'start', 'changes.md'));
+	site.date = release.dateOf(changesMd, pkg.version);
+	site.changes = release.versions(changesMd);
 	const scripts = list(at('src', 'js'), '.js').map(f => read(at('src', 'js', f)).trim());
 	write(join(DIST, 'system.js'), `${banner}${scripts.join('\n\n')}\n`);
 	for (const f of sheets) write(join(DIST, 'src', relative(at('src'), f)), read(f));
@@ -63,7 +73,7 @@ export function build({ quiet = false, out = '' } = {}) {
 `);
 
 	// what each stylesheet defines and reads, for the reference at the foot of a page and for components.json
-	const sheetOf = name => [at('src', 'components', `${name}.css`), at('src', 'video', `${name}.css`), at('src', `${name}.css`)].find(existsSync);
+	const sheetOf = name => [at('src', 'components', `${name}.css`), at('src', 'video', `${name}.css`), at('src', 'motion', `${name}.css`), at('src', `${name}.css`)].find(existsSync);
 	const classesIn = css => [...new Set([...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\.(sw-[a-z0-9-]+)/g)].map(m => m[1]))];
 	const tokensIn = css => [...new Set([...css.matchAll(/var\((--sw-[a-z0-9-]+)/g)].map(m => m[1]))].filter(n => allTokens.some(t => t.name === n));
 	const defined = new Set(classesIn(systemCss));
@@ -73,6 +83,18 @@ export function build({ quiet = false, out = '' } = {}) {
 
 	// ---- the blocks a page can ask the build to draw (site/hooks.mjs)
 	install(hooks, { data, warn: w => warnings.push(w), sheetOf, classesIn, tokensIn, read });
+	// ::: release : the lines to copy for the newest kept version, each with what a browser checks the file against
+	const kb = n => `${(n / 1024).toFixed(n < 10240 ? 1 : 0)} kB`;
+	hooks.release = () => {
+		const r = kept[0];
+		const tag = (v, f, files) => f.endsWith('.js') ? `<script src="https://${site.host}/v/${v}/${f}" integrity="${files[f].integrity}" crossorigin="anonymous" defer></script>` : `<link rel="stylesheet" href="https://${site.host}/v/${v}/${f}" integrity="${files[f].integrity}" crossorigin="anonymous">`;
+		const pinned = r ? codeBlock(`${tag(r.version, 'system.min.css', r.files)}\n${tag(r.version, 'system.js', r.files)}`, 'html') : '';
+		const rows = r ? release.FILES.filter(f => r.files[f]).map(f => `<tr><td><a href="/v/${r.version}/${f}"><code>${f}</code></a></td><td>${esc(release.WHAT[f])}</td><td class="sw-num">${kb(r.files[f].bytes)}</td><td class="sw-num">${kb(r.files[f].gzip)}</td></tr>`).join('') : '';
+		const older = kept.slice(1).map(o => `<a href="/v/${o.version}/system.min.css">${o.version}</a>`).join(', ');
+		return `<div class="ds-release">${r ? `<p class="sw-small sw-muted">Version ${r.version}${release.dateOf(changesMd, r.version) ? `, ${release.dateOf(changesMd, r.version)}` : ''}. These two files never change.</p>${pinned}
+<div class="sw-table"><table><thead><tr><th>File</th><th>What it is</th><th class="sw-num">Size</th><th class="sw-num">Sent</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="sw-small sw-muted">No version has been kept yet.</p>'}
+<p class="sw-cluster"><a class="sw-btn sw-btn-ink" href="/download/${pack}" download>${icon('download', 16)}Download ${pkg.version}</a><a class="sw-btn" href="/start/changes/">${icon('history', 16)}What changed</a>${site.repo ? `<a class="sw-btn sw-btn-quiet" href="${esc(site.repo)}/releases">${icon('branch', 16)}Releases</a>` : ''}</p>${older ? `<p class="sw-small sw-muted">Earlier versions, still served: ${older}.</p>` : ''}</div>`;
+	};
 
 	// ---- the pages
 	const sections = JSON.parse(read(at('docs', 'sections.json')));
@@ -152,12 +174,12 @@ export function build({ quiet = false, out = '' } = {}) {
 		const p = pages.find(x => x.section === section && x.slug === slug);
 		const s = nav.find(x => x.id === section);
 		if (!p) { warnings.push(`site/home.mjs asks for ${section}/${slug}, which is not there`); return ''; }
-		return `<li class="ds-tile">${thumb(p, s)}<a href="${p.url}"><b>${esc(p.title)}</b><small>${esc(p.summary)}</small></a></li>`;
+		return `<li class="ds-tile">${thumb(p, s)}<a href="${p.url}"><b data-sw-shared="title">${esc(p.title)}</b><small>${esc(p.summary)}</small></a></li>`;
 	};
 	const PAGES_HERE = '<!--ds-pages-->';
 	hooks.pages = () => PAGES_HERE;
 	// a list to each group, so that the stylesheet can count a group's tiles and leave no line of them half empty
-	const sectionIndex = s => `<div class="ds-groups">${s.groups.map(g => `${g.title ? `<h2 class="ds-tiles-label">${esc(g.title)}</h2>` : ''}<ul class="ds-tiles ds-tiles-${s.id}">${g.pages.map(p => `<li class="ds-tile">${thumb(p, s)}<a href="${p.url}"><b>${esc(p.title)}</b><small>${esc(p.summary)}</small></a></li>`).join('')}</ul>`).join('')}</div>`;
+	const sectionIndex = s => `<div class="ds-groups">${s.groups.map(g => `${g.title ? `<h2 class="ds-tiles-label">${esc(g.title)}</h2>` : ''}<ul class="ds-tiles ds-tiles-${s.id}">${g.pages.map(p => `<li class="ds-tile">${thumb(p, s)}<a href="${p.url}"><b data-sw-shared="title">${esc(p.title)}</b><small>${esc(p.summary)}</small></a></li>`).join('')}</ul>`).join('')}</div>`;
 
 	// a page can hold whole pages (::: page): each becomes a file of its own under /demos/
 	const demos = [];
@@ -173,7 +195,7 @@ export function build({ quiet = false, out = '' } = {}) {
 	}
 
 	// every address a page may link to, to catch a link that leads nowhere
-	const known = new Set(['/', ...pages.map(p => p.url), ...pages.map(p => p.md), '/system.css', '/system.min.css', '/system.js', '/site.css', '/site.js', '/icons.svg', '/tokens.css', '/tokens.json', '/tailwind.css', '/llms.txt', '/llms-full.txt', '/rules.md', '/components.json', '/search.json', '/sitemap.xml', ...grade.LOOKS.map(l => `/luts/${grade.fileName(l)}`)]);
+	const known = new Set(['/', ...pages.map(p => p.url), ...pages.map(p => p.md), '/system.css', '/system.min.css', '/system.js', '/site.css', '/site.js', '/icons.svg', '/tokens.css', '/tokens.json', '/tailwind.css', '/llms.txt', '/llms-full.txt', '/rules.md', '/components.json', '/search.json', '/sitemap.xml', '/version.json', `/download/${pack}`, ...kept.flatMap(r => Object.keys(r.files).map(f => `/v/${r.version}/${f}`)), ...grade.LOOKS.map(l => `/luts/${grade.fileName(l)}`)]);
 	const extra = existsSync(at('assets')) ? readdirSync(at('assets'), { recursive: true }).map(f => `/assets/${String(f).split('\\').join('/')}`) : [];
 	extra.forEach(f => known.add(f));
 	const checkLinks = (html, from) => {
@@ -204,7 +226,7 @@ export function build({ quiet = false, out = '' } = {}) {
 	// the whole pages: nothing but the system on them, so what you see is what the system does
 	for (const d of demos) {
 		for (const c of d.html.matchAll(/class="([^"]*)"/g)) for (const name of c[1].split(/\s+/)) if (/^sw-/.test(name) && !defined.has(name)) warnings.push(`${d.from} uses .${name}, which no stylesheet defines`);
-		write(join(DIST, d.url, 'index.html'), `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${esc(d.title)} · ${esc(site.name)}</title>\n<meta name="robots" content="noindex">\n<meta name="color-scheme" content="light dark">\n<link rel="icon" href="${favicon}">\n<link rel="stylesheet" href="/system.css">\n<script>(function(){try{var t=localStorage.getItem('sw-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-sw-theme',t)}catch(e){}})()</script>\n</head>\n<body>\n${d.html}\n<script src="/system.js" defer></script>\n</body>\n</html>\n`);
+		write(join(DIST, d.url, 'index.html'), `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${esc(d.title)} · ${esc(site.name)}</title>\n<meta name="robots" content="noindex">\n<meta name="color-scheme" content="light dark">\n<link rel="icon" href="${favicon}">\n<link rel="stylesheet" href="/system.css">\n<script src="/system.js" defer blocking="render"></script>\n<script>(function(){try{var t=localStorage.getItem('sw-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-sw-theme',t)}catch(e){}})()</script>\n</head>\n<body>\n${d.html}\n</body>\n</html>\n`);
 	}
 
 	// ---- the first page
@@ -238,6 +260,22 @@ export function build({ quiet = false, out = '' } = {}) {
 	}
 	const firstExample = src => expand((src.match(/^:::\s*example[^\n]*\n([\s\S]*?)\n:::\s*$/m) || [0, ''])[1]).trim();
 	write(join(DIST, 'components.json'), JSON.stringify(pages.filter(p => p.css).map(p => { const css = read(sheetOf(p.css)); return { name: p.css, title: p.title, part: nav.find(x => x.id === p.section).title, summary: p.summary, page: origin + p.url, markdown: origin + p.md, classes: classesIn(css), tokens: tokensIn(css), html: firstExample(p.src) }; }), null, '\t') + '\n');
+
+	// ---- this build as one file to download, and what version this is, as data
+	const now = Object.fromEntries(release.FILES.filter(f => existsSync(join(DIST, f))).map(f => [f, readFileSync(join(DIST, f))]));
+	const inPack = [
+		...Object.entries(now).map(([name, data]) => ({ name, data })),
+		...grade.LOOKS.map(l => ({ name: `luts/${grade.fileName(l)}`, data: readFileSync(join(DIST, 'luts', grade.fileName(l))) })),
+		...['LICENSE', 'PROVENANCE.md'].filter(f => existsSync(at(f))).map(f => ({ name: f, data: readFileSync(at(f)) })),
+		{ name: 'README.txt', data: Buffer.from(`${site.name} ${pkg.version}\n${site.line}\n\nLink system.min.css from the head of a page, and system.js if you want the script:\n\n  <link rel="stylesheet" href="system.min.css">\n  <script src="system.js" defer></script>\n\nThen write plain HTML with the sw- classes. rules.md is the whole of it on one sheet.\nThe documentation: https://${site.host}\nWhat changed in each version: https://${site.host}/start/changes/\n`) },
+	].map(e => ({ ...e, name: `swarnil-design-system-${pkg.version}/${e.name}` }));
+	write(join(DIST, 'download', pack), release.zip(inPack));
+	write(join(DIST, 'version.json'), JSON.stringify({
+		name: site.name, version: pkg.version, date: site.date, site: `https://${site.host}`, changes: `https://${site.host}/start/changes/`,
+		download: `https://${site.host}/download/${pack}`,
+		files: Object.fromEntries(Object.entries(now).map(([f, buf]) => [f, { url: `https://${site.host}/${f}`, ...release.describe(buf) }])),
+		kept: kept.map(r => ({ version: r.version, files: Object.fromEntries(Object.entries(r.files).map(([f, d]) => [f, { url: `https://${site.host}/v/${r.version}/${f}`, ...d }])) })),
+	}, null, '\t') + '\n');
 
 	write(join(DIST, '_build.txt'), [...new Set(warnings)].join('\n') + '\n');
 	const size = n => `${(n / 1024).toFixed(1)} kB`;

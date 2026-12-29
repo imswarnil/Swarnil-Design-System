@@ -1,0 +1,171 @@
+/* Effects. The few things done to a picture in a video frame after it is shot: what is laid over it
+   (grain, a darker edge, the two bars of a wider shape, a light on one part of it), what the camera
+   seems to do (come closer on a beat, take a knock, find its focus, take a still), and four for a
+   joke. All of it is black, white and grey, and none of it is a picture file.
+
+   Over the picture   an element of its own, written straight after the ground so that a lower third
+                      or a caption is drawn over it:  <i class="sw-v-fx sw-v-fx-grain"></i>
+                      sw-v-fx-grain      a fine grain that never sits still. --sw-v-fx-grain is how strong
+                      sw-v-fx-vignette   the edges a little darker than the middle
+                      sw-v-fx-bars       the two bars of a wider shape. With sw-in-slide they close in
+                                         from their own edges, and with sw-out-slide they open.
+                                         --sw-v-fx-bars is how tall each is, in the frame's unit
+                      sw-v-fx-spot       everything dimmed but one part: --sw-v-fx-spot is that part, as
+                                         an inset. With sw-in-scale the light closes down onto it
+                      sw-v-fx-flash      one white frame, and it clears
+                      sw-v-fx-word       one heavy word, low on the left unless --sw-v-fx-x and
+                                         --sw-v-fx-y say otherwise. Never over a face
+                      sw-v-fx-wait       a ring that turns, for a hold
+
+   On the picture     a class on the ground (or any picture that fills the frame). Each plays once,
+                      when the class is put on, and sw-after-N or --sw-in-delay makes it wait.
+                      sw-v-fx-punch      it jumps closer and eases back. --sw-v-fx-punch is how close
+                      sw-v-fx-bump       the camera takes one knock
+                      sw-v-fx-pull       soft to sharp
+                      sw-v-fx-still      the shutter blinks and the picture is a print: smaller, a
+                                         little askew, a white edge
+                      sw-v-fx-scratch    it jolts back and forth and stops, grey and dim, for a word
+                      sw-v-fx-crash      straight in on a face, and a shake. The face is the point the
+                                         ground is cropped about: --sw-v-ground-at
+                      sw-v-fx-think      grey and soft, for a hold
+                      sw-v-fx-drop       it shrinks to a corner and falls out of the frame
+
+   A class that leaves the picture changed (still, scratch, crash, think) is that change with less
+   motion asked for too: nothing moves, and nothing is missing. One that only passes (punch, bump,
+   pull, flash) is not there at all, and a picture that drops out is gone. */
+@layer sw.video {
+	/* ---- a layer: it fills the frame and takes no press */
+	.sw-v-fx { position: absolute; inset: 0; display: block; margin: 0; pointer-events: none; }
+
+	/* grain. One square of noise, made by the browser from a line of SVG and tiled; it is larger than
+	   the frame so that it can be moved about under it. Its size is counted in pixels and not in the
+	   frame's unit, because a grain is as small as the screen can draw. */
+	.sw-v-fx-grain { inset: -4rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 1 1 0 -1 1 1 1 0 -1 1 1 1 0 -1 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url%28%23n%29'/%3E%3C/svg%3E"); background-size: var(--sw-v-fx-size, 12.5rem); opacity: var(--sw-v-fx-grain, 0.3); mix-blend-mode: overlay; }
+	/* a darker edge: the scrim, from nothing in the middle */
+	.sw-v-fx-vignette { background: radial-gradient(ellipse at 50% 50%, transparent 40%, var(--sw-scrim) 115%); }
+	/* the bars: sixteen by nine cut to 2.39 to 1 takes 7.2 hundredths of the width off the top and off the foot */
+	.sw-v-fx-bars { z-index: 1; border: 0 solid var(--sw-media-ink); border-block-width: calc(var(--sw-v-fx-bars, 7.2) * var(--sw-v)); }
+	/* a light on one part: the part is a hole, and the scrim is everything round it */
+	.sw-v-fx-spot { inset: var(--sw-v-fx-spot, 12% 30% 30% 30%); border-radius: var(--sw-v-radius-lg); box-shadow: 0 0 0 calc(200 * var(--sw-v)) var(--sw-scrim); }
+	.sw-v-fx-flash { background: var(--sw-on-media); opacity: 0; }
+	/* one word, as large as a figure. It stands on a picture that has been dimmed for it */
+	.sw-v-fx-word { display: grid; place-content: var(--sw-v-fx-y, end) var(--sw-v-fx-x, start); padding: var(--sw-v-title-y) var(--sw-v-title-x); color: var(--sw-on-media); font-size: var(--sw-v-size-number); font-weight: var(--sw-weight-mark); letter-spacing: var(--sw-tracking-title); line-height: 1; }
+	/* a ring with a quarter of it white. It turns when motion is allowed */
+	.sw-v-fx-wait { display: grid; place-content: var(--sw-v-fx-y, center) var(--sw-v-fx-x, center); padding: var(--sw-v-title-y) var(--sw-v-title-x); }
+	.sw-v-fx-wait::after { content: ''; width: calc(7 * var(--sw-v)); aspect-ratio: 1; border: calc(0.6 * var(--sw-v)) solid color-mix(in srgb, var(--sw-on-media) 30%, transparent); border-top-color: var(--sw-on-media); border-radius: var(--sw-radius-pill); }
+
+	/* ---- on the picture: what each one leaves behind. They are written as a transform so that a
+	   ground keeps the crop it has in scale. */
+	/* a print on a dark table: where the picture was, the frame is ink */
+	.sw-v-frame:has(> :is(.sw-v-fx-still, .sw-v-fx-drop)) { background: var(--sw-media-ink); }
+	.sw-v-fx-still { transform: rotate(-2deg) scale(0.84); box-shadow: 0 0 0 calc(1 * var(--sw-v)) var(--sw-on-media); }
+	.sw-v-fx-scratch { transform: scale(1.03); filter: grayscale(1) contrast(1.1) brightness(0.6); }
+	.sw-v-fx-crash { transform: scale(var(--sw-v-fx-crash, 1.7)); }
+	/* a little large, so that its soft edge is outside the frame */
+	.sw-v-fx-think { transform: scale(1.05); filter: grayscale(1) brightness(0.72) blur(calc(0.5 * var(--sw-v))); }
+
+	@media (prefers-reduced-motion: reduce) {
+		.sw-v-fx-drop { visibility: hidden; }
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		/* eight places in seven tenths of a second, with nothing between one and the next */
+		.sw-v-fx-grain { animation: sw-v-fx-grain var(--sw-time-5) steps(1) infinite; }
+		@keyframes sw-v-fx-grain {
+			12.5% { translate: -2.6rem 1.4rem; }
+			25% { translate: 1.9rem -3.1rem; }
+			37.5% { translate: -3.4rem -0.9rem; }
+			50% { translate: 2.7rem 3.3rem; }
+			62.5% { translate: -1.2rem -3.6rem; }
+			75% { translate: 3.5rem 1.7rem; }
+			87.5% { translate: -3.1rem 3.2rem; }
+		}
+		/* the bars, brought in and taken out the way a bar is: from behind an edge. Two edges, so two bars */
+		.sw-v-fx-bars.sw-in-slide { --sw-in-name: sw-v-fx-bars-in; }
+		.sw-v-fx-bars.sw-out-slide { --sw-out-name: sw-v-fx-bars-out; }
+		@keyframes sw-v-fx-bars-in {
+			from { border-block-width: 0; }
+		}
+		@keyframes sw-v-fx-bars-out {
+			to { border-block-width: 0; }
+		}
+		/* the light starts wider than the frame and closes down onto its part */
+		.sw-v-fx-spot.sw-in-scale { --sw-in-name: sw-v-fx-spot-in; --sw-in-x: 1.75; }
+		.sw-v-fx-spot.sw-out-scale { --sw-out-name: sw-v-fx-spot-out; }
+		@keyframes sw-v-fx-spot-in {
+			from { opacity: 0; scale: 3; }
+		}
+		@keyframes sw-v-fx-spot-out {
+			to { opacity: 0; scale: 3; }
+		}
+		.sw-v-fx-flash { animation: sw-v-fx-flash var(--sw-time-4) var(--sw-ease) var(--sw-in-delay, 0s) backwards; }
+		@keyframes sw-v-fx-flash {
+			12% { opacity: 0.9; }
+		}
+		.sw-v-fx-wait::after { animation: sw-v-fx-turn calc(var(--sw-time-5) * 1.2) linear infinite; }
+		@keyframes sw-v-fx-turn {
+			to { rotate: 1turn; }
+		}
+
+		/* closer at once, and back over one beat. It is not held before it plays: until the beat, the picture is as it was */
+		.sw-v-fx-punch { animation: sw-v-fx-punch var(--sw-time-5) var(--sw-ease) var(--sw-in-delay, 0s); }
+		@keyframes sw-v-fx-punch {
+			from { transform: scale(var(--sw-v-fx-punch, 1.08)); }
+		}
+		/* one knock: the picture is thrown a little way, and comes to rest in four swings, each smaller.
+		   It is a touch large while it moves, so that no edge of it comes into the frame */
+		.sw-v-fx-bump { animation: sw-v-fx-bump var(--sw-time-4) var(--sw-ease-cross) var(--sw-in-delay, 0s); }
+		@keyframes sw-v-fx-bump {
+			14% { transform: translate(calc(0.5 * var(--sw-v)), calc(-0.7 * var(--sw-v))) rotate(0.5deg) scale(1.03); }
+			34% { transform: translate(calc(-0.4 * var(--sw-v)), calc(0.45 * var(--sw-v))) rotate(-0.35deg) scale(1.03); }
+			54% { transform: translate(calc(0.25 * var(--sw-v)), calc(-0.25 * var(--sw-v))) rotate(0.2deg) scale(1.025); }
+			76% { transform: translate(calc(-0.1 * var(--sw-v)), calc(0.1 * var(--sw-v))) rotate(-0.08deg) scale(1.012); }
+		}
+		/* soft, and a little close so that its soft edge is outside the frame; then sharp */
+		.sw-v-fx-pull { animation: sw-v-fx-pull calc(var(--sw-time-5) * 1.5) var(--sw-ease-cross) var(--sw-in-delay, 0s) backwards; }
+		@keyframes sw-v-fx-pull {
+			from { transform: scale(1.08); filter: blur(calc(1.25 * var(--sw-v))); }
+		}
+		/* the shutter: two frames of black. Then the picture, a little bright, becomes the print */
+		.sw-v-fx-still { animation: sw-v-fx-still calc(var(--sw-time-5) * 1.25) var(--sw-ease-glide) var(--sw-in-delay, 0s) backwards; }
+		@keyframes sw-v-fx-still {
+			from { transform: rotate(0deg) scale(1); box-shadow: 0 0 0 0 var(--sw-on-media); filter: brightness(1); animation-timing-function: step-end; }
+			7% { transform: rotate(0deg) scale(1); box-shadow: 0 0 0 0 var(--sw-on-media); filter: brightness(0); animation-timing-function: step-end; }
+			16% { transform: rotate(0deg) scale(1); box-shadow: 0 0 0 0 var(--sw-on-media); filter: brightness(1.5); }
+			to { filter: brightness(1); }
+		}
+		/* back, forth, back, in hard steps the way a record is dragged under a needle, and it stops grey */
+		.sw-v-fx-scratch { animation: sw-v-fx-scratch var(--sw-time-4) step-end var(--sw-in-delay, 0s) backwards; }
+		@keyframes sw-v-fx-scratch {
+			from { transform: translate(0, 0) scale(1); filter: grayscale(0) contrast(1) brightness(1); }
+			12% { transform: translate(calc(-1.4 * var(--sw-v)), 0) scale(1.03); filter: grayscale(0) contrast(1) brightness(1); }
+			30% { transform: translate(calc(1 * var(--sw-v)), 0) scale(1.03); filter: grayscale(0.5) contrast(1.05) brightness(0.85); }
+			48% { transform: translate(calc(-0.7 * var(--sw-v)), 0) scale(1.03); filter: grayscale(1) contrast(1.1) brightness(0.7); }
+			66% { transform: translate(calc(0.3 * var(--sw-v)), 0) scale(1.03); filter: grayscale(1) contrast(1.1) brightness(0.6); }
+			84%, to { transform: translate(0, 0) scale(1.03); filter: grayscale(1) contrast(1.1) brightness(0.6); }
+		}
+		/* in, a little too far, and four knocks that die away */
+		.sw-v-fx-crash { animation: sw-v-fx-crash var(--sw-time-5) var(--sw-ease) var(--sw-in-delay, 0s) backwards; }
+		@keyframes sw-v-fx-crash {
+			from { transform: translate(0, 0) scale(1); }
+			28% { transform: translate(0, 0) scale(calc(var(--sw-v-fx-crash, 1.7) * 1.05)); }
+			42% { transform: translate(calc(0.7 * var(--sw-v)), calc(-0.45 * var(--sw-v))) scale(var(--sw-v-fx-crash, 1.7)); }
+			56% { transform: translate(calc(-0.55 * var(--sw-v)), calc(0.35 * var(--sw-v))) scale(var(--sw-v-fx-crash, 1.7)); }
+			70% { transform: translate(calc(0.3 * var(--sw-v)), calc(-0.2 * var(--sw-v))) scale(var(--sw-v-fx-crash, 1.7)); }
+			84% { transform: translate(calc(-0.12 * var(--sw-v)), calc(0.08 * var(--sw-v))) scale(var(--sw-v-fx-crash, 1.7)); }
+			to { transform: translate(0, 0) scale(var(--sw-v-fx-crash, 1.7)); }
+		}
+		.sw-v-fx-think { animation: sw-v-fx-think var(--sw-time-5) var(--sw-ease-cross) var(--sw-in-delay, 0s) backwards; }
+		@keyframes sw-v-fx-think {
+			from { transform: scale(1); filter: grayscale(0) brightness(1) blur(0px); }
+		}
+		/* down to under a third and over to a corner, a moment there, and it falls out, turning as it goes.
+		   --sw-v-fx-to is the side it goes to: 1 for the right, -1 for the left */
+		.sw-v-fx-drop { animation: sw-v-fx-drop calc(var(--sw-time-5) * 1.75) var(--sw-ease-cross) var(--sw-in-delay, 0s) forwards; }
+		@keyframes sw-v-fx-drop {
+			from { transform: translate(0, 0) rotate(0deg) scale(1); }
+			45% { transform: translate(calc(var(--sw-v-fx-to, 1) * 30 * var(--sw-v)), calc(15.5 * var(--sw-v))) rotate(calc(var(--sw-v-fx-to, 1) * 3deg)) scale(0.3); }
+			62% { transform: translate(calc(var(--sw-v-fx-to, 1) * 30 * var(--sw-v)), calc(15.5 * var(--sw-v))) rotate(calc(var(--sw-v-fx-to, 1) * 3deg)) scale(0.3); animation-timing-function: var(--sw-ease-leave); }
+			to { transform: translate(calc(var(--sw-v-fx-to, 1) * 33 * var(--sw-v)), calc(48 * var(--sw-v))) rotate(calc(var(--sw-v-fx-to, 1) * 24deg)) scale(0.3); }
+		}
+	}
+}

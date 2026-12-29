@@ -18,5 +18,5 @@ The same look in a frame of sixteen by nine: the same greys, the same typeface, 
 - One entrance per video. If the first lower third is built from its square outward, they all are.
 - The left tells and the right asks: a lower third is low on the left, an [ask](/video/asks/) low on the right, and [the situation](/video/lower-thirds/#the-situation-decides-the-place) can move either. The mark is top right. Only captions are centred.
 - Nothing is laid over a face.
-- A photograph is never cut to a shape, and nothing is drawn on it.
+- A photograph is never cut to a shape, and nothing is drawn on it. Two things are let in: in a [thumbnail](/video/thumbnails/) a word may stand behind its subject, with the subject cut out in front of it, and one thin line may go round a picture as a [border](/video/framing/#a-border).
 - Black, white and grey. The footage is the colour.

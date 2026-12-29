@@ -1,0 +1,85 @@
+/* On video, round three: the documentation's own dress for the thumbnails page (a word behind the
+   subject) and the framing page (real pictures under drawn guides). Not part of the system. */
+
+/* ---- the three layers of a thumbnail, lifted apart like sheets of glass, and laid together again
+   by the two radios under them. Each sheet is a frame of its own, so nothing here is in the part. */
+.ds-t-layers { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--sw-space-5); width: 100%; }
+.ds-t-apart { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; padding: 25% 20% 2%; }
+.ds-t-apart > .sw-v-frame { grid-area: 1 / 1; border-radius: var(--sw-radius-2); outline: var(--sw-line-width) solid var(--sw-ink-3); outline-offset: calc(-1 * var(--sw-line-width)); transform: translateY(calc(var(--ds-t-n, 0) * -37%)) rotateX(56deg) rotateZ(-32deg); }
+.ds-t-apart > .sw-v-frame:nth-child(2) { --ds-t-n: 1; background: color-mix(in oklab, var(--sw-media-ink) 42%, transparent); }
+.ds-t-apart > .sw-v-frame:nth-child(3) { --ds-t-n: 2; background: color-mix(in oklab, var(--sw-ink-3) 14%, transparent); }
+.ds-t-apart .sw-v-thumb { background: none; }
+/* which sheet is which: a number beside the near corner of each */
+.ds-t-apart > b { position: absolute; left: 10.5%; top: calc(69% - var(--ds-t-n, 0) * 21.3%); display: grid; place-items: center; width: 1.375rem; height: 1.375rem; border-radius: var(--sw-radius-pill); background: var(--sw-ink); color: var(--sw-bg); font-size: var(--sw-size-caption); font-weight: var(--sw-weight-title); line-height: 1; }
+.ds-t-apart > b:nth-of-type(2) { --ds-t-n: 1; }
+.ds-t-apart > b:nth-of-type(3) { --ds-t-n: 2; }
+.ds-t-layers:has(input[value='together']:checked) .ds-t-apart > .sw-v-frame { transform: translateY(-34%) scale(1.3); outline-color: transparent; background-color: transparent; }
+.ds-t-layers:has(input[value='together']:checked) .ds-t-apart > b { opacity: 0; }
+.ds-t-key { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sw-space-4) var(--sw-gap); width: 100%; margin: 0; padding: 0; list-style: none; counter-reset: ds-t-key; text-align: left; }
+.ds-t-key > li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 0.125rem 0.625rem; counter-increment: ds-t-key; font-size: var(--sw-size-small); line-height: var(--sw-leading-ui); color: var(--sw-ink-2); }
+.ds-t-key > li::before { content: counter(ds-t-key); grid-row: 1 / span 2; display: grid; place-items: center; width: 1.375rem; height: 1.375rem; border-radius: var(--sw-radius-pill); background: var(--sw-ink); color: var(--sw-bg); font-size: var(--sw-size-caption); font-weight: var(--sw-weight-title); line-height: 1; }
+.ds-t-key b { display: block; font-size: var(--sw-size-ui); color: var(--sw-ink); }
+.ds-t-key code { font: 0.9375em var(--sw-mono); }
+@media (max-width: 40rem) { .ds-t-key { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: no-preference) {
+	.ds-t-apart > .sw-v-frame { transition: transform var(--sw-time-5) var(--sw-ease-glide), outline-color var(--sw-time-4), background-color var(--sw-time-4); }
+	.ds-t-apart > b { transition: opacity var(--sw-time-3); }
+}
+
+/* ---- a row of thumbnails at the size of a matchbox, each over its title, as a list of videos is */
+.ds-t-feed { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sw-space-4) var(--sw-space-3); width: 100%; text-align: left; }
+.ds-t-feed > div { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.375rem; min-width: 0; }
+.ds-t-feed .sw-v-frame { border-radius: var(--sw-radius-1); }
+.ds-t-feed p { margin: 0; font-size: var(--sw-size-caption); line-height: 1.3; color: var(--sw-ink-3); }
+.ds-t-feed p > b { display: block; color: var(--sw-ink); font-weight: var(--sw-weight-strong); }
+@media (max-width: 48rem) { .ds-t-feed { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---- what is see-through in a cut-out, drawn as the squares an editor draws */
+.ds-t-clear { background: conic-gradient(var(--sw-soft-2) 25%, var(--sw-bg) 0 50%, var(--sw-soft-2) 0 75%, var(--sw-bg) 0) 0 0 / calc(4 * var(--sw-v)) calc(4 * var(--sw-v)); }
+
+/* ---- a frame with its controls under it: the lab. The controls are hidden until the script that
+   reads them has run, so a page with no script shows the finished thing and nothing that does not work. */
+.ds-t-lab { display: grid; grid-template-columns: minmax(0, 1fr); margin: var(--sw-space-5) 0 0; border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-3); overflow: hidden; }
+.ds-t-lab-stage { position: relative; min-width: 0; }
+.ds-t-lab-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); align-items: start; gap: var(--sw-space-4) var(--sw-space-6); min-width: 0; padding: var(--sw-space-5); border-top: var(--sw-line-width) solid var(--sw-line); }
+.ds-t-lab-form[hidden] { display: none; }
+.ds-t-lab-form fieldset { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4375rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.ds-t-lab-form legend { padding: 0; }
+.ds-t-lab-sliders, .ds-t-lab-ticks, .ds-t-lab-out { grid-column: 1 / -1; }
+.ds-t-lab-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--sw-space-3) var(--sw-space-6); }
+.ds-t-lab-sliders > label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.125rem; }
+.ds-t-lab-ticks { display: flex; flex-wrap: wrap; gap: var(--sw-space-1) var(--sw-space-5); }
+.ds-t-lab-out { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sw-space-3) var(--sw-space-4); margin: 0; padding-top: var(--sw-space-4); border-top: var(--sw-line-width) solid var(--sw-line); }
+.ds-t-lab-out > code { flex: 1 1 14rem; min-width: 0; font: var(--sw-size-small) / 1.5 var(--sw-mono); color: var(--sw-ink-2); overflow-wrap: anywhere; }
+/* the switches of the lab reach the stage with no script at all */
+.ds-t-lab:has([data-ds-t-off='cut']:not(:checked)) .sw-v-thumb-cut,
+.ds-t-lab:has([data-ds-t-off='thirds']:not(:checked)) .sw-v-guides-thirds,
+.ds-t-lab:has([data-ds-t-off='eyes']:not(:checked)) .sw-v-guides-eyes,
+.ds-t-lab:has([data-ds-t-off='cross']:not(:checked)) .sw-v-guides-cross,
+.ds-t-lab:has([data-ds-t-off='lower']:not(:checked)) .sw-v-guides-lower,
+.ds-t-lab:has([data-ds-t-off='safe']:not(:checked)) .sw-v-guides:not([class*='sw-v-guides-']) { display: none; }
+
+/* ---- one frame cut three ways by the radios over it: wide, middle, close. A cut, so nothing eases. */
+.ds-t-sizes { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--sw-space-4); width: 100%; }
+.ds-t-sizes > .sw-v-frame { border-radius: var(--sw-radius-2); }
+.ds-t-sizes .sw-v-ground { --sw-v-ground-at: 39% 80%; --sw-v-ground-zoom: 1.08; }
+.ds-t-sizes:has(input[value='middle']:checked) .sw-v-ground { --sw-v-ground-at: 43% 45.5%; --sw-v-ground-zoom: 1.4; }
+.ds-t-sizes:has(input[value='close']:checked) .sw-v-ground { --sw-v-ground-at: 55% 40%; --sw-v-ground-zoom: 2.1; }
+
+/* the same frame, with the radios choosing which cut is marked on it */
+.ds-t-keeps .sw-v-ground { --sw-v-ground-at: 50% 50%; --sw-v-ground-zoom: 1; }
+.ds-t-keeps:has(input[value='square']:checked) .sw-v-guides-cut { --sw-v-guides-cut: 1; }
+.ds-t-keeps:has(input[value='feed']:checked) .sw-v-guides-cut { --sw-v-guides-cut: 4 / 5; }
+
+/* ---- a length marked on a picture: from --ds-t-a down to --ds-t-b, at --ds-t-x across, with a tick at each end */
+.ds-t-span { position: absolute; left: var(--ds-t-x, 50%); top: var(--ds-t-a, 0%); z-index: 2; width: calc(2.4 * var(--sw-v)); height: calc(var(--ds-t-b, 10%) - var(--ds-t-a, 0%)); translate: -50% 0; border-block: max(1.5px, calc(0.2 * var(--sw-v))) solid var(--sw-on-media); background: linear-gradient(var(--sw-on-media), var(--sw-on-media)) 50% 0 / max(1.5px, calc(0.2 * var(--sw-v))) 100% no-repeat; mix-blend-mode: difference; pointer-events: none; }
+
+/* ---- the same picture cut to four shapes, in one row and all the same height */
+.ds-t-cuts { display: grid; grid-template-columns: 1.7778fr 0.5625fr 1fr 0.8fr; align-items: start; gap: var(--sw-space-4); width: 100%; text-align: left; }
+.ds-t-cuts > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.625rem; min-width: 0; }
+.ds-t-cuts > div > p { margin: 0; }
+.ds-t-cuts .sw-v-frame { border-radius: var(--sw-radius-1); }
+@media (max-width: 44rem) {
+	.ds-t-cuts { grid-template-columns: 0.5625fr 1fr 0.8fr; }
+	.ds-t-cuts > :first-child { grid-column: 1 / -1; }
+}

@@ -123,6 +123,46 @@ A line takes `--sw-time-4`. `sw-quick` and `sw-slow` change that as they do for 
 
 A group is one stroke of the pen: the lines inside a `<g>` are drawn together. A child with an entrance of its own keeps it, which is how the letter of the mark above lands with `sw-in-pop` while its square is being drawn. On one `<path>`, the class draws that line alone.
 
+## With the scroll
+
+Add `sw-with-scroll` and the pen is the scroll: a drawing is as far along as the reader has brought it into the window, and it runs back when they go back up. Scroll this page slowly past the four icons and the plan under them.
+
+::: example nocode
+<div class="ds-pg-icons">
+<div><svg class="sw-icon ds-pg-big sw-in-draw sw-with-scroll" data-sw-reveal viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path pathLength="1" d="M13 21h8"/></svg><p class="sw-small"><b>Writing</b></p></div>
+<div><svg class="sw-icon ds-pg-big sw-in-draw sw-with-scroll sw-after-2" data-sw-reveal viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="2" y="6" width="14" height="12" rx="2"/><path pathLength="1" d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/></svg><p class="sw-small"><b>Videos</b></p></div>
+<div><svg class="sw-icon ds-pg-big sw-in-draw sw-with-scroll sw-after-4" data-sw-reveal viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path pathLength="1" d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/><path pathLength="1" d="M22 10v6"/></svg><p class="sw-small"><b>Courses</b></p></div>
+<div><svg class="sw-icon ds-pg-big sw-in-draw sw-with-scroll sw-after-6" data-sw-reveal viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path pathLength="1" d="m3.3 7 8.7 5 8.7-5"/><path pathLength="1" d="M12 22V12"/></svg><p class="sw-small"><b>Projects</b></p></div>
+</div>
+:::
+
+```html
+<svg class="sw-icon sw-in-draw sw-with-scroll" data-sw-reveal viewBox="0 0 24 24">
+  <path pathLength="1" d="M4 12l5 5L20 6"/>
+</svg>
+```
+
+The four are level, so they would all be drawn at once. `sw-after-2`, `sw-after-4` and `sw-after-6` on the second, third and fourth keep the order: each starts later, and they are finished together. `data-sw-reveal` is for a browser that cannot follow the scroll: there the icon waits to be seen and is then drawn on the clock.
+
+A plan is one `<svg>` with the class, and a `<g class="sw-in-draw">` for each step with its own wait. Words in it cannot be drawn, so they clear.
+
+::: example
+<svg class="ds-pen ds-pg-plan sw-with-scroll" data-sw-reveal viewBox="0 0 640 196" role="img" aria-label="Three steps joined by arrows: write it, record it, put it out">
+<g class="sw-in-draw"><rect pathLength="1" x="8" y="12" width="168" height="124" rx="16"/><path pathLength="1" d="M56 104l8-28 48-48a11 11 0 0 1 16 16l-48 48z"/><path pathLength="1" d="M96 108h36"/></g>
+<g class="sw-in-draw sw-after-3"><path pathLength="1" d="M190 74h44"/><path pathLength="1" d="M224 64l10 10-10 10"/></g>
+<g class="sw-in-draw sw-after-5"><rect pathLength="1" x="236" y="12" width="168" height="124" rx="16"/><rect pathLength="1" x="276" y="46" width="64" height="56" rx="10"/><path pathLength="1" d="M340 80l24 16V52l-24 16"/></g>
+<g class="sw-in-draw sw-after-8"><path pathLength="1" d="M418 74h44"/><path pathLength="1" d="M452 64l10 10-10 10"/></g>
+<g class="sw-in-draw sw-after-10"><rect pathLength="1" x="464" y="12" width="168" height="124" rx="16"/><circle pathLength="1" cx="548" cy="74" r="36"/><path pathLength="1" d="M512 74h72"/><path pathLength="1" d="M548 38a52 52 0 0 0 0 72a52 52 0 0 0 0-72"/></g>
+<text class="sw-in-fade sw-after-3" x="92" y="172">Write it</text>
+<text class="sw-in-fade sw-after-8" x="320" y="172">Record it</text>
+<text class="sw-in-fade sw-after-12" x="548" y="172">Put it out</text>
+</svg>
+:::
+
+- On the `<svg>`, or on the row that holds a few: every drawing in the row then follows the row.
+- Below the first window. A drawing that is in view when the page arrives is simply there, with nothing left for the reader to watch.
+- Where it starts and ends, and what a browser without it does, is on [Pages](/motion/pages/#with-the-scroll).
+
 ## What cannot be drawn
 
 - **A dashed line.** Drawing uses the dashes. Give it `sw-in-fade`.

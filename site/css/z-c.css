@@ -1,0 +1,14 @@
+/* The documentation's own dress for two pages: titles and cards, and slides. Not part of the system. */
+
+/* a frame drawn the width a phone held upright shows it, so that the smallest words can be judged from where the reader sits */
+.ds-c-arm { width: min(100%, 16rem); margin-inline: auto; }
+.ds-c-arm > .sw-v-frame { border-radius: var(--sw-radius-1); }
+
+/* a deck in an example has the width of the stage */
+.ds-stage > .sw-v-deck { flex: 1 1 100%; min-width: 0; }
+.ds-ex-flush > .ds-stage:has(> .sw-v-deck) { min-height: 0; }
+.ds-ex-flush > .ds-stage > .sw-v-deck > .sw-v-deck-bar { padding: 0 var(--sw-space-3) var(--sw-space-3); }
+.ds-ex-flush > .ds-stage > .sw-v-deck:is(:fullscreen, [data-sw-full]) > .sw-v-deck-bar { padding: var(--sw-space-1); }
+/* a deck with no script, drawn small: three slides, one under the last */
+.ds-c-deck { width: min(100%, 24rem); margin-inline: auto; }
+.ds-c-deck .sw-v-frame { border-radius: var(--sw-radius-1); }

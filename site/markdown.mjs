@@ -184,7 +184,7 @@ function block(kind, rest, body) {
 		const long = words(rest).includes('minutes');
 		const clock = n => `${Math.floor(n / 60)}:${String(Math.round(n % 60)).padStart(2, '0')}`;
 		const sec = n => (long ? clock(n) : `${(n / 1000).toFixed(2).replace(/0$/, '')} s`);
-		const step = long ? (total <= 120 ? 30 : total <= 360 ? 60 : 120) : total <= 600 ? 100 : total <= 1500 ? 250 : total <= 4000 ? 500 : total <= 10000 ? 1000 : total <= 24000 ? 2000 : 5000;
+		const step = long ? (total <= 120 ? 30 : total <= 360 ? 60 : total <= 900 ? 120 : total <= 1800 ? 300 : total <= 5400 ? 600 : 1800) : total <= 600 ? 100 : total <= 1500 ? 250 : total <= 4000 ? 500 : total <= 10000 ? 1000 : total <= 24000 ? 2000 : 5000;
 		const ticks = []; for (let t = 0; t <= total; t += step) ticks.push(t);
 		// a thing that comes back (a lower third at each chapter) can have several blocks:  name | 20 | 24 | 60 | 64
 		const spans = x => { const out = [[x.a, x.b]]; for (let n = 0; n + 1 < x.more.length; n += 2) out.push([x.more[n], x.more[n + 1]]); return out; };

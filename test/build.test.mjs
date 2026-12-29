@@ -139,3 +139,36 @@ test('nothing the owner ruled out has come back', () => {
 	assert.doesNotMatch(css, /--sw-dot|--dot\b/, 'A dot. There is no dot.');
 	for (const p of pages) assert.doesNotMatch(read(join(p.url, 'index.html')), /fonts\.googleapis|<link[^>]+rel="preload"[^>]+font/i, `${p.file} loads a font.`);
 });
+
+// ---- releases: a version that is out is kept as it was, and the build offers it and a download
+import * as release from '../site/release.mjs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+test('every kept version is whole, and the change log file is in step with the page', () => {
+	const root = fileURLToPath(new URL('..', import.meta.url));
+	const kept = release.frozen(root);
+	assert.ok(kept.length, 'no version is kept in releases/');
+	for (const r of kept) for (const [f, d] of Object.entries(r.files)) {
+		assert.equal(release.integrity(readFileSync(join(r.dir, f))), d.integrity, `${r.version}/${f} is not the file that was kept`);
+	}
+	const site = JSON.parse(readFileSync(join(root, 'site', 'site.json'), 'utf8'));
+	const log = release.changelog(readFileSync(join(root, 'docs', 'start', 'changes.md'), 'utf8'), { name: site.name, origin: `https://${site.host}` });
+	assert.equal(readFileSync(join(root, 'CHANGELOG.md'), 'utf8'), log, 'CHANGELOG.md is behind docs/start/changes.md: node tools/release.mjs --log');
+});
+
+test('the build serves each kept version, says which version it is, and packs a download that opens', () => {
+	const root = fileURLToPath(new URL('..', import.meta.url));
+	const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+	const said = JSON.parse(readFileSync(join(out, 'version.json'), 'utf8'));
+	assert.equal(said.version, pkg.version);
+	assert.match(said.date, /^\d{1,2} [A-Z][a-z]+ \d{4}$/, 'the change log has no dated section for this version');
+	assert.equal(said.files['system.min.css'].integrity, release.integrity(readFileSync(join(out, 'system.min.css'))));
+	for (const r of release.frozen(root)) assert.ok(existsSync(join(out, 'v', r.version, 'system.min.css')), `/v/${r.version}/ is not served`);
+	const pack = join(out, 'download', `swarnil-design-system-${pkg.version}.zip`);
+	const listed = execFileSync('unzip', ['-tq', pack]).toString();
+	assert.match(listed, /No errors detected/);
+	const foot = readFileSync(join(out, 'components', 'button', 'index.html'), 'utf8');
+	assert.match(foot, /ds-foot-changes[\s\S]*<b>Changelog<\/b>/, 'the foot of a page has lost the change log');
+	assert.ok(foot.includes(`>${pkg.version}</a>`), 'the bar has lost the version');
+});

@@ -128,7 +128,7 @@
 .ds-sheet-corners { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.625rem; }
 .ds-sheet-corners li { display: grid; gap: 0.375rem; min-width: 0; }
 .ds-sheet-corners i { display: block; aspect-ratio: 1; max-width: 4.5rem; background: var(--sw-soft-2); }
-.ds-sheet-curves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.625rem; }
+.ds-sheet-curves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.625rem; }
 .ds-sheet-curves li { display: grid; gap: 0.375rem; min-width: 0; }
 .ds-sheet-curves svg { display: block; width: 100%; max-width: 4.5rem; height: auto; }
 .ds-sheet-times { display: grid; gap: 0.4375rem; }
@@ -167,6 +167,7 @@
 	.ds-bento { grid-template-columns: repeat(12, minmax(0, 1fr)); }
 	.ds-cell-7, .ds-cell-5 { grid-column: span 6; }
 	.ds-cell-4 { grid-column: span 4; }
+	.ds-cell-12 { grid-column: 1 / -1; }
 }
 @media (min-width: 68rem) { .ds-cell-7 { grid-column: span 7; } .ds-cell-5 { grid-column: span 5; } }
 
@@ -174,7 +175,7 @@
 .ds-home-move .ds-ex, .ds-home-video .ds-ex { margin: 0; }
 .ds-home-onpage { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: var(--sw-space-4); border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-3); background: var(--sw-bg); }
 .ds-home-onpage > .sw-follow { width: min(100%, 27rem); }
-.ds-home-video > .sw-head-sm { margin-top: var(--sw-space-7); }
+.ds-home-video > .sw-head-sm, .ds-home-move > .sw-head-sm { margin-top: var(--sw-space-7); }
 @media (max-width: 47.99rem) {
 	/* on a phone a cell is the part and its name: the line about it is one press away */
 	.ds-cell-stage { min-height: 8rem; max-height: 19rem; place-items: start center; }
@@ -183,3 +184,21 @@
 	/* the four drawings: two to a line, each with its name; the line about it is on its own page */
 	.ds-home-video .ds-art-fig figcaption span { display: none; }
 }
+
+/* ---- what is in it: seven sections in a line, each icon drawn large as the reader reaches it */
+.ds-drawn { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--sw-space-6) var(--sw-gap, var(--sw-space-5)); }
+.ds-drawn a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.125rem; align-content: start; }
+.ds-drawn-pic { display: grid; place-items: start; margin-bottom: var(--sw-space-3); color: var(--sw-ink); }
+.ds-drawn-pic > .sw-icon { width: 4rem; height: 4rem; stroke-width: 0.875; --sw-in-delay: calc(var(--sw-beat) * var(--ds-i, 0)); }
+.ds-drawn b { font-weight: var(--sw-weight-strong); }
+.ds-drawn small { font-size: var(--sw-size-small); color: var(--sw-ink-2); }
+.ds-drawn-n { font-size: var(--sw-size-caption); color: var(--sw-ink-3); font-variant-numeric: tabular-nums; }
+.ds-drawn a:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+@media (max-width: 40rem) { .ds-drawn { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* a cell that holds a video frame: the frame is the picture, edge to edge, at its own size */
+.ds-cell-frame > .ds-cell-stage { min-height: 0; border-radius: var(--sw-radius-3); }
+.ds-cell-frame > .ds-cell-stage > div { zoom: 1; padding: 0; gap: 0; }
+.ds-cell-frame > .ds-cell-stage .sw-v-frame { border-radius: 0; }
+/* in a narrow window one of the three pictures is enough to show a picture arriving */
+@media (max-width: 47.99rem) { .ds-cell-stage .ds-y-shapes > div + div { display: none; } }

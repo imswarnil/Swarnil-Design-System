@@ -26,6 +26,40 @@ css: board
 
 For a few dozen short things people wrote, where looking around is the point: a guestbook, a wall of thanks. A board cannot be searched by eye, so anything a reader has to find stays a [list](/components/comment/). The names and words here are samples.
 
+## Notes that can be moved
+
+A wall of notes is read, and nobody moves one. A board somebody works on is another thing: ideas for videos, in the order they will be made. Give a note a handle (`sw-board-grip`) and it can be carried to another place. It lifts and squares up, the place it would land in stays open, the notes beside it make room as the pointer goes, and it settles when it is let go. Try it by the handle, or let the buttons do it: the first two move the note that is turned over.
+
+::: example column
+<div class="ds-b-move ds-b-move-wide">
+<p class="sw-btns"><button class="sw-btn sw-btn-sm" type="button" data-sw-move="up" aria-controls="bd-note">{{icon left 16}}Move it earlier</button><button class="sw-btn sw-btn-sm" type="button" data-sw-move="down" aria-controls="bd-note">Move it later{{icon right 16}}</button><button class="sw-btn sw-btn-sm sw-btn-quiet" type="button" data-sw-move="shuffle" aria-controls="bd-notes">{{icon repeat 16}}Shuffle</button></p>
+<div class="sw-board" tabindex="0" role="region" aria-label="Ideas for videos, in order" style="--sw-board-h:30rem">
+<ul class="sw-board-in" id="bd-notes" style="grid-template-columns:repeat(3,12.5rem);gap:var(--sw-space-5);padding:var(--sw-space-5) var(--sw-space-5) var(--sw-space-8)">
+<li class="sw-board-note"><p class="sw-board-says">A week by the canal, one clip a day and no talking.</p><p class="sw-board-who"><b>Canal week</b><small>Short</small><button class="sw-board-grip" type="button" aria-label="Move Canal week">{{icon grip 16}}</button></p></li>
+<li class="sw-board-note sw-flip" id="bd-note"><p class="sw-board-says">What is on the desk, and what left it this year.</p><p class="sw-board-who"><b>The desk</b><small>Next</small><button class="sw-board-grip" type="button" aria-label="Move The desk">{{icon grip 16}}</button></p></li>
+<li class="sw-board-note"><p class="sw-board-says">A whole site from one stylesheet, read from top to bottom.</p><p class="sw-board-who"><b>One sheet</b><small>Lesson</small><button class="sw-board-grip" type="button" aria-label="Move One sheet">{{icon grip 16}}</button></p></li>
+<li class="sw-board-note"><p class="sw-board-says">Three ways to make it with one kettle.</p><p class="sw-board-who"><b>Coffee</b><small>Short</small><button class="sw-board-grip" type="button" aria-label="Move Coffee">{{icon grip 16}}</button></p></li>
+<li class="sw-board-note"><p class="sw-board-says">The walk to the harbour at first light.</p><p class="sw-board-who"><b>Harbour walk</b><small>Video</small><button class="sw-board-grip" type="button" aria-label="Move Harbour walk">{{icon grip 16}}</button></p></li>
+<li class="sw-board-note"><p class="sw-board-says">Answers to what people asked in November.</p><p class="sw-board-who"><b>Questions</b><small>Video</small><button class="sw-board-grip" type="button" aria-label="Move Questions">{{icon grip 16}}</button></p></li>
+</ul>
+<div class="sw-board-tools" role="group" aria-label="Zoom and full screen">
+<button class="sw-btn sw-btn-sm sw-btn-quiet sw-btn-icon sw-tip" type="button" data-sw-board="out" aria-label="Zoom out" data-sw-tip="Zoom out">{{icon zoomout 16}}</button>
+<button class="sw-btn sw-btn-sm sw-btn-quiet sw-board-level sw-tip" type="button" data-sw-board="reset" data-sw-tip="Back to 100%"><span data-sw-board-level>100%</span><span class="sw-sr">, back to 100%</span></button>
+<button class="sw-btn sw-btn-sm sw-btn-quiet sw-btn-icon sw-tip" type="button" data-sw-board="in" aria-label="Zoom in" data-sw-tip="Zoom in">{{icon zoomin 16}}</button>
+<button class="sw-btn sw-btn-sm sw-btn-quiet sw-btn-icon sw-tip sw-tip-end" type="button" data-sw-board="full" aria-pressed="false" aria-label="Fill the screen" data-sw-tip="Fill the screen" data-sw-alt="Leave full screen">{{icon full 16}}{{icon unfull 16}}</button>
+</div>
+</div>
+</div>
+:::
+
+| With | Do this |
+| --- | --- |
+| The pointer, or a finger | Hold the handle and carry the note. Everywhere else on the board, a drag still moves the board. |
+| The keyboard | With the keyboard on a note's handle, hold Alt and press an arrow: left or up is one place earlier, right or down one place later. |
+| A button of your own | `data-sw-move="up"` or `"down"` with `aria-controls` naming the note, as above. |
+
+The order is the order of the list, so a screen reader reads the notes as they now stand, and each move is said to it in one line. The board saves nothing: a move fires `sw-move` on the note, with the list and its new place in `detail.list` and `detail.index`. A note that lands out of sight is followed: the board comes round to it. With less motion asked for the note is simply in its new place. The helper that does the sliding is shown on [Moving things](/motion/moving/).
+
 ## What a note is
 
 ::: anatomy
@@ -75,6 +109,7 @@ A line above says how many notes there are and how to move, and carries the swit
 | The sheet | `sw-board-in` | The list of notes, larger than the window. `--sw-board-cols` sets how many across |
 | The controls | `sw-board-tools` | Four buttons in one pill, in the board's corner. Drawn only once the script is there |
 | The hint | `sw-board-hint` | How to move it, in the line above. Drawn only once the script is there, and never on a phone |
+| A handle | `sw-board-grip` | A button at the end of a note's last line, on a board whose notes can be put in order. Drawn only once the script is there |
 
 ## The controls
 
@@ -121,7 +156,7 @@ Every control is a real button with a name of its own, and a [tooltip](/componen
 
 - **A plain wheel still scrolls the page.** The board never takes the wheel from a reader on their way past it. Only when it fills the screen does a plain wheel move the board.
 - **The board cannot be lost.** It stops at its own edges, and a sheet smaller than the window sits in the middle of it.
-- **A drag that starts on a note moves the board.** Notes are not picked up one by one.
+- **A drag that starts on a note moves the board.** Notes are not picked up one by one, unless they have a handle, and then only by the handle.
 - **With no script** the board scrolls both ways as any box does, with a wheel, a finger or the arrow keys, and the controls are not drawn.
 - **It never needs to be moved to be read.** The switch turns it into plain rows, with no script, for a reader who cannot drag or does not want to.
 - **With less motion asked for** a step of zoom is simply there. Otherwise it eases over a quarter of a second.
@@ -163,6 +198,7 @@ A line of instructions in place of controls, and a board that takes the wheel so
 - The controls are a named group of real buttons. A new level is said politely to a screen reader, and the full screen button says whether it is pressed.
 - When a link inside a note takes focus, the board moves to bring it into view.
 - The notes are a list, in the order they were written, and a screen reader reads them as one whether the board or the rows are showing.
+- A note's handle is a button with a name ("Move The desk"). Alt and an arrow move the note from it, so putting notes in order never needs a drag.
 - Nothing on the board moves by itself.
 
 ## Related

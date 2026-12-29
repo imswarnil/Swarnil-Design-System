@@ -1,0 +1,62 @@
+/* Episode. What a video's page gains when the video is one of a run: one bar under the title that
+   says where you are in the run. Coming back, where you stopped. Watching, the one that is next.
+   At the end of the run, what there is in its place. The bar stands on the soft ground, holds the
+   page's one ink button, and is a link like any other.
+   When the video ends, the bar may open the next episode by itself: a ring goes round for a few
+   seconds, with a button beside it that stops it. That needs the script and a reader who has not
+   asked for less motion. Without either, nothing counts and the bar is still the way on.
+   Beside the player, the run (sw-run) marks what has been watched: data-done on the line, and a
+   tick at its end. */
+@layer sw.parts {
+	@property --sw-episode-at { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+	.sw-episode { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sw-space-3) var(--sw-space-5); padding: var(--sw-space-3) var(--sw-space-4) var(--sw-space-3) var(--sw-space-3); border-radius: var(--sw-radius-3); background: var(--sw-soft); }
+	/* what it leads to: a small picture, or a tile, and two lines beside it */
+	.sw-episode-to { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--sw-space-4); flex: 1 1 15rem; min-width: 0; }
+	.sw-episode-pic { overflow: hidden; width: 7.5rem; aspect-ratio: 16 / 9; border-radius: var(--sw-radius-2); background: var(--sw-soft-2); }
+	.sw-episode-pic > img { width: 100%; height: 100%; object-fit: cover; }
+	.sw-episode-to > .sw-tile { background: var(--sw-bg); color: var(--sw-ink); }
+	.sw-episode-says { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.1875rem; min-width: 0; }
+	/* which one it is: a word in ink, then what there is to know in the grey of small print */
+	.sw-episode-kind { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sw-space-2); font-size: var(--sw-size-small); line-height: 1.4; color: var(--sw-ink-3); font-variant-numeric: tabular-nums; }
+	.sw-episode-kind > b { font-weight: var(--sw-weight-strong); color: var(--sw-ink); }
+	.sw-episode-name { font-size: var(--sw-size-h3); font-weight: var(--sw-weight-title); line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: transparent; transition: text-decoration-color var(--sw-time-2); }
+	a.sw-episode-to:hover .sw-episode-name { text-decoration-color: currentColor; }
+	/* what is pressed, at the far end; in a narrow bar it takes a line of its own */
+	.sw-episode-go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sw-space-2); }
+	@media (max-width: 30rem) {
+		.sw-episode-go { flex: 1 1 100%; }
+		.sw-episode-go > .sw-btn-ink { flex: 1 1 auto; }
+	}
+	.sw-episode .sw-btn:not(.sw-btn-ink):not(.sw-btn-quiet) { background: var(--sw-bg); }
+	.sw-episode .sw-btn:not(.sw-btn-ink):not(.sw-btn-quiet):hover { background: var(--sw-soft-2); }
+	.sw-episode .sw-btn-quiet:hover { background: var(--sw-soft-2); }
+	/* where you stopped: a meter in place of the picture, as wide as the bar lets it be */
+	.sw-episode > .sw-meter { flex: 1 1 15rem; min-width: 0; padding-left: var(--sw-space-2); }
+	.sw-episode .sw-meter-bar { background-color: var(--sw-bg); }
+
+	/* ---- the wait: a ring that goes round once, with the seconds left inside it. It and the button
+	   that stops it are only there while the bar is counting. */
+	.sw-episode-ring { position: relative; display: none; place-items: center; flex: none; width: var(--sw-control); height: var(--sw-control); border-radius: var(--sw-radius-pill); background: var(--sw-bg); font-size: var(--sw-size-ui); font-weight: var(--sw-weight-title); line-height: 1; font-variant-numeric: tabular-nums; }
+	.sw-episode-ring::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: conic-gradient(var(--sw-ink) calc(var(--sw-episode-at) * 1turn), transparent 0); -webkit-mask-image: radial-gradient(farthest-side, transparent calc(100% - 0.1875rem), var(--sw-ink) calc(100% - 0.1875rem + 0.5px)); mask-image: radial-gradient(farthest-side, transparent calc(100% - 0.1875rem), var(--sw-ink) calc(100% - 0.1875rem + 0.5px)); }
+	.sw-episode [data-sw-episode-stop] { display: none; }
+
+	/* ---- the run beside the player: one that has been watched is said more quietly and ends in a tick
+	   (an icon with its word as a tooltip, the way a lesson that is done has one) */
+	.sw-run a[data-done] { grid-template-columns: 1.25rem 5.5rem minmax(0, 1fr) auto; }
+	.sw-run a[data-done] b { color: var(--sw-ink-2); }
+	.sw-run a[data-done] > .sw-tip { display: grid; place-items: center; color: var(--sw-ink-3); }
+	.sw-run a[data-done] > .sw-tip > .sw-icon { width: 1rem; height: 1rem; }
+	.sw-run a[data-done] > .sw-tip::after { left: auto; right: -0.25rem; translate: 0 0; }
+	/* how far through the run, as short bars under the widget's title */
+	.sw-widget > .sw-meter-steps { margin-bottom: var(--sw-space-2); }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.sw-episode[data-sw-counting] .sw-episode-ring { display: grid; animation: sw-episode-sweep var(--sw-episode-wait, calc(var(--sw-hold) * 2)) linear forwards, sw-episode-land var(--sw-time-4) var(--sw-ease-over) backwards; }
+		.sw-episode[data-sw-counting] [data-sw-episode-stop] { display: inline-flex; animation: sw-episode-in var(--sw-time-3) var(--sw-ease) backwards; }
+		/* the ring fills as the time goes: the stylesheet is the clock, and the script reads it */
+		@keyframes sw-episode-sweep { to { --sw-episode-at: 1; } }
+		@keyframes sw-episode-land { from { opacity: 0; scale: 0.4; } }
+		@keyframes sw-episode-in { from { opacity: 0; translate: calc(-1 * var(--sw-shift-1)) 0; } }
+	}
+}

@@ -1,0 +1,264 @@
+/* Letters: a line of words whose letters each arrive in their own way, leave in their own way, and
+   can keep moving. For a heading or one short line, never for text that is being read.
+
+     <h2 class="sw-type sw-type-rise" data-sw-type>What the move cost</h2>
+
+   The script (type.js) cuts the line where data-sw-type says: into letters, or "words", or "lines".
+   Each piece carries its number (--sw-i) and the line carries the count (--sw-n), and everything
+   below is worked out from those two, so it is the same every time. Without the script the line takes
+   one plain entrance as a whole. With less motion asked for it is simply there.
+
+   Ways in    sw-type-rise     a short way up, and clear, one after another
+              sw-type-drop     from above, landing on the spring
+              sw-type-turn     turning up from flat on the line it stands on
+              sw-type-focus    coming into focus, a little large
+              sw-type-scatter  each from a place of its own: its own way, distance, turn and wait
+              sw-type-typed    put down one at a time, with a caret
+              sw-type-spread   from the middle of the line outwards
+              sw-type-roll     up from behind its own foot, the way a counter turns
+              sw-type-flip     turning to face you, about its own upright
+              sw-type-stamp    down from large, a little past its size and back
+   Ways out   sw-type-leave    after the entrance it stays for --sw-hold, and goes the way it came
+              sw-type-away     it is there, and goes. Put the class on when it should leave
+   Order      sw-type-end | sw-type-middle | sw-type-edges | sw-type-mixed
+              from the last letter, from the middle out, from both ends in, or in no order you can see
+   Loops      sw-type-wave     a crest passes along the line, and the line rests
+              sw-type-breath   the line opens a hair from its middle and its ink thins, slowly
+              sw-type-jitter   a hand-held line: a new small pose a few times a second
+              sw-type-hop      one letter at a time takes a small hop
+              A loop is a class a person adds on purpose, to one line in view, and never a default.
+   Knobs      --sw-type-time   how long each piece takes        (sw-quick and sw-slow set it too)
+              --sw-type-gap    the wait between one piece and the next
+              --sw-type-wait   how long the line waits first    (sw-after-N waits in beats)
+              --sw-hold        how long it stays, with sw-type-leave
+
+   Every distance here is a share of the letter's own size, so a title in a video frame moves the
+   way a heading on a page does. */
+@layer sw.motion {
+	/* what a hop is counted on: it runs from 0 to the number of letters, and each takes its turn */
+	@property --sw-type-clock { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+	.sw-type, [data-sw-type] {
+		--sw-type-time: var(--sw-time-4);
+		--sw-type-gap: calc(var(--sw-beat) * 0.5);
+		--sw-type-x: 1;
+		--sw-type-ease: var(--sw-ease-glide);
+		--sw-type-enter: var(--sw-type-in, none);
+		--sw-type-exit: none;
+		/* when the whole line has landed: its wait, the last piece's turn, and that piece's own time */
+		--sw-type-all: calc(var(--sw-at, 0s) + var(--sw-type-wait, 0s) + (var(--sw-n, 1) - 1) * var(--sw-type-gap) + var(--sw-type-time) * var(--sw-type-x));
+		--sw-type-from: calc(var(--sw-type-all) + var(--sw-hold));
+	}
+	.sw-type[data-sw-type='words'] { --sw-type-gap: var(--sw-beat); }
+	.sw-type[data-sw-type='lines'] { --sw-type-gap: calc(var(--sw-beat) * 2); }
+	.sw-type.sw-quick { --sw-type-time: var(--sw-time-3); }
+	.sw-type.sw-slow { --sw-type-time: var(--sw-time-5); }
+
+	/* a word is never broken in the middle, and a piece is a box, so that it can be moved */
+	.sw-type-word { display: inline-block; white-space: nowrap; text-decoration: inherit; }
+	.sw-type-piece { display: inline-block; text-decoration: inherit; }
+	/* the line as it was, kept once for anyone listening: it is not picked up twice by a copy */
+	.sw-type .sw-sr { user-select: none; }
+
+	@media (prefers-reduced-motion: reduce) {
+		.sw-type-away { visibility: hidden; }
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* ---- one piece: an entrance, a loop and an exit, each named by the line it stands in */
+		.sw-type-piece {
+			/* its place in the order, counted from the end the line starts at */
+			--sw-type-o: var(--sw-i, 0);
+			--sw-type-q: var(--sw-type-o);
+			animation-name: var(--sw-type-enter, none), var(--sw-type-loop, none), var(--sw-type-exit, none);
+			animation-duration: calc(var(--sw-type-time) * var(--sw-type-x)), var(--sw-type-round, var(--sw-time-5)), calc(var(--sw-type-time) * var(--sw-type-x) * 0.6);
+			animation-timing-function: var(--sw-type-ease), var(--sw-type-sway, var(--sw-ease-cross)), var(--sw-ease-leave);
+			animation-delay: calc(var(--sw-at, 0s) + var(--sw-type-wait, 0s) + var(--sw-type-o) * var(--sw-type-gap)), calc(var(--sw-type-all) + var(--sw-i, 0) * var(--sw-type-step, 0s)), calc(var(--sw-type-from) + var(--sw-type-q) * var(--sw-type-gap) * 0.6);
+			animation-iteration-count: 1, infinite, 1;
+			animation-fill-mode: backwards, none, forwards;
+		}
+
+		/* ---- the ways in, each with the way out that mirrors it */
+		.sw-type-rise { --sw-type-in: sw-type-rise; --sw-type-out: sw-type-out-rise; }
+		.sw-type-drop { --sw-type-in: sw-type-drop; --sw-type-out: sw-type-out-drop; --sw-type-ease: var(--sw-ease-spring); --sw-type-x: 1.75; }
+		.sw-type-turn { --sw-type-in: sw-type-turn; --sw-type-out: sw-type-out-turn; --sw-type-x: 1.25; }
+		.sw-type-focus { --sw-type-in: sw-type-focus; --sw-type-out: sw-type-out-focus; --sw-type-x: 1.5; }
+		.sw-type-scatter { --sw-type-in: sw-type-scatter; --sw-type-out: sw-type-out-scatter; --sw-type-x: 1.75; }
+		.sw-type-typed { --sw-type-in: sw-type-typed; --sw-type-out: sw-type-out-typed; --sw-type-x: 0; --sw-type-gap: var(--sw-beat); }
+		.sw-type-spread { --sw-type-in: sw-type-spread; --sw-type-out: sw-type-out-spread; --sw-type-x: 1.5; --sw-type-gap: calc(var(--sw-beat) * 0.375); }
+		.sw-type-roll { --sw-type-in: sw-type-roll; --sw-type-out: sw-type-out-roll; --sw-type-x: 1.25; }
+		.sw-type-flip { --sw-type-in: sw-type-flip; --sw-type-out: sw-type-out-flip; --sw-type-x: 1.25; }
+		.sw-type-stamp { --sw-type-in: sw-type-stamp; --sw-type-out: sw-type-out-stamp; --sw-type-ease: var(--sw-ease-over); }
+
+		.sw-type-leave { --sw-type-exit: var(--sw-type-out, sw-type-out-fade); }
+		.sw-type-away { --sw-type-enter: none; --sw-type-exit: var(--sw-type-out, sw-type-out-fade); --sw-type-from: calc(var(--sw-at, 0s) + var(--sw-type-wait, 0s)); }
+
+		/* what a family needs of its pieces */
+		.sw-type-turn .sw-type-piece { transform-origin: 50% 88%; }
+		/* each letter of a scatter has its own wait as well as its own way */
+		.sw-type-scatter .sw-type-piece { --sw-type-o: calc((sin(var(--sw-i, 0) * 4.1) + 1) * 0.5 * (var(--sw-n, 1) - 1)); }
+		.sw-type-spread .sw-type-piece { --sw-type-o: max(var(--sw-i, 0) - (var(--sw-n, 1) - 1) / 2, (var(--sw-n, 1) - 1) / 2 - var(--sw-i, 0)); }
+		/* typing is not even: each key is a little early or a little late. What was typed last is taken back first */
+		.sw-type-typed .sw-type-piece { position: relative; --sw-type-o: calc(var(--sw-i, 0) + sin(var(--sw-i, 0) * 7.1) * 0.3); --sw-type-q: calc(var(--sw-n, 1) - 1 - var(--sw-i, 0)); }
+
+		/* ---- the order, after the families so that an order given by name wins */
+		.sw-type-end .sw-type-piece { --sw-type-o: calc(var(--sw-n, 1) - 1 - var(--sw-i, 0)); }
+		.sw-type-middle .sw-type-piece { --sw-type-o: max(var(--sw-i, 0) - (var(--sw-n, 1) - 1) / 2, (var(--sw-n, 1) - 1) / 2 - var(--sw-i, 0)); }
+		.sw-type-edges .sw-type-piece { --sw-type-o: calc((var(--sw-n, 1) - 1) / 2 - max(var(--sw-i, 0) - (var(--sw-n, 1) - 1) / 2, (var(--sw-n, 1) - 1) / 2 - var(--sw-i, 0))); }
+		.sw-type-mixed .sw-type-piece { --sw-type-o: calc((sin(var(--sw-i, 0) * 2.4) + 1) * 0.5 * (var(--sw-n, 1) - 1)); }
+
+		/* ---- the caret of a typed line: it stands after the newest piece until the next one is down,
+		   and after the last it shows twice more and goes */
+		.sw-type-typed .sw-type-piece::after {
+			content: '';
+			position: absolute;
+			inset-block: 0.08em;
+			inset-inline-start: 100%;
+			inline-size: max(var(--sw-ring), 0.06em);
+			background: currentColor;
+			opacity: 0;
+			animation: sw-type-caret calc((1 + (sin((var(--sw-i, 0) + 1) * 7.1) - sin(var(--sw-i, 0) * 7.1)) * 0.3) * var(--sw-type-gap)) step-end calc(var(--sw-at, 0s) + var(--sw-type-wait, 0s) + var(--sw-type-o) * var(--sw-type-gap));
+		}
+		.sw-type-typed .sw-type-last::after { animation-name: sw-type-caret-end; animation-duration: calc(var(--sw-time-5) * 3); }
+		.sw-type-typed:is(.sw-type-end, .sw-type-middle, .sw-type-edges, .sw-type-mixed, .sw-type-away) .sw-type-piece::after { animation: none; }
+		@keyframes sw-type-caret { from, to { opacity: 1; } }
+		@keyframes sw-type-caret-end { 0%, 55% { opacity: 1; } 35%, 80%, 100% { opacity: 0; } }
+
+		/* ---- the entrances. Only the first frame is written: the last is the letter where it stands. */
+		@keyframes sw-type-rise {
+			from { opacity: 0; translate: 0 0.5em; }
+		}
+		/* clear almost at once, so that the landing is what is seen */
+		@keyframes sw-type-drop {
+			from { opacity: 0; translate: 0 -0.9em; }
+			12% { opacity: 1; }
+		}
+		@keyframes sw-type-turn {
+			from { opacity: 0; transform: perspective(3em) rotateX(-88deg); }
+			40% { opacity: 1; }
+			to { transform: perspective(3em) rotateX(0deg); }
+		}
+		@keyframes sw-type-focus {
+			from { opacity: 0; filter: blur(0.28em); scale: 1.18; }
+		}
+		/* the one where no two letters do the same thing. Each number is a wave read at the letter's
+		   own place in the line, so a letter always comes from the same place and nothing is left to chance */
+		@keyframes sw-type-scatter {
+			from {
+				opacity: 0;
+				translate: calc(cos(var(--sw-i, 0) * 2.4) * 1.1em) calc(sin(var(--sw-i, 0) * 3.9 + 1) * 0.85em);
+				rotate: calc(sin(var(--sw-i, 0) * 5.3) * 48deg);
+				scale: calc(1 + cos(var(--sw-i, 0) * 1.7) * 0.45);
+			}
+			40% { opacity: 1; }
+		}
+		@keyframes sw-type-typed {
+			from { opacity: 0; }
+		}
+		@keyframes sw-type-spread {
+			from { opacity: 0; translate: calc(((var(--sw-n, 1) - 1) / 2 - var(--sw-i, 0)) * 0.42em) 0; }
+		}
+		/* it travels its own height and is cut along its own foot, so each letter has a window of its own */
+		@keyframes sw-type-roll {
+			from { translate: 0 100%; clip-path: inset(-0.25em -0.25em 100% -0.25em); }
+			to { translate: 0 0; clip-path: inset(-0.25em -0.25em -0.25em -0.25em); }
+		}
+		@keyframes sw-type-flip {
+			from { opacity: 0; transform: perspective(4em) rotateY(88deg); }
+			40% { opacity: 1; }
+			to { transform: perspective(4em) rotateY(0deg); }
+		}
+		@keyframes sw-type-stamp {
+			from { opacity: 0; scale: 1.7; }
+			50% { opacity: 1; }
+		}
+
+		/* ---- the exits. Only the last frame is written. */
+		@keyframes sw-type-out-fade {
+			to { opacity: 0; }
+		}
+		/* on up, the way it was going */
+		@keyframes sw-type-out-rise {
+			to { opacity: 0; translate: 0 -0.5em; }
+		}
+		/* it falls away, each a little askew */
+		@keyframes sw-type-out-drop {
+			to { opacity: 0; translate: 0 0.7em; rotate: calc(sin(var(--sw-i, 0) * 5.3) * 16deg); }
+		}
+		@keyframes sw-type-out-turn {
+			from { transform: perspective(3em) rotateX(0deg); }
+			to { opacity: 0; transform: perspective(3em) rotateX(88deg); }
+		}
+		@keyframes sw-type-out-focus {
+			to { opacity: 0; filter: blur(0.28em); scale: 1.18; }
+		}
+		/* and each goes off to a place of its own, which is not the one it came from */
+		@keyframes sw-type-out-scatter {
+			60% { opacity: 1; }
+			to {
+				opacity: 0;
+				translate: calc(sin(var(--sw-i, 0) * 2.9) * 1.1em) calc(cos(var(--sw-i, 0) * 4.3 + 2) * 0.85em);
+				rotate: calc(cos(var(--sw-i, 0) * 3.7) * 48deg);
+				scale: calc(1 + sin(var(--sw-i, 0) * 2.3) * 0.45);
+			}
+		}
+		@keyframes sw-type-out-typed {
+			to { opacity: 0; }
+		}
+		@keyframes sw-type-out-spread {
+			to { opacity: 0; translate: calc(((var(--sw-n, 1) - 1) / 2 - var(--sw-i, 0)) * 0.42em) 0; }
+		}
+		/* on up, behind its own top edge */
+		@keyframes sw-type-out-roll {
+			from { translate: 0 0; clip-path: inset(-0.25em -0.25em -0.25em -0.25em); }
+			to { translate: 0 -100%; clip-path: inset(100% -0.25em -0.25em -0.25em); }
+		}
+		@keyframes sw-type-out-flip {
+			from { transform: perspective(4em) rotateY(0deg); }
+			to { opacity: 0; transform: perspective(4em) rotateY(-88deg); }
+		}
+		@keyframes sw-type-out-stamp {
+			to { opacity: 0; scale: 0.6; }
+		}
+
+		/* ---- the loops. Each starts when the whole line has landed. */
+		.sw-type-wave { --sw-type-loop: sw-type-wave; --sw-type-round: calc(var(--sw-time-5) * 4); --sw-type-step: var(--sw-beat); }
+		.sw-type-breath { --sw-type-loop: sw-type-breath; --sw-type-round: calc(var(--sw-time-5) * 5); }
+		.sw-type-jitter { --sw-type-loop: sw-type-jitter; --sw-type-round: calc(var(--sw-time-3) * 2); --sw-type-sway: step-end; }
+		/* a crest and then a long rest: the wait between two letters is what makes it travel */
+		@keyframes sw-type-wave {
+			0%, 30%, 100% { translate: 0 0; }
+			15% { translate: 0 -0.17em; }
+		}
+		/* the letters move apart from the middle by a hair, and the ink thins */
+		@keyframes sw-type-breath {
+			50% { opacity: 0.6; translate: calc((var(--sw-i, 0) - (var(--sw-n, 1) - 1) / 2) * 0.016em) 0; }
+		}
+		/* four poses, changed in steps and never eased, as a line held by hand is redrawn. Every letter
+		   changes at the same moment and none of them takes the same pose */
+		.sw-type-jitter .sw-type-piece { --sw-type-a: sin(var(--sw-i, 0) * 2.4); --sw-type-b: cos(var(--sw-i, 0) * 4.3); }
+		@keyframes sw-type-jitter {
+			0% { translate: calc(var(--sw-type-a) * 0.022em) calc(var(--sw-type-b) * 0.03em); rotate: calc(var(--sw-type-a) * 1.4deg); }
+			25% { translate: calc(var(--sw-type-b) * -0.024em) calc(var(--sw-type-a) * 0.022em); rotate: calc(var(--sw-type-b) * -1.2deg); }
+			50% { translate: calc(var(--sw-type-a) * -0.018em) calc(var(--sw-type-b) * -0.026em); rotate: calc(var(--sw-type-b) * 1.6deg); }
+			75% { translate: calc(var(--sw-type-b) * 0.02em) calc(var(--sw-type-a) * -0.03em); rotate: calc(var(--sw-type-a) * -1.4deg); }
+		}
+		/* a hop is counted on the line and not on the letter, so that only one is ever in the air however
+		   long the line is: the clock passes each letter's number in turn, then rests for four */
+		.sw-type-hop { animation: sw-type-clock calc((var(--sw-n, 1) + 4) * var(--sw-time-3)) linear var(--sw-type-all) infinite; }
+		.sw-type-hop .sw-type-piece { translate: 0 calc(sin(clamp(0, var(--sw-type-clock) - var(--sw-i, 0), 1) * 3.1416) * -0.3em); }
+		@keyframes sw-type-clock {
+			from { --sw-type-clock: 0; }
+			to { --sw-type-clock: calc(var(--sw-n, 1) + 4); }
+		}
+
+		/* ---- without the script: the line is one piece, and takes one plain entrance (and exit) whole.
+		   It waits a beat first, so that a line the script is about to cut is never seen arriving twice */
+		:is(.sw-type-rise, .sw-type-drop, .sw-type-turn, .sw-type-focus, .sw-type-scatter, .sw-type-typed, .sw-type-spread, .sw-type-roll, .sw-type-flip, .sw-type-stamp):not([data-sw-type-done]) { animation: sw-type-whole var(--sw-time-4) var(--sw-ease-glide) calc(var(--sw-at, 0s) + var(--sw-type-wait, 0s) + var(--sw-beat)) backwards; }
+		:is(.sw-type-rise, .sw-type-drop, .sw-type-turn, .sw-type-focus, .sw-type-scatter, .sw-type-typed, .sw-type-spread, .sw-type-roll, .sw-type-flip, .sw-type-stamp).sw-type-leave:not([data-sw-type-done]) { animation: sw-type-whole var(--sw-time-4) var(--sw-ease-glide) calc(var(--sw-at, 0s) + var(--sw-type-wait, 0s) + var(--sw-beat)) backwards, sw-type-out-fade var(--sw-time-3) var(--sw-ease-leave) calc(var(--sw-at, 0s) + var(--sw-type-wait, 0s) + var(--sw-beat) + var(--sw-time-4) + var(--sw-hold)) forwards; }
+		.sw-type-away:not([data-sw-type-done]) { animation: sw-type-out-fade var(--sw-time-3) var(--sw-ease-leave) calc(var(--sw-at, 0s) + var(--sw-type-wait, 0s)) forwards; }
+		@keyframes sw-type-whole {
+			from { opacity: 0; translate: 0 0.3em; }
+		}
+	}
+}

@@ -1,0 +1,185 @@
+/* Drawn by hand: a heading whose letters are drawn as outlines by a pen and then filled in, a line
+   drawn round a thing, and a line that boils the way hand-drawn animation does.
+
+     <h1 class="sw-sketch" data-sw-sketch>What the move cost</h1>
+
+   There is no font file here, so a stylesheet cannot reach the shape of a letter. The script
+   (sketch.js) measures where each letter stands, lays one <svg class="sw-sketch-pen"> exactly over the
+   heading with a <text> for each letter in the heading's own type, and this file draws them. When the
+   last letter is filled the <svg> is taken away, and the heading is as it was. Nothing moves in the
+   page. Without the script, and with less motion asked for, the words are simply there.
+
+   A heading    sw-sketch            letter after letter: the outline is drawn, then the ink comes up
+                sw-sketch-together   every letter at the same moment
+                sw-sketch-leave      after it is drawn it stays for --sw-hold, loses its ink, and is
+                                     taken back by the pen, the last letter first
+                sw-sketch-away       it is there, and is taken back. Put the class on when it should go
+   A line       sw-sketch-under      under one word of a heading
+                sw-sketch-ring       round a word or a number
+                sw-sketch-box        round a card, a picture, a button
+                Each is a line the script draws to the size of the thing, a little uneven, and the
+                same every time. With no script a plain line stands in.
+   A loop       sw-boil              the thing is redrawn a few times a second, a hair differently.
+                                     How much is taken from the size of the words there: less on an
+                                     icon or a label, more on a title in a frame 1920 pixels wide
+                sw-boil-fine         the least of it, whatever the size
+                sw-boil-bold         the most of it, whatever the size
+                A loop is a class a person adds on purpose, to one thing in view.
+   Knobs        --sw-sketch-time     how long the pen takes over one letter, or one line
+                --sw-sketch-gap      the longest wait between one letter and the next
+                --sw-sketch-span     the longest all the letters may take to start: a long line is
+                                     written faster, so that a heading is there in about a second
+                --sw-sketch-wait     how long it waits first        (sw-after-N waits in beats)
+                --sw-sketch-width    how heavy the pen's line is
+                --sw-sketch-off      how far a box stands off the thing it is round */
+
+/* A pen's line is placed against the thing it is drawn on. This sits in the lowest layer on purpose:
+   a part that is already placed keeps its own position. */
+@layer sw.base {
+	.sw-sketch, .sw-sketch-under, .sw-sketch-ring, .sw-sketch-box { position: relative; }
+	.sw-sketch-under, .sw-sketch-ring { display: inline-block; }
+	/* a ring needs room: the words either side stand a little off it */
+	.sw-sketch-ring { margin-inline: 0.3em; }
+}
+
+@layer sw.motion {
+	.sw-sketch {
+		--sw-sketch-time: var(--sw-time-4);
+		--sw-sketch-width: max(var(--sw-line-width), 0.026em);
+		/* two letters drawn as one shape cannot be measured apart */
+		font-variant-ligatures: none;
+	}
+	.sw-sketch.sw-quick { --sw-sketch-time: var(--sw-time-3); }
+	.sw-sketch.sw-slow { --sw-sketch-time: var(--sw-time-5); --sw-sketch-span: calc(var(--sw-time-5) * 2); }
+	.sw-sketch-together { --sw-sketch-gap: 0s; }
+	.sw-sketch-under, .sw-sketch-ring, .sw-sketch-box {
+		--sw-sketch-time: var(--sw-time-5);
+		--sw-sketch-width: max(calc(var(--sw-ring) * 0.75), 0.05em);
+	}
+	.sw-sketch-ring { --sw-sketch-time: calc(var(--sw-time-5) * 1.25); }
+	.sw-sketch-box { --sw-sketch-time: var(--sw-time-4); --sw-sketch-width: calc(var(--sw-ring) * 0.875); }
+	/* a line under a word of a heading that is being written waits until the words are down */
+	.sw-sketch[data-sw-sketch] :is(.sw-sketch-under, .sw-sketch-ring) { --sw-sketch-wait: calc(var(--sw-time-5) * 1.5); }
+
+	/* ---- the pen: one <svg> the script adds, laid over the thing and never in its way */
+	.sw-sketch-pen { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: currentColor; stroke-width: var(--sw-sketch-width); stroke-linecap: round; stroke-linejoin: round; }
+	.sw-sketch > .sw-sketch-pen { --sw-sketch-dash: 9em 9.5em; --sw-sketch-back: 9.2em; --sw-sketch-step: min(var(--sw-sketch-gap, calc(var(--sw-beat) * 0.75)), calc(var(--sw-sketch-span, calc(var(--sw-time-4) * 1.5)) / var(--sw-n, 1))); }
+	/* a letter is there twice. The line: only its outer half shows (the script cuts the rest away), so it is set twice as heavy. And the ink */
+	.sw-sketch > .sw-sketch-pen > g[mask] > text { stroke-width: calc(var(--sw-sketch-width) * 2); }
+	.sw-sketch > .sw-sketch-pen > g:not([mask]) > text { fill: currentColor; stroke: none; }
+	/* a line under a word: a little wider than the word, and a fifth of its size under the line its
+	   letters stand on, which the script measures (--sw-sketch-base) */
+	.sw-sketch-under > .sw-sketch-pen { inset: auto auto calc(var(--sw-sketch-base, 0.2em) - 0.42em) -0.12em; width: calc(100% + 0.24em); height: 0.44em; }
+	/* a ring: as tall as the letters want and not as the line is, so that it is the same ring in a
+	   tight heading and in loose text */
+	.sw-sketch-ring > .sw-sketch-pen { --sw-sketch-tall: max(100% + 0.3em, 1.5em); inset: calc((100% - var(--sw-sketch-tall)) / 2) auto auto -0.36em; width: calc(100% + 0.72em); height: var(--sw-sketch-tall); }
+	.sw-sketch-box > .sw-sketch-pen { inset: calc(-1 * var(--sw-sketch-off, 0.75rem)) auto auto calc(-1 * var(--sw-sketch-off, 0.75rem)); width: calc(100% + 2 * var(--sw-sketch-off, 0.75rem)); height: calc(100% + 2 * var(--sw-sketch-off, 0.75rem)); }
+	:is(.sw-sketch-under, .sw-sketch-ring, .sw-sketch-box) > .sw-sketch-pen { --sw-sketch-dash: 1.05 2.1; --sw-sketch-back: 1.08; }
+
+	/* ---- while the pen is at work the real words are clear, and they keep their place and their meaning */
+	.sw-sketch[data-sw-sketch-on] { -webkit-text-fill-color: transparent; -webkit-text-stroke-color: transparent; }
+	.sw-sketch[data-sw-sketch-on] :not(.sw-sketch-pen, .sw-sketch-pen *) { text-decoration-color: transparent; }
+	/* after it has been taken back */
+	.sw-sketch[data-sw-sketch-gone] { opacity: 0; pointer-events: none; }
+	/* where the filters of a boiling line are kept */
+	.sw-sketch-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+	/* how much a thing boils. sw-boil takes it from the size of the words there (the script sets
+	   it); the other two say it outright */
+	.sw-boil-fine { --sw-sketch-boil: sw-boil-fine; }
+	.sw-boil-bold { --sw-sketch-boil: sw-boil-bold; }
+
+	/* ---- no script: a plain line stands in for the drawn one. It never takes the place of the keyboard's ring */
+	.sw-sketch-under:not(:has(> .sw-sketch-pen)) { text-decoration: underline; text-decoration-thickness: var(--sw-sketch-width); text-underline-offset: 0.18em; }
+	.sw-sketch-ring:not(:has(> .sw-sketch-pen), :focus-visible) { outline: var(--sw-sketch-width) solid currentColor; outline-offset: 0.2em; border-radius: var(--sw-radius-pill); }
+	.sw-sketch-box:not(:has(> .sw-sketch-pen), :focus-visible) { outline: var(--sw-sketch-width) solid currentColor; outline-offset: calc(var(--sw-sketch-off, 0.75rem) - var(--sw-sketch-width)); }
+
+	@media (prefers-reduced-motion: reduce) {
+		.sw-sketch-away, :is(.sw-sketch-under, .sw-sketch-ring, .sw-sketch-box).sw-sketch-away > .sw-sketch-pen { visibility: hidden; }
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* ---- a heading. In: each outline is drawn, and as it closes the ink comes up under it and the
+		   line thins away, so the last frame is the letter itself and the real one can take its place */
+		.sw-sketch[data-sw-sketch-on='in'] > .sw-sketch-pen > g[mask] > text {
+			animation-name: sw-sketch-draw, sw-sketch-thin;
+			animation-duration: var(--sw-sketch-time), var(--sw-time-3);
+			animation-timing-function: var(--sw-ease-cross), var(--sw-ease);
+			animation-delay: calc(var(--sw-at, 0s) + var(--sw-sketch-wait, 0s) + var(--sw-i, 0) * var(--sw-sketch-step)), calc(var(--sw-at, 0s) + var(--sw-sketch-wait, 0s) + var(--sw-i, 0) * var(--sw-sketch-step) + var(--sw-sketch-time) * 0.6 + var(--sw-time-3) * 0.5);
+			animation-fill-mode: backwards, forwards;
+		}
+		.sw-sketch[data-sw-sketch-on='in'] > .sw-sketch-pen > g:not([mask]) > text { animation: sw-sketch-ink var(--sw-time-3) var(--sw-ease) calc(var(--sw-at, 0s) + var(--sw-sketch-wait, 0s) + var(--sw-i, 0) * var(--sw-sketch-step) + var(--sw-sketch-time) * 0.6) backwards; }
+		/* out: the ink goes and leaves the outline, and the pen takes the outline back, the last letter first */
+		.sw-sketch[data-sw-sketch-on='out'] > .sw-sketch-pen > g[mask] > text {
+			animation-name: sw-sketch-thin, sw-sketch-undraw;
+			animation-duration: var(--sw-time-3), calc(var(--sw-sketch-time) * 0.75);
+			animation-timing-function: var(--sw-ease), var(--sw-ease-cross);
+			animation-direction: reverse, normal;
+			animation-delay: calc(var(--sw-sketch-wait, 0s) + (var(--sw-n, 1) - 1 - var(--sw-i, 0)) * var(--sw-sketch-step)), calc(var(--sw-sketch-wait, 0s) + (var(--sw-n, 1) - 1 - var(--sw-i, 0)) * var(--sw-sketch-step) + var(--sw-time-3) * 0.7);
+			animation-fill-mode: backwards, forwards;
+		}
+		.sw-sketch[data-sw-sketch-on='out'] > .sw-sketch-pen > g:not([mask]) > text { animation: sw-sketch-ink var(--sw-time-3) var(--sw-ease) calc(var(--sw-sketch-wait, 0s) + (var(--sw-n, 1) - 1 - var(--sw-i, 0)) * var(--sw-sketch-step)) reverse forwards; }
+
+		/* ---- a line round a thing: drawn when it arrives. A box is four strokes, one after another */
+		:is(.sw-sketch-under, .sw-sketch-ring, .sw-sketch-box) > .sw-sketch-pen > path { animation: sw-sketch-draw var(--sw-sketch-time) var(--sw-ease-cross) calc(var(--sw-at, 0s) + var(--sw-sketch-wait, 0s) + var(--sw-i, 0) * var(--sw-sketch-time) * 0.8) backwards; }
+		:is(.sw-sketch-under, .sw-sketch-ring, .sw-sketch-box).sw-sketch-leave > .sw-sketch-pen > path { animation: sw-sketch-draw var(--sw-sketch-time) var(--sw-ease-cross) calc(var(--sw-at, 0s) + var(--sw-sketch-wait, 0s) + var(--sw-i, 0) * var(--sw-sketch-time) * 0.8) backwards, sw-sketch-undraw calc(var(--sw-sketch-time) * 0.75) var(--sw-ease-cross) calc(var(--sw-at, 0s) + var(--sw-sketch-wait, 0s) + var(--sw-sketch-time) * 3.4 + var(--sw-hold)) forwards; }
+		:is(.sw-sketch-under, .sw-sketch-ring, .sw-sketch-box).sw-sketch-away > .sw-sketch-pen > path { animation: sw-sketch-undraw calc(var(--sw-sketch-time) * 0.75) var(--sw-ease-cross) calc(var(--sw-sketch-wait, 0s) + (3 - var(--sw-i, 0)) * var(--sw-sketch-time) * 0.2) forwards; }
+
+		/* one dash as long as the line, set back by a little more than its length, and let forward */
+		@keyframes sw-sketch-draw {
+			from { stroke-dasharray: var(--sw-sketch-dash); stroke-dashoffset: var(--sw-sketch-back); }
+			to { stroke-dasharray: var(--sw-sketch-dash); stroke-dashoffset: 0; }
+		}
+		@keyframes sw-sketch-undraw {
+			from { stroke-dasharray: var(--sw-sketch-dash); stroke-dashoffset: 0; }
+			to { stroke-dasharray: var(--sw-sketch-dash); stroke-dashoffset: var(--sw-sketch-back); }
+		}
+		@keyframes sw-sketch-ink {
+			from { fill-opacity: 0; }
+		}
+		@keyframes sw-sketch-thin {
+			to { stroke-width: 0; }
+		}
+
+		/* ---- the boiling line. Filters the script adds to the page once, four to each measure, each
+		   moving the thing by a hair in a pattern of its own, changed in steps and never eased. Until
+		   the script has added them nothing here applies, so a thing never points at a filter that is
+		   not there. On a thing with a drawn line round it, it is the line that boils and not what is
+		   inside. */
+		:where(:root[data-sw-boil]) :is(.sw-boil, .sw-boil-fine, .sw-boil-bold):not(.sw-sketch-under, .sw-sketch-ring, .sw-sketch-box), :where(:root[data-sw-boil]) :is(.sw-sketch-under, .sw-sketch-ring, .sw-sketch-box):is(.sw-boil, .sw-boil-fine, .sw-boil-bold) > .sw-sketch-pen { animation: var(--sw-sketch-boil, sw-boil) calc(var(--sw-time-3) * 2) step-end infinite; }
+		@keyframes sw-boil {
+			0% { filter: url(#sw-boil-1); }
+			25% { filter: url(#sw-boil-2); }
+			50% { filter: url(#sw-boil-3); }
+			75% { filter: url(#sw-boil-4); }
+		}
+		@keyframes sw-boil-fine {
+			0% { filter: url(#sw-boil-fine-1); }
+			25% { filter: url(#sw-boil-fine-2); }
+			50% { filter: url(#sw-boil-fine-3); }
+			75% { filter: url(#sw-boil-fine-4); }
+		}
+		@keyframes sw-boil-bold {
+			0% { filter: url(#sw-boil-bold-1); }
+			25% { filter: url(#sw-boil-bold-2); }
+			50% { filter: url(#sw-boil-bold-3); }
+			75% { filter: url(#sw-boil-bold-4); }
+		}
+
+		/* ---- without the script: the heading is held clear a moment and then is there, whole. The
+		   moment is what lets the script take a heading before it has been seen arriving. The plain
+		   line that stands in for a drawn one waits the same way. */
+		.sw-sketch[data-sw-sketch]:not([data-sw-sketch-on], [data-sw-sketch-done], [data-sw-sketch-gone], .sw-sketch-away) { animation: sw-sketch-whole var(--sw-time-4) var(--sw-ease) calc(var(--sw-at, 0s) + var(--sw-sketch-wait, 0s) + var(--sw-time-4)) backwards; }
+		.sw-sketch-leave[data-sw-sketch]:not([data-sw-sketch-on], [data-sw-sketch-done], [data-sw-sketch-gone]) { animation: sw-sketch-whole var(--sw-time-4) var(--sw-ease) calc(var(--sw-at, 0s) + var(--sw-sketch-wait, 0s) + var(--sw-time-4)) backwards, sw-sketch-clear var(--sw-time-3) var(--sw-ease-leave) calc(var(--sw-at, 0s) + var(--sw-sketch-wait, 0s) + var(--sw-time-4) * 2 + var(--sw-hold)) forwards; }
+		.sw-sketch-away[data-sw-sketch]:not([data-sw-sketch-on], [data-sw-sketch-done], [data-sw-sketch-gone]) { animation: sw-sketch-clear var(--sw-time-3) var(--sw-ease-leave) calc(var(--sw-sketch-wait, 0s) + var(--sw-time-4)) forwards; }
+		:is(.sw-sketch-under, .sw-sketch-ring, .sw-sketch-box):not(:has(> .sw-sketch-pen)) { animation: sw-sketch-stand var(--sw-time-3) var(--sw-ease) var(--sw-time-5) backwards; }
+		@keyframes sw-sketch-whole {
+			from { opacity: 0; }
+		}
+		@keyframes sw-sketch-clear {
+			to { opacity: 0; }
+		}
+		@keyframes sw-sketch-stand {
+			from { text-decoration-color: transparent; outline-color: transparent; }
+		}
+	}
+}

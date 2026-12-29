@@ -1,9 +1,11 @@
-/* Library. Photographs, videos and sound kept in one place and found again: a bar to search, sort
-   and switch the view, the files in an even grid, each one a tick box, and a bar of things to do
-   that is only there while something is picked. A picture keeps its own shape inside its tile, and
-   nothing is laid over it: the tick stands under the picture, not on it. */
+/* Library. Photographs, videos, sound and documents kept in one place and found again: a bar to
+   search, narrow down, sort and size, the files in an even grid, and a bar of things to do that is
+   only there while something is picked. A file is picked by pressing its tile, and a picked tile
+   says so with a ring of ink and its picture drawn a little smaller. The tick box is still there,
+   for a form, a keyboard and a screen reader, but it is not drawn. A picture keeps its own shape
+   inside its tile, and nothing is laid over it. */
 @layer sw.parts {
-	.sw-library { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-5); container: sw-library / inline-size; }
+	.sw-library { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-5); container: sw-library / inline-size; }
 	/* the count of what is picked starts on the first piece and not on the library itself: a box that answers to
 	   its own width keeps its counters from what is inside it, and a counter reaches the pieces that follow */
 	.sw-library > :first-child { counter-reset: sw-library; }
@@ -15,21 +17,36 @@
 
 	/* ---- the files, in an even grid: set --sw-library-min to the narrowest a tile may be */
 	.sw-library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--sw-library-min, 9.5rem)), 1fr)); gap: var(--sw-space-5) var(--sw-space-3); }
-	/* one file: its tile, then one line under it with the tick, the name and, for a video or a sound, how long it runs */
-	.sw-library-file { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.5rem; font-size: var(--sw-size-small); line-height: var(--sw-leading-ui); cursor: pointer; user-select: none; -webkit-user-select: none; }
+	/* three sizes of tile. A class on the grid, or a radio with data-sw-library-size anywhere in the library, which needs no script */
+	.sw-library-sm, .sw-library:has([data-sw-library-size='sm']:checked) .sw-library-grid { --sw-library-min: 6.25rem; gap: var(--sw-space-4) var(--sw-space-2); }
+	.sw-library-lg, .sw-library:has([data-sw-library-size='lg']:checked) .sw-library-grid { --sw-library-min: 14rem; }
+	/* one file: its tile, then one line under it with the name and, for a video or a sound, how long it runs */
+	.sw-library-file { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem; font-size: var(--sw-size-small); line-height: var(--sw-leading-ui); cursor: pointer; user-select: none; -webkit-user-select: none; }
+	/* the tick box is real and is not drawn. It lies over the whole tile, unseen, so the keyboard brings the
+	   whole tile into view, and it lets a press through to the label it stands in. */
+	.sw-library-pick { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+	/* a tick box written in its own sw-check, as it was in 0.3, is put away the same */
+	.sw-library-file > .sw-check { position: absolute; inset: 0 auto auto 0; padding: 0; opacity: 0; pointer-events: none; }
 	/* the tile is the same shape for every file, and the picture inside it keeps its own */
 	.sw-library-pic { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; grid-column: 1 / -1; aspect-ratio: 4 / 3; padding: 0.625rem; border-radius: var(--sw-radius-2); background: var(--sw-soft); color: var(--sw-ink-3); transition: background-color var(--sw-time-2), box-shadow var(--sw-time-2); }
 	/* both ways left to the picture, so that the two limits keep its shape: a width of its own would let the height squash it */
 	.sw-library-pic > img { width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: var(--sw-radius-1); }
+	.sw-library-pic > * { transition: scale var(--sw-time-3) var(--sw-ease-over); }
 	.sw-library-file:hover > .sw-library-pic { background: var(--sw-soft-2); }
-	.sw-library-file > .sw-check { padding: 0; }
+	/* a document has no picture: its tile holds a small sheet, with its kind written at the foot */
+	.sw-library-sheet { display: grid; place-items: end start; height: 100%; aspect-ratio: 3 / 4; padding: 0.4375rem 0.5rem; border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-1); background: var(--sw-bg); color: var(--sw-ink-2); font-size: var(--sw-size-caption); font-weight: var(--sw-weight-strong); line-height: 1; }
 	.sw-library-name { min-width: 0; overflow: hidden; color: var(--sw-ink); white-space: nowrap; text-overflow: ellipsis; }
-	.sw-library-file:not(:has(> .sw-check)) > .sw-library-name { grid-column: 1 / 3; }
+	.sw-library-name:not(:has(+ .sw-library-line)) { grid-column: 1 / -1; }
 	.sw-library-line { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--sw-ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 	.sw-library-line > .sw-icon { width: 0.875rem; height: 0.875rem; }
-	/* picked: the tile is ringed in ink from the inside, so nothing beside it moves, and its name is heavier */
-	.sw-library-file:has(> .sw-check > input:checked) > .sw-library-pic { background: var(--sw-soft-2); box-shadow: inset 0 0 0 var(--sw-ring) var(--sw-ink); }
-	.sw-library-file:has(> .sw-check > input:checked) > .sw-library-name { font-weight: var(--sw-weight-strong); }
+	/* picked: a ring of ink inside the tile's edge, so nothing beside it moves. The picture steps back from
+	   the ring and the name is heavier, so it is told apart by more than a colour. */
+	.sw-library-file:has(input:checked) > .sw-library-pic { background: var(--sw-bg); box-shadow: inset 0 0 0 var(--sw-ring) var(--sw-ink); }
+	.sw-library-file:has(input:checked) > .sw-library-pic > * { scale: 0.9; }
+	.sw-library-file:has(input:checked) > .sw-library-name { font-weight: var(--sw-weight-strong); }
+	/* the keyboard is on it: the ring every control gets, outside the tile and clear of it, so that it and the
+	   ring of a picked tile can both be seen */
+	.sw-library-file:has(input:focus-visible) > .sw-library-pic { outline: var(--sw-ring) solid var(--sw-ink); outline-offset: var(--sw-ring-gap); }
 	/* arriving: the picture waits at half strength over a line that fills */
 	.sw-library-file[aria-busy='true'] { cursor: progress; }
 	.sw-library-file[aria-busy='true'] > .sw-library-pic > img { opacity: 0.45; }
@@ -38,48 +55,100 @@
 	/* it did not arrive: a broken edge in place of the picture, and the reason in words under the name */
 	.sw-library-file[data-sw-failed] { cursor: default; }
 	.sw-library-file[data-sw-failed] > .sw-library-pic { border: 0.09375rem dashed var(--sw-ink-3); background: none; color: var(--sw-ink); }
+	/* a line across the whole grid: nothing answers to the search, or the album is empty */
+	.sw-library-grid > .sw-library-none { grid-column: 1 / -1; }
 
-	/* ---- the same files as a list: a table, with the tick box first and a small tile beside the name */
+	/* ---- the same files as a list: a table, with a small tile before the name. The tile is the label of the
+	   row's tick box, and with the script a press anywhere on the row picks it. */
 	/* a name is never broken: where the list does not fit, it scrolls sideways inside its own box */
 	.sw-library-list :is(td, tbody th) { vertical-align: middle; white-space: nowrap; }
-	/* the tick and the tile take only the room they need, and the name stands straight after them */
-	.sw-library-list :is(th, td):is(:first-child, :nth-child(2)) { width: 0; }
-	.sw-library-list .sw-check { padding: 0; vertical-align: middle; }
-	.sw-library-list .sw-library-pic { width: 3.25rem; padding: 0.1875rem; border-radius: var(--sw-radius-1); }
+	/* the ground of a picked row hangs a little outside the words, so the words still start on the page's line */
+	.sw-library-list { margin-inline: calc(-1 * var(--sw-space-2)); }
+	.sw-library-list :is(th, td):first-child { width: 0; padding-left: var(--sw-space-2); }
+	.sw-library-list :is(th, td):last-child { padding-right: var(--sw-space-2); }
+	/* the tile sets the width of its column: a column of nothing-wide would let the name run under it */
+	.sw-library-list .sw-library-file { grid-template-columns: 3.25rem; }
+	.sw-library-list .sw-library-pic { padding: 0.1875rem; border-radius: var(--sw-radius-1); }
 	.sw-library-list .sw-library-pic > img { border-radius: 0.125rem; }
+	.sw-library-list .sw-library-file:has(input:checked) > .sw-library-pic { box-shadow: inset 0 0 0 var(--sw-line-width) var(--sw-ink); }
+	.sw-library-list .sw-library-file:has(input:checked) > .sw-library-pic > * { scale: none; }
+	.sw-library-list .sw-library-sheet { padding: 0; font-size: 0; }
 	.sw-library-list tbody tr { transition: background-color var(--sw-time-2); }
+	.sw-library[data-sw-on] .sw-library-list tbody tr { cursor: pointer; }
+	.sw-library[data-sw-on] .sw-library-list tbody tr:hover { background: var(--sw-soft); }
+	/* picked: the row takes the soft ground and an edge of ink at its start */
 	.sw-library-list tbody tr:has(input:checked) { background: var(--sw-soft); }
+	.sw-library-list tbody tr:has(input:checked) > :first-child { box-shadow: inset var(--sw-ring) 0 0 var(--sw-ink); }
+	/* a list written with a tick box in a cell of its own, as it was in 0.3, keeps it */
+	.sw-library-list .sw-check { padding: 0; vertical-align: middle; }
+
+	/* ---- one file looked at closely, beside the files or in a panel: a larger tile, its name, and under
+	   them whatever is known about it, written with the parts that already say such things */
+	.sw-library-detail { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-4); align-content: start; min-width: 0; font-size: var(--sw-size-ui); }
+	.sw-library-detail > .sw-library-pic { aspect-ratio: 3 / 2; padding: var(--sw-space-3); }
+	.sw-library-detail > .sw-library-name { font-size: var(--sw-size-h3); font-weight: var(--sw-weight-strong); line-height: 1.3; letter-spacing: -0.01em; white-space: normal; overflow-wrap: anywhere; }
+	/* several picked: their tiles in one short line, however many there are */
+	.sw-library-pile { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sw-space-2); }
+	.sw-library-pile > .sw-library-pic { grid-column: auto; padding: 0.25rem; border-radius: var(--sw-radius-1); }
+	.sw-library-pile > .sw-library-pic > img { border-radius: 0.125rem; }
+	.sw-library-pile > .sw-library-pic:not(:has(> *)) { color: var(--sw-ink-2); font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); font-variant-numeric: tabular-nums; }
 
 	/* ---- what can be done with what is picked. It floats over the foot of the files, it is only
 	   there while something is picked, and it says how many: the stylesheet counts the ticks, and
 	   the script writes the number in as words can be read out. */
 	:is(.sw-library-file, .sw-library-list td) input:checked { counter-increment: sw-library; }
-	.sw-library-bar { position: sticky; bottom: var(--sw-space-4); z-index: 2; display: none; align-items: center; justify-self: center; gap: 0.125rem; max-width: 100%; padding: 0.375rem; border-radius: var(--sw-radius-pill); background: var(--sw-ink); color: var(--sw-bg); box-shadow: var(--sw-float); font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); line-height: 1; white-space: nowrap; }
-	.sw-library:has(:is(.sw-library-file, .sw-library-list td) input:checked) > .sw-library-bar { display: flex; }
+	:is(.sw-library-bar, .sw-library-drop) { position: sticky; bottom: var(--sw-space-4); z-index: 2; display: none; align-items: center; justify-self: center; gap: 0.125rem; max-width: 100%; padding: 0.375rem; border-radius: var(--sw-radius-pill); background: var(--sw-ink); color: var(--sw-bg); box-shadow: var(--sw-float); font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); line-height: 1; white-space: nowrap; }
+	.sw-library:not([data-sw-drop]):has(:is(.sw-library-file, .sw-library-list td) input:checked) > .sw-library-bar { display: flex; }
 	.sw-library-says { margin-inline: 0.375rem var(--sw-space-3); font-variant-numeric: tabular-nums; }
+	.sw-library-count { display: inline-block; }
 	.sw-library-count:empty::before { content: counter(sw-library); }
-	.sw-library-bar > button { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; flex: none; min-width: var(--sw-control-sm); height: var(--sw-control-sm); padding: 0 0.75rem; border-radius: var(--sw-radius-pill); color: inherit; font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); line-height: 1; transition: background-color var(--sw-time-2); }
+	.sw-library-bar > button { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; flex: none; min-width: var(--sw-control-sm); height: var(--sw-control-sm); padding: 0 0.75rem; border-radius: var(--sw-radius-pill); color: inherit; font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); line-height: 1; transition: background-color var(--sw-time-2), opacity var(--sw-time-2); }
 	.sw-library-bar > button:has(> .sw-icon:only-child) { padding: 0; }
 	.sw-library-bar > button:hover { background: color-mix(in srgb, var(--sw-bg) 18%, transparent); }
 	.sw-library-bar > button:focus-visible { outline-color: var(--sw-bg); outline-offset: calc(-1 * var(--sw-ring)); border-radius: var(--sw-radius-pill); }
 	.sw-library-bar > button > .sw-icon { width: 1rem; height: 1rem; }
-	/* a control that only the script can work (pick every file) waits for the script */
-	.sw-library:not([data-sw-on]) [data-sw-library-all] { display: none; }
+	/* every file is picked already: the button that picks them all has nothing left to do */
+	.sw-library-bar > button[aria-disabled='true'] { opacity: 0.45; cursor: default; }
+	.sw-library-bar > button[aria-disabled='true']:hover { background: none; }
+	/* a hairline before the thing that cannot be undone */
+	.sw-library-bar > hr { align-self: center; flex: none; width: 0; height: 1.125rem; margin: 0 0.375rem; border: 0; border-left: var(--sw-line-width) solid color-mix(in srgb, var(--sw-bg) 32%, transparent); }
+	/* a control that only the script can work (pick every file, take the picked ones out) waits for the script */
+	.sw-library:not([data-sw-on]) :is([data-sw-library-all], [data-sw-library-out]) { display: none; }
 
+	/* ---- a file carried over the window. The library says it will take it: a broken edge all the way
+	   round, the files stepped back, and one line where the bar would be. The script sets data-sw-drop.
+	   The bar of things to do is away for as long: its rule above asks for no file to be on its way. */
+	.sw-library[data-sw-drop] { outline: var(--sw-ring) dashed var(--sw-ink); outline-offset: var(--sw-space-3); border-radius: var(--sw-radius-1); }
+	.sw-library[data-sw-drop] > :is(.sw-library-grid, .sw-library-list, .sw-empty) { opacity: 0.4; }
+	.sw-library[data-sw-drop] > .sw-library-drop { display: flex; gap: 0.5rem; padding: 0 1.125rem 0 0.875rem; height: calc(var(--sw-control-sm) + 0.75rem); pointer-events: none; }
+	.sw-library-drop > .sw-icon { width: 1rem; height: 1rem; }
+
+	/* the bar above the files with everything in it (the kinds, and how the files are shown) is two lines
+	   until the library is wide: the search over the rest, so that no control is left on a line of its own */
+	@container sw-library (max-width: 58rem) {
+		.sw-library-tools:has(> .sw-choice ~ .sw-choice) > .sw-input-with { flex-basis: 100%; max-width: none; }
+	}
 	/* narrow: the bar keeps its icons and puts their words away, where a screen reader still finds them */
 	@container sw-library (max-width: 34rem) {
 		/* two tiles to a line on the narrowest screen, and never one the width of the page */
 		.sw-library-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--sw-library-min, 7rem)), 1fr)); }
+		.sw-library-sm, .sw-library:has([data-sw-library-size='sm']:checked) .sw-library-grid { --sw-library-min: 4.75rem; }
+		.sw-library-lg, .sw-library:has([data-sw-library-size='lg']:checked) .sw-library-grid { --sw-library-min: 12rem; }
 		.sw-library-tools > .sw-input-with { flex-basis: 100%; max-width: none; }
+		/* the bar keeps to the width it is given: the words on its buttons go, and it closes up (20rem of screen is room enough) */
+		.sw-library-bar { gap: 0; }
+		.sw-library-says { margin-inline: 0.25rem 0.375rem; }
 		.sw-library-bar > button { padding: 0; }
 		.sw-library-bar > button > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+		.sw-library-bar > hr { margin-inline: 0.125rem; }
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
 		/* it rises a little past where it rests, then settles */
-		.sw-library:has(:is(.sw-library-file, .sw-library-list td) input:checked) > .sw-library-bar { animation: sw-library-up var(--sw-time-4) var(--sw-ease-over) backwards; }
+		.sw-library:has(:is(.sw-library-file, .sw-library-list td) input:checked) > .sw-library-bar, .sw-library[data-sw-drop] > .sw-library-drop { animation: sw-library-up var(--sw-time-4) var(--sw-ease-over) backwards; }
 		@keyframes sw-library-up { from { opacity: 0; translate: 0 var(--sw-shift-1); scale: 0.96; } }
+		.sw-library[data-sw-drop] > :is(.sw-library-grid, .sw-library-list, .sw-empty) { transition: opacity var(--sw-time-3); }
 	}
 
-	@media print { .sw-library-bar, .sw-library-tools { display: none; } }
+	@media print { .sw-library-bar, .sw-library-drop, .sw-library-tools { display: none; } }
 }

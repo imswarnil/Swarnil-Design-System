@@ -1,42 +1,153 @@
-/* A live stream. The pieces a stream needs that a finished video does not: the word Live, the comments,
-   a mat for the camera, a bar that says what is being talked about, and a line that keeps moving on a
-   waiting scene so nobody thinks it has frozen. The waiting scenes themselves are cards, and a guest is
-   named with the lower third. */
+/* A live stream. A stream is a set of scenes that somebody switches between, so every scene hangs from
+   one skeleton and nothing jumps at a switch: the state of the stream top left, the mark top right, a
+   name low on the left, and one aside low on the right (the comments, a poll, the agenda, a small
+   camera, what is next), the two of them standing on one line. A bar that stays lies along the foot.
+   The pieces here are the ones a stream needs and a finished video does not. A waiting scene is a card
+   on a back, a guest is named with the lower third, and how a piece arrives is an entrance from the
+   motion page. Nothing here shows a count of viewers, a count of anything, or an amount of money. */
 @layer sw.video {
-	/* a word in a box. It does not blink and there is no light beside it. */
+	/* ---- the state: a word in a box, top left, in every scene. It is not red and it does not flash. */
 	.sw-v-chip { display: inline-flex; align-items: center; height: calc(2.5 * var(--sw-v)); padding: 0 calc(1.0417 * var(--sw-v)); border-radius: calc(0.625 * var(--sw-v)); background: var(--sw-ink); color: var(--sw-bg); font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-title); line-height: 1; }
 	.sw-v-chip-corner { position: absolute; top: var(--sw-v-safe-y); left: var(--sw-v-safe-x); z-index: 2; }
+	/* a short line before the word, for as long as the stream is live. Given sw-pulse it breathes */
+	.sw-v-live-on { flex: none; width: calc(0.3125 * var(--sw-v)); height: calc(1.25 * var(--sw-v)); margin-right: calc(0.625 * var(--sw-v)); border-radius: var(--sw-radius-pill); background: currentColor; }
+	/* before the stream and after it nothing is live, and the box goes quiet */
+	.sw-v-live-off { background: var(--sw-soft-2); color: var(--sw-ink); }
+	/* over a dark picture a box of ink is lost in the light theme, so this one is white in both */
+	.sw-v-chip-media { background: var(--sw-on-media); color: var(--sw-media-ink); }
 
-	/* the comments: a window low on the right, four at most, the newest at the bottom */
-	.sw-v-chat { position: absolute; right: var(--sw-v-safe-x); bottom: var(--sw-v-title-y); z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.8333 * var(--sw-v)); width: calc(30 * var(--sw-v)); padding: calc(1.25 * var(--sw-v)); border-radius: var(--sw-v-radius-lg); background: var(--sw-bg); color: var(--sw-ink); }
-	.sw-v-chat-head { display: flex; align-items: center; gap: calc(0.625 * var(--sw-v)); font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-strong); color: var(--sw-ink-2); }
-	.sw-v-chat-head > .sw-icon { width: calc(1.4583 * var(--sw-v)); height: calc(1.4583 * var(--sw-v)); }
+	/* ---- the aside: one window low on the right. The comments are one (four at most, the newest at the
+	   bottom); a panel is the same window holding something else: a poll, the agenda, where to go next */
+	.sw-v-chat, .sw-v-live-panel { position: absolute; right: var(--sw-v-safe-x); bottom: var(--sw-v-title-y); z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.8333 * var(--sw-v)); width: calc(30 * var(--sw-v)); padding: calc(1.25 * var(--sw-v)); border-radius: var(--sw-v-radius-lg); background: var(--sw-bg); color: var(--sw-ink); }
+	.sw-v-chat-head, .sw-v-live-head { display: flex; align-items: center; gap: calc(0.625 * var(--sw-v)); font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-strong); color: var(--sw-ink-2); }
+	.sw-v-chat-head > .sw-icon, .sw-v-live-head > .sw-icon { width: calc(1.4583 * var(--sw-v)); height: calc(1.4583 * var(--sw-v)); }
 	.sw-v-chat-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.1042 * var(--sw-v)); padding: calc(0.7292 * var(--sw-v)) calc(0.9375 * var(--sw-v)); border-radius: calc(0.8333 * var(--sw-v)); background: var(--sw-soft); font-size: var(--sw-v-size-small); line-height: 1.3; }
 	.sw-v-chat-row > b { font-weight: var(--sw-weight-strong); }
 	.sw-v-chat-row > span { color: var(--sw-ink-2); }
+	/* the comments as a column, the whole height of the frame. The picture gives up that much of its
+	   width, the mark stands at the column's head, and the rows stand on the foot line */
+	.sw-v-chat-side { top: 0; right: 0; bottom: 0; align-content: end; width: var(--sw-v-live-side, calc(30 * var(--sw-v))); padding: calc(var(--sw-v-safe-y) + 5.2083 * var(--sw-v)) var(--sw-v-safe-x) var(--sw-v-title-y) calc(2.0833 * var(--sw-v)); border-radius: 0; }
+	.sw-v-chat-side > .sw-v-chat-head { position: absolute; top: var(--sw-v-safe-y); left: calc(2.0833 * var(--sw-v)); height: calc(3.5417 * var(--sw-v)); }
+	.sw-v-frame:has(> .sw-v-chat-side) > .sw-v-ground { width: calc(100% - var(--sw-v-live-side, calc(30 * var(--sw-v)))); }
+	/* what a panel is asking, or the one thing it says */
+	.sw-v-live-panel > b { font-size: var(--sw-v-size-line); font-weight: var(--sw-weight-title); line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
 
-	/* the camera on a mat, with a name under it */
+	/* ---- the agenda: what the stream will cover, in order. The part being talked about says
+	   aria-current="true"; what came before it goes quiet. A check in a row says it is done. */
+	.sw-v-live-agenda { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.2083 * var(--sw-v)); counter-reset: sw-v-live-no; }
+	.sw-v-live-agenda > li { counter-increment: sw-v-live-no; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: calc(1.0417 * var(--sw-v)); padding: calc(0.4167 * var(--sw-v)); padding-right: calc(1.0417 * var(--sw-v)); border-radius: calc(1.0417 * var(--sw-v)); font-size: var(--sw-v-size-line); font-weight: var(--sw-weight-strong); line-height: 1.2; letter-spacing: -0.02em; }
+	.sw-v-live-agenda > li::before, .sw-v-live-agenda > li > .sw-icon { display: grid; place-items: center; box-sizing: border-box; width: calc(2.9167 * var(--sw-v)); height: calc(2.9167 * var(--sw-v)); border-radius: calc(0.625 * var(--sw-v)); background: var(--sw-soft-2); color: var(--sw-ink); }
+	.sw-v-live-agenda > li::before { content: counter(sw-v-live-no); font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-title); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+	.sw-v-live-agenda > li > .sw-icon { padding: calc(0.7292 * var(--sw-v)); }
+	.sw-v-live-agenda > li:has(> .sw-icon)::before { content: none; }
+	.sw-v-live-agenda > li > b { min-width: 0; font-weight: inherit; text-wrap: balance; }
+	/* how long a part is, or when it starts: only if it will be kept to */
+	.sw-v-live-agenda > li > small { font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-body); letter-spacing: 0; color: var(--sw-ink-2); font-variant-numeric: tabular-nums; }
+	.sw-v-live-agenda > [aria-current] { background: var(--sw-soft); font-weight: var(--sw-weight-title); }
+	.sw-v-live-agenda > [aria-current]::before { background: var(--sw-ink); color: var(--sw-bg); }
+	.sw-v-live-agenda > :has(~ [aria-current]) { color: var(--sw-ink-3); }
+	.sw-v-live-agenda > :has(~ [aria-current])::before, .sw-v-live-agenda > :has(~ [aria-current]) > .sw-icon { color: var(--sw-ink-3); }
+
+	/* ---- a poll: two or three answers, each with a bar. --sw-v-live-share on an answer is its share of
+	   the answers given, 0 to 100. How many people answered is never shown. */
+	.sw-v-live-poll { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(1.0417 * var(--sw-v)); }
+	.sw-v-live-poll > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: calc(0.5208 * var(--sw-v)) calc(1.0417 * var(--sw-v)); font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-strong); line-height: 1.2; }
+	.sw-v-live-poll > li > b { font-weight: var(--sw-weight-title); font-variant-numeric: tabular-nums; }
+	.sw-v-live-poll > li > i { grid-column: 1 / -1; position: relative; display: block; height: calc(0.8333 * var(--sw-v)); border-radius: var(--sw-radius-pill); background: var(--sw-soft-2); overflow: hidden; }
+	.sw-v-live-poll > li > i::after { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(var(--sw-v-live-share, 0) * 1%); border-radius: inherit; background: var(--sw-ink); }
+
+	/* ---- what comes next, as one line low on the right. It slides in, stays a few seconds and goes */
+	.sw-v-live-next { position: absolute; right: var(--sw-v-safe-x); bottom: var(--sw-v-title-y); z-index: 1; display: flex; align-items: baseline; gap: calc(1.0417 * var(--sw-v)); max-width: calc(46 * var(--sw-v)); padding: calc(1.25 * var(--sw-v)) calc(1.6667 * var(--sw-v)); border-radius: var(--sw-v-radius); background: var(--sw-bg); color: var(--sw-ink); font-size: var(--sw-v-size-line); line-height: 1.1; white-space: nowrap; }
+	.sw-v-live-next > small { flex: none; font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-strong); color: var(--sw-ink-2); }
+	.sw-v-live-next > b { min-width: 0; font-weight: var(--sw-weight-title); letter-spacing: -0.02em; overflow: hidden; text-overflow: ellipsis; }
+
+	/* ---- somebody arrived: a name and one word, under the state, the size of the state. Never a count */
+	.sw-v-live-join { position: absolute; top: calc(var(--sw-v-safe-y) + 3.3333 * var(--sw-v)); left: var(--sw-v-safe-x); z-index: 1; display: inline-flex; align-items: center; gap: calc(0.4167 * var(--sw-v)); height: calc(2.5 * var(--sw-v)); padding: 0 calc(1.0417 * var(--sw-v)); border-radius: calc(0.625 * var(--sw-v)); background: var(--sw-bg); color: var(--sw-ink-2); font-size: var(--sw-v-size-small); line-height: 1; white-space: nowrap; }
+	.sw-v-live-join > b { font-weight: var(--sw-weight-strong); color: var(--sw-ink); }
+
+	/* ---- one thing somebody wrote, put on screen: the lower third, grown to hold a sentence. What they
+	   wrote is the name and may run to two lines; who wrote it is the line under */
+	.sw-v-lower.sw-v-live-said { --sw-v-tile: calc(7.0833 * var(--sw-v)); max-width: calc(60 * var(--sw-v)); }
+	.sw-v-live-said .sw-v-lower-name { max-width: 24ch; white-space: normal; text-wrap: balance; }
+
+	/* ---- the time left before the stream starts, counted down by the stylesheet. Five minutes, or the
+	   number of seconds in --sw-v-live-from. What is written inside it is what shows where nothing moves */
+	@property --sw-v-live-left { syntax: '<integer>'; inherits: false; initial-value: 300; }
+	.sw-v-live-count { font-size: var(--sw-v-size-number); font-weight: var(--sw-weight-mark); font-stretch: var(--sw-stretch-mark); font-variant-numeric: tabular-nums; line-height: 0.86; letter-spacing: -0.04em; }
+
+	/* ---- the camera on a mat, with a name under it */
 	.sw-v-cam { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.8333 * var(--sw-v)); padding: calc(0.8333 * var(--sw-v)); border-radius: var(--sw-v-radius-lg); background: var(--sw-bg); color: var(--sw-ink); }
 	.sw-v-cam > img, .sw-v-cam > video { width: 100%; aspect-ratio: 16 / 9; max-width: none; object-fit: cover; border-radius: calc(1.0417 * var(--sw-v)); }
 	.sw-v-cam-name { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.1042 * var(--sw-v)); padding: 0 calc(0.625 * var(--sw-v)) calc(0.4167 * var(--sw-v)); font-size: var(--sw-v-size-line); font-weight: var(--sw-weight-title); line-height: 1.15; letter-spacing: -0.02em; }
 	.sw-v-cam-name > small { font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-body); letter-spacing: 0; color: var(--sw-ink-2); }
+	/* small, in a corner, over a screen or over another camera. Low on the right is the aside's place and
+	   the one to start from; -left and -top move it when what is being shown is in its way */
+	.sw-v-cam-pip { position: absolute; right: var(--sw-v-safe-x); bottom: var(--sw-v-title-y); z-index: 1; width: calc(22 * var(--sw-v)); }
+	.sw-v-cam-left { right: auto; left: var(--sw-v-safe-x); }
+	.sw-v-cam-top { top: calc(var(--sw-v-safe-y) + 4.7917 * var(--sw-v)); bottom: auto; }
 	/* a screen with the camera beside it: the screen takes the room */
 	.sw-v-desk { position: absolute; inset: var(--sw-v-safe-y) var(--sw-v-safe-x); z-index: 1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: start; gap: var(--sw-v-gap); }
 	.sw-v-desk > .sw-v-slot { height: 100%; aspect-ratio: auto; }
 
-	/* along the bottom for the whole stream: Live, what is being talked about, what comes after */
-	.sw-v-topic { position: absolute; left: var(--sw-v-safe-x); right: var(--sw-v-safe-x); bottom: var(--sw-v-safe-y); z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: calc(1.6667 * var(--sw-v)); padding: calc(1.0417 * var(--sw-v)) calc(1.6667 * var(--sw-v)) calc(1.0417 * var(--sw-v)) calc(1.0417 * var(--sw-v)); border-radius: var(--sw-v-radius-lg); background: var(--sw-bg); color: var(--sw-ink); }
+	/* ---- more than one picture. One picture fills the frame; two or more are tiles on the page's colour.
+	   One number is the margin round the tiles and the gap between them, and it is the width of the small
+	   camera's mat, so a camera standing over a tile is parted from it by the same strip. One corner, the
+	   mat's. Every name is low on the left of its own picture, as far in from that picture's corner as a
+	   lower third is from the frame's, so low on the left of the frame it stands exactly where a lower third does.
+	   Two or three stand side by side, four make a grid, and -lead gives the first the room and puts the
+	   rest in a column. Four at most */
+	.sw-v-live-split { --sw-v-live-gap: calc(0.8333 * var(--sw-v)); position: absolute; inset: var(--sw-v-live-gap); z-index: -2; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); gap: var(--sw-v-live-gap); }
+	.sw-v-frame:has(> .sw-v-live-split) { background: var(--sw-bg); }
+	.sw-v-live-split:has(> :nth-child(4)) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.sw-v-live-split.sw-v-live-lead { grid-auto-flow: row; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+	.sw-v-live-lead > * { grid-column: 2; }
+	.sw-v-live-lead > :first-child { grid-area: 1 / 1 / span 2; }
+	.sw-v-live-lead:has(> :nth-child(4)) > :first-child { grid-row: 1 / span 3; }
+	.sw-v-live-view { position: relative; min-width: 0; min-height: 0; margin: 0; overflow: hidden; border-radius: calc(1.0417 * var(--sw-v)); background: var(--sw-soft-2); }
+	.sw-v-live-view > img, .sw-v-live-view > video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+	.sw-v-live-who { position: absolute; left: calc(var(--sw-v-safe-x) - var(--sw-v-live-gap)); bottom: calc(var(--sw-v-title-y) - var(--sw-v-live-gap)); display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.1042 * var(--sw-v)); max-width: calc(100% - 2 * (var(--sw-v-safe-x) - var(--sw-v-live-gap))); padding: calc(0.7292 * var(--sw-v)) calc(1.25 * var(--sw-v)); border-radius: calc(0.8333 * var(--sw-v)); background: var(--sw-bg); color: var(--sw-ink); font-size: var(--sw-v-size-line); line-height: 1.15; }
+	.sw-v-live-who > b { font-weight: var(--sw-weight-title); letter-spacing: -0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.sw-v-live-who > small { font-size: var(--sw-v-size-small); color: var(--sw-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	/* in the column of a lead the pictures are small, and a name moves into the corner: the lowest stands on the frame's outer line */
+	.sw-v-live-lead > :not(:first-child) > .sw-v-live-who { left: calc(var(--sw-v-safe-y) - var(--sw-v-live-gap)); bottom: calc(var(--sw-v-safe-y) - var(--sw-v-live-gap)); max-width: calc(100% - 2 * (var(--sw-v-safe-y) - var(--sw-v-live-gap))); }
+	/* the one who is talking has the line of the word Live before their name */
+	.sw-v-live-view[aria-current] > .sw-v-live-who > b::before { content: ''; display: inline-block; width: calc(0.3125 * var(--sw-v)); height: calc(1.25 * var(--sw-v)); margin-right: calc(0.625 * var(--sw-v)); border-radius: var(--sw-radius-pill); background: currentColor; vertical-align: calc(-0.1042 * var(--sw-v)); }
+
+	/* ---- along the foot for the whole stream: who is talking or the word Live, what is being talked
+	   about, what comes after */
+	.sw-v-topic { --sw-v-tile: calc(3.75 * var(--sw-v)); position: absolute; left: var(--sw-v-safe-x); right: var(--sw-v-safe-x); bottom: var(--sw-v-safe-y); z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: calc(1.6667 * var(--sw-v)); padding: calc(1.0417 * var(--sw-v)) calc(1.6667 * var(--sw-v)) calc(1.0417 * var(--sw-v)) calc(1.0417 * var(--sw-v)); border-radius: var(--sw-v-radius-lg); background: var(--sw-bg); color: var(--sw-ink); }
+	.sw-v-topic > .sw-v-lower-tile { border-radius: calc(0.8333 * var(--sw-v)); }
 	.sw-v-topic-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.1042 * var(--sw-v)); min-width: 0; font-size: var(--sw-v-size-line); font-weight: var(--sw-weight-title); line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
 	.sw-v-topic-text > small { font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-body); letter-spacing: 0; color: var(--sw-ink-2); }
 	.sw-v-topic-text > b { overflow: hidden; text-overflow: ellipsis; }
+	/* slim: one line, for under a shared screen, where a bar should cover as little as it can */
+	.sw-v-topic-slim { --sw-v-tile: calc(2.9167 * var(--sw-v)); gap: calc(1.25 * var(--sw-v)); padding: calc(0.625 * var(--sw-v)) calc(1.6667 * var(--sw-v)) calc(0.625 * var(--sw-v)) calc(0.625 * var(--sw-v)); border-radius: var(--sw-v-radius); }
+	.sw-v-topic-slim > .sw-v-lower-tile { border-radius: calc(0.625 * var(--sw-v)); }
+	.sw-v-topic-slim > .sw-v-topic-text { display: flex; align-items: baseline; gap: calc(0.8333 * var(--sw-v)); }
 
-	/* a line that keeps moving on a waiting scene. It is the one thing here that goes round. */
+	/* ---- a line that keeps moving on a waiting scene, so nobody arriving thinks it has frozen */
 	.sw-v-wait { position: relative; display: block; width: calc(16.6667 * var(--sw-v)); height: var(--sw-v-rule); background: var(--sw-line); overflow: hidden; }
 	.sw-v-wait::after { content: ''; position: absolute; inset: 0 60% 0 0; background: currentColor; }
+
 	@media (prefers-reduced-motion: no-preference) {
 		.sw-v-wait::after { animation: sw-v-wait calc(var(--sw-time-5) * 3) var(--sw-ease-cross) infinite alternate; }
 		@keyframes sw-v-wait { to { translate: 150% 0; } }
 		/* built (sw-in-build), a piece that has a ground opens with its own corner on the leading edge */
-		:is(.sw-v-topic, .sw-v-chat, .sw-v-cam):is(.sw-in-build, .sw-out-build) { --sw-in-round: var(--sw-v-radius-lg); }
+		:is(.sw-v-topic, .sw-v-chat, .sw-v-cam, .sw-v-live-panel):is(.sw-in-build, .sw-out-build) { --sw-in-round: var(--sw-v-radius-lg); }
+		:is(.sw-v-topic-slim, .sw-v-live-next):is(.sw-in-build, .sw-out-build) { --sw-in-round: var(--sw-v-radius); }
+		.sw-v-chat-side:is(.sw-in-build, .sw-out-build) { --sw-in-round: 0px; }
+		.sw-v-live-who:is(.sw-in-build, .sw-out-build) { --sw-in-round: calc(0.8333 * var(--sw-v)); }
+		/* a poll's bars fill from the left, one after the other, once the panel is there. A share that
+		   changes while the poll is up moves to its new length */
+		.sw-v-live-poll > li > i::after { --sw-dx: -1; animation: sw-in-wipe var(--sw-time-5) var(--sw-ease-glide) calc(var(--sw-in-delay, 0s) + var(--sw-time-5) + var(--sw-v-live-k, 0) * var(--sw-time-2)) backwards; transition: width var(--sw-time-5) var(--sw-ease-cross); }
+		.sw-v-live-poll > li:nth-child(2) { --sw-v-live-k: 1; }
+		.sw-v-live-poll > li:nth-child(n + 3) { --sw-v-live-k: 2; }
+		/* the clock: one whole second at a time, down to nought, and there it stops */
+		@supports (width: round(down, 1.5px, 1px)) {
+			.sw-v-live-count { counter-reset: sw-v-live-min round(down, var(--sw-v-live-left) / 60, 1) sw-v-live-sec mod(var(--sw-v-live-left), 60); animation: sw-v-live-count calc(var(--sw-time-1) * 10 * var(--sw-v-live-from, 300)) steps(var(--sw-v-live-from, 300)) var(--sw-in-delay, 0s) both; }
+			.sw-v-live-count > * { display: none; }
+			.sw-v-live-count::before { content: counter(sw-v-live-min) ':' counter(sw-v-live-sec, decimal-leading-zero); }
+			@keyframes sw-v-live-count { from { --sw-v-live-left: var(--sw-v-live-from, 300); } to { --sw-v-live-left: 0; } }
+		}
 	}
 }

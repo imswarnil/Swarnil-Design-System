@@ -18,13 +18,13 @@ icon: shop
 <div class="sw-stack sw-stack-8">
 <ul class="sw-shop">
 <li><article class="sw-shop-item">
-<a class="sw-shop-pic" href="#main" aria-hidden="true" tabindex="-1"><img src="/assets/photos/desk-notebook.jpg" alt="" width="1600" height="1067"></a>
+<a class="sw-shop-pic" href="/demos/patterns-shop-a-product/" aria-hidden="true" tabindex="-1" data-sw-shared="picture"><img src="/assets/photos/desk-notebook.jpg" alt="" width="1600" height="1067"></a>
 <div class="sw-shop-says">
 <p class="sw-tags"><span class="sw-tag">{{icon book}}Book</span><span class="sw-tag">PDF and EPUB</span></p>
-<h2 class="sw-shop-name"><a href="#main">Small websites</a></h2>
+<h2 class="sw-shop-name"><a href="/demos/patterns-shop-a-product/" data-sw-shared="title">Small websites</a></h2>
 <p class="sw-shop-line">A short book on building a site that one person can look after for ten years.</p>
 <ul class="sw-shop-get"><li>{{icon check 16}}<span>96 pages, as a PDF and an EPUB</span></li><li>{{icon check 16}}<span>The eight example sites, each a folder</span></li><li>{{icon check 16}}<span>Every later edition</span></li></ul>
-<div class="sw-shop-foot"><p class="sw-price"><b>€19</b><small>One payment</small></p><a class="sw-btn" href="#main">See it{{icon right 16}}</a></div>
+<div class="sw-shop-foot"><p class="sw-price"><b>€19</b><small>One payment</small></p><a class="sw-btn" href="/demos/patterns-shop-a-product/">See it{{icon right 16}}</a></div>
 </div>
 </article></li>
 <li><article class="sw-shop-item">
@@ -77,7 +77,7 @@ On its own page the product is the same block, one size up, and it comes first. 
 <div class="sw-shop-item">
 <div class="sw-carousel" data-sw-carousel>
 <ul class="sw-carousel-track" tabindex="0" aria-label="Three pictures of the book">
-<li id="book-1"><img src="/assets/photos/desk-notebook.jpg" alt="A notebook open beside a laptop on a wooden desk" width="1600" height="1067"></li>
+<li id="book-1"><img data-sw-shared="picture" src="/assets/photos/desk-notebook.jpg" alt="A notebook open beside a laptop on a wooden desk" width="1600" height="1067"></li>
 <li id="book-2"><img src="/assets/photos/desk-hands.jpg" alt="A person typing on a laptop at a wooden table" width="1600" height="1067" loading="lazy"></li>
 <li id="book-3"><img src="/assets/photos/desk-coffee.jpg" alt="A laptop open beside a cup of coffee" width="1600" height="1067" loading="lazy"></li>
 </ul>
@@ -90,7 +90,7 @@ On its own page the product is the same block, one size up, and it comes first. 
 </div>
 <div class="sw-shop-says">
 <p class="sw-tags"><span class="sw-tag">{{icon book}}Book</span><span class="sw-tag">PDF and EPUB</span><span class="sw-tag">Second edition</span></p>
-<h1 class="sw-h1">Small websites</h1>
+<h1 class="sw-h1" data-sw-shared="title">Small websites</h1>
 <p class="sw-shop-line">A short book on building a site that one person can look after for ten years.</p>
 <p class="sw-price sw-price-lg"><b>€19</b><small>One payment</small></p>
 <ul class="sw-shop-get"><li>{{icon check 16}}<span>96 pages, as a PDF and an EPUB</span></li><li>{{icon check 16}}<span>The eight example sites, each a folder</span></li><li>{{icon check 16}}<span>Every later edition</span></li></ul>

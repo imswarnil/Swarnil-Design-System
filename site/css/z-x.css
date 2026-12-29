@@ -1,0 +1,23 @@
+/* Letters and Drawn by hand: the documentation's own dress for the two pages (how an example is laid
+   out, and the chooser under the Letters stage). Not part of the system. */
+
+/* ---- how a line stands on a stage */
+.ds-x-mid { text-align: center; }
+/* a line short enough to take two lines, so that "lines" has something to cut */
+.ds-x-lines { max-inline-size: 11em; text-wrap: balance; }
+.ds-x-card { max-inline-size: 20rem; }
+/* a line that leaves is held a short while here, so that a reader sees it go */
+.ds-x-hold { --sw-hold: calc(var(--sw-time-5) * 2); }
+.ds-x-read { max-inline-size: 34ch; margin: 0; }
+.ds-x-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); }
+.ds-x-stack > p { margin: 0; }
+/* a cell that holds one small thing in its middle */
+.ds-x-cell { display: grid; place-items: center; min-block-size: 6.5rem; }
+
+/* ---- the chooser: five rows of buttons, each row its own line, so that the labels stand in a column */
+.ds-x-bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.ds-x-bar > .ds-play-set > span { flex: none; inline-size: 4.75rem; margin: 0; }
+.ds-x-bar > .ds-play-end { margin-left: 0; justify-content: space-between; }
+@media (max-width: 40rem) {
+	.ds-x-bar > .ds-play-set > span { inline-size: 100%; }
+}

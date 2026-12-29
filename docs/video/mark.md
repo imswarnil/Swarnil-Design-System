@@ -1,6 +1,6 @@
 ---
-title: Mark and sting
-summary: The square with a face in it. In the corner for the whole video, alone in the frame for a second at the start or the end, and at the head of every bar that stands for a person.
+title: The mark
+summary: The square with a face in it. In the corner for the whole video, at the head of every bar that stands for a person, and alone in the frame for a second as a sting.
 group: Over the picture
 order: 60
 css: sting
@@ -9,15 +9,15 @@ icon: stamp
 
 ::: example flush replay
 <div class="sw-v-frame sw-v-frame-page">
-<div class="sw-v-sting"><span class="sw-v-sting-tile sw-in-wipe sw-from-left sw-slow">S<img class="sw-v-face sw-v-face-push" src="/assets/owner/me.jpg" alt=""></span><span class="sw-v-sting-word sw-in-slide sw-from-left sw-slow sw-after-5">swarnil</span></div>
+<div class="sw-v-sting sw-v-sting-pop"><span class="sw-v-sting-tile">S<img class="sw-v-face" src="/assets/owner/me.jpg" alt=""></span><span class="sw-v-sting-word">swarnil</span></div>
 </div>
 :::
 
 ::: track 1500
-The square | 0 | 700
-The face comes in | 0 | 1400
-The name | 400 | 1100
-Still | 1100 | 1500
+The square lands `0 to 12` | 0 | 400
+The name comes out `9 to 30` | 300 | 1000
+The face comes in `0 to 42` | 0 | 1400
+Still `to 45` | 1400 | 1500
 :::
 
 ## The square holds a face
@@ -130,38 +130,25 @@ Top right, on the action-safe line, for the whole length of a video: 54 pixels f
 
 ## The sting
 
-A sting is the mark alone in the frame for about a second and a half, at the very start of a video or at the very end. It sits in the middle, because there is nothing else in the frame for it to line up with.
-
-Four of them. Each is built from the entrances on [the motion page](/motion/entrances/), and all four finish on the same still frame. Choose one and use it on every video.
+A sting is the mark alone in the frame for a second or two, at the start of a video or at the very end. It sits in the middle, because there is nothing else in the frame for it to line up with.
 
 ::: example replay two nocode
-<div><div class="sw-v-frame sw-v-frame-page"><div class="sw-v-sting"><span class="sw-v-sting-tile sw-in-wipe sw-from-left sw-slow">S<img class="sw-v-face sw-v-face-push" src="/assets/owner/me.jpg" alt=""></span><span class="sw-v-sting-word sw-in-slide sw-from-left sw-slow sw-after-5">swarnil</span></div></div><p class="sw-small"><b>The square, and the face comes in.</b> The square is wiped on from the left while the picture comes in from a little wider, and the name comes out from behind the square: <code>sw-v-face-push</code></p></div>
-<div><div class="sw-v-frame sw-v-frame-page"><div class="sw-v-sting"><span class="sw-v-sting-tile">S<img class="sw-v-face" src="/assets/owner/me.jpg" alt=""></span><span class="sw-v-sting-word sw-in-fade sw-quick sw-after-3" data-sw-split="letters">swarnil</span></div></div><p class="sw-small"><b>The name, typed.</b> The square is there on the first frame. The name arrives a letter at a time, a beat apart: <code>data-sw-split="letters"</code></p></div>
-<div><div class="sw-v-frame sw-v-frame-page"><div class="sw-v-sting"><span class="sw-v-sting-tile sw-v-sting-open">S<img class="sw-v-face" src="/assets/owner/me.jpg" alt=""></span></div></div><p class="sw-small"><b>From a line.</b> A hairline is drawn left to right and opens into the square. This entrance belongs to the mark and is used nowhere else: <code>sw-v-sting-open</code></p></div>
-<div><div class="sw-v-frame sw-v-frame-page"><div class="sw-v-sting"><span class="sw-v-sting-tile sw-in-scale sw-slow"><span class="sw-in-slide sw-from-bottom sw-slow sw-after-2">S</span><img class="sw-v-face sw-in-blur sw-slow sw-after-8" src="/assets/owner/me.jpg" alt=""></span></div></div><p class="sw-small"><b>The letter, then the face.</b> For a short, or a video that should get going. The square comes up to size with its letter, and the face comes into focus over it. No name</p></div>
+<div><div class="sw-v-frame sw-v-frame-page"><div class="sw-v-sting sw-v-sting-build"><span class="sw-v-sting-tile">S<img class="sw-v-face" src="/assets/owner/me.jpg" alt=""></span><span class="sw-v-sting-word">swarnil</span></div></div><p class="sw-small"><b>The build.</b> A lower third's own entrance, at the size of the frame</p></div>
+<div><div class="sw-v-frame sw-v-frame-page"><div class="sw-v-sting sw-v-sting-draw"><span class="sw-v-sting-tile">S<img class="sw-v-face" src="/assets/owner/me.jpg" alt=""><svg class="sw-v-sting-line" viewBox="0 0 100 100" aria-hidden="true"><rect pathLength="1" x="1" y="1" width="98" height="98" rx="27"/></svg></span><span class="sw-v-sting-word">swarnil</span></div></div><p class="sw-small"><b>The draw.</b> The outline of the square, then the face</p></div>
+<div><div class="sw-v-frame sw-v-frame-page"><div class="sw-v-sting sw-v-sting-shutter"><span class="sw-v-sting-tile">S<img class="sw-v-face" src="/assets/owner/me.jpg" alt=""></span><span class="sw-v-sting-word">swarnil</span></div></div><p class="sw-small"><b>The shutter.</b> The frame closes down to the square</p></div>
+<div><div class="sw-v-frame sw-v-frame-page"><div class="sw-v-sting sw-v-sting-turn"><span class="sw-v-sting-tile">S<img class="sw-v-face" src="/assets/owner/me.jpg" alt=""></span><span class="sw-v-sting-word">swarnil</span></div></div><p class="sw-small"><b>The turn.</b> Two beats: the page's colour, then ink</p></div>
 :::
 
-The first of them, whole:
+There are ten, and one of them is for leaving. Each has its own class and its beats counted in frames on [the stings page](/video/stings/). Choose one and use it on every video.
 
 ```html
 <div class="sw-v-frame sw-v-frame-page">
-  <div class="sw-v-sting">
-    <span class="sw-v-sting-tile sw-in-wipe sw-from-left sw-slow">
-      S<img class="sw-v-face sw-v-face-push" src="me.jpg" alt="">
-    </span>
-    <span class="sw-v-sting-word sw-in-slide sw-from-left sw-slow sw-after-5">swarnil</span>
+  <div class="sw-v-sting sw-v-sting-build">
+    <span class="sw-v-sting-tile">S<img class="sw-v-face" src="me.jpg" alt=""></span>
+    <span class="sw-v-sting-word">swarnil</span>
   </div>
 </div>
 ```
-
-## Arrive, stay, leave
-
-Add an exit to the whole sting and it does all three. At the start of a video the sting leaves on a cut to the first shot. At the end it is the last thing, and it fades.
-
-::: example replay two nocode
-<div><div class="sw-v-frame sw-v-frame-page"><div class="sw-v-sting sw-out-fade" style="--sw-out-delay: 1.8s"><span class="sw-v-sting-tile sw-in-wipe sw-from-left sw-slow">S<img class="sw-v-face sw-v-face-push" src="/assets/owner/me.jpg" alt=""></span><span class="sw-v-sting-word sw-in-slide sw-from-left sw-slow sw-after-5">swarnil</span></div></div><p class="sw-small"><b>And it leaves.</b> <code>sw-out-fade</code> on the sting, with <code>--sw-out-delay: 1.8s</code></p></div>
-<div><div class="sw-v-frame sw-v-frame-page" data-sw-theme="dark"><div class="sw-v-sting"><span class="sw-v-sting-tile sw-in-wipe sw-from-left sw-slow">S<img class="sw-v-face sw-v-face-push" src="/assets/owner/me.jpg" alt=""></span><span class="sw-v-sting-word sw-in-slide sw-from-left sw-slow sw-after-5">swarnil</span></div></div><p class="sw-small"><b>On ink.</b> <code>data-sw-theme="dark"</code> on the frame. The name turns light and the face stays as it is</p></div>
-:::
 
 ## How long, and where
 
@@ -176,7 +163,7 @@ The end screen | 580 | 598
 
 | | |
 | --- | --- |
-| Length | A second and a half in all, and never more than two |
+| Length | A second and a half in all, and never more than two. [Each sting](/video/stings/#which-one) says how many frames it takes |
 | At the start | After the first shot, not before it. Open on the video, then the sting |
 | At the end | The last second and a half, after the end screen's words |
 | Sound | None is needed. If there is one, it is one short note, and it is the same every time |
@@ -192,12 +179,12 @@ The same sting on every video, a second and a half, then the video.
 ::: dont
 <div class="sw-v-frame sw-v-frame-page"><div class="sw-v-sting"><span class="sw-v-sting-tile" style="rotate:-14deg;scale:1.25;box-shadow:0 0 calc(5 * var(--sw-v)) var(--sw-ink-3)">S<img class="sw-v-face" src="/assets/owner/me.jpg" alt="" loading="lazy"></span></div></div>
 ---
-A sting that spins, bounces, glows or lands with a flash. The mark is a square. It arrives the way everything else here arrives.
+A sting that spins, glows or shakes. The mark is a square. It arrives the way everything else here arrives.
 :::
 
 - One picture and one crop for every square in a video. Set the three numbers on the frame, not on each square.
 - The square keeps its corner: 28% of its side in the corner and the sting, the bar's own corner in a lower third. Never a circle.
-- The letter and the name are text, in the system's own face. Never a picture of them.
+- The letter and the name are text, in the face the titles are set in, heavy. Never a picture of them.
 - Nothing is added to the mark: no dot, no ring round the face, no line under it, no second colour.
 - The picture is left as it was taken. It is not cut out of its background and nothing is drawn on it.
 - The corner mark never moves, and it is never larger than the square in a lower third.

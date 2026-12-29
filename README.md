@@ -12,12 +12,42 @@ Seven greys and no eighth colour, so the only colour on a page is in its photogr
 
 ## Use it
 
+One line in the head of a page. There is nothing to install and nothing to build.
+
 ```html
-<link rel="stylesheet" href="https://design.imswarnil.com/system.css">
+<link rel="stylesheet" href="https://design.imswarnil.com/system.min.css">
 <script src="https://design.imswarnil.com/system.js" defer></script>
 ```
 
-Then build with plain HTML and the `sw-` classes. The whole of what a page needs to know is in one file, the rule sheet: <https://design.imswarnil.com/rules.md>. Hand that file to a tool and it can build a page that belongs. The pages under "For AI" say which copy goes to which tool.
+Then write plain HTML with the `sw-` classes. The script is optional: every part works without it.
+
+That address always gives the newest version. A site that should not change until you say so links one version by its number; those files are kept as they were, for good:
+
+```html
+<link rel="stylesheet" href="https://design.imswarnil.com/v/0.4.0/system.min.css">
+```
+
+The page [Use it](https://design.imswarnil.com/start/use/) prints that line for the newest version with its `integrity` value, and has everything as one file to download. The same download is attached to each [release](https://github.com/imswarnil/Swarnil-Design-System/releases).
+
+| To | Read |
+| --- | --- |
+| Start a page | [Use it](https://design.imswarnil.com/start/use/) |
+| Use it from React, Vue, Svelte, Astro or beside Tailwind | [With a framework](https://design.imswarnil.com/start/frameworks/) |
+| See every part running | [Components](https://design.imswarnil.com/components/) and [whole pages](https://design.imswarnil.com/patterns/) |
+| Hand it to an AI tool | [rules.md](https://design.imswarnil.com/rules.md), one sheet |
+| See what a version changed | [CHANGELOG.md](CHANGELOG.md), or [What changed](https://design.imswarnil.com/start/changes/) with pictures |
+
+### Browsers
+
+Chrome and Edge 123, Safari 17.5 and Firefox 121, or newer: every browser out since the first half of 2024. The colours are written with `light-dark()`, and there is no second set for a browser that does not know it. Newer things (the fade between two pages, an entrance that follows the scroll) are extras: where a browser lacks one, the page is simply still.
+
+### Versions
+
+The number is in `package.json`. Before 1.0 a class or a token may still be renamed; each rename is listed in the change log with the old name beside the new one, and `node tools/check.mjs` finds the places a page still uses an old name. From 1.0 a name that has shipped is kept.
+
+### Something wrong
+
+Open an [issue](https://github.com/imswarnil/Swarnil-Design-System/issues) with the page it is on, the browser, and a picture if it is something seen.
 
 ## Run it
 
@@ -29,6 +59,7 @@ npm run build    # writes the site to dist/
 npm test         # node --test: the build, the system, the words, the checker, the MCP server
 npm run check    # what must pass before anything ships: a strict build, the checker over src/, the tests
 npm run mcp      # the MCP server, on stdin and stdout
+npm run release  # keep the current version's files in releases/ and write CHANGELOG.md
 ```
 
 `node tools/check.mjs <files or folders>` checks any stylesheet or page against the rules.
@@ -48,6 +79,9 @@ docs/                  the documentation, one Markdown file for each page
   ai/rules.md          the rule sheet: the one file to hand to a tool
 site/                  the build: Markdown, tokens, icons, the layout of the docs and their own styles
 tools/check.mjs        the checker
+tools/release.mjs      keeps a version: its files into releases/<version>/, the change log into CHANGELOG.md
+releases/              each version's files as they went out, served for good at /v/<version>/
+CHANGELOG.md           every version, written from docs/start/changes.md
 mcp/server.mjs         the MCP server
 test/                  the tests
 assets/                pictures and one sound used by the examples

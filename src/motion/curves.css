@@ -1,0 +1,7 @@
+/* The sixth curve as a class: a spring, for something playful landing. See docs/motion/timing.md. */
+@layer sw.motion {
+	@media (prefers-reduced-motion: no-preference) {
+		/* past where it lands, a little back under it, and still: on any entrance */
+		.sw-ease-spring { --sw-in-ease: var(--sw-ease-spring); }
+	}
+}

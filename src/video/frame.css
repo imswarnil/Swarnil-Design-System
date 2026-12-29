@@ -87,8 +87,10 @@
 	/* nothing behind: for a layer laid over live footage by a streaming tool */
 	.sw-v-frame-clear { background: none; }
 
-	/* what is behind: a photograph or a video, filling the frame */
-	.sw-v-ground { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+	/* what is behind: a photograph or a video, filling the frame. Its crop is two numbers:
+	   --sw-v-ground-at is the point of the picture that stays where it is (across, down), and
+	   --sw-v-ground-zoom is how close to come to it. One picture gives a wide shot, a middle one and a close one. */
+	.sw-v-ground { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--sw-v-ground-at, 50% 50%); transform-origin: var(--sw-v-ground-at, 50% 50%); scale: var(--sw-v-ground-zoom, 1); }
 	/* a darkened lower edge, for the one case where white words go straight on the picture */
 	.sw-v-shade::before { content: ''; position: absolute; inset: 45% 0 0; z-index: -1; background: linear-gradient(to top, var(--sw-scrim), transparent); pointer-events: none; }
 
@@ -99,4 +101,65 @@
 	   edge is nobody's but yours, so the clear part runs out to it. */
 	.sw-v-guides-cover { border-color: transparent; mix-blend-mode: normal; }
 	.sw-v-guides-cover::after { left: calc(-1 * var(--sw-v-safe-x) - var(--sw-line-width)); border-left-color: transparent; box-shadow: 0 0 0 calc(100 * var(--sw-v)) var(--sw-scrim); }
+
+	/* ---- more guides, each an element of its own beside the first, so that each can be switched on
+	   and off by itself: <i class="sw-v-guides sw-v-guides-thirds"></i>. Like the safe areas, none of
+	   them is ever in the finished video. */
+	/* a drawn line is white with a dark one beside it, so it shows on a pale picture and a dark one */
+	.sw-v-guides-thirds, .sw-v-guides-cross, .sw-v-guides-eyes {
+		--sw-v-guides-on: linear-gradient(var(--sw-on-media), var(--sw-on-media));
+		--sw-v-guides-off: linear-gradient(var(--sw-scrim), var(--sw-scrim));
+		--sw-v-guides-w: var(--sw-line-width);
+		inset: 0; border: 0; background-repeat: no-repeat; mix-blend-mode: normal;
+	}
+	.sw-v-guides-thirds::after, .sw-v-guides-cross::after, .sw-v-guides-eyes::after, .sw-v-guides-title::after, .sw-v-guides-lower::after, .sw-v-guides-cut::after { content: none; }
+	/* the frame cut in three each way: a face goes on a crossing, not in the middle */
+	.sw-v-guides-thirds {
+		background-image: var(--sw-v-guides-on), var(--sw-v-guides-on), var(--sw-v-guides-on), var(--sw-v-guides-on), var(--sw-v-guides-off), var(--sw-v-guides-off), var(--sw-v-guides-off), var(--sw-v-guides-off);
+		background-position: 33.333% 0, 66.667% 0, 0 33.333%, 0 66.667%, calc(33.333% + var(--sw-v-guides-w)) 0, calc(66.667% + var(--sw-v-guides-w)) 0, 0 calc(33.333% + var(--sw-v-guides-w)), 0 calc(66.667% + var(--sw-v-guides-w));
+		background-size: var(--sw-v-guides-w) 100%, var(--sw-v-guides-w) 100%, 100% var(--sw-v-guides-w), 100% var(--sw-v-guides-w), var(--sw-v-guides-w) 100%, var(--sw-v-guides-w) 100%, 100% var(--sw-v-guides-w), 100% var(--sw-v-guides-w);
+	}
+	/* the middle of the frame, as a small cross */
+	.sw-v-guides-cross {
+		--sw-v-guides-w: var(--sw-v-rule);
+		background-image: var(--sw-v-guides-on), var(--sw-v-guides-on), var(--sw-v-guides-off), var(--sw-v-guides-off);
+		background-position: 50% 50%, 50% 50%, 50% calc(50% + var(--sw-v-guides-w)), calc(50% + var(--sw-v-guides-w)) 50%;
+		background-size: calc(5 * var(--sw-v)) var(--sw-v-guides-w), var(--sw-v-guides-w) calc(5 * var(--sw-v)), calc(5 * var(--sw-v)) var(--sw-v-guides-w), var(--sw-v-guides-w) calc(5 * var(--sw-v));
+	}
+	/* the line the eyes go on: the upper third alone, heavier, with a mark at each end. It is the
+	   same line in a wide shot and a close one. */
+	.sw-v-guides-eyes {
+		--sw-v-guides-w: var(--sw-v-rule);
+		background-image: var(--sw-v-guides-on), var(--sw-v-guides-on), var(--sw-v-guides-on), var(--sw-v-guides-off);
+		background-position: 0 33.333%, 0 33.333%, 100% 33.333%, 0 calc(33.333% + var(--sw-v-guides-w));
+		background-size: 100% var(--sw-v-guides-w), calc(3 * var(--sw-v)) calc(4 * var(--sw-v-guides-w)), calc(3 * var(--sw-v)) calc(4 * var(--sw-v-guides-w)), 100% var(--sw-v-guides-w);
+	}
+	/* the inner safe area alone: where words stop */
+	.sw-v-guides-title { inset: var(--sw-v-title-top) var(--sw-v-title-end) var(--sw-v-title-y) var(--sw-v-title-x); }
+	/* the corner a lower third takes in a wide frame, so that a person can be stood clear of it before there is a bar */
+	.sw-v-guides-lower { inset: auto auto var(--sw-v-title-y) var(--sw-v-safe-x); width: calc(34 * var(--sw-v)); height: calc(6.8667 * var(--sw-v)); border-radius: var(--sw-v-radius-lg); background: var(--sw-scrim); mix-blend-mode: normal; }
+	/* what a cut to another shape keeps, drawn on the wide frame: upright, or the shape given in
+	   --sw-v-guides-cut (1 for a square, 4 / 5). --sw-v-guides-at is where across the cut is taken:
+	   the same number the cut's own ground has in --sw-v-ground-at. What is lost is dimmed. */
+	.sw-v-guides-cut { inset: 0 auto 0 var(--sw-v-guides-at, 50%); aspect-ratio: var(--sw-v-guides-cut, 9 / 16); translate: calc(-1 * var(--sw-v-guides-at, 50%)) 0; border-width: 0 var(--sw-line-width); mix-blend-mode: normal; box-shadow: 0 0 0 calc(200 * var(--sw-v)) var(--sw-scrim); }
+
+	/* ---- a border a picture can wear, and unlike a guide it stays in the video. One white line, set
+	   in from every edge by the same amount: --sw-v-border-in, in the frame's own unit. Nothing else
+	   about it changes: no colour, no shadow, no second line. */
+	.sw-v-border { position: absolute; inset: calc(var(--sw-v-border-in, 2.8125) * var(--sw-v)); z-index: 0; border: var(--sw-v-rule) solid var(--sw-on-media); pointer-events: none; }
+	/* on a pale picture, the same line in ink */
+	.sw-v-border-ink { border-color: var(--sw-media-ink); --sw-v-border-line: var(--sw-media-ink); }
+	/* the corners alone, as a camera marks them */
+	.sw-v-border-corners {
+		--sw-v-border-on: linear-gradient(var(--sw-v-border-line, var(--sw-on-media)), var(--sw-v-border-line, var(--sw-on-media)));
+		--sw-v-border-arm: calc(4 * var(--sw-v));
+		border: 0; background-repeat: no-repeat;
+		background-image: var(--sw-v-border-on), var(--sw-v-border-on), var(--sw-v-border-on), var(--sw-v-border-on), var(--sw-v-border-on), var(--sw-v-border-on), var(--sw-v-border-on), var(--sw-v-border-on);
+		background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+		background-size: var(--sw-v-border-arm) var(--sw-v-rule), var(--sw-v-rule) var(--sw-v-border-arm), var(--sw-v-border-arm) var(--sw-v-rule), var(--sw-v-rule) var(--sw-v-border-arm), var(--sw-v-border-arm) var(--sw-v-rule), var(--sw-v-rule) var(--sw-v-border-arm), var(--sw-v-border-arm) var(--sw-v-rule), var(--sw-v-rule) var(--sw-v-border-arm);
+	}
+	/* a border that can be drawn: an <svg class="sw-v-border sw-v-border-draw"> holding one
+	   <rect pathLength="1" width="100%" height="100%">. With sw-in-draw on it the line goes once round
+	   the picture from its top left corner, and sw-out-draw takes it back. */
+	.sw-v-border-draw { width: calc(100% - 2 * var(--sw-v-border-in, 2.8125) * var(--sw-v)); height: calc(100% - 2 * var(--sw-v-border-in, 2.8125) * var(--sw-v)); border: 0; overflow: visible; fill: none; stroke: var(--sw-v-border-line, var(--sw-on-media)); stroke-width: var(--sw-v-rule); }
 }

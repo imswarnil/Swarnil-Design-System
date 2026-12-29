@@ -35,6 +35,51 @@ icon: list
 
 This is the list a person works on. A learner sees the lessons of the same course as [a course](/patterns/course/) draws them. The two are different parts on purpose, because one is read and the other is rearranged. The part saves nothing: it moves the rows on the page and tells the project, which keeps the order. It is shown in use on [Building a course](/patterns/course-builder/).
 
+## Moving a row
+
+Nothing jumps. A row that moves is seen to travel to its new place, and the rows it passes slide out of its way. Try it: the buttons over the outline do it for you, so the movement can be seen without a handle. The first two move the lesson "What a tag is for", one place at a time and on into the next group.
+
+::: example column
+<div class="ds-b-move">
+<p class="sw-btns"><button class="sw-btn sw-btn-sm" type="button" data-sw-outline-move="up" aria-controls="mv-row">{{icon arrow-up 16}}Move up</button><button class="sw-btn sw-btn-sm" type="button" data-sw-outline-move="down" aria-controls="mv-row">{{icon arrow-down 16}}Move down</button><button class="sw-btn sw-btn-sm sw-btn-quiet" type="button" data-sw-move="shuffle" aria-controls="mv-list">{{icon repeat 16}}Shuffle Unit 2</button><button class="sw-btn sw-btn-sm sw-btn-quiet" type="button" data-sw-move="toggle" aria-controls="mv-out">{{icon minus 16}}Take one out, or put it back</button></p>
+<form class="sw-outline ds-outline" data-sw-outline onsubmit="return false">
+<section class="sw-outline-part" aria-label="Unit 1: One page">
+<div class="sw-outline-head"><label class="sw-outline-fold"><input type="checkbox" name="folded" value="u1" aria-label="Fold Unit 1: One page">{{icon down 16}}</label><h3 class="sw-outline-title">Unit 1: One page</h3><span class="sw-outline-says">3 lessons, 26 min</span><details class="sw-menu sw-menu-end" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-icon sw-btn-quiet" aria-label="More for Unit 1: One page">{{icon more 16}}</summary><div class="sw-menu-panel"><button name="rename" value="u1">{{icon edit}}Change its name</button><button name="up" value="u1" data-sw-outline-move="up">{{icon arrow-up}}Move up</button><button name="down" value="u1" data-sw-outline-move="down">{{icon arrow-down}}Move down</button><hr><button name="remove" value="u1">{{icon trash}}Take it out</button></div></details></div>
+<ol class="sw-outline-list">
+<li class="sw-outline-row"><button class="sw-outline-grip" type="button" aria-label="Move An empty folder and one file">{{icon grip 16}}</button><span class="sw-outline-kind sw-tip sw-tip-start" role="img" aria-label="Video" data-sw-tip="Video">{{icon play 16}}</span><a class="sw-outline-name" href="#top" title="An empty folder and one file">An empty folder and one file</a><span class="sw-outline-len">6 min</span><span class="sw-outline-state">Out</span><details class="sw-menu sw-menu-end" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-icon sw-btn-quiet" aria-label="More for An empty folder and one file">{{icon more 16}}</summary><div class="sw-menu-panel"><button name="up" value="1" data-sw-outline-move="up">{{icon arrow-up}}Move up</button><button name="down" value="1" data-sw-outline-move="down">{{icon arrow-down}}Move down</button></div></details></li>
+<li class="sw-outline-row" id="mv-row"><button class="sw-outline-grip" type="button" aria-label="Move What a tag is for">{{icon grip 16}}</button><span class="sw-outline-kind sw-tip sw-tip-start" role="img" aria-label="Video" data-sw-tip="Video">{{icon play 16}}</span><a class="sw-outline-name" href="#top" title="What a tag is for">What a tag is for</a><span class="sw-outline-len">9 min</span><span class="sw-outline-state">Out</span><details class="sw-menu sw-menu-end" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-icon sw-btn-quiet" aria-label="More for What a tag is for">{{icon more 16}}</summary><div class="sw-menu-panel"><button name="up" value="2" data-sw-outline-move="up">{{icon arrow-up}}Move up</button><button name="down" value="2" data-sw-outline-move="down">{{icon arrow-down}}Move down</button></div></details></li>
+<li class="sw-outline-row"><button class="sw-outline-grip" type="button" aria-label="Move One stylesheet, twenty lines">{{icon grip 16}}</button><span class="sw-outline-kind sw-tip sw-tip-start" role="img" aria-label="Video" data-sw-tip="Video">{{icon play 16}}</span><a class="sw-outline-name" href="#top" title="One stylesheet, twenty lines">One stylesheet, twenty lines</a><span class="sw-outline-len">11 min</span><span class="sw-outline-state">Out</span><details class="sw-menu sw-menu-end" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-icon sw-btn-quiet" aria-label="More for One stylesheet, twenty lines">{{icon more 16}}</summary><div class="sw-menu-panel"><button name="up" value="3" data-sw-outline-move="up">{{icon arrow-up}}Move up</button><button name="down" value="3" data-sw-outline-move="down">{{icon arrow-down}}Move down</button></div></details></li>
+</ol>
+<p class="sw-outline-none">No lessons yet. Add the first one, or move one here.</p>
+<div class="sw-outline-add"><details class="sw-menu" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-quiet">{{icon plus 16}}Add a lesson{{icon down 14}}</summary><div class="sw-menu-panel"><button name="add" value="u1-video">{{icon play}}A video</button><button name="add" value="u1-article">{{icon page}}An article</button><button name="add" value="u1-questions">{{icon ask}}Questions</button></div></details></div>
+</section>
+<section class="sw-outline-part" aria-label="Unit 2: A site">
+<div class="sw-outline-head"><label class="sw-outline-fold"><input type="checkbox" name="folded" value="u2" aria-label="Fold Unit 2: A site">{{icon down 16}}</label><h3 class="sw-outline-title">Unit 2: A site</h3><span class="sw-outline-says">3 lessons, 25 min</span><details class="sw-menu sw-menu-end" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-icon sw-btn-quiet" aria-label="More for Unit 2: A site">{{icon more 16}}</summary><div class="sw-menu-panel"><button name="rename" value="u2">{{icon edit}}Change its name</button><button name="up" value="u2" data-sw-outline-move="up">{{icon arrow-up}}Move up</button><button name="down" value="u2" data-sw-outline-move="down">{{icon arrow-down}}Move down</button><hr><button name="remove" value="u2">{{icon trash}}Take it out</button></div></details></div>
+<ol class="sw-outline-list" id="mv-list">
+<li class="sw-outline-row"><button class="sw-outline-grip" type="button" aria-label="Move The words: a page somebody can read">{{icon grip 16}}</button><span class="sw-outline-kind sw-tip sw-tip-start" role="img" aria-label="Article" data-sw-tip="Article">{{icon page 16}}</span><a class="sw-outline-name" href="#top" title="The words: a page somebody can read">The words: a page somebody can read</a><span class="sw-outline-len">7 min</span><span class="sw-outline-state">Out</span><details class="sw-menu sw-menu-end" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-icon sw-btn-quiet" aria-label="More for The words: a page somebody can read">{{icon more 16}}</summary><div class="sw-menu-panel"><button name="up" value="4" data-sw-outline-move="up">{{icon arrow-up}}Move up</button><button name="down" value="4" data-sw-outline-move="down">{{icon arrow-down}}Move down</button></div></details></li>
+<li class="sw-outline-row" id="mv-out"><button class="sw-outline-grip" type="button" aria-label="Move A second page, and a way between them">{{icon grip 16}}</button><span class="sw-outline-kind sw-tip sw-tip-start" role="img" aria-label="Video" data-sw-tip="Video">{{icon play 16}}</span><a class="sw-outline-name" href="#top" title="A second page, and a way between them">A second page, and a way between them</a><span class="sw-outline-len">10 min</span><span class="sw-outline-state">Out</span><span class="sw-outline-lock sw-tip sw-tip-end" role="img" aria-label="Needs an account" data-sw-tip="Needs an account">{{icon lock 16}}</span><details class="sw-menu sw-menu-end" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-icon sw-btn-quiet" aria-label="More for A second page, and a way between them">{{icon more 16}}</summary><div class="sw-menu-panel"><button name="up" value="5" data-sw-outline-move="up">{{icon arrow-up}}Move up</button><button name="down" value="5" data-sw-outline-move="down">{{icon arrow-down}}Move down</button></div></details></li>
+<li class="sw-outline-row"><button class="sw-outline-grip" type="button" aria-label="Move Pictures that do not slow it down">{{icon grip 16}}</button><span class="sw-outline-kind sw-tip sw-tip-start" role="img" aria-label="Video" data-sw-tip="Video">{{icon play 16}}</span><a class="sw-outline-name" href="#top" title="Pictures that do not slow it down">Pictures that do not slow it down</a><span class="sw-outline-len">8 min</span><span class="sw-outline-state">Out</span><span class="sw-outline-lock sw-tip sw-tip-end" role="img" aria-label="Needs an account" data-sw-tip="Needs an account">{{icon lock 16}}</span><details class="sw-menu sw-menu-end" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-icon sw-btn-quiet" aria-label="More for Pictures that do not slow it down">{{icon more 16}}</summary><div class="sw-menu-panel"><button name="up" value="6" data-sw-outline-move="up">{{icon arrow-up}}Move up</button><button name="down" value="6" data-sw-outline-move="down">{{icon arrow-down}}Move down</button></div></details></li>
+</ol>
+<p class="sw-outline-none">No lessons yet. Add the first one, or move one here.</p>
+<div class="sw-outline-add"><details class="sw-menu" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-quiet">{{icon plus 16}}Add a lesson{{icon down 14}}</summary><div class="sw-menu-panel"><button name="add" value="u2-video">{{icon play}}A video</button><button name="add" value="u2-article">{{icon page}}An article</button><button name="add" value="u2-questions">{{icon ask}}Questions</button></div></details></div>
+</section>
+</form>
+<p class="sw-small sw-quiet">Or drag a lesson by its handle. Or put the keyboard on a lesson, hold Alt, and press the up or the down arrow. Fold a group by its arrow, and what is under it comes up with it.</p>
+</div>
+:::
+
+There are three ways to move a row, and each one does the same thing. A group moves the same way, from its head: Alt and an arrow, or its menu.
+
+| With | Do this |
+| --- | --- |
+| The pointer, or a finger | Hold the handle and move the row. It can be let go in another group, or on a group that is empty. |
+| The keyboard | With the keyboard anywhere in the row, hold Alt and press the up or the down arrow. At the edge of a group the row goes into the next one. |
+| The row's menu | Move up, or Move down. These are the buttons that work with no script. |
+
+While a row is held it is lifted a little off the page, the place it would land in stays open, and the rows beside it make room as the pointer goes. Let go, and it settles. Escape puts it back where it was taken from. A row that was just moved keeps a soft ground for a moment, so the eye can find it again.
+
+After each move a line that only a screen reader gets says where the row is now: its name, its place, and the group it is in. With less motion asked for, every one of these is simply done: the row is in its new place and nothing travels. All of it is one helper, shown on [Moving things](/motion/moving/).
+
 ## Groups that fold, and a group with nothing in it
 
 A group folds to its head, so a long course can be seen whole. A group with no rows says so in a line, and the line is the place to drop one. A new row is added at the foot of its group, and a new group at the foot of the outline.
@@ -84,46 +129,6 @@ A group folds to its head, so a long course can be seen whole. A group with no r
 - The row whose details are open somewhere else has `aria-current="true"` on its name. It keeps the soft ground and a heavier name, and a screen reader says it is the current one.
 - **Draft** is the heavier of the two states, because it is the one that still needs something.
 - The line for an empty group is always in the page. The stylesheet shows it only while the list has no rows, so nothing has to add or remove it.
-
-## Moving a row
-
-There are three ways, and each one does the same thing.
-
-| With | Do this |
-| --- | --- |
-| The pointer, or a finger | Hold the handle and move the row. It can be let go in another group, or on a group that is empty. |
-| The keyboard | With the keyboard anywhere in the row, hold Alt and press the up or the down arrow. At the edge of a group the row goes into the next one. |
-| The row's menu | Move up, or Move down. These are the buttons that work with no script. |
-
-Try it here. A group moves the same way, from its head: Alt and an arrow, or its menu.
-
-::: example column
-<form class="sw-outline ds-outline" data-sw-outline onsubmit="return false">
-<section class="sw-outline-part" aria-label="Unit 1: One page">
-<div class="sw-outline-head"><label class="sw-outline-fold"><input type="checkbox" name="folded" value="u1" aria-label="Fold Unit 1: One page">{{icon down 16}}</label><h3 class="sw-outline-title">Unit 1: One page</h3><span class="sw-outline-says">3 lessons, 26 min</span><details class="sw-menu sw-menu-end" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-icon sw-btn-quiet" aria-label="More for Unit 1: One page">{{icon more 16}}</summary><div class="sw-menu-panel"><button name="rename" value="u1">{{icon edit}}Change its name</button><button name="up" value="u1" data-sw-outline-move="up">{{icon arrow-up}}Move up</button><button name="down" value="u1" data-sw-outline-move="down">{{icon arrow-down}}Move down</button><hr><button name="remove" value="u1">{{icon trash}}Take it out</button></div></details></div>
-<ol class="sw-outline-list">
-<li class="sw-outline-row"><button class="sw-outline-grip" type="button" aria-label="Move An empty folder and one file">{{icon grip 16}}</button><span class="sw-outline-kind sw-tip sw-tip-start" role="img" aria-label="Video" data-sw-tip="Video">{{icon play 16}}</span><a class="sw-outline-name" href="#top" title="An empty folder and one file">An empty folder and one file</a><span class="sw-outline-len">6 min</span><span class="sw-outline-state">Out</span><details class="sw-menu sw-menu-end" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-icon sw-btn-quiet" aria-label="More for An empty folder and one file">{{icon more 16}}</summary><div class="sw-menu-panel"><button name="up" value="1" data-sw-outline-move="up">{{icon arrow-up}}Move up</button><button name="down" value="1" data-sw-outline-move="down">{{icon arrow-down}}Move down</button></div></details></li>
-<li class="sw-outline-row"><button class="sw-outline-grip" type="button" aria-label="Move What a tag is for">{{icon grip 16}}</button><span class="sw-outline-kind sw-tip sw-tip-start" role="img" aria-label="Video" data-sw-tip="Video">{{icon play 16}}</span><a class="sw-outline-name" href="#top" title="What a tag is for">What a tag is for</a><span class="sw-outline-len">9 min</span><span class="sw-outline-state">Out</span><details class="sw-menu sw-menu-end" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-icon sw-btn-quiet" aria-label="More for What a tag is for">{{icon more 16}}</summary><div class="sw-menu-panel"><button name="up" value="2" data-sw-outline-move="up">{{icon arrow-up}}Move up</button><button name="down" value="2" data-sw-outline-move="down">{{icon arrow-down}}Move down</button></div></details></li>
-<li class="sw-outline-row"><button class="sw-outline-grip" type="button" aria-label="Move One stylesheet, twenty lines">{{icon grip 16}}</button><span class="sw-outline-kind sw-tip sw-tip-start" role="img" aria-label="Video" data-sw-tip="Video">{{icon play 16}}</span><a class="sw-outline-name" href="#top" title="One stylesheet, twenty lines">One stylesheet, twenty lines</a><span class="sw-outline-len">11 min</span><span class="sw-outline-state">Out</span><details class="sw-menu sw-menu-end" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-icon sw-btn-quiet" aria-label="More for One stylesheet, twenty lines">{{icon more 16}}</summary><div class="sw-menu-panel"><button name="up" value="3" data-sw-outline-move="up">{{icon arrow-up}}Move up</button><button name="down" value="3" data-sw-outline-move="down">{{icon arrow-down}}Move down</button></div></details></li>
-</ol>
-<p class="sw-outline-none">No lessons yet. Add the first one, or move one here.</p>
-<div class="sw-outline-add"><details class="sw-menu" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-quiet">{{icon plus 16}}Add a lesson{{icon down 14}}</summary><div class="sw-menu-panel"><button name="add" value="u1-video">{{icon play}}A video</button><button name="add" value="u1-article">{{icon page}}An article</button><button name="add" value="u1-questions">{{icon ask}}Questions</button></div></details></div>
-</section>
-<section class="sw-outline-part" aria-label="Unit 2: A site">
-<div class="sw-outline-head"><label class="sw-outline-fold"><input type="checkbox" name="folded" value="u2" aria-label="Fold Unit 2: A site">{{icon down 16}}</label><h3 class="sw-outline-title">Unit 2: A site</h3><span class="sw-outline-says">3 lessons, 25 min</span><details class="sw-menu sw-menu-end" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-icon sw-btn-quiet" aria-label="More for Unit 2: A site">{{icon more 16}}</summary><div class="sw-menu-panel"><button name="rename" value="u2">{{icon edit}}Change its name</button><button name="up" value="u2" data-sw-outline-move="up">{{icon arrow-up}}Move up</button><button name="down" value="u2" data-sw-outline-move="down">{{icon arrow-down}}Move down</button><hr><button name="remove" value="u2">{{icon trash}}Take it out</button></div></details></div>
-<ol class="sw-outline-list">
-<li class="sw-outline-row"><button class="sw-outline-grip" type="button" aria-label="Move The words: a page somebody can read">{{icon grip 16}}</button><span class="sw-outline-kind sw-tip sw-tip-start" role="img" aria-label="Article" data-sw-tip="Article">{{icon page 16}}</span><a class="sw-outline-name" href="#top" title="The words: a page somebody can read">The words: a page somebody can read</a><span class="sw-outline-len">7 min</span><span class="sw-outline-state">Out</span><details class="sw-menu sw-menu-end" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-icon sw-btn-quiet" aria-label="More for The words: a page somebody can read">{{icon more 16}}</summary><div class="sw-menu-panel"><button name="up" value="4" data-sw-outline-move="up">{{icon arrow-up}}Move up</button><button name="down" value="4" data-sw-outline-move="down">{{icon arrow-down}}Move down</button></div></details></li>
-<li class="sw-outline-row"><button class="sw-outline-grip" type="button" aria-label="Move A second page, and a way between them">{{icon grip 16}}</button><span class="sw-outline-kind sw-tip sw-tip-start" role="img" aria-label="Video" data-sw-tip="Video">{{icon play 16}}</span><a class="sw-outline-name" href="#top" title="A second page, and a way between them">A second page, and a way between them</a><span class="sw-outline-len">10 min</span><span class="sw-outline-state">Out</span><span class="sw-outline-lock sw-tip sw-tip-end" role="img" aria-label="Needs an account" data-sw-tip="Needs an account">{{icon lock 16}}</span><details class="sw-menu sw-menu-end" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-icon sw-btn-quiet" aria-label="More for A second page, and a way between them">{{icon more 16}}</summary><div class="sw-menu-panel"><button name="up" value="5" data-sw-outline-move="up">{{icon arrow-up}}Move up</button><button name="down" value="5" data-sw-outline-move="down">{{icon arrow-down}}Move down</button></div></details></li>
-<li class="sw-outline-row"><button class="sw-outline-grip" type="button" aria-label="Move Pictures that do not slow it down">{{icon grip 16}}</button><span class="sw-outline-kind sw-tip sw-tip-start" role="img" aria-label="Video" data-sw-tip="Video">{{icon play 16}}</span><a class="sw-outline-name" href="#top" title="Pictures that do not slow it down">Pictures that do not slow it down</a><span class="sw-outline-len">8 min</span><span class="sw-outline-state">Out</span><span class="sw-outline-lock sw-tip sw-tip-end" role="img" aria-label="Needs an account" data-sw-tip="Needs an account">{{icon lock 16}}</span><details class="sw-menu sw-menu-end" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-icon sw-btn-quiet" aria-label="More for Pictures that do not slow it down">{{icon more 16}}</summary><div class="sw-menu-panel"><button name="up" value="6" data-sw-outline-move="up">{{icon arrow-up}}Move up</button><button name="down" value="6" data-sw-outline-move="down">{{icon arrow-down}}Move down</button></div></details></li>
-</ol>
-<p class="sw-outline-none">No lessons yet. Add the first one, or move one here.</p>
-<div class="sw-outline-add"><details class="sw-menu" data-sw-menu><summary class="sw-btn sw-btn-sm sw-btn-quiet">{{icon plus 16}}Add a lesson{{icon down 14}}</summary><div class="sw-menu-panel"><button name="add" value="u2-video">{{icon play}}A video</button><button name="add" value="u2-article">{{icon page}}An article</button><button name="add" value="u2-questions">{{icon ask}}Questions</button></div></details></div>
-</section>
-</form>
-<p class="sw-small sw-quiet">Drag a lesson by its handle. Or put the keyboard on a lesson, hold Alt, and press the up or the down arrow.</p>
-:::
-
-After each move a line that only a screen reader gets says where the row is now: its name, its place, and the group it is in.
 
 ## With no script
 
@@ -233,12 +238,23 @@ The right answer is marked with a radio button, so there is one and it is part o
 
 ## What the script adds, and what it leaves to you
 
-- A row is moved by its handle, within its group or into another.
+- A row is moved by its handle, within its group or into another. It lifts, the place it would land in stays open, and the others make room.
 - Alt with the up or the down arrow moves the row the keyboard is in. From a group's head it moves the group.
 - A button with `data-sw-outline-move="up"` or `"down"` moves its row, or its group, without sending the form.
+- The same button anywhere else on the page, with `aria-controls` naming a row or a group, moves that one.
+- A group that folds or opens takes what is under it along, and does not snap.
 - Each move is said in a line for a screen reader, and the keyboard stays where it was.
 
 It saves nothing. Each move fires `sw-outline-move` on what moved, with the list it is now in and its place there in `detail.list` and `detail.index`. Listen for it and keep the order. Adding a row, taking one out and changing a name are ordinary buttons in the form, and are yours. So are the small words beside a group's name: the script does not count the rows again after a move.
+
+A row that is added or taken out should not snap either. Make the change inside one call, and the rows under it slide while the new one fades in where it stands:
+
+```js
+// a row added
+SwarnilSystem.outline.change(outline, () => list.append(row));
+// a row taken out: it fades where it stood, the rest close up, and then it is hidden
+SwarnilSystem.outline.change(outline, null, { out: [row] }).then(() => row.remove());
+```
 
 ## Rules
 

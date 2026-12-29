@@ -47,7 +47,7 @@ const CASES = {
 	},
 	outline: {
 		fails: ['.x:focus { outline: none; }', '.x { outline: 0; }'],
-		passes: ['.x:focus { outline: none; border-color: var(--sw-ink); box-shadow: inset 0 0 0 var(--sw-line-width) var(--sw-ink); }', '@keyframes ring { from { outline-width: 0; } }', '.x:focus:not(:focus-visible) { outline: none; }', '.x:focus-visible { outline: none; } .x:focus-visible::-webkit-slider-thumb { outline: var(--sw-ring) solid var(--sw-ink); }'],
+		passes: ['.x { outline: 0.125rem dashed var(--sw-ink); }', '.x:focus { outline: none; border-color: var(--sw-ink); box-shadow: inset 0 0 0 var(--sw-line-width) var(--sw-ink); }', '@keyframes ring { from { outline-width: 0; } }', '.x:focus:not(:focus-visible) { outline: none; }', '.x:focus-visible { outline: none; } .x:focus-visible::-webkit-slider-thumb { outline: var(--sw-ring) solid var(--sw-ink); }'],
 	},
 	motion: {
 		fails: ['.x { animation: arrive var(--sw-time-4) var(--sw-ease) both; }'],

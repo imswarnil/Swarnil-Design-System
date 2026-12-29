@@ -1,6 +1,6 @@
 ---
-title: A series and an episode
-summary: A run of videos made to be watched in order. Its page is the episodes and little else, and an episode keeps the run beside the player.
+title: A series
+summary: A run of videos made to be watched in order. Its page is the episodes and little else. Each episode has a page of its own.
 group: Watching
 order: 21
 icon: series
@@ -94,154 +94,24 @@ A season and an episode code in the name. There are no seasons: a second season 
 
 ## An episode
 
-An episode is [a video](/patterns/video/) with one difference: what stands beside the player is the run of episodes, `sw-run`, with the one you are on marked. Chapters move under the title.
+Every episode has a page of its own, and it is its own kind of page: [an episode](/patterns/episode/). It keeps the run of this series beside the player, says which episode you are on, and names the next one under the title.
 
-::: page "an episode" 1180
-{{skip}}
-{{bar Series}}
-<main id="main" class="sw-section">
-<div class="sw-watch">
-{{crumbs Home / Series / Building in public / Episode 3}}
-<div class="sw-player"><img src="/assets/photos/desk-notebook.jpg" alt="A notebook open beside a laptop" width="1600" height="1067"><button type="button" class="sw-player-play" aria-label="Play: Forty parts, one hover">{{icon start}}</button><span class="sw-player-length">12:30</span></div>
-<header class="sw-watch-head">
-<p class="sw-tags"><a class="sw-tag" href="#main">{{icon series}}Building in public</a><span class="sw-tag">Episode 3 of 5</span></p>
-<h1 class="sw-h1">Forty parts, one hover</h1>
-<p class="sw-byline"><a href="#main"><span class="sw-face sw-face-sm"><img src="/assets/owner/me.jpg" alt="" width="480" height="480"></span><b>Swarnil</b></a><time datetime="2026-08-20">20 Aug 2026</time><span>{{icon clock 14}}12 min</span></p>
-</header>
-<aside class="sw-watch-side" aria-label="The series">
-<section class="sw-widget">
-<h2 class="sw-widget-title">{{icon series}}Building in public</h2>
-<ol class="sw-run">
-<li><a href="#main"><span class="sw-run-pic"><img src="/assets/photos/desk-minimal.jpg" alt="" width="1600" height="1067" loading="lazy"></span><span><b>An empty folder, one decision</b><small>10:20</small></span></a></li>
-<li><a href="#main"><span class="sw-run-pic"><img src="/assets/photos/desk-coffee.jpg" alt="" width="1600" height="1067" loading="lazy"></span><span><b>The names of things</b><small>13:02</small></span></a></li>
-<li><a href="#main" aria-current="true"><span class="sw-run-pic"><img src="/assets/photos/desk-notebook.jpg" alt="" width="1600" height="1067" loading="lazy"></span><span><b>Forty parts, one hover</b><small>Playing</small></span></a></li>
-<li><a href="#main"><span class="sw-run-pic"><img src="/assets/photos/desk-cafe.jpg" alt="" width="1600" height="1067" loading="lazy"></span><span><b>The first real page</b><small>12:08</small></span></a></li>
-</ol>
-</section>
-<section class="sw-widget">
-<h2 class="sw-widget-title">{{icon bell}}The next one</h2>
-<p>Episode 5 goes out on 3 Sep. One line by mail when it does.</p>
-<a class="sw-btn sw-btn-full" href="#main">Tell me</a>
-</section>
-</aside>
-<div class="sw-watch-about">
-<div class="sw-prose">
-<p>Forty parts had forty answers to a pointer. This is the afternoon they were cut to one: the ground goes a step deeper, and nothing else moves.</p>
-</div>
-<section class="sw-stack sw-stack-2">
-<div class="sw-head sw-head-sm">{{icon list}}<h2 class="sw-head-title">In this episode</h2></div>
-<ol class="sw-chapters" aria-label="Chapters">
-<li><a href="#main" aria-current="true"><time>0:00</time>Forty answers</a></li>
-<li><a href="#main"><time>2:40</time>What a hover is for</a></li>
-<li><a href="#main"><time>6:15</time>Taking three out</a></li>
-<li><a href="#main"><time>10:50</time>The one that stayed</a></li>
-</ol>
-</section>
-<nav class="sw-pager" aria-label="The episode before and the one after"><a href="#main" rel="prev"><small>Episode 2</small><b>The names of things</b></a><a href="#main" rel="next"><small>Episode 4</small><b>The first real page</b></a></nav>
-{{share}}
-</div>
-</div>
-</main>
-{{foot short}}
-:::
+`sw-run` is that run: the same episodes as above, one line each, numbered by the list. The one you are on has `aria-current`, and one that is not out yet is a line that cannot be pressed.
 
-## An episode, wide
-
-The same episode with the whole window to itself. Use one or the other across a site, not both. `sw-watch-wide` takes the page out to the wide wrap, the bar goes with it (`sw-wrap-wide` round the bar, the page and the foot), and the side is wide enough for the run of episodes and the people in it.
-
-::: page "an episode, wide" 1180
-{{skip}}
-<div class="sw-wrap-wide">
-{{bar Series wide}}
-<main id="main" class="sw-section">
-<div class="sw-watch sw-watch-wide">
-{{crumbs Home / Series / Building in public / Episode 3}}
-<div class="sw-player"><img src="/assets/photos/desk-notebook.jpg" alt="A notebook open beside a laptop" width="1600" height="1067"><button type="button" class="sw-player-play" aria-label="Play: Forty parts, one hover">{{icon start}}</button><span class="sw-player-length">12:30</span></div>
-<header class="sw-watch-head">
-<p class="sw-tags"><a class="sw-tag" href="#main">{{icon series}}Building in public</a><span class="sw-tag">Episode 3 of 5</span></p>
-<h1 class="sw-h1">Forty parts, one hover</h1>
-<p class="sw-lead">Three competing ideas for what a pointer does, taken out in an afternoon.</p>
-<div class="sw-watch-acts">
-<p class="sw-byline"><a href="#main"><span class="sw-face sw-face-sm"><img src="/assets/owner/me.jpg" alt="" width="480" height="480"></span><b>Swarnil</b></a><time datetime="2026-08-20">20 Aug 2026</time><span>{{icon clock 14}}12 min</span></p>
-<p class="sw-btns"><a class="sw-btn" href="#main">Next episode{{icon right 16}}</a><button class="sw-btn sw-btn-quiet" type="button">{{icon save 16}}Save</button></p>
-</div>
-</header>
-<aside class="sw-watch-side" aria-label="The series">
-<section class="sw-widget">
+::: example
+<section class="sw-widget ds-rail">
 <h2 class="sw-widget-title">{{icon series}}Building in public<small>3 of 5</small></h2>
 <ol class="sw-run">
-<li><a href="#main"><span class="sw-run-pic"><img src="/assets/photos/desk-minimal.jpg" alt="" width="1600" height="1067" loading="lazy"></span><span><b>An empty folder, one decision</b><small>10:20</small></span></a></li>
-<li><a href="#main"><span class="sw-run-pic"><img src="/assets/photos/desk-coffee.jpg" alt="" width="1600" height="1067" loading="lazy"></span><span><b>The names of things</b><small>13:02</small></span></a></li>
-<li><a href="#main" aria-current="true"><span class="sw-run-pic"><img src="/assets/photos/desk-notebook.jpg" alt="" width="1600" height="1067" loading="lazy"></span><span><b>Forty parts, one hover</b><small>12:30 · Playing</small></span></a></li>
-<li><a href="#main"><span class="sw-run-pic"><img src="/assets/photos/desk-cafe.jpg" alt="" width="1600" height="1067" loading="lazy"></span><span><b>The first real page</b><small>12:08</small></span></a></li>
+<li><a href="#an-episode"><span class="sw-run-pic"><img src="/assets/photos/desk-minimal.jpg" alt="" width="1600" height="1067" loading="lazy"></span><span><b>An empty folder, one decision</b><small>10:20</small></span></a></li>
+<li><a href="#an-episode"><span class="sw-run-pic"><img src="/assets/photos/desk-coffee.jpg" alt="" width="1600" height="1067" loading="lazy"></span><span><b>The names of things</b><small>13:02</small></span></a></li>
+<li><a href="#an-episode" aria-current="true"><span class="sw-run-pic"><img src="/assets/photos/desk-notebook.jpg" alt="" width="1600" height="1067" loading="lazy"></span><span><b>Forty parts, one hover</b><small>12:30 · Playing</small></span></a></li>
+<li><a href="#an-episode"><span class="sw-run-pic"><img src="/assets/photos/desk-cafe.jpg" alt="" width="1600" height="1067" loading="lazy"></span><span><b>The first real page</b><small>12:08</small></span></a></li>
 <li><span class="sw-run-soon"><span class="sw-run-pic">{{icon date 16}}</span><span><b>Putting it on the web</b><small>Out on 3 Sep</small></span></span></li>
 </ol>
 </section>
-<section class="sw-widget">
-<h2 class="sw-widget-title">{{icon users}}Who is in it</h2>
-<ul class="sw-cast">
-<li><span class="sw-face"><img src="/assets/owner/me.jpg" alt="" width="480" height="480"></span><span><b>Swarnil</b><small>Builds it, records it, cuts it</small></span></li>
-<li><span class="sw-face" aria-hidden="true">M</span><span><b>M. Walker</b><small>Asks the questions in this one</small></span></li>
-</ul>
-</section>
-<section class="sw-widget">
-<h2 class="sw-widget-title">{{icon bell}}The next one</h2>
-<p>Episode 5 goes out on 3 Sep. One line by mail when it does.</p>
-<a class="sw-btn sw-btn-full" href="#main">Tell me</a>
-</section>
-</aside>
-<div class="sw-watch-about">
-<div class="sw-watch-notes">
-<div class="sw-prose">
-<p>Forty parts had forty answers to a pointer. This is the afternoon they were cut to one: the ground goes a step deeper, and nothing else moves.</p>
-<p>M. Walker asks why a row should answer at all, and the answer takes most of the second half.</p>
-</div>
-<section class="sw-stack sw-stack-2">
-<div class="sw-head sw-head-sm">{{icon list}}<h2 class="sw-head-title">In this episode</h2></div>
-<ol class="sw-chapters" aria-label="Chapters">
-<li><a href="#main" aria-current="true"><time>0:00</time>Forty answers</a></li>
-<li><a href="#main"><time>2:40</time>What a hover is for</a></li>
-<li><a href="#main"><time>6:15</time>Taking three out</a></li>
-<li><a href="#main"><time>10:50</time>The one that stayed</a></li>
-</ol>
-</section>
-</div>
-</div>
-<div class="sw-watch-after"><nav class="sw-pager" aria-label="The episode before and the one after"><a href="#main" rel="prev"><small>Episode 2</small><b>The names of things</b></a><a href="#main" rel="next"><small>Episode 4</small><b>The first real page</b></a></nav></div>
-<div class="sw-watch-after">{{share}}</div>
-</div>
-</main>
-{{foot short}}
-</div>
 :::
 
-1. **The player is as large as the window allows**, and the run of the series is beside it from the first line, each episode with its number, its name and its length. The one playing is on the soft ground.
-2. **The people are under the run**, then one plain group for the episode that is not out yet.
-3. **Under the player**: the title, one line, who and when, and at the far end of that line the two things to do. `sw-watch-acts` is that line.
-4. **The notes keep their measure and the chapters stand beside them**, in `sw-watch-notes`, so the room under a wide player is used and no line of text runs the width of it.
-5. **The pager and the share row run the whole width**, in `sw-watch-after`.
-
-```html
-<div class="sw-wrap-wide">
-  <header class="sw-bar">…</header>
-  <main class="sw-section">
-    <div class="sw-watch sw-watch-wide">
-      <div class="sw-player">…</div>
-      <header class="sw-watch-head">… <div class="sw-watch-acts"><p class="sw-byline">…</p><p class="sw-btns">…</p></div></header>
-      <aside class="sw-watch-side">the run, the cast</aside>
-      <div class="sw-watch-about"><div class="sw-watch-notes"><div class="sw-prose">…</div><section>chapters</section></div></div>
-      <div class="sw-watch-after">the pager</div>
-    </div>
-  </main>
-</div>
-```
-
-::: do
-The side as tall as the player or a little taller: the run, the people, one more group.
-:::
-::: dont
-A wide player with one line of notes under it running the whole width. Past the measure a line is hard to follow back, so the notes stop there and something else takes the rest.
-:::
+What an episode's page adds to it (a tick on the ones you have watched, the bar that leads to the next one, the last episode of a run) is on [its own page](/patterns/episode/).
 
 ## Rules
 
@@ -252,7 +122,7 @@ One series on its page, and on an episode the run of that series beside the play
 "You might also like" under a series, a grid of other series beside it, or a rating out of five.
 :::
 ::: do
-The pager at the foot of an episode names the episode before and the one after.
+One episode, one page. Its pager names the episode before and the one after, and the bar under its title names the next.
 :::
 ::: dont
 A second page of the series that plays every episode in turn by itself. One episode, one page, one press.
@@ -260,10 +130,11 @@ A second page of the series that plays every episode in turn by itself. One epis
 
 ## On a phone
 
-The band becomes one column: words, then the trailer. Episodes go one to a line and keep their numbers. On an episode, the run moves under the title, and the wide cut is the same page as the narrow one. Press **Phone** on a frame above.
+The band becomes one column: words, then the trailer. Episodes go one to a line and keep their numbers. Press **Phone** on the frame above. [An episode](/patterns/episode/) shows its own.
 
 ## Related
 
+- [An episode](/patterns/episode/): one video of the run, with the run beside it.
 - [A video](/patterns/video/): the page an episode is built from.
 - [Card](/components/card/), [Player](/components/player/) and [Pager](/components/pager/): the parts.
 - [Ground](/components/ground/): the band the page opens on.

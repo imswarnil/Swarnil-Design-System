@@ -33,6 +33,7 @@ Read `README.md` for the folder map and `docs/ai/adding.md` for how a part is ad
 | A part | `src/components/<name>.css`, inside `@layer sw.parts`. One file for each part. |
 | A part for a video frame | `src/video/<name>.css`, inside `@layer sw.video`. |
 | The page itself, or layout | `src/base.css`, `src/layout.css`. Rarely. |
+| Motion | `src/motion.css` holds the entrances, the exits and what opens a page. More motion is a file to a family in `src/motion/` (letters, text drawn by hand, icons, pictures, the spring as a class), each inside `@layer sw.motion` and joined straight after `motion.css`. |
 | Behaviour | `src/js/`. Every part must work without it. A file starts `if (typeof window === 'undefined' \|\| window.__swName) return;`, listens on the document, and hangs its set-up on `SwarnilSystem` as a function that takes nothing: `SwarnilSystem.scan()` calls every one of those. |
 | A look for pictures and video | `site/grade.mjs`. The classes in `src/video/grade.css` and the files in `dist/luts/` are written from its numbers; a test fails if the stylesheet drifts from them. |
 | The React view of an example | `site/jsx.mjs` writes it from the HTML; `test/jsx.test.mjs` holds it. Nothing is authored twice. |
@@ -99,20 +100,37 @@ These were each said more than once. Do not bring any of them back.
 - No dot: not as a mark, not as a state, not as decoration.
 - No web font. The system stack only.
 - No icon used as decoration. Few icons outside the navigation.
-- Nothing laid over a photograph. No circle masks, no plates, no shapes on a picture, no cut-out pictures.
+- Nothing laid over a photograph. No circle masks, no plates, no shapes on a picture, no cut-out pictures in a card. One thing was loosened on 2026-12-29, in a thumbnail and on video only: a word may stand BEHIND the subject, with the subject cut out in front of it ("text behind the object with cut out"). A word is still never laid over a face. And one line may be put round a picture on video, `sw-v-border`, because the owner asked for a frame and a border: one white or ink line, never on a thumbnail.
 - No box with a shadow. No card made of an outline and a ground.
 - No tall hero. A page opens with a title, a line and at most two buttons.
 - No dead space between the text and a sidebar.
 - Every kind of page has its own shape. A video, a short, a letter and a resume are not laid out like a post.
 - On video: a lower third is one bar in one style. Where it stands depends on the frame and the moment (the owner changed this on 2026-12-29; it used to be low on the left only). Never centred under a person talking. No "blinds" and nothing that reads as an old wipe.
 - On video, the square holds the owner's portrait, close on the face. The letter is what shows when there is no picture.
-- A thumbnail is a photograph, not words.
+- A thumbnail is a photograph, not words. Since 2026-12-29 a word may stand in it, behind its subject (see above): one to three words, the heavy face, white or ink.
+- An ask on video may be a whole scene on a plain ground (white or ink), centred, and its icon may open into its word ("comment icon then this becomes icon comment"). It may also stay small, low on the right, over the picture.
+- The name in the mark is set in the face the titles are set in, at the same width (owner, 2026-12-29: "why brand logo font is still different then title or primary heading"). `--sw-stretch-mark` is `100%`. This reverses the wide cut he kept for the mark on 2026-12-28.
+- A picked thing is shown by its border. No visible tick box on a tile that can be picked ("border itself is enoght for selected"); the real input stays, unseen, for the keyboard and for a form.
+- A thing that is moved travels to its new place, and what it passes makes room. Nothing that is reordered jumps.
 - One look. Light and dark are the same page. No second theme, no style switch.
 - Fewer things on a page before more.
 - An icon with a tooltip, not a word, for what kind a thing is (a video, a page, for members). A name too long for its line is cut, and shown whole in a tooltip.
 - Never two columns of running text side by side.
 - A page with no sidebar uses its width. Cards in a row line up piece by piece: picture, name, line, facts, tags.
 - A sidebar has ways in, as rows and buttons. Never a boxed call to action.
+
+## Things that bite
+
+- **Six curves.** `--sw-ease-spring` is written with `linear()`, so it has no four numbers: the build draws it through its points, and `tokens.json` gives it as a string. Use it through `var(--sw-ease-spring)` or the class `sw-ease-spring`.
+- **`system.js` goes in the head**, `<script src="/system.js" defer blocking="render">`, on the docs pages and on every demo. A page that is opened joins in the opening (`data-sw-shared`) only if the script has run before the first frame is drawn. Names that start `sw-` are taken for what travels (`sw-picture`, `sw-title`).
+- **`sw-with-scroll`** beside an entrance makes it follow the scroll where the browser can, and `data-sw-reveal` beside it is what every other browser falls back to. Keep it out of the first window.
+- **`--sw-v` is not registered**, so nothing inside a video frame may be a container: a nested `container-type` changes every size in it.
+- **A scene on video says its ground on the frame** (`data-sw-theme="light"` or `"dark"`), so a white scene stays white on a dark page. `sw-flip` is in the helpers layer and beats the video layer: put it on the frame, never on a sting.
+- **A variant of a sting never animates the sting itself**, only its pieces, so an exit can go on any of them.
+- **A form's success line and a toggle are attributes, not a script of your own.** `data-sw-then="#id"` on a form shows the named line when the form is sent (it listens for `sw-sent`; a sample form with `method="dialog"` answers itself), and `data-sw-press` toggles `aria-pressed` and swaps the word for `data-sw-alt`. Both are in `src/js/cta.js`. `sw-poll` lives in `widget.css`.
+- **`{{icon name}}` writes a reference to the sprite**, so a loop that moves an icon's own lines (`sw-loop-bars`, `sw-loop-signal`) needs the icon written out inline. `src/motion/pictures.css` uses the loop rule at the head of `src/motion/icons.css`: the files of `src/motion/` are joined in the order of their names, and that order is relied on.
+- **Letters and the pen are set up by script** (`data-sw-type`, `data-sw-sketch`), so markup that arrives late needs `SwarnilSystem.scan()`. `sw-boil` and `sw-type-hop` animate the element itself, so neither can share an element with an `sw-in-*` entrance: wrap one in the other.
+- **A deck** (`sw-v-deck`) is stepped only if it has a `sw-v-deck-bar`; `data-sw-step` makes a piece wait for a press; hidden slides are not counted by CSS, so the script writes each number.
 
 ## Where this came from
 
@@ -126,3 +144,9 @@ Anything from outside must be openly licensed, be copied in (never fetched at bu
 - A commit message says what changed, in the voice of the docs.
 - `CLAUDE.md` and `.claude/` are ignored by git and stay untracked. This file is the one agents read.
 - A push to `main` publishes the site. Treat it as publishing.
+
+## A release
+
+A version that is out does not change. `npm run release` keeps the current version's own files (the stylesheet, the script, the tokens, the icons, the rule sheet) in `releases/<version>/` with what a browser checks each against, and writes `CHANGELOG.md` from `docs/start/changes.md`. The build serves every kept version at `/v/<version>/`, packs the current build as `/download/swarnil-design-system-<version>.zip`, and says which version it is in `/version.json`, the bar and the foot of every page. `site/release.mjs` holds all of it; a test fails when a kept file has changed or `CHANGELOG.md` is behind the page.
+
+In order, and only when the owner asks for a release: write the version's section in `docs/start/changes.md` (a date on the first line under `## x.y.z`, and its row in the timeline at the top), raise the number in `package.json`, `npm run check`, `npm run release`, commit, push, then tag `vx.y.z` and make the GitHub release with `node tools/release.mjs --notes` as its words and the zip from a fresh build attached. Never edit a file under `releases/`: to change something, raise the number.

@@ -1,0 +1,123 @@
+/* A centred ask. A band of a page that asks for one thing: subscribe, like, share, see the site,
+   watch the next one. Everything in it is centred: a tile or a face, a title, one line, and one row
+   of things to press. It stands on the page's own white, set off by room and nothing else.
+   sw-flip beside it makes it an island the other way round, sw-ground puts it on the soft grey.
+   It is a band and not a card: no outline, no shadow. One to a page.
+   With data-sw-reveal it waits to be seen, and then its pieces arrive a beat apart and the tile lands
+   on the spring. A press answers: the heart fills, a copied link says so, a sent form is a line. */
+@layer sw.parts {
+	.sw-cta { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--sw-space-3); width: 100%; padding-block: var(--sw-space-7); text-align: center; }
+	.sw-cta > * { min-width: 0; max-width: 100%; }
+	.sw-cta-title { max-width: 34rem; font-size: var(--sw-size-h2); font-weight: var(--sw-weight-title); line-height: 1.15; letter-spacing: -0.03em; text-wrap: balance; }
+	.sw-cta-line { max-width: 32rem; font-size: var(--sw-size-body); line-height: 1.5; color: var(--sw-ink-2); text-wrap: pretty; }
+	/* the small print under what is pressed: what happens next, in one line */
+	.sw-cta-note { max-width: 32rem; font-size: var(--sw-size-small); line-height: var(--sw-leading-ui); color: var(--sw-ink-3); }
+	.sw-cta-note a { color: var(--sw-ink-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+	.sw-cta-note a:hover { color: var(--sw-ink); }
+	/* what says which ask this is: a tile with its icon, or the face of who is asking */
+	.sw-cta > :is(.sw-tile, .sw-face) { margin-bottom: var(--sw-space-2); }
+	.sw-cta > .sw-face-lg { width: 4.5rem; height: 4.5rem; }
+	/* what is pressed: a row of buttons, or a field with its button */
+	.sw-cta > .sw-btns { justify-content: center; margin-top: var(--sw-space-3); }
+	.sw-cta > .sw-ask { position: relative; justify-content: center; width: min(100%, 27rem); margin-top: var(--sw-space-3); text-align: left; }
+	/* between two hairlines, for a band in the middle of a page that has no ground of its own */
+	.sw-cta-ruled { border-block: var(--sw-line-width) solid var(--sw-line); }
+	/* in a section of a page, the section gives the room above and below */
+	.sw-section > .sw-cta { padding-block: 0; }
+	/* on a ground (the other way round, or the soft grey) inside the page's width: a corner, and room at the sides */
+	.sw-cta:is(.sw-flip, .sw-ground) { padding-inline: var(--sw-pad); border-radius: var(--sw-radius-3); }
+
+	/* ---- across a whole page and not in a column: more room, and the title two sizes up */
+	.sw-cta-lg { gap: var(--sw-space-4); padding-block: var(--sw-space-8); }
+	.sw-cta-lg > .sw-cta-title { max-width: 46rem; font-size: var(--sw-size-h1); line-height: var(--sw-leading-title); letter-spacing: var(--sw-tracking-title); }
+	.sw-cta-lg > .sw-cta-line { max-width: 38rem; font-size: var(--sw-size-lead); line-height: 1.45; letter-spacing: -0.01em; }
+
+	/* ---- a few small things to do, side by side: an icon on a disc and its word under it. Each is a
+	   button or a link. A pressed one (aria-pressed) and a link that was just copied turn to ink. */
+	.sw-cta-acts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 5.75rem); justify-content: center; margin-top: var(--sw-space-3); }
+	.sw-cta-act { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--sw-space-2); padding: 0; border: 0; background: none; color: var(--sw-ink-2); font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); line-height: 1.3; text-align: center; cursor: pointer; transition: color var(--sw-time-2); }
+	.sw-cta-act > .sw-icon { grid-area: 1 / 1; width: 3.5rem; height: 3.5rem; padding: 1.0625rem; border-radius: var(--sw-radius-pill); background: var(--sw-soft); color: var(--sw-ink); transition: background-color var(--sw-time-2), color var(--sw-time-2), fill var(--sw-time-2), opacity var(--sw-time-2); }
+	.sw-cta-act > span { grid-row: 2; }
+	/* a count, only one that was typed by hand: under the word, in figures of one width */
+	.sw-cta-act > small { grid-row: 3; margin-top: -0.3125rem; font-size: var(--sw-size-caption); font-weight: var(--sw-weight-body); color: var(--sw-ink-3); font-variant-numeric: tabular-nums; }
+	.sw-cta-act:hover { color: var(--sw-ink); }
+	.sw-cta-act:hover > .sw-icon { background: var(--sw-soft-2); }
+	.sw-cta:is(.sw-ground, .sw-on-soft) .sw-cta-act > .sw-icon { background: var(--sw-bg); }
+	.sw-cta:is(.sw-ground, .sw-on-soft) .sw-cta-act:hover > .sw-icon { background: var(--sw-soft-2); }
+	/* the ring goes round the disc, where the press lands */
+	.sw-cta-act:focus-visible { outline: 0; color: var(--sw-ink); }
+	.sw-cta-act:focus-visible > .sw-icon { outline: var(--sw-ring) solid var(--sw-ink); outline-offset: var(--sw-ring-gap); }
+	.sw-cta-act:is([aria-pressed='true'], [data-sw-copied]) { color: var(--sw-ink); }
+	.sw-cta-act:is([aria-pressed='true'], [data-sw-copied]) > .sw-icon { background: var(--sw-ink); color: var(--sw-bg); }
+	/* pressed, the drawing is filled in: a heart, a star, a bell */
+	.sw-cta-act[aria-pressed='true'] > .sw-icon { fill: currentColor; }
+	/* a second icon is what the first turns into once the link is copied: a tick */
+	.sw-cta-act > .sw-icon + .sw-icon { opacity: 0; }
+	.sw-cta-act[data-sw-copied] > .sw-icon:not(:last-of-type) { opacity: 0; }
+	.sw-cta-act[data-sw-copied] > .sw-icon + .sw-icon { opacity: 1; }
+
+	/* ---- an address, as large as a title: the one thing to remember from the page */
+	.sw-cta-url { max-width: 100%; font-size: var(--sw-size-h1); font-weight: var(--sw-weight-title); line-height: var(--sw-leading-title); letter-spacing: var(--sw-tracking-title); overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.16em; text-decoration-color: var(--sw-line); transition: text-decoration-color var(--sw-time-2); }
+	a.sw-cta-url:hover { text-decoration-color: currentColor; }
+	.sw-cta-lg > .sw-cta-url { font-size: var(--sw-size-display); line-height: 1.02; letter-spacing: -0.045em; }
+
+	/* ---- what plays next: one card, no wider than a card is anywhere else, its words centred too */
+	.sw-cta > .sw-card { width: min(100%, 22rem); margin-top: var(--sw-space-3); }
+	.sw-cta > .sw-card .sw-card-notes { justify-content: center; }
+
+	/* ---- signed: a short rule, the name, and one line under it */
+	.sw-cta-sign { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0.125rem; margin-top: var(--sw-space-3); line-height: 1.35; }
+	.sw-cta-sign::before { content: ''; width: var(--sw-space-7); height: var(--sw-line-width); margin-bottom: var(--sw-space-3); background: var(--sw-ink-3); }
+	.sw-cta-sign > b { font-size: var(--sw-size-body); font-weight: var(--sw-weight-title); letter-spacing: -0.015em; }
+	.sw-cta-sign > small { font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+
+	/* ---- it was sent: the line that stands where the field stood, as tall as the field, so nothing
+	   under it moves. A tick on an ink disc, what happened, and what happens next. */
+	.sw-cta-done { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sw-space-2) var(--sw-space-3); min-height: var(--sw-control); margin-top: var(--sw-space-3); font-size: var(--sw-size-ui); line-height: 1.4; }
+	.sw-cta-done > .sw-icon { width: var(--sw-control); height: var(--sw-control); padding: 0.6875rem; border-radius: var(--sw-radius-pill); background: var(--sw-ink); color: var(--sw-bg); stroke-width: 2.5; }
+	.sw-cta-done > b { font-size: var(--sw-size-body); font-weight: var(--sw-weight-title); letter-spacing: -0.015em; }
+	.sw-cta-done > small { font-size: var(--sw-size-ui); color: var(--sw-ink-2); }
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* ---- seen: the pieces rise a beat apart, and the tile or the face lands on the spring */
+		.sw-cta[data-sw-reveal] > * { animation: sw-cta-rise var(--sw-time-4) var(--sw-ease-glide) calc(var(--sw-cta-i, 0) * var(--sw-beat)) backwards; }
+		.sw-cta[data-sw-reveal] > :nth-child(2) { --sw-cta-i: 1; }
+		.sw-cta[data-sw-reveal] > :nth-child(3) { --sw-cta-i: 2; }
+		.sw-cta[data-sw-reveal] > :nth-child(4) { --sw-cta-i: 3; }
+		.sw-cta[data-sw-reveal] > :nth-child(5) { --sw-cta-i: 4; }
+		.sw-cta[data-sw-reveal] > :nth-child(n + 6) { --sw-cta-i: 5; }
+		.sw-cta[data-sw-reveal] > :is(.sw-tile, .sw-face) { animation: sw-cta-land var(--sw-time-5) var(--sw-ease-spring) backwards; }
+		/* the small things land one after another, each on the spring, and their row does not rise as well */
+		.sw-cta[data-sw-reveal] > .sw-cta-acts { animation: none; }
+		.sw-cta[data-sw-reveal] .sw-cta-act { animation: sw-cta-rise var(--sw-time-4) var(--sw-ease-glide) calc((var(--sw-cta-i, 0) + var(--sw-cta-k, 0)) * var(--sw-beat)) backwards; }
+		.sw-cta[data-sw-reveal] .sw-cta-act > .sw-icon { animation: sw-cta-land var(--sw-time-5) var(--sw-ease-spring) calc((var(--sw-cta-i, 0) + var(--sw-cta-k, 0)) * var(--sw-beat)) backwards; }
+		.sw-cta-act:nth-child(2) { --sw-cta-k: 1.5; }
+		.sw-cta-act:nth-child(3) { --sw-cta-k: 3; }
+		.sw-cta-act:nth-child(4) { --sw-cta-k: 4.5; }
+		.sw-cta-act:nth-child(n + 5) { --sw-cta-k: 6; }
+		/* the rule a name is signed on is drawn from its middle */
+		.sw-cta[data-sw-reveal] > .sw-cta-sign::before { animation: sw-cta-rule var(--sw-time-5) var(--sw-ease-cross) calc((var(--sw-cta-i, 0) + 2) * var(--sw-beat)) backwards; }
+
+		/* ---- pressed: the disc gives, comes back past its size and settles, and a ring leaves it */
+		.sw-cta-act:active > .sw-icon { scale: 0.92; }
+		.sw-cta-act > .sw-icon { transition: background-color var(--sw-time-2), color var(--sw-time-2), fill var(--sw-time-2), opacity var(--sw-time-2), scale var(--sw-time-1); }
+		.sw-cta .sw-cta-act:is([aria-pressed='true'], [data-sw-copied]) > .sw-icon { animation: sw-cta-press var(--sw-time-5) var(--sw-ease-spring), sw-cta-ring var(--sw-time-5) var(--sw-ease); }
+		/* the entrance stays first in the list, so that letting go does not play it again */
+		.sw-cta[data-sw-reveal] .sw-cta-act:is([aria-pressed='true'], [data-sw-copied]) > .sw-icon { animation: sw-cta-land var(--sw-time-5) var(--sw-ease-spring) calc((var(--sw-cta-i, 0) + var(--sw-cta-k, 0)) * var(--sw-beat)) backwards, sw-cta-press var(--sw-time-5) var(--sw-ease-spring), sw-cta-ring var(--sw-time-5) var(--sw-ease); }
+
+		/* ---- sent: the disc lands, and the tick is drawn on it */
+		.sw-cta-done { animation: sw-cta-rise var(--sw-time-3) var(--sw-ease) backwards; }
+		.sw-cta-done > .sw-icon { animation: sw-cta-land var(--sw-time-5) var(--sw-ease-spring) backwards, sw-cta-tick var(--sw-time-4) var(--sw-ease-cross) var(--sw-time-3) backwards; }
+
+		@keyframes sw-cta-rise { from { opacity: 0; translate: 0 var(--sw-shift-1); } }
+		@keyframes sw-cta-land { from { opacity: 0; scale: 0.4; rotate: -12deg; } }
+		@keyframes sw-cta-press { from { scale: 0.7; } }
+		@keyframes sw-cta-ring {
+			from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sw-ink) 40%, transparent); }
+			to { box-shadow: 0 0 0 var(--sw-space-3) color-mix(in srgb, var(--sw-ink) 0%, transparent); }
+		}
+		@keyframes sw-cta-rule { from { scale: 0 1; } }
+		/* every line in the sprite counts its own length as 1: one dash that long, set back and let forward */
+		@keyframes sw-cta-tick { from { stroke-dasharray: 1 2; stroke-dashoffset: 1.02; } to { stroke-dasharray: 1 2; stroke-dashoffset: 0; } }
+	}
+}

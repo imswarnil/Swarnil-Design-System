@@ -156,15 +156,16 @@ When figures sit under each other, `sw-num` gives every digit the same width so 
 <div><ul class="sw-h3" style="display:grid;gap:.25rem;justify-items:end;width:6rem;margin-inline:auto"><li>1:11</li><li>12:48</li><li>4:07</li><li>21:30</li></ul><p class="sw-small sw-center"><b>Without.</b> Each digit is as wide as it likes</p></div>
 :::
 
-## The one wide cut
+## The mark is the title face
 
-The mark is the only thing set differently. Its letter and its name use the widest cut the typeface has and the heaviest weight, `--sw-stretch-mark` and `--sw-weight-mark`. Nothing else on a page may use either.
+The name in the mark is set in the face the titles are set in, at the same weight and the same width, so the name and a heading beside it are one hand. Only the letter in the square is a step heavier, `--sw-weight-mark`, because it stands alone on ink.
 
-::: example
-<span class="sw-mark sw-mark-lg"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span>
+::: example two nocode
+<div><span class="sw-mark sw-mark-lg"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span><p class="sw-small">The mark</p></div>
+<div><p class="sw-h1" style="margin:0">A heading</p><p class="sw-small">A title: the same face</p></div>
 :::
 
-Not every machine's typeface has a wide cut. Where it does not, the mark is drawn at the ordinary width, and it is still the mark. See [Mark](/components/mark/).
+Until 0.4.0 the name used a wider cut of the typeface where the reader's machine had one, and so looked like a second typeface beside a heading. It does not now. `--sw-stretch-mark` is still there and is `100%`. See [Mark](/components/mark/).
 
 ## Rules
 

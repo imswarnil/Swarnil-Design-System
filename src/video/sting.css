@@ -1,9 +1,33 @@
 /* The mark on video. Three things: the face, which is a portrait cut close and set in the square over
    its letter, wherever a square stands for the person (a lower third, the corner, the sting, the end
    screen, an ask); the corner mark, which is that square, top right, for the whole length of a video;
-   and the sting, which is the same square and the name alone in the frame for a second and a half at
-   the start or the end. The square stays a square with its own corner: a face is never put in a
-   circle. With no picture the letter is what shows. There is no logo file, and there is no dot. */
+   and the sting, which is the same square and the name alone in the frame for a second or two at the
+   start or the end. The square stays a square with its own corner: a face is never put in a circle.
+   With no picture the letter is what shows. There is no logo file, and there is no dot.
+
+   A sting is two pieces, the square and the name, and one class on the sting says how they arrive:
+
+   sw-v-sting-build     the lower third's own entrance at the size of the frame: the square lands, a bar
+                        opens out of it from left to right, and the name is uncovered by its edge
+   sw-v-sting-pop       the square lands a little past its size, and the name comes out from behind it
+   sw-v-sting-draw      the outline of the square is drawn, it fills, the face comes into focus, the name
+                        follows. The square holds one more piece, the line: sw-v-sting-line
+   sw-v-sting-typed     the name a letter at a time, then the square (the name says data-sw-split="letters")
+   sw-v-sting-cut       a word to a beat, hard cuts, and the mark on the last: sw-v-sting-beat for each word
+   sw-v-sting-wipe      one grey sheet crosses the frame and the mark is what it leaves behind
+   sw-v-sting-shutter   the frame is the square: ink from edge to edge, closing down to the size of the mark
+   sw-v-sting-turn      the mark on the page's colour, and on the next beat the same frame turned to ink
+   sw-v-sting-leave     for the end: the name goes back behind the square, and the square goes
+
+   On the square itself, sw-v-sting-open draws a hairline and opens it into the square.
+
+   Knobs    sw-after-N or --sw-in-delay on the sting   when it starts
+            --sw-v-sting-beat                          how long a word has in a cut: nine frames
+            --sw-v-sting-n                             how many letters a typed name has: seven
+            --sw-out-delay on a sting that leaves      how long it is read first
+   The sting itself is never moved by any of these, only its pieces, so an exit from the motion page
+   (sw-out-fade, with --sw-out-delay) can be put on any of them.
+   Times are counted in --sw-time-1, a tenth of a second: three frames at thirty a second. */
 @layer sw.video {
 	/* ---- the face: an img inside any square, after its letter. Three numbers on the frame, or on the
 	   img, say where the middle of the head is in the picture (across and down, 0 to 1) and how close
@@ -18,17 +42,46 @@
 	/* when it is not in the corner: set in a line with other things (an end screen, a waiting scene) */
 	.sw-v-mark-here { position: static; }
 
-	/* ---- alone in the frame */
-	.sw-v-sting { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; gap: calc(1.6667 * var(--sw-v)); }
-	.sw-v-sting-tile { position: relative; display: grid; place-items: center; flex: none; width: calc(12.5 * var(--sw-v)); height: calc(12.5 * var(--sw-v)); border-radius: 28%; background: var(--sw-ink); color: var(--sw-bg); font-size: calc(7.75 * var(--sw-v)); font-weight: var(--sw-weight-mark); font-stretch: var(--sw-stretch-mark); line-height: 1; overflow: hidden; }
-	.sw-v-sting-word { font-size: calc(8.3333 * var(--sw-v)); font-weight: var(--sw-weight-title); font-stretch: var(--sw-stretch-mark); line-height: 1.1; letter-spacing: -0.035em; white-space: nowrap; }
+	/* ---- alone in the frame. The side of the square is the one size here: the name is two thirds of it. */
+	.sw-v-sting { --sw-v-sting-side: calc(12.5 * var(--sw-v)); --sw-v-sting-gap: calc(1.6667 * var(--sw-v)); --sw-v-sting-at: var(--sw-in-delay, 0s); position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; gap: var(--sw-v-sting-gap); }
+	.sw-v-sting-tile { position: relative; display: grid; place-items: center; flex: none; width: var(--sw-v-sting-side, calc(12.5 * var(--sw-v))); height: var(--sw-v-sting-side, calc(12.5 * var(--sw-v))); border-radius: 28%; background: var(--sw-ink); color: var(--sw-bg); font-size: calc(var(--sw-v-sting-side, calc(12.5 * var(--sw-v))) * 0.62); font-weight: var(--sw-weight-mark); font-stretch: var(--sw-stretch-mark); line-height: 1; overflow: hidden; }
+	.sw-v-sting-word { font-size: calc(var(--sw-v-sting-side, calc(12.5 * var(--sw-v))) * 0.6667); font-weight: var(--sw-weight-title); font-stretch: var(--sw-stretch-mark); line-height: 1.1; letter-spacing: -0.035em; white-space: nowrap; }
 	/* upright there is no room for the name beside the square: it goes under it */
 	.sw-v-frame-tall .sw-v-sting, .sw-v-frame-square .sw-v-sting, .sw-v-frame-feed .sw-v-sting { flex-direction: column; }
 
+	/* ---- the pieces a sting may add */
+	/* a word that has the frame to itself for one beat, before the mark */
+	.sw-v-sting-beat { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--sw-v-size-number); font-weight: var(--sw-weight-title); line-height: 1; letter-spacing: -0.04em; white-space: nowrap; visibility: hidden; }
+	/* the outline of the square as a line that can be drawn: an svg in the square, holding one rect that
+	   says pathLength="1". It is the square's ground, so the square gives up its own. */
+	.sw-v-sting-line { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; fill: var(--sw-ink); stroke: var(--sw-ink); stroke-width: 2; }
+	.sw-v-sting-tile:has(> .sw-v-sting-line) { isolation: isolate; background: none; }
+
+	/* ---- the build: the sting is a bar, the way a lower third is, and the bar is ink on a plain frame */
+	.sw-v-sting-build { --sw-v-sting-pad: calc(1.6667 * var(--sw-v)); --sw-v-sting-end: calc(4.5833 * var(--sw-v)); --sw-v-sting-gap: calc(2.5 * var(--sw-v)); --sw-v-sting-round: calc(var(--sw-v-sting-side) * 0.28 + var(--sw-v-sting-pad)); margin: auto; width: fit-content; height: fit-content; max-width: calc(100% - 2 * var(--sw-v-safe-x)); padding: var(--sw-v-sting-pad) var(--sw-v-sting-end) var(--sw-v-sting-pad) var(--sw-v-sting-pad); border-radius: var(--sw-v-sting-round); background: none; color: var(--sw-bg); }
+	.sw-v-sting-build::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--sw-ink); }
+	.sw-v-sting-build > .sw-v-sting-tile { background: var(--sw-bg); color: var(--sw-ink); }
+	/* upright it stays a bar, and is made small enough to fit across */
+	.sw-v-frame-tall .sw-v-sting-build, .sw-v-frame-square .sw-v-sting-build, .sw-v-frame-feed .sw-v-sting-build { --sw-v-sting-side: calc(7.5 * var(--sw-v)); --sw-v-sting-pad: calc(1 * var(--sw-v)); --sw-v-sting-end: calc(2.75 * var(--sw-v)); --sw-v-sting-gap: calc(1.5 * var(--sw-v)); flex-direction: row; }
+
+	/* ---- a name that opens: it is as wide as it has come out, cut along the edge it comes out of, so
+	   the square beside it is moved over as it comes. Used by the pop, the shutter and the one that leaves. */
+	.sw-v-sting:is(.sw-v-sting-pop, .sw-v-sting-shutter, .sw-v-sting-leave) > .sw-v-sting-word { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: end; justify-items: end; overflow-x: clip; }
+
+	/* ---- the turn ends on ink, with the name and the square turned over */
+	.sw-v-sting-turn { color: var(--sw-bg); }
+	.sw-v-sting-turn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--sw-ink); }
+	.sw-v-sting-turn > .sw-v-sting-tile { background: var(--sw-bg); color: var(--sw-ink); }
+
+	/* with less motion a sting that only leaves has left */
+	@media (prefers-reduced-motion: reduce) {
+		.sw-v-sting-leave { visibility: hidden; }
+	}
+
 	@media (prefers-reduced-motion: no-preference) {
-		/* the one entrance that belongs to the mark alone: a hairline is drawn, and opens into the square */
-		.sw-v-sting-open { animation: sw-v-open calc(var(--sw-time-5) + var(--sw-time-4)) var(--sw-ease-glide) var(--sw-in-delay, 0s) backwards; }
-		@keyframes sw-v-open {
+		/* on the square alone: a hairline is drawn, and opens into the square */
+		.sw-v-sting-open { animation: sw-v-sting-open calc(var(--sw-time-5) + var(--sw-time-4)) var(--sw-ease-glide) var(--sw-in-delay, 0s) backwards; }
+		@keyframes sw-v-sting-open {
 			from { clip-path: inset(49% 100% 49% 0); }
 			45% { clip-path: inset(49% 0 49% 0); }
 			to { clip-path: inset(0); }
@@ -36,5 +89,95 @@
 		/* the one move the camera makes on the face: it starts a little wider and comes in to where it stays */
 		.sw-v-face-push { animation: sw-v-face-push calc(var(--sw-time-5) * 2) var(--sw-ease-glide) var(--sw-in-delay, 0s) backwards; }
 		@keyframes sw-v-face-push { from { scale: 0.88; } }
+
+		/* ---- the build. The square, 0 to 12. The bar is its stub by frame 5 and open by 21, and the name
+		   is cut along the bar's own edge the whole way, so it is never seen off the bar. */
+		.sw-v-sting-build::before { --sw-v-sting-stub: calc(var(--sw-v-sting-side) + 2 * var(--sw-v-sting-pad)); animation: sw-v-sting-bar var(--sw-time-5) var(--sw-ease-glide) var(--sw-v-sting-at) backwards; }
+		.sw-v-sting-build > .sw-v-sting-tile { animation: sw-in-pop var(--sw-time-4) var(--sw-ease-over) var(--sw-v-sting-at) backwards; }
+		.sw-v-sting-build > .sw-v-sting-word { animation: sw-v-sting-bared var(--sw-time-5) var(--sw-ease-glide) var(--sw-v-sting-at) backwards; }
+		.sw-v-sting-build .sw-v-face, .sw-v-sting-pop .sw-v-face { animation: sw-v-face-push calc(var(--sw-time-5) * 2) var(--sw-ease-glide) var(--sw-v-sting-at) backwards; }
+		@keyframes sw-v-sting-bar {
+			from { opacity: 0; clip-path: inset(0 calc(100% - var(--sw-v-sting-stub)) 0 0 round var(--sw-v-sting-round)); }
+			22% { opacity: 1; clip-path: inset(0 calc(100% - var(--sw-v-sting-stub)) 0 0 round var(--sw-v-sting-round)); }
+			to { clip-path: inset(0 round var(--sw-v-sting-round)); }
+		}
+		@keyframes sw-v-sting-bared {
+			from, 22% { translate: calc(-1 * var(--sw-v-sting-gap)) 0; clip-path: inset(-20% calc(100% - var(--sw-v-sting-pad)) -20% var(--sw-v-sting-gap)); }
+			to { translate: 0 0; clip-path: inset(-20% calc(-1 * var(--sw-v-sting-end)) -20% 0); }
+		}
+
+		/* ---- the pop. The square, 0 to 12, on the over curve. The name, 9 to 30. */
+		.sw-v-sting-pop > .sw-v-sting-tile { animation: sw-in-pop var(--sw-time-4) var(--sw-ease-over) var(--sw-v-sting-at) backwards; }
+		.sw-v-sting-pop > .sw-v-sting-word { animation: sw-v-sting-out var(--sw-time-5) var(--sw-ease-glide) calc(var(--sw-v-sting-at) + 3 * var(--sw-time-1)) backwards; }
+		@keyframes sw-v-sting-out { from { grid-template-columns: minmax(0, 0fr); margin-left: calc(-1 * var(--sw-v-sting-gap)); } }
+
+		/* ---- the draw. The line, 0 to 21, and it fills as it closes. The face, 18 to 39. The name, 24 to 45. */
+		.sw-v-sting-line > * { animation: sw-in-draw var(--sw-time-5) var(--sw-ease-cross) var(--sw-v-sting-at) backwards; }
+		.sw-v-sting-draw .sw-v-face { animation: sw-in-blur var(--sw-time-5) var(--sw-ease-glide) calc(var(--sw-v-sting-at) + 6 * var(--sw-time-1)) backwards; }
+		.sw-v-sting-draw > .sw-v-sting-word { --sw-dx: -1; animation: sw-in-slide var(--sw-time-5) var(--sw-ease-glide) calc(var(--sw-v-sting-at) + 8 * var(--sw-time-1)) backwards; }
+
+		/* ---- typed. A letter every three frames, each simply there, with a bar after the last one down.
+		   The name is typed in the middle of the frame; the square lands a beat after the last letter and
+		   the name makes room for it. --sw-v-sting-n says how many letters there are. */
+		.sw-v-sting-typed { --sw-v-sting-n: 7; }
+		.sw-v-sting-typed .sw-word { --sw-in-delay: calc(var(--sw-v-sting-at) + var(--sw-i, 0) * var(--sw-time-1)); position: relative; animation: sw-v-sting-key var(--sw-time-1) step-start var(--sw-in-delay) backwards; }
+		.sw-v-sting-typed .sw-word::after { content: ''; position: absolute; left: calc(100% + 0.05em); top: 14%; bottom: 14%; width: 0.07em; background: currentColor; opacity: 0; animation: sw-v-sting-caret var(--sw-time-1) step-end var(--sw-in-delay); }
+		.sw-v-sting-typed .sw-letters:last-child > .sw-word:last-child::after { animation-duration: calc(3 * var(--sw-time-1)); }
+		.sw-v-sting-typed > .sw-v-sting-tile { --sw-v-sting-then: calc(var(--sw-v-sting-at) + (var(--sw-v-sting-n) + 1) * var(--sw-time-1)); animation: sw-in-pop var(--sw-time-4) var(--sw-ease-over) var(--sw-v-sting-then) backwards, sw-v-sting-room var(--sw-time-4) var(--sw-ease-glide) var(--sw-v-sting-then) backwards; }
+		@keyframes sw-v-sting-key { from { opacity: 0; } }
+		@keyframes sw-v-sting-caret { from, to { opacity: 1; } }
+		@keyframes sw-v-sting-room { from { margin-right: calc(-1 * (var(--sw-v-sting-side) + var(--sw-v-sting-gap))); } }
+
+		/* ---- the cut. Each word has the frame for one beat, is a little large when it is cut to and has
+		   settled when it is cut from. The mark is the last beat: the square lands, the name a step after. */
+		.sw-v-sting-cut { --sw-v-sting-beat: calc(3 * var(--sw-time-1)); }
+		.sw-v-sting-cut > :nth-child(2) { --sw-v-sting-i: 1; }
+		.sw-v-sting-cut > :nth-child(3) { --sw-v-sting-i: 2; }
+		.sw-v-sting-cut > :nth-child(4) { --sw-v-sting-i: 3; }
+		.sw-v-sting-cut > :nth-child(5) { --sw-v-sting-i: 4; }
+		.sw-v-sting-cut > :nth-child(n + 6) { --sw-v-sting-i: 5; }
+		.sw-v-sting-cut > .sw-v-sting-beat { animation: sw-v-sting-beat var(--sw-v-sting-beat) var(--sw-ease-glide) calc(var(--sw-v-sting-at) + var(--sw-v-sting-i, 0) * var(--sw-v-sting-beat)); }
+		.sw-v-sting-cut > .sw-v-sting-tile { animation: sw-in-pop var(--sw-time-4) var(--sw-ease-over) calc(var(--sw-v-sting-at) + var(--sw-v-sting-i, 0) * var(--sw-v-sting-beat)) backwards; }
+		.sw-v-sting-cut > .sw-v-sting-word { --sw-dx: -1; animation: sw-in-slide var(--sw-time-4) var(--sw-ease-glide) calc(var(--sw-v-sting-at) + (var(--sw-v-sting-i, 1) - 1) * var(--sw-v-sting-beat) + var(--sw-time-1)) backwards; }
+		@keyframes sw-v-sting-beat { from { visibility: visible; scale: 1.08; } to { visibility: visible; scale: 1; } }
+
+		/* ---- the wipe. One sheet, edge to edge, 0 to 24: it covers the whole frame at 12, which is when the
+		   mark is put under it, and the mark is drawn a short way after the sheet as it goes. */
+		.sw-v-sting-wipe::after { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--sw-ink-3); visibility: hidden; animation: sw-v-sting-cross calc(2 * var(--sw-time-4)) var(--sw-ease-cross) var(--sw-v-sting-at); }
+		.sw-v-sting-wipe > * { animation: sw-v-sting-behind var(--sw-time-5) var(--sw-ease-glide) calc(var(--sw-v-sting-at) + var(--sw-time-4)) backwards; }
+		@keyframes sw-v-sting-cross { from { visibility: visible; translate: -100% 0; } to { visibility: visible; translate: 100% 0; } }
+		@keyframes sw-v-sting-behind { from { opacity: 0; translate: calc(-4 * var(--sw-v)) 0; } 1% { opacity: 1; } }
+
+		/* ---- the shutter. Ink fills the frame with the letter in the middle of it, and closes down to the
+		   square, 0 to 21. The face comes into focus over the letter, 18 to 39. The name, 21 to 42. */
+		.sw-v-sting-shutter::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--sw-ink); visibility: hidden; animation: sw-v-sting-close var(--sw-time-5) var(--sw-ease-cross) var(--sw-v-sting-at) backwards; }
+		.sw-v-sting-shutter .sw-v-face { animation: sw-in-blur var(--sw-time-5) var(--sw-ease-glide) calc(var(--sw-v-sting-at) + 6 * var(--sw-time-1)) backwards; }
+		.sw-v-sting-shutter > .sw-v-sting-word { animation: sw-v-sting-out var(--sw-time-5) var(--sw-ease-glide) calc(var(--sw-v-sting-at) + 7 * var(--sw-time-1)) backwards; }
+		@keyframes sw-v-sting-close {
+			from { visibility: visible; clip-path: inset(0 round 0px); }
+			to { visibility: visible; clip-path: inset(calc(50% - var(--sw-v-sting-side) / 2) round calc(var(--sw-v-sting-side) * 0.28)); }
+		}
+
+		/* ---- the turn. Two beats. The mark is cut to on the page's colour, a little large, and settles;
+		   at frame 15 the same frame is ink, and it settles again. */
+		.sw-v-sting-turn::before { animation: sw-v-sting-under var(--sw-time-1) step-start calc(var(--sw-v-sting-at) + 5 * var(--sw-time-1)) backwards; }
+		.sw-v-sting-turn > .sw-v-sting-tile { --sw-v-sting-x: calc(-1.2 * var(--sw-v)); animation: sw-v-sting-land var(--sw-time-5) var(--sw-ease-glide) var(--sw-v-sting-at), sw-v-sting-land var(--sw-time-5) var(--sw-ease-glide) calc(var(--sw-v-sting-at) + 5 * var(--sw-time-1)), sw-v-sting-inked var(--sw-time-1) step-start calc(var(--sw-v-sting-at) + 5 * var(--sw-time-1)) backwards; }
+		.sw-v-sting-turn > .sw-v-sting-word { --sw-v-sting-x: calc(0.8 * var(--sw-v)); animation: sw-v-sting-land var(--sw-time-5) var(--sw-ease-glide) var(--sw-v-sting-at), sw-v-sting-land var(--sw-time-5) var(--sw-ease-glide) calc(var(--sw-v-sting-at) + 5 * var(--sw-time-1)), sw-v-sting-paged var(--sw-time-1) step-start calc(var(--sw-v-sting-at) + 5 * var(--sw-time-1)) backwards; }
+		/* the ground, the square and the name each turn by one step in a colour, at the same moment */
+		@keyframes sw-v-sting-under { from { background: none; } }
+		@keyframes sw-v-sting-land { from { scale: 1.06; translate: var(--sw-v-sting-x, 0px) 0; } }
+		@keyframes sw-v-sting-inked { from { background: var(--sw-ink); color: var(--sw-bg); } }
+		@keyframes sw-v-sting-paged { from { color: var(--sw-ink); } }
+
+		/* ---- leaving. It is read for --sw-out-delay, a video beat unless told; the name goes back behind
+		   the square over 12 frames, and the square goes in 7. */
+		.sw-v-sting-leave > .sw-v-sting-word { animation: sw-v-sting-back var(--sw-time-4) var(--sw-ease-leave) var(--sw-out-delay, var(--sw-time-5)) forwards; }
+		.sw-v-sting-leave > .sw-v-sting-tile { animation: sw-v-sting-gone var(--sw-time-3) var(--sw-ease-leave) calc(var(--sw-out-delay, var(--sw-time-5)) + var(--sw-time-4)) forwards; }
+		@keyframes sw-v-sting-back { to { grid-template-columns: minmax(0, 0fr); margin-left: calc(-1 * var(--sw-v-sting-gap)); } }
+		@keyframes sw-v-sting-gone { to { opacity: 0; scale: 0.4; } }
+
+		/* ---- upright, the name is under the square and cannot come out from beside it: it clears, coming down */
+		:is(.sw-v-frame-tall, .sw-v-frame-square, .sw-v-frame-feed) .sw-v-sting:is(.sw-v-sting-pop, .sw-v-sting-shutter, .sw-v-sting-draw, .sw-v-sting-cut) > .sw-v-sting-word { --sw-dx: 0; --sw-dy: -1; animation-name: sw-in-fade; }
+		:is(.sw-v-frame-tall, .sw-v-frame-square, .sw-v-frame-feed) .sw-v-sting-leave > .sw-v-sting-word { animation-name: sw-out-fade; }
 	}
 }

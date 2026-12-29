@@ -7,6 +7,7 @@ icon: history
 
 ::: example column nocode
 <ol class="sw-timeline">
+<li><div class="sw-timeline-row"><span class="sw-timeline-mark"></span><span class="sw-timeline-when">0.4.0 · 29 December 2026</span><span class="sw-timeline-head"><span class="sw-timeline-name">More to a video, more that moves, and versions that are kept</span><span class="sw-timeline-at">Thumbnails in three layers, asks as whole scenes, stings, an opener, pop-ups, slides and effects. Letters, a heading written by a pen, icons and pictures that move, a page that opens. A sixth curve. Every version kept at its own address.</span></span></div></li>
 <li><div class="sw-timeline-row"><span class="sw-timeline-mark"></span><span class="sw-timeline-when">0.3.0 · 29 December 2026</span><span class="sw-timeline-head"><span class="sw-timeline-name">The tools behind a site, and more to a video</span><span class="sw-timeline-at">An app frame and seven screens built on it, charts, asks and a look for video, a fifth curve, and the system from React, Vue, Svelte, Astro and Tailwind.</span></span></div></li>
 <li><div class="sw-timeline-row"><span class="sw-timeline-mark"></span><span class="sw-timeline-when">0.2.0 · 28 December 2026</span><span class="sw-timeline-head"><span class="sw-timeline-name">More kinds of page, and a documentation that shows</span><span class="sw-timeline-at">Eleven whole pages, seven parts, a build for the lower third, three pages on making a video.</span></span></div></li>
 <li><div class="sw-timeline-row"><span class="sw-timeline-mark"></span><span class="sw-timeline-when">0.1.0 · 28 December 2026</span><span class="sw-timeline-head"><span class="sw-timeline-name">The first version</span><span class="sw-timeline-at">The look of imswarnil.com, written down.</span></span></div></li>
@@ -21,6 +22,47 @@ The number is in `package.json` and nowhere else. The first page, the stylesheet
 - **From 1.0** a name that has shipped is kept. A new part can arrive in any version. A part only goes away in a version whose first number changes, and it is listed here two versions before it does.
 
 The [checker](/ai/check/) knows the current names, so running it after an update finds every place a page still uses an old one.
+
+## 0.4.0
+
+29 December 2026. More to a video, more that moves, and versions that are kept.
+
+### Added
+
+- **Thumbnails in three layers.** A word may stand in a [thumbnail](/video/thumbnails/), behind its subject, with the subject cut out in front of it: `sw-v-thumb-pic`, `sw-v-thumb-word`, `sw-v-thumb-cut`. A box, a split and a half, three plain grounds, and numbers that place the word (`--sw-v-thumb-x`, `-y`, `-size`).
+- **Asks as whole scenes.** A white or ink frame with one thing asked in the middle of it: an icon that opens into its word (`sw-v-ask-morph`), three of them in a row (`sw-v-ask-row`), a line being written, a press, an address, a picture. See [asks](/video/asks/).
+- **Ten stings and a fast opener.** [Stings](/video/stings/) have a page of their own: `sw-v-sting-build`, `-pop`, `-draw`, `-typed`, `-cut`, `-wipe`, `-shutter`, `-turn`, `-leave`, and `sw-v-sting-open` on the square. [The opener](/video/opener/) is two or three seconds of hard cuts that end on the title or the mark (`sw-v-open`, four kinds).
+- **Twelve pop-ups.** [Small things that stand beside a person talking](/video/pop-ups/): a note, a link, a correction, a word and what it means, a shortcut, a figure, a quote, a name, a chapter, a step, an alert and a choice (`sw-v-pop`).
+- **Eleven cards and a deck.** [Titles and cards](/video/titles/) grew to eleven, each with an entrance of its own. [Slides](/video/slides/) are a talk or a lesson in the frame: fourteen kinds of `sw-v-slide`, and a `sw-v-deck` that is stepped through with the keys.
+- **Live, as twenty-one scenes** on one skeleton: a countdown the stylesheet counts, a poll, an agenda, a comments column, a small camera for any corner, and two to four cameras as tiles (`sw-v-live-split`). See [live](/video/live/).
+- **Effects.** [What is done to a picture after it is shot](/video/effects/): grain, a darker edge, the bars of a wider shape, a light on one part, a punch in, a bump, a focus pull, a still, and four for a joke (`sw-v-fx`).
+- **Framing.** Six guides to lay over a frame, a crop for the ground in two numbers, and one line round a picture (`sw-v-border`). See [framing](/video/framing/).
+- **Opening a page.** Put `data-sw-shared="picture"` and `data-sw-shared="title"` inside a link and on the page it opens, and the two travel from the one to the other. See [pages](/motion/pages/).
+- **With the scroll.** `sw-with-scroll` beside any entrance makes it follow the scroll while the thing comes into the window, where the browser can.
+- **Letters.** A line that moves [letter by letter](/motion/type/): `sw-type` with `data-sw-type`, ten ways in (`sw-type-rise`, `-drop`, `-turn`, `-focus`, `-scatter`, `-typed`, `-spread`, `-roll`, `-flip`, `-stamp`), each with its own way out, four loops, and in `sw-type-scatter` no two letters move alike.
+- **Drawn by hand.** [A heading written by a pen](/motion/sketch/): `sw-sketch` with `data-sw-sketch` draws each letter as an outline and brings the ink up under it. Three lines a pen would add (`sw-sketch-under`, `-ring`, `-box`) and a line that boils (`sw-boil`).
+- **Icons and pictures that move.** [Icons](/motion/icons/) have five ways in of their own (`sw-in-land`, `-turn`, `-drop`, `-grow`, `-stamp`), eleven loops that say a thing is waiting, working or live (`sw-loop-*`), and four changes for an icon that is a button's state (`sw-on-swap`, `-fill`, `-tick`, `-turn`). [Pictures](/motion/pictures/) have six ways in (`sw-in-develop`, `-settle`, `-slit`, `-focus`, `-lift`, `-sheet`) and four loops for a still (`sw-loop-drift`, `-breathe`, `-stack`, `-depth`).
+- **Moving things.** When something changes place it is seen to go there: [one helper](/motion/moving/), `SwarnilSystem.move()`, slides what stays, fades what goes and what arrives, and lifts what is in the hand. A lesson in an [outline](/components/outline/), a card on a [board](/components/board/) and a list that is [narrowed](/components/filter/) all use it, and `data-sw-move` on a button moves a thing with no script of your own.
+- **A sixth curve.** `--sw-ease-spring` goes past, comes back, and settles, the way a thing on a spring does. It is for something playful landing (a sticker, a like, a letter) and has a class, `sw-ease-spring`. See [curves and lengths](/motion/timing/).
+- **A centred ask.** [`sw-cta`](/components/cta/): a band of a page that asks for one thing, with everything in it centred, on white, on the soft grey or as an island in ink. A form's answered line and a button that toggles are attributes (`data-sw-then`, `data-sw-press`).
+- **An episode.** [The page of one episode](/patterns/episode/) of a series: the run beside the player with what has been watched ticked, one bar that says what comes next (`sw-episode`), and a countdown to it that can be stopped.
+- **More for a sidebar.** Seventeen more kinds of [widget](/components/widget/): the latest video, what is coming this week, a quote, a download, a small chart, and a poll (`sw-poll`).
+- **Versions that are kept.** Every version stays at an address of its own, [`/v/0.4.0/`](/start/use/#one-version-kept), with its stylesheet, its script, a check sum for each and a zip. `/version.json` says which is the newest, and the changes are in the footer of every page and in `CHANGELOG.md`.
+
+### Changed
+
+- **The name in the mark is set in the face the titles are set in.** `--sw-stretch-mark` is `100%` (it was `125%`), so the name and a heading are one face at one width.
+- **In the library a file is picked by its border.** A ring of ink says it is picked and no tick box shows; the box is still there for the keyboard and for a form. Shift picks a run and Ctrl or Cmd with A picks all; there are three sizes of tile (`sw-library-sm`, `sw-library-lg`), a panel for one file looked at closely (`sw-library-detail`), a state for files dropped on the page, and a list with no column of boxes. See [library](/components/library/).
+- **A filter can search** (`data-sw-filter-find`) and take radios, and tells a script what it left showing (`sw-filter`). **A note on a board can be carried** by a handle (`sw-board-grip`).
+- **A page that joins in when it is opened** asks for the script in its head with `defer blocking="render"`, so that it has run before the first frame is drawn. Anywhere else `defer` is still enough.
+- **On the video page** the ask to subscribe is a centred band at the end, and the letter beside a post is one line.
+- **"Mark and sting" is now [the mark](/video/mark/)**, and "A series and an episode" is two pages.
+- The word Live has a short line beside it that breathes while the stream is on.
+
+### Renamed
+
+- **The keyframes `sw-v-open`** are now `sw-v-sting-open`. The class `sw-v-open` is the opener.
+- **Two demo addresses.** `/demos/patterns-series-an-episode/` is now `/demos/patterns-episode-an-episode/`, and `/demos/patterns-series-an-episode-wide/` is now `/demos/patterns-episode-an-episode-wide/`.
 
 ## 0.3.0
 

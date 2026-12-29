@@ -8,7 +8,7 @@ This system was written for imswarnil.com. Nothing in it is copied from another 
 | --- | --- | --- | --- |
 | The icons | Lucide 1.47.0, lucide.dev | ISC | The drawings are in `site/icons.mjs`; the licence is `site/icons.LICENSE.txt`. They are copied in, so nothing is installed or fetched. |
 | The marks of other people's products | Simple Icons 16.32.0, simpleicons.org | CC0 1.0 | The drawings are in `site/brands.mjs`; the licence is `site/brands.LICENSE.txt`. |
-| Twenty photographs | Unsplash, each by the photographer named in the credits | Unsplash licence | `assets/photos/*.jpg`, with the photographer and the source of each in `assets/photos/credits.json`. |
+| Twenty photographs | Unsplash, each by the photographer named in the credits | Unsplash licence | `assets/photos/*.jpg`, with the photographer and the source of each in `assets/photos/credits.json`. Four of them also have a cut-out beside them (`film-camera-cut.webp`, `desk-coffee-cut.webp`, `coffee-brew-cut.webp`, `camera-street-cut.webp`): the subject with everything else see-through, made on the owner's machine from the photograph of the same name, for a word that stands behind the subject of a thumbnail. Nothing was sent anywhere to make them, and each stays under its photograph's licence. |
 | The colours of the code window | The default dark theme that most code editors ship | Colour values only | The `--sw-code-*` tokens in `tokens/tokens.json`. |
 
 Notes on each:
@@ -23,6 +23,8 @@ Notes on each:
 | What | Where it is |
 | --- | --- |
 | A portrait, three stills and one short clip | `assets/owner/`. They are Swarnil Singhai's own, used on the first page and in a few examples. They are not stock and not free to reuse. |
+| Four cut-outs of those pictures (`*-cut.webp`) | `assets/owner/`. The person, with everything else see-through, for a word that stands behind the subject. Made on the owner's machine with the system's own subject lifting (the Vision framework of macOS); no picture was sent anywhere. They are his, like the pictures they came from. |
+| The card a link shows (`assets/site/card.jpg`) | A picture of the system's own parts and one of the owner's stills, taken from the running site. |
 
 ## Made here
 

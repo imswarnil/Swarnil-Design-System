@@ -1,0 +1,24 @@
+/* On video, round three: the documentation's own dress for the pages about asks as scenes and about
+   pop-ups. Not part of the system. */
+
+/* ---- a close-up: the frame drawn twice as wide as its window, so that a small thing in a corner of
+   it can be read on a page. The window shows the upper left; with -right the right, with -low the foot. */
+.ds-k-close { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--sw-radius-2); }
+.ds-k-close > .sw-v-frame { position: absolute; left: 0; top: 0; width: 200%; }
+.ds-k-close-right > .sw-v-frame { left: auto; right: 0; }
+.ds-k-close-low > .sw-v-frame { top: auto; bottom: 0; }
+.ds-ex > .ds-stage .ds-k-close > .sw-v-frame, .ds-rule .ds-k-close > .sw-v-frame { border-radius: 0; }
+
+/* ---- the beats of a piece, in frames at thirty a second: a number, and what happens on that frame */
+.ds-k-beats { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: var(--sw-space-3) var(--sw-space-4); margin: calc(-1 * var(--sw-space-3)) 0 var(--sw-space-5); padding: 0 var(--sw-space-5); list-style: none; }
+.ds-k-beats > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.125rem; padding-top: var(--sw-space-2); border-top: var(--sw-line-width) solid var(--sw-line); font-size: var(--sw-size-small); line-height: var(--sw-leading-ui); color: var(--sw-ink-2); }
+.ds-k-beats > li > b { font-size: var(--sw-size-h3); font-weight: var(--sw-weight-title); font-variant-numeric: tabular-nums; line-height: 1.1; letter-spacing: -0.02em; color: var(--sw-ink); }
+.ds-k-beats > li:first-child > b::before { content: 'Frame '; font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); letter-spacing: 0; color: var(--sw-ink-2); }
+
+/* ---- where things stand in a frame: each place a pop-up may take or must leave, drawn on the picture.
+   A place it may take is a white outline; a place that is taken is hatched. */
+.ds-k-zone { position: absolute; z-index: 2; display: grid; place-items: center; padding: 0.25rem; border: var(--sw-line-width) dashed var(--sw-on-media); border-radius: var(--sw-radius-1); font-size: clamp(0.5625rem, 1.5cqw, 0.8125rem); font-weight: var(--sw-weight-strong); line-height: 1.15; color: var(--sw-on-media); text-align: center; }
+.ds-k-zone > span { padding: 0.125rem 0.375rem; border-radius: var(--sw-radius-1); background: var(--sw-scrim); }
+.ds-k-zone-yes { border: 2px solid var(--sw-on-media); }
+.ds-k-zone-yes > span { background: var(--sw-on-media); color: var(--sw-media-ink); }
+.ds-k-zone-no { background: repeating-linear-gradient(135deg, var(--sw-scrim) 0 2px, transparent 2px 9px); }

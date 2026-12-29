@@ -80,7 +80,7 @@
 
 	// ---- motion: both are extras. Without this script an entrance simply plays when the page arrives.
 	const still = matchMedia('(prefers-reduced-motion: reduce)');
-	const MOTION = /^sw-(in|out|from|to)-|^sw-(quick|slow|ease-cross|ease-over)$/;
+	const MOTION = /^sw-(in|out|from|to)-|^sw-(quick|slow|ease-cross|ease-over|ease-spring)$/;
 
 	// data-sw-split="words" | "letters": each word (or letter) gets the element's entrance, a beat apart.
 	// The whole line is kept once, out of sight, for anyone who is listening and not looking.

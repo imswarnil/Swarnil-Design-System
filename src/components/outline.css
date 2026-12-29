@@ -25,7 +25,7 @@
 
 	/* ---- a row. Every piece has a place of its own, so a row with no lock still lines up with one that has. */
 	.sw-outline-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.125rem; }
-	.sw-outline-row { display: grid; grid-template-columns: 1.5rem 1.5rem minmax(0, 1fr) 3.5rem 2.75rem 1.25rem var(--sw-control-sm); align-items: center; gap: 0 var(--sw-space-2); min-height: var(--sw-control); margin-inline: -0.375rem; padding-inline: 0.375rem; border-radius: var(--sw-radius-2); transition: background-color var(--sw-time-2); }
+	.sw-outline-row { display: grid; grid-template-columns: 1.5rem 1.5rem minmax(0, 1fr) 3.5rem 2.75rem 1.25rem var(--sw-control-sm); align-items: center; gap: 0 var(--sw-space-2); min-height: var(--sw-control); margin-inline: -0.375rem; padding-inline: 0.375rem; border-radius: var(--sw-radius-2); transition: background-color var(--sw-time-2), scale var(--sw-time-2), box-shadow var(--sw-time-2); }
 	.sw-outline-row > * { grid-row: 1; }
 	.sw-outline-row:hover, .sw-outline-row:focus-within { background: var(--sw-soft); }
 	/* the one that is picked, whose details stand in the panel: aria-current on its name, where a screen reader says it */
@@ -45,10 +45,18 @@
 	b.sw-outline-state { font-weight: var(--sw-weight-strong); color: var(--sw-ink); }
 	.sw-outline-lock { grid-column: 6; display: grid; place-items: center; color: var(--sw-ink-3); }
 	.sw-outline-row > .sw-menu { grid-column: 7; }
-	/* while it is being moved */
-	.sw-outline-row[data-sw-moving] { background: var(--sw-soft-2); }
+	/* in the hand: the row lifts off the page and follows the pointer (the script keeps --sw-move-x and
+	   --sw-move-y on it). Two sheets lie behind its words: the place it left, still open on the soft
+	   ground, and over that its own ground, lifted. The second is drawn last, so it is the one on top. */
+	.sw-outline-row[data-sw-moving] { position: relative; z-index: 2; translate: var(--sw-move-x, 0px) var(--sw-move-y, 0px); scale: 1.02; background: none; pointer-events: none; }
+	.sw-outline-row[data-sw-moving]::before, .sw-outline-row[data-sw-moving]::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; }
+	.sw-outline-row[data-sw-moving]::before { translate: calc(var(--sw-move-x, 0px) / -1.02) calc(var(--sw-move-y, 0px) / -1.02); scale: calc(1 / 1.02); background: var(--sw-soft); }
+	.sw-outline-row[data-sw-moving]::after { background: var(--sw-bg); box-shadow: 0 0 0 var(--sw-line-width) var(--sw-line), var(--sw-float); }
 	.sw-outline:has([data-sw-moving]) { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 	.sw-outline:has([data-sw-moving]) .sw-outline-row:not([data-sw-moving], :has(> [aria-current])) { background: none; }
+	/* just moved, by the hand, the keys or the menu: it travels over the others, on a ground the eye can follow, and then lets it go */
+	.sw-outline-row[data-sw-moved] { z-index: 1; background: var(--sw-soft); }
+	.sw-outline-part[data-sw-moved] { position: relative; z-index: 1; background: var(--sw-bg); }
 
 	/* a group with nothing in it says so. The line is always written; it shows only while the list is empty. */
 	.sw-outline-none { display: none; padding: 0.5rem 0 0.5rem 4rem; font-size: var(--sw-size-ui); line-height: var(--sw-leading-ui); color: var(--sw-ink-3); }

@@ -42,7 +42,8 @@ Press a word and the list keeps only what answers to it. The line at the end say
 | Piece | Class or attribute | What it is |
 | --- | --- | --- |
 | The line | `sw-filter` with `data-sw-filter` and `hidden` | Narrows the element that follows it, or the one it names: `data-sw-filter="#list"`. The script takes `hidden` off |
-| The words | `sw-filter-by`, each a `button.sw-tag` with `data-sw-filter-by="word"` and `aria-pressed` | `data-sw-filter-by=""` shows everything |
+| The words | `sw-filter-by`, each a `button.sw-tag` with `data-sw-filter-by="word"` and `aria-pressed` | `data-sw-filter-by=""` shows everything. Where the words are a [choice](/components/choice/), a radio with `data-sw-filter-by` does the same |
+| A search | an `input` with `data-sw-filter-find`, anywhere in the line | Keeps the things that hold every word typed: in their `data-sw-words`, or with none in their own words. It narrows together with the word that is pressed |
 | The end | `sw-filter-end` | The count and the sort, pushed to the end of the line |
 | The count | `sw-filter-says` with `role="status"` and `data-sw-shown="{n} of {all} things"` | `data-sw-shown-all="{all} things"` is what it says when nothing is hidden |
 | The sort | `sw-filter-sort` holding a `select` with `data-sw-sort` | `value=""` is the order as written, `name` is by name, `-date` is the newest first |
@@ -55,6 +56,8 @@ In the list:
 | `data-sw-name`, `data-sw-date` | each thing | What it is sorted by. With no `data-sw-name` its own words are used |
 | `data-sw-group` | a group of things | Hidden while nothing in it is showing |
 | `data-sw-filter-none` and `hidden` | a line of words | Shown only while nothing at all is showing |
+
+Each time it narrows or sorts, the list fires `sw-filter`, with how many are showing and what was put away in `detail.shown`, `detail.all` and `detail.away`. The [library](/components/library/) listens for it, to let go of a picked file that is no longer in view.
 
 ## A list in groups
 
@@ -110,7 +113,7 @@ Several pressed at once, with no way to tell whether they add up or narrow down,
 - The count is a `role="status"`: a screen reader hears "4 of 22 things" after a press, without the focus moving.
 - What is hidden carries the `hidden` attribute, so it is out of the reading order and out of the tab order too.
 - The sort is a `select` with a label of its own. Changing it moves nothing but the order.
-- With less motion asked for, what is left simply shows. Otherwise it rises a little, once.
+- With less motion asked for, what is left simply shows. Otherwise nothing jumps: what stays slides to its new place, what goes fades where it stood, and what comes back fades in. That is [Moving things](/motion/moving/).
 
 ## Related
 

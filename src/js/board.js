@@ -7,7 +7,10 @@
                                                 [data-sw-board-level] is kept saying how far in it is
      <button data-sw-board="full" aria-pressed="false" data-sw-alt="Leave full screen">
                                                 fills the screen and leaves it again (Escape leaves too);
-                                                its label and data-sw-alt change places each time */
+                                                its label and data-sw-alt change places each time
+     <button class="sw-board-grip">             in a note: hold it and the note is carried to another place in
+                                                the order, with the others making room. Alt with an arrow does
+                                                the same from the keyboard. Each move fires "sw-move" on the note. */
 (() => {
 	if (typeof window === 'undefined' || window.__swBoard) return;
 	window.__swBoard = true;
@@ -191,6 +194,46 @@
 	addEventListener('pointercancel', drop);
 	addEventListener('blur', () => drop());
 	doc.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+	// ---- putting the notes in another order. A note that can be moved has a handle (sw-board-grip): the
+	// press that begins on it is handed to the helper that moves things (move.js), which carries the note
+	// and makes the others give way. Alt with an arrow moves the note the keyboard is in one place.
+	const mover = () => (window.SwarnilSystem && window.SwarnilSystem.move) || null;
+	doc.addEventListener('pointerdown', e => {
+		const grip = e.target instanceof Element ? e.target.closest('.sw-board-grip') : null;
+		const note = grip && grip.closest('.sw-board-note');
+		const move = mover();
+		if (!note || !boardOf(note) || (e.pointerType === 'mouse' && e.button !== 0) || !move || !move.drag) return;
+		e.preventDefault();
+		move.drag(e, note, { root: note.parentElement, item: '.sw-board-note' });
+	});
+	doc.addEventListener('keydown', e => {
+		if (!e.altKey || !/^Arrow/.test(e.key)) return;
+		const note = e.target instanceof Element ? e.target.closest('.sw-board-note') : null;
+		const move = mover();
+		if (!note || !note.querySelector('.sw-board-grip') || !boardOf(note) || !move || !move.step) return;
+		e.preventDefault();
+		move.step(note, e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1);
+	});
+	// where a note lands may be out of sight, whatever moved it (a key, a button, the hand): the board is brought
+	// round to it. Its place is read from the layout, because on its way there it is still drawn where it was.
+	doc.addEventListener('sw-move', e => {
+		const note = e.target instanceof Element && e.target.matches('.sw-board-note') ? e.target : null;
+		const board = note && boardOf(note);
+		const sheet = board && !listed(board) && board.hasAttribute('data-sw-board-on') ? sheetOf(board) : null;
+		if (!sheet || note.parentElement !== sheet) return;
+		const own = note.offsetParent === sheet;
+		const now = at(board), W = board.clientWidth, H = board.clientHeight, room = 12;
+		const l = now.x + (note.offsetLeft - (own ? 0 : sheet.offsetLeft)) * now.z, t = now.y + (note.offsetTop - (own ? 0 : sheet.offsetTop)) * now.z;
+		const r = l + note.offsetWidth * now.z, b = t + note.offsetHeight * now.z;
+		// its end is brought in first and its start last, so that of a note too large for the frame the start is seen
+		let x = now.x, y = now.y;
+		if (r > W - room) x -= r - (W - room);
+		if (l + (x - now.x) < room) x += room - (l + (x - now.x));
+		if (b > H - room) y -= b - (H - room);
+		if (t + (y - now.y) < room) y += room - (t + (y - now.y));
+		if (Math.abs(x - now.x) > 0.5 || Math.abs(y - now.y) > 0.5) put(board, x, y, now.z, true);
+	});
+
 	// a picture on a note is part of the board, not something to carry off
 	doc.addEventListener('dragstart', e => { if (boardOf(e.target)) e.preventDefault(); });
 
@@ -201,7 +244,7 @@
 		if (!(board instanceof Element) || !board.matches('.sw-board[data-sw-board-on]') || listed(board) || (!board.scrollLeft && !board.scrollTop)) return;
 		const now = at(board), left = board.scrollLeft, top = board.scrollTop;
 		board.scrollLeft = 0; board.scrollTop = 0;
-		put(board, now.x - left, now.y - top, now.z);
+		put(board, now.x - left, now.y - top, now.z, true);
 	}, true);
 	let again = 0;
 	addEventListener('resize', () => { cancelAnimationFrame(again); again = requestAnimationFrame(settle); });

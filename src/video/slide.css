@@ -1,0 +1,149 @@
+/* The slide. One frame of a talk, a lesson or a screen recording. It is the same frame, the same type
+   and the same greys as everything else on video, so a slide cut into a video does not look like it
+   came from another programme. A slide holds one idea: a title, a sentence, a number, a picture, a
+   short list, a few lines of code, one chart. The only thing that repeats from slide to slide is a
+   quiet foot: the mark, the talk's short name and the slide's number.
+
+   A set of slides is a deck. With no script every slide stands under the last and the deck reads as
+   a page. With src/js/slides.js, a deck that has a bar shows one slide at a time and is stepped through.
+
+   Words that are read are never smaller than the caption size. The foot is furniture and is smaller. */
+@layer sw.video {
+	/* the slide fills title safe, less a band at the foot. What is in it stands in the middle, from the left edge */
+	.sw-v-slide { position: absolute; inset: var(--sw-v-title-top) var(--sw-v-title-end) calc(var(--sw-v-title-y) + 1.6667 * var(--sw-v)) var(--sw-v-title-x); z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: start; gap: calc(1.6667 * var(--sw-v)); }
+	/* a slide that stands at the foot, as a card does: a title, a line over a picture */
+	.sw-v-slide-low { align-content: end; }
+	/* a slide with a heading: the heading keeps to the top, and the one thing under it has the rest */
+	.sw-v-slide:not(.sw-v-slide-low):has(> .sw-v-slide-head) { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; gap: calc(2.5 * var(--sw-v)); }
+	.sw-v-slide:not(.sw-v-slide-low) > .sw-v-slide-head ~ * { align-self: center; }
+
+	/* ---- the foot: the mark, the talk's short name, and the slide's number at the far end. It sits in
+	   the band between title safe and action safe, where nothing else goes */
+	.sw-v-slide-foot { position: absolute; inset: auto 0 calc(var(--sw-v-safe-y) - var(--sw-v-title-y) - 1.6667 * var(--sw-v)); display: flex; align-items: center; gap: calc(0.8333 * var(--sw-v)); height: calc(2.5 * var(--sw-v)); font-size: var(--sw-v-size-line); font-weight: 500; line-height: 1; color: var(--sw-ink-3); }
+	.sw-v-slide-foot .sw-v-mark-tile { flex: none; width: calc(2.5 * var(--sw-v)); height: calc(2.5 * var(--sw-v)); font-size: calc(1.5417 * var(--sw-v)); }
+	/* the number. Left empty, a deck counts it */
+	.sw-v-slide-at { margin-left: auto; font-variant-numeric: tabular-nums; }
+	.sw-v-slide-at:empty::before { content: counter(sw-slide); }
+
+	/* ---- words */
+	/* the small line over a title or a heading: which lesson, which part */
+	.sw-v-slide-kicker { display: inline-flex; align-items: center; gap: calc(0.8333 * var(--sw-v)); font-size: var(--sw-v-size-caption); font-weight: var(--sw-weight-strong); line-height: 1.2; letter-spacing: -0.01em; color: var(--sw-ink-2); }
+	.sw-v-slide-kicker > .sw-icon { flex: none; width: calc(2.25 * var(--sw-v)); height: calc(2.25 * var(--sw-v)); }
+	/* the title of the talk, and the name of a section */
+	.sw-v-slide-title { max-width: 14ch; font-size: var(--sw-v-size-title); font-weight: var(--sw-weight-title); line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance; }
+	/* the heading of a slide that shows something: it says what the thing under it shows */
+	.sw-v-slide-head { max-width: 26ch; font-size: var(--sw-v-size-head); font-weight: var(--sw-weight-title); line-height: 1.08; letter-spacing: var(--sw-tracking-title); text-wrap: balance; }
+	/* one statement, and the slide has nothing else on it */
+	.sw-v-slide-say { max-width: 17ch; font-size: var(--sw-v-size-title); font-weight: var(--sw-weight-title); line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; }
+	/* a statement with one word stressed: the sentence is set light and the word heavy. Weight, and nothing else */
+	.sw-v-slide-stress { font-weight: 300; }
+	.sw-v-slide-stress :is(b, strong) { font-weight: var(--sw-weight-mark); }
+	/* a line under any of them */
+	.sw-v-slide-line { max-width: 34ch; font-size: var(--sw-v-size-caption); font-weight: 500; line-height: 1.3; color: var(--sw-ink-2); text-wrap: pretty; }
+	.sw-v-slide-rule { display: block; width: calc(7.5 * var(--sw-v)); height: var(--sw-v-rule); background: currentColor; }
+
+	/* ---- one number: the number, its unit beside it on the same line, and a line under */
+	.sw-v-slide-no { font-size: calc(20 * var(--sw-v)); font-weight: var(--sw-weight-mark); font-stretch: var(--sw-stretch-mark); line-height: 0.8; letter-spacing: -0.04em; }
+	.sw-v-slide-level { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 calc(1.6667 * var(--sw-v)); }
+	.sw-v-slide-unit { font-size: var(--sw-v-size-head); font-weight: var(--sw-weight-title); line-height: 1; letter-spacing: var(--sw-tracking-title); }
+
+	/* ---- a list: five rows at most, each counted in a square */
+	.sw-v-slide-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(1.25 * var(--sw-v)); counter-reset: sw-row; font-size: var(--sw-v-size-name); font-weight: var(--sw-weight-strong); line-height: 1.15; letter-spacing: -0.02em; }
+	.sw-v-slide-list > li { display: grid; grid-template-columns: calc(4.1667 * var(--sw-v)) minmax(0, 1fr); align-items: center; gap: calc(1.4583 * var(--sw-v)); counter-increment: sw-row; }
+	.sw-v-slide-list > li::before { content: counter(sw-row); display: grid; place-items: center; height: calc(4.1667 * var(--sw-v)); border-radius: calc(0.9375 * var(--sw-v)); background: var(--sw-ink); color: var(--sw-bg); font-size: var(--sw-v-size-caption); font-weight: var(--sw-weight-title); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+
+	/* ---- a picture beside a few words: the words on the left, the picture the height of the slide on the right */
+	.sw-v-slide-split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: minmax(0, 1fr); align-content: stretch; align-items: center; gap: calc(3.3333 * var(--sw-v)); }
+	.sw-v-slide-split > div { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: calc(1.25 * var(--sw-v)); }
+	.sw-v-slide-pic { align-self: stretch; width: 100%; height: 100%; max-width: none; min-height: 0; border-radius: var(--sw-v-radius-lg); object-fit: cover; }
+
+	/* ---- two things compared: a rule standing between them, and each side a small line, a few heavy words and a line */
+	.sw-v-slide-two { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: calc(3.3333 * var(--sw-v)); justify-self: stretch; }
+	.sw-v-slide-two > div { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: calc(1.0417 * var(--sw-v)); }
+	.sw-v-slide-two > .sw-v-slide-rule { width: var(--sw-v-rule); height: 100%; }
+
+	/* ---- a quote: a rule down its left, the sentence, and who said it */
+	.sw-v-slide-quote { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: calc(1.6667 * var(--sw-v)) calc(2.5 * var(--sw-v)); }
+	.sw-v-slide-quote > .sw-v-slide-rule { grid-row: span 2; width: var(--sw-v-rule); height: 100%; }
+	.sw-v-slide-quote > blockquote { max-width: 24ch; font-size: var(--sw-v-size-head); font-weight: var(--sw-weight-title); line-height: 1.1; letter-spacing: var(--sw-tracking-title); text-wrap: balance; }
+	.sw-v-slide-by { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 calc(1.0417 * var(--sw-v)); font-size: var(--sw-v-size-caption); font-weight: 500; line-height: 1.2; color: var(--sw-ink-2); }
+	.sw-v-slide-by > b { font-weight: var(--sw-weight-title); letter-spacing: -0.02em; color: var(--sw-ink); }
+
+	/* ---- a diagram: three or four steps in a row, counted, and joined by one line */
+	.sw-v-slide-flow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: calc(2.5 * var(--sw-v)); justify-self: stretch; counter-reset: sw-flow; }
+	.sw-v-slide-flow > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: calc(0.625 * var(--sw-v)); counter-increment: sw-flow; }
+	.sw-v-slide-flow > li::before { content: counter(sw-flow); display: grid; place-items: center; width: calc(5 * var(--sw-v)); height: calc(5 * var(--sw-v)); margin-bottom: calc(1.0417 * var(--sw-v)); border-radius: calc(1.0417 * var(--sw-v)); background: var(--sw-ink); color: var(--sw-bg); font-size: var(--sw-v-size-name); font-weight: var(--sw-weight-title); font-variant-numeric: tabular-nums; line-height: 1; }
+	/* the line from one square to the next */
+	.sw-v-slide-flow > li:not(:last-child)::after { content: ''; position: absolute; top: calc(2.5 * var(--sw-v) - var(--sw-v-rule) / 2); left: calc(6.25 * var(--sw-v)); right: calc(-1.25 * var(--sw-v)); height: var(--sw-v-rule); background: var(--sw-ink-3); }
+	.sw-v-slide-flow > li > b { font-size: var(--sw-v-size-name); font-weight: var(--sw-weight-title); line-height: 1.12; letter-spacing: -0.02em; }
+	.sw-v-slide-flow > li > span { font-size: var(--sw-v-size-caption); font-weight: 500; line-height: 1.25; color: var(--sw-ink-2); text-wrap: pretty; }
+
+	/* ---- the last slide: the mark at its full size over the address */
+	.sw-v-slide > .sw-v-mark-here { margin-bottom: calc(0.8333 * var(--sw-v)); }
+	.sw-v-slide > .sw-v-mark-here > .sw-v-mark-tile { width: calc(9.375 * var(--sw-v)); height: calc(9.375 * var(--sw-v)); font-size: calc(5.8125 * var(--sw-v)); }
+
+	/* ---- code on a slide: the system's window of code, measured in the frame. Ten lines at most */
+	.sw-v-slide .sw-code { justify-self: stretch; min-width: 0; border-radius: var(--sw-v-radius); }
+	.sw-v-slide .sw-code-bar { gap: calc(1.25 * var(--sw-v)); min-height: calc(3.75 * var(--sw-v)); padding: 0 calc(1.875 * var(--sw-v)); font-size: var(--sw-v-size-line); }
+	.sw-v-slide .sw-code-lang { font-size: var(--sw-v-size-small); }
+	.sw-v-slide .sw-code pre { overflow: hidden; padding: calc(1.4583 * var(--sw-v)) calc(1.875 * var(--sw-v)) calc(1.6667 * var(--sw-v)) 0; font-size: calc(1.875 * var(--sw-v)); line-height: 1.55; }
+	.sw-v-slide .sw-code .l::before { width: calc(4.1667 * var(--sw-v)); margin-right: calc(1.6667 * var(--sw-v)); }
+
+	/* ---- a chart on a slide: the system's bars and columns, measured in the frame. One chart, six marks at most */
+	.sw-v-slide :is(.sw-bars, .sw-cols) { justify-self: stretch; }
+	.sw-v-slide .sw-bars { gap: calc(0.4167 * var(--sw-v)); }
+	.sw-v-slide .sw-bars > li { grid-template-columns: var(--sw-bars-name, calc(15 * var(--sw-v))) minmax(0, 1fr); gap: calc(1.6667 * var(--sw-v)); margin-inline: 0; padding: calc(0.625 * var(--sw-v)) 0; }
+	.sw-v-slide .sw-bars > li:hover { background: none; }
+	.sw-v-slide .sw-bars-name { font-size: var(--sw-v-size-caption); font-weight: 500; }
+	.sw-v-slide .sw-bars-bar { gap: calc(1.0417 * var(--sw-v)); padding-right: var(--sw-bars-end, calc(12 * var(--sw-v))); }
+	.sw-v-slide .sw-bars-bar > i { min-width: var(--sw-v-rule); height: calc(2.5 * var(--sw-v)); border-radius: 0 calc(0.4167 * var(--sw-v)) calc(0.4167 * var(--sw-v)) 0; }
+	.sw-v-slide .sw-bars-bar > b { margin-right: calc(var(--sw-bars-end, calc(12 * var(--sw-v))) * -1); font-size: var(--sw-v-size-caption); white-space: nowrap; }
+	.sw-v-slide .sw-cols > li { grid-template-rows: var(--sw-cols-height, calc(22 * var(--sw-v))) auto; gap: calc(0.8333 * var(--sw-v)); }
+	.sw-v-slide .sw-cols-bar { gap: calc(0.625 * var(--sw-v)); border-bottom-width: var(--sw-v-rule); }
+	.sw-v-slide .sw-cols-bar > i { width: min(100% - 1.6667 * var(--sw-v), 6.25 * var(--sw-v)); height: calc(var(--v) / var(--of) * (100% - 3.75 * var(--sw-v))); min-height: var(--sw-v-rule); border-radius: calc(0.4167 * var(--sw-v)) calc(0.4167 * var(--sw-v)) 0 0; }
+	.sw-v-slide .sw-cols-bar > b { font-size: var(--sw-v-size-caption); }
+	.sw-v-slide .sw-cols-name { font-size: var(--sw-v-size-caption); font-weight: 500; color: var(--sw-ink-2); }
+
+	/* ---- over a picture that fills the frame: white words. Put sw-v-shade on the frame under them */
+	.sw-v-slide-media { color: var(--sw-on-media); }
+	.sw-v-slide-media :is(.sw-v-slide-kicker, .sw-v-slide-line, .sw-v-slide-foot, .sw-v-slide-by) { color: var(--sw-on-media-2); }
+	.sw-v-slide-media .sw-v-slide-by > b { color: inherit; }
+	.sw-v-slide-media .sw-v-mark-tile { background: var(--sw-on-media); color: var(--sw-media-ink); }
+
+	/* ---- upright and square: what stood side by side stands one over the other */
+	:is(.sw-v-frame-tall, .sw-v-frame-square, .sw-v-frame-feed) :is(.sw-v-slide-split, .sw-v-slide-two) { grid-template-columns: minmax(0, 1fr); }
+	:is(.sw-v-frame-tall, .sw-v-frame-square, .sw-v-frame-feed) .sw-v-slide-two > .sw-v-slide-rule { width: 100%; height: var(--sw-v-rule); }
+	:is(.sw-v-frame-tall, .sw-v-frame-square, .sw-v-frame-feed) .sw-v-slide-flow { grid-auto-flow: row; }
+	:is(.sw-v-frame-tall, .sw-v-frame-square, .sw-v-frame-feed) .sw-v-slide-flow > li:not(:last-child)::after { content: none; }
+
+	/* ---- a deck: slides in order, each counted. With no script, one under the last */
+	.sw-v-deck { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-4); counter-reset: sw-slide; }
+	.sw-v-deck > .sw-v-frame { counter-increment: sw-slide; }
+	/* the bar under it: back, where you are, next, and the whole screen. It is not shown until the script that works it has started */
+	.sw-v-deck-bar { display: flex; align-items: center; justify-content: center; gap: var(--sw-space-2); }
+	.sw-v-deck:not([data-sw-deck-on]) > .sw-v-deck-bar { display: none; }
+	/* the button that fills the screen holds two icons and shows the one for where it is */
+	.sw-v-deck-bar [aria-pressed='false'] > .sw-icon + .sw-icon, .sw-v-deck-bar [aria-pressed='true'] > .sw-icon:has(+ .sw-icon) { display: none; }
+	.sw-v-deck-at { min-width: 4.5rem; font-size: var(--sw-size-small); font-variant-numeric: tabular-nums; line-height: 1; color: var(--sw-ink-2); text-align: center; }
+	/* stepped through: the slide you are on, and no other */
+	.sw-v-deck[data-sw-deck-on] > .sw-v-frame:not([data-sw-here]) { display: none; }
+	/* a piece that waits its turn is not there yet, with or without motion */
+	.sw-v-deck[data-sw-deck-on] [data-sw-step][data-sw-wait] { visibility: hidden; }
+
+	/* filling the screen: the slide as large as the screen allows, on black, and the bar over its foot */
+	.sw-v-deck:is(:fullscreen, [data-sw-full]) { align-content: center; justify-items: center; gap: 0; background: var(--sw-media-ink); }
+	.sw-v-deck[data-sw-full] { position: fixed; inset: 0; z-index: var(--sw-z-top); }
+	.sw-v-deck:is(:fullscreen, [data-sw-full]) > .sw-v-frame { width: min(100%, 100dvh * 16 / 9); border-radius: 0; }
+	.sw-v-deck:is(:fullscreen, [data-sw-full]) > .sw-v-deck-bar { position: absolute; left: 50%; bottom: var(--sw-space-4); z-index: 2; padding: var(--sw-space-1); border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-pill); background: var(--sw-bg); translate: -50% 0; transition: opacity var(--sw-time-3) var(--sw-ease); }
+	/* left alone for a moment, the bar goes, so that nothing but the slide is on the screen */
+	.sw-v-deck[data-sw-idle]:is(:fullscreen, [data-sw-full]) > .sw-v-deck-bar:not(:hover):not(:has(:focus-visible)) { opacity: 0; }
+	.sw-v-deck[data-sw-idle]:is(:fullscreen, [data-sw-full]) { cursor: none; }
+
+	/* on paper a deck is every slide, whole, one to a part of a page */
+	@media print {
+		.sw-v-deck[data-sw-deck-on] > .sw-v-frame:not([data-sw-here]) { display: block; }
+		.sw-v-deck[data-sw-deck-on] [data-sw-step][data-sw-wait] { visibility: visible; }
+		.sw-v-deck > .sw-v-frame { break-inside: avoid; }
+		.sw-v-deck > .sw-v-deck-bar { display: none; }
+	}
+}

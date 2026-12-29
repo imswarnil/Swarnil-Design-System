@@ -1,0 +1,32 @@
+/* Docs only: the stages of the centred ask, the widgets and an episode. */
+
+/* a centred ask brings its own room, so the stage gives none above and below it */
+.ds-stage:has(> .sw-cta), .ds-stage:has(> .ds-w-col > .sw-cta) { padding-block: var(--sw-space-3); }
+/* one with a ground or a rule of its own keeps clear of the stage's two buttons */
+.ds-stage:has(> .sw-cta:is(.sw-flip, .sw-ground, .sw-cta-ruled)) { padding-block: var(--sw-space-7) var(--sw-space-6); gap: var(--sw-space-5); }
+.ds-stage:has(> .ds-w-col > .sw-cta) { padding-bottom: var(--sw-space-6); }
+/* the column of a post, to show a band inside it */
+.ds-w-col { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, var(--sw-measure)); margin-inline: auto; padding-top: var(--sw-space-5); text-align: left; }
+.ds-w-col > p { color: var(--sw-ink-2); }
+.ds-w-col > .sw-cta { margin-top: var(--sw-space-6); }
+.ds-w-pad { padding-inline: var(--sw-pad); }
+/* a rule's small stage: an ask in it is not as tall as on a page */
+.ds-rule .sw-cta-acts { margin-top: 0; }
+
+/* ---- an episode */
+/* the bars of an episode, one under another, at the width a page gives them */
+.ds-stage:has(> .sw-episode) { align-items: stretch; flex-direction: column; gap: var(--sw-space-4); text-align: left; }
+.ds-stage > .sw-episode { width: min(100%, 46rem); margin-inline: auto; }
+.ds-rule .sw-episode { text-align: left; }
+.ds-w-again { display: flex; justify-content: center; }
+/* two live pages at a phone's width, side by side while there is room */
+.ds-w-phones { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sw-space-6); width: 100%; }
+/* each is laid out 390 wide and drawn a little smaller, so that two fit the stage */
+.ds-w-phone { --ds-zoom: 0.84; display: grid; gap: var(--sw-space-3); justify-items: center; margin: 0; max-width: 100%; }
+.ds-w-phone > span { display: block; overflow: hidden; width: calc(390px * var(--ds-zoom)); height: calc(52rem * var(--ds-zoom)); max-width: 100%; border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-3); background: var(--sw-bg); }
+.ds-w-phone iframe { display: block; width: 390px; height: 52rem; border: 0; transform-origin: 0 0; transform: scale(var(--ds-zoom)); }
+.ds-w-phone > figcaption { font-size: var(--sw-size-small); color: var(--sw-ink-3); text-align: center; }
+
+/* ---- widgets: a few of them side by side, each at the width of a rail */
+.ds-w-rails { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 17.5rem)); justify-content: center; align-items: start; gap: var(--sw-space-7) var(--sw-space-7); width: 100%; text-align: left; }
+.ds-w-rails > * { min-width: 0; }

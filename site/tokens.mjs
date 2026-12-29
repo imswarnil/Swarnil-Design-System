@@ -25,7 +25,8 @@ const typeOf = t => {
 	if (/--sw-(font|mono)$/.test(t.name)) return 'fontFamily';
 	if (/-weight-/.test(t.name)) return 'fontWeight';
 	if (/-time-/.test(t.name)) return 'duration';
-	if (/-ease/.test(t.name)) return 'cubicBezier';
+	// a curve written as points (linear()) has no four numbers to give: it goes out as the words it is
+	if (/-ease/.test(t.name)) return /^linear\(/.test(t.value || '') ? 'string' : 'cubicBezier';
 	if (/-(leading|stretch)-/.test(t.name)) return 'number';
 	if (/-float$/.test(t.name)) return 'shadow';
 	return 'dimension';

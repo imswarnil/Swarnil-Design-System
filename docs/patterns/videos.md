@@ -22,7 +22,7 @@ icon: play
 <section class="sw-section sw-stack" aria-label="All videos">
 <p class="sw-tags"><a class="sw-tag" href="#main" aria-current="true">All</a><a class="sw-tag" href="#main">On their own</a><a class="sw-tag" href="#main">Building in public</a><a class="sw-tag" href="#main">The move</a><a class="sw-tag" href="#main">Roads</a></p>
 <div class="sw-grid-4">
-<a class="sw-card" href="#main"><span class="sw-card-pic"><img src="/assets/photos/city-sunset.jpg" alt="A city at sunset" width="1600" height="1067" loading="lazy"></span><span><span class="sw-card-name">What the move cost</span><span class="sw-card-notes"><span>12:40</span><span>3 Nov 2026</span><span>The move</span></span></span></a>
+<a class="sw-card" href="/demos/patterns-video-a-video/"><span class="sw-card-pic" data-sw-shared="picture"><img src="/assets/photos/city-sunset.jpg" alt="A city at sunset" width="1600" height="1067" loading="lazy"></span><span><span class="sw-card-name" data-sw-shared="title">What the move cost</span><span class="sw-card-notes"><span>12:40</span><span>3 Nov 2026</span><span>The move</span></span></span></a>
 <a class="sw-card" href="#main"><span class="sw-card-pic"><img src="/assets/photos/desk-hands.jpg" alt="Two hands on the keys of a laptop" width="1600" height="1067" loading="lazy"></span><span><span class="sw-card-name">Building the course player, live</span><span class="sw-card-notes"><span>2:08:00</span><span>24 Oct 2026</span></span></span></a>
 <a class="sw-card" href="#main"><span class="sw-card-pic"><img src="/assets/photos/canal-town.jpg" alt="Houses along a canal with small boats" width="1600" height="1067" loading="lazy"></span><span><span class="sw-card-name">A flat in two weeks</span><span class="sw-card-notes"><span>14:06</span><span>9 Oct 2026</span><span>The move</span></span></span></a>
 <a class="sw-card" href="#main"><span class="sw-card-pic"><img src="/assets/photos/city-bench.jpg" alt="A person on a bench looking across the water at a city" width="1600" height="1200" loading="lazy"></span><span><span class="sw-card-name">The first month, in receipts</span><span class="sw-card-notes"><span>15:12</span><span>2 Oct 2026</span><span>The move</span></span></span></a>
@@ -74,7 +74,7 @@ icon: play
 3. **Tags that narrow the grid**: all of them, the ones on their own, each series.
 4. **The grid**, four across. The length and the day go under the name, never on the picture.
 5. **Shorts in one row**, upright, as a [row of pictures](/components/follow/).
-6. **A series by its numbers**: the [episodes](/patterns/series/) of the one that is running.
+6. **A series by its numbers**: the [episodes](/patterns/series/) of the one that is running, each leading to [its own page](/patterns/episode/).
 7. **The channel**: the [bar](/components/follow/) with the one ink button on the page.
 
 No sidebar. A grid of pictures wants the whole width, and nothing beside it would be looked at.

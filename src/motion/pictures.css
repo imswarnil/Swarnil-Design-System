@@ -1,0 +1,207 @@
+/* Pictures that move: how a photograph or a thumbnail arrives, how it leaves, and what a still does
+   while it is looked at. See docs/motion/pictures.md. The loops here are played by the one rule for
+   loops in icons.css, the file before this one.
+
+   In and out   Six more families, on the picture itself unless it says otherwise. Each takes
+                sw-quick, sw-slow and sw-after-N, and waits with data-sw-reveal.
+                develop  like a print: pale and soft, then grey, then its colour
+                settle   it starts a little large and comes to rest, cut to its own edge the whole
+                         time, so the frame stays still. A picture with corners says how round
+                         they are: --sw-in-round
+                slit     it opens from a soft line across its middle. sw-from-left makes the line upright
+                focus    it is there, soft, and comes sharp
+                lift     on a figure or a card: the picture comes up, and what is written under it
+                         follows a beat behind
+                sheet    on what holds a set of pictures: each develops, one after another, like a
+                         contact sheet
+                Ways out: sw-out-develop, sw-out-settle, sw-out-slit, sw-out-focus.
+
+   Loops        sw-loop-drift    a slow move across a still: it comes closer, and travels toward the
+                                 side it is given (sw-to-left and so on). What holds it cuts it
+                sw-loop-breathe  a portrait: a very little larger and back
+                sw-loop-stack    on a box of two, three or four stills: they cross over in turn
+                sw-loop-depth    on a box of two pictures that line up, the whole one and then its
+                                 subject cut out: the subject comes closer faster than what is behind.
+                                 --sw-loop-at is the point they grow from; put it on the subject
+                Knob: --sw-loop-time, one whole round.
+
+   Pointer      sw-fx-near       on what holds a picture: it comes a little closer under the pointer
+                sw-fx-wake       on a still with a loop: it holds until the pointer or the keyboard is on it
+
+   Every animation here sits inside the reduced-motion guard. With less motion asked for a picture is
+   simply there, and a stack shows its first still. */
+@layer sw.motion {
+	/* ---- two boxes that hold pictures one over another, cut to the box */
+	.sw-loop-stack, .sw-loop-depth { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; }
+	.sw-loop-stack > *, .sw-loop-depth > * { grid-area: 1 / 1; width: 100%; height: 100%; min-width: 0; max-width: none; object-fit: cover; }
+	/* until it moves, a stack is its first still */
+	.sw-loop-stack > :not(:first-child) { opacity: 0; }
+	/* in a video frame, either stands where the ground does */
+	.sw-v-frame > :is(.sw-loop-stack, .sw-loop-depth) { position: absolute; inset: 0; z-index: -2; }
+	/* what holds a picture that comes closer cuts it */
+	.sw-fx-near { overflow: hidden; }
+	/* a picture in a figure or a gallery has corners of its own, and a settle is cut to them */
+	:where(.sw-figure, .sw-gallery) :is(img, video) { --sw-in-round: var(--sw-radius-2); }
+	:where(.sw-figure-full) :is(img, video) { --sw-in-round: 0px; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* ---- the families. What each starts with weighs nothing, so sw-slow and a curve by name win. */
+		.sw-in-develop { --sw-in-name: sw-in-develop; }
+		.sw-in-settle { --sw-in-name: sw-in-settle; }
+		.sw-in-slit { --sw-in-name: sw-in-slit; }
+		.sw-in-focus { --sw-in-name: sw-in-focus; }
+		.sw-out-develop { --sw-out-name: sw-out-develop; }
+		.sw-out-settle { --sw-out-name: sw-out-settle; }
+		.sw-out-slit { --sw-out-name: sw-out-slit; }
+		.sw-out-focus { --sw-out-name: sw-out-focus; }
+		:where(.sw-in-develop) { --sw-in-x: 2.5; --sw-in-ease: var(--sw-ease-cross); }
+		:where(.sw-in-settle, .sw-in-slit) { --sw-in-x: 2; }
+		:where(.sw-in-focus) { --sw-in-x: 2; --sw-in-ease: var(--sw-ease-cross); }
+		:where(.sw-out-develop, .sw-out-focus) { --sw-out-x: 2.5; --sw-out-ease: var(--sw-ease-cross); }
+		:where(.sw-out-settle, .sw-out-slit) { --sw-out-x: 2; }
+
+		/* pale and soft, then grey and sharp, and the colour last. The two stops are eased apart, so
+		   the grey print is there for a moment before it turns. While it is pale it is also thin, so
+		   that what shows through it is the ground it lies on: a dark page gets no white flash */
+		@keyframes sw-in-develop {
+			from { opacity: 0; filter: grayscale(1) contrast(0.4) brightness(1.35) blur(calc(var(--sw-blur) * 0.5)); }
+			50% { opacity: 1; }
+			60% { filter: grayscale(1) contrast(0.85) brightness(1.1) blur(0px); }
+		}
+		@keyframes sw-out-develop {
+			40% { filter: grayscale(1) contrast(0.85) brightness(1.1) blur(0px); }
+			50% { opacity: 1; }
+			to { opacity: 0; filter: grayscale(1) contrast(0.4) brightness(1.35) blur(calc(var(--sw-blur) * 0.5)); }
+		}
+		/* one eighth larger, and cut back by the same amount on every side, so that its edge is where
+		   it will be. The two are let go together */
+		@keyframes sw-in-settle {
+			from { opacity: 0; transform: scale(1.12); clip-path: inset(5.357% round calc(var(--sw-in-round, 0px) / 1.12)); }
+			25% { opacity: 1; }
+			to { clip-path: inset(0 round var(--sw-in-round, 0px)); }
+		}
+		@keyframes sw-out-settle {
+			from { clip-path: inset(0 round var(--sw-in-round, 0px)); }
+			60% { opacity: 1; }
+			to { opacity: 0; transform: scale(1.12); clip-path: inset(5.357% round calc(var(--sw-in-round, 0px) / 1.12)); }
+		}
+		/* the picture is seen through a band with soft edges. The band starts as a line across the
+		   middle and opens until its soft edges are outside the picture; the picture settles as it does.
+		   With a side (sw-from-left, sw-from-right) the line is upright */
+		@keyframes sw-in-slit {
+			from { mask-image: linear-gradient(calc(max(var(--sw-dx), -1 * var(--sw-dx)) * 90deg), transparent, var(--sw-ink) 18%, var(--sw-ink) 82%, transparent); mask-repeat: no-repeat; mask-position: 50% 50%; mask-size: calc(100% - max(var(--sw-dx), -1 * var(--sw-dx)) * 100%) calc(max(var(--sw-dx), -1 * var(--sw-dx)) * 100%); transform: scale(1.08); }
+			to { mask-image: linear-gradient(calc(max(var(--sw-dx), -1 * var(--sw-dx)) * 90deg), transparent, var(--sw-ink) 18%, var(--sw-ink) 82%, transparent); mask-repeat: no-repeat; mask-position: 50% 50%; mask-size: calc(100% + max(var(--sw-dx), -1 * var(--sw-dx)) * 60%) calc(160% - max(var(--sw-dx), -1 * var(--sw-dx)) * 60%); }
+		}
+		@keyframes sw-out-slit {
+			from { mask-image: linear-gradient(calc(max(var(--sw-dx), -1 * var(--sw-dx)) * 90deg), transparent, var(--sw-ink) 18%, var(--sw-ink) 82%, transparent); mask-repeat: no-repeat; mask-position: 50% 50%; mask-size: calc(100% + max(var(--sw-dx), -1 * var(--sw-dx)) * 60%) calc(160% - max(var(--sw-dx), -1 * var(--sw-dx)) * 60%); }
+			to { mask-image: linear-gradient(calc(max(var(--sw-dx), -1 * var(--sw-dx)) * 90deg), transparent, var(--sw-ink) 18%, var(--sw-ink) 82%, transparent); mask-repeat: no-repeat; mask-position: 50% 50%; mask-size: calc(100% - max(var(--sw-dx), -1 * var(--sw-dx)) * 100%) calc(max(var(--sw-dx), -1 * var(--sw-dx)) * 100%); transform: scale(1.08); }
+		}
+		/* soft to sharp, and a very little closer to begin with, the way a lens moves as it finds its distance */
+		@keyframes sw-in-focus {
+			from { filter: blur(calc(var(--sw-blur) * 1.5)); transform: scale(1.04); }
+		}
+		@keyframes sw-out-focus {
+			60% { opacity: 1; }
+			to { opacity: 0; filter: blur(calc(var(--sw-blur) * 1.5)); transform: scale(1.04); }
+		}
+
+		/* ---- lift: the class is on what holds the picture and its words. Each thing in it comes up
+		   and clears, three beats after the one before */
+		.sw-in-lift > :not([class*='sw-in-'], [class*='sw-out-']) { animation: sw-in-lift calc(var(--sw-in-time, var(--sw-time-4)) * 1.5) var(--sw-in-ease, var(--sw-ease-glide)) calc(var(--sw-in-delay, 0s) + var(--sw-in-at, 0) * var(--sw-beat) * 3) backwards; }
+		.sw-in-lift > :nth-child(2) { --sw-in-at: 1; }
+		.sw-in-lift > :nth-child(3) { --sw-in-at: 2; }
+		.sw-in-lift > :nth-child(n + 4) { --sw-in-at: 3; }
+		@keyframes sw-in-lift {
+			from { opacity: 0; translate: 0 var(--sw-in-shift, calc(var(--sw-shift-2) * 0.5)); }
+		}
+
+		/* ---- sheet: the class is on what holds the set. Each picture develops, two beats after the
+		   one before, and after the twelfth they come together */
+		.sw-in-sheet > * { --sw-in-delay: calc(var(--sw-at, 0s) + var(--sw-i, 0) * var(--sw-beat) * 2); }
+		.sw-in-sheet > :nth-child(2) { --sw-i: 1; }
+		.sw-in-sheet > :nth-child(3) { --sw-i: 2; }
+		.sw-in-sheet > :nth-child(4) { --sw-i: 3; }
+		.sw-in-sheet > :nth-child(5) { --sw-i: 4; }
+		.sw-in-sheet > :nth-child(6) { --sw-i: 5; }
+		.sw-in-sheet > :nth-child(7) { --sw-i: 6; }
+		.sw-in-sheet > :nth-child(8) { --sw-i: 7; }
+		.sw-in-sheet > :nth-child(9) { --sw-i: 8; }
+		.sw-in-sheet > :nth-child(10) { --sw-i: 9; }
+		.sw-in-sheet > :nth-child(11) { --sw-i: 10; }
+		.sw-in-sheet > :nth-child(n + 12) { --sw-i: 11; }
+		.sw-in-sheet :is(img, video):not([class*='sw-in-'], [class*='sw-out-']) { animation: sw-in-develop calc(var(--sw-in-time, var(--sw-time-4)) * 1.75) var(--sw-in-ease, var(--sw-ease-cross)) var(--sw-in-delay, 0s) backwards; }
+
+		/* ---- loops. Each starts from the picture as it is, so nothing jumps when it begins, and comes
+		   back the way it went. They are written as a transform so that a ground in a video frame,
+		   which has a crop of its own, keeps it. */
+		.sw-loop-drift { --sw-loop-name: sw-loop-drift; --sw-loop-len: calc(var(--sw-time-5) * 24); --sw-loop-way: alternate; }
+		.sw-loop-breathe { --sw-loop-name: sw-loop-breathe; --sw-loop-len: calc(var(--sw-time-5) * 6); --sw-loop-way: alternate; }
+		/* closer by a seventh, and four hundredths of its width toward the side it is given: never far
+		   enough to show what is behind it */
+		@keyframes sw-loop-drift {
+			to { transform: translate(calc(var(--sw-dx) * 4%), calc(var(--sw-dy) * 4%)) scale(1.14); }
+		}
+		@keyframes sw-loop-breathe {
+			to { transform: scale(1.04); }
+		}
+
+		/* a stack: the first still is always there. Each one after it clears in over the one before,
+		   and the last clears away to show the first again */
+		.sw-loop-stack > :not(:first-child) { animation: sw-loop-stack-2 var(--sw-loop-time, calc(var(--sw-time-5) * 8)) var(--sw-ease-cross) infinite; }
+		.sw-loop-stack:has(> :nth-child(3)) > :not(:first-child) { animation-duration: var(--sw-loop-time, calc(var(--sw-time-5) * 12)); }
+		.sw-loop-stack:has(> :nth-child(4)) > :not(:first-child) { animation-duration: var(--sw-loop-time, calc(var(--sw-time-5) * 16)); }
+		.sw-loop-stack:has(> :nth-child(3)) > :nth-child(2) { animation-name: sw-loop-stack-3a; }
+		.sw-loop-stack:has(> :nth-child(3)) > :nth-child(3) { animation-name: sw-loop-stack-3b; }
+		.sw-loop-stack:has(> :nth-child(4)) > :nth-child(2) { animation-name: sw-loop-stack-4a; }
+		.sw-loop-stack:has(> :nth-child(4)) > :nth-child(3) { animation-name: sw-loop-stack-4b; }
+		.sw-loop-stack:has(> :nth-child(4)) > :nth-child(n + 4) { animation-name: sw-loop-stack-4c; }
+		@keyframes sw-loop-stack-2 {
+			from, 42% { opacity: 0; }
+			50%, 92% { opacity: 1; }
+			to { opacity: 0; }
+		}
+		@keyframes sw-loop-stack-3a {
+			from, 27% { opacity: 0; }
+			33.3%, 67% { opacity: 1; }
+			67.1%, to { opacity: 0; }
+		}
+		@keyframes sw-loop-stack-3b {
+			from, 60.4% { opacity: 0; }
+			66.7%, 93.7% { opacity: 1; }
+			to { opacity: 0; }
+		}
+		@keyframes sw-loop-stack-4a {
+			from, 20% { opacity: 0; }
+			25%, 50.2% { opacity: 1; }
+			50.3%, to { opacity: 0; }
+		}
+		@keyframes sw-loop-stack-4b {
+			from, 45% { opacity: 0; }
+			50%, 75.2% { opacity: 1; }
+			75.3%, to { opacity: 0; }
+		}
+		@keyframes sw-loop-stack-4c {
+			from, 70% { opacity: 0; }
+			75%, 95% { opacity: 1; }
+			to { opacity: 0; }
+		}
+
+		/* depth: both grow from one point, and the subject grows more, so it is always over its own
+		   place in the picture behind and nothing of that shows round it. With a side they travel
+		   together as well */
+		.sw-loop-depth > * { --sw-dx: inherit; --sw-dy: inherit; transform-origin: var(--sw-loop-at, 50% 65%); animation: sw-loop-depth-back var(--sw-loop-time, calc(var(--sw-time-5) * 20)) var(--sw-ease-cross) var(--sw-in-delay, 0s) infinite alternate; }
+		.sw-loop-depth > :last-child { animation-name: sw-loop-depth-front; }
+		@keyframes sw-loop-depth-back {
+			to { transform: translate(calc(var(--sw-dx) * 2%), calc(var(--sw-dy) * 2%)) scale(1.05); }
+		}
+		@keyframes sw-loop-depth-front {
+			to { transform: translate(calc(var(--sw-dx) * 2%), calc(var(--sw-dy) * 2%)) scale(1.13); }
+		}
+
+		/* ---- under the pointer, or when the link that holds it has the keyboard */
+		.sw-fx-near :is(img, video) { transition: scale var(--sw-time-5) var(--sw-ease-glide); }
+		.sw-fx-near:hover :is(img, video), :is(a, button, label, summary):is(:hover, :focus-visible) .sw-fx-near :is(img, video) { scale: var(--sw-fx-near, 1.05); }
+		/* a still that wakes: whatever moves in it holds where it is until then */
+		.sw-fx-wake:not(:hover, :focus-visible, :is(a, button, label, summary):is(:hover, :focus-visible) *), .sw-fx-wake:not(:hover, :focus-visible, :is(a, button, label, summary):is(:hover, :focus-visible) *) * { animation-play-state: paused; }
+	}
+}

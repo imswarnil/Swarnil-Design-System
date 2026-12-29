@@ -191,4 +191,5 @@ createInterface({ input: process.stdin, crlfDelay: Infinity }).on('line', line =
 		try { msg = JSON.parse(line); } catch { return fail(null, -32700, 'That line is not JSON.'); }
 		return Array.isArray(msg) ? Promise.all(msg.map(handle)) : handle(msg);
 	}).catch(err => console.error(err));
-}).on('close', () => { chain.then(() => process.exit(0)); });
+// an answer can be longer than a pipe holds at once: leave only when everything written has gone
+}).on('close', () => { chain.then(() => process.stdout.write('', () => process.exit(0))); });

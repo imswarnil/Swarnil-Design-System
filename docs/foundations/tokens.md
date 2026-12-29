@@ -117,7 +117,7 @@ Corners, the hairline, the ring and the one shadow. See [Shape](/foundations/sha
 
 ## Motion
 
-Five lengths of time, five curves, and the few distances a thing travels. See [Motion](/motion/).
+Five lengths of time, six curves, and the few distances a thing travels. See [Motion](/motion/).
 
 ::: tokens motion
 

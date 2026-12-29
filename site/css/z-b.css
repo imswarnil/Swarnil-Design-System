@@ -1,0 +1,17 @@
+/* Docs-only helpers for the library, the outline, the board and the page on moving things. */
+
+/* the states of a library tile, side by side, each with a line under it */
+.ds-b-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr)); gap: var(--sw-space-5) var(--sw-space-4); width: 100%; text-align: left; }
+.ds-b-states > div { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--sw-space-3); }
+.ds-b-states > div > .sw-small { margin: 0; }
+/* a state that needs a pointer or a keyboard, drawn as if one were there */
+.ds-b-over.sw-library-file > .sw-library-pic { background: var(--sw-soft-2); }
+.ds-b-focus.sw-library-file > .sw-library-pic { outline: var(--sw-ring) solid var(--sw-ink); outline-offset: var(--sw-ring-gap); }
+/* a panel standing on its own in an example, the width it has in the app frame */
+.ds-b-panel { align-self: flex-start; width: min(100%, 18.75rem); text-align: left; }
+
+/* an example that can be moved by hand, with the buttons that move it standing over it */
+.ds-b-move { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-4); width: min(100%, 44rem); text-align: left; }
+.ds-b-move-wide { width: 100%; }
+.ds-b-move > .sw-btns { justify-content: flex-start; }
+.ds-b-move .sw-outline { width: 100%; }

@@ -40,7 +40,7 @@ export const RULES = {
 	'font-face': 'A font file. The system loads none: the words are set in the reader\'s own typeface.',
 	shadow: 'A shadow. The only one is var(--sw-float), for a thing that floats over the page; a hairline drawn inside is fine.',
 	time: 'A length of time typed in by hand. Use var(--sw-time-1) to var(--sw-time-5).',
-	curve: 'A curve typed in by hand. Use var(--sw-ease), var(--sw-ease-leave), var(--sw-ease-glide), var(--sw-ease-cross) or var(--sw-ease-over).',
+	curve: 'A curve typed in by hand. Use var(--sw-ease), var(--sw-ease-leave), var(--sw-ease-glide), var(--sw-ease-cross), var(--sw-ease-over) or var(--sw-ease-spring).',
 	layer: 'A z-index typed in by hand. Over the page, use var(--sw-z-bar), var(--sw-z-menu), var(--sw-z-dialog) or var(--sw-z-top); inside one part, -2 to 2 is enough.',
 	important: '!important. A rule outside the system\'s layers already wins; say it there.',
 	outline: 'The keyboard\'s ring taken away with nothing put in its place.',
@@ -176,7 +176,7 @@ export function check(text, file = 'input.css', options = {}) {
 			}
 		}
 		if (custom) {
-			if (/cubic-bezier\(/i.test(value) && !/^--sw-ease/.test(prop)) say('curve', at, show);
+			if (/cubic-bezier\(|(?:^|[\s,])linear\(/i.test(value) && !/^--sw-ease/.test(prop)) say('curve', at, show);
 			return;
 		}
 
@@ -204,7 +204,7 @@ export function check(text, file = 'input.css', options = {}) {
 			const t = plain.match(/(?<![\w.-])(\d*\.?\d+)(ms|s)(?![\w-])/i);
 			if (t && Number(t[1]) !== 0) say('time', at, show, `(${t[0]})`);
 		}
-		if (/cubic-bezier\(/i.test(value)) say('curve', at, show);
+		if (/cubic-bezier\(|(?:^|[\s,])linear\(/i.test(value)) say('curve', at, show);
 
 		// layers
 		if (prop === 'z-index' && /^[+-]?\d+$/.test(value) && Math.abs(Number(value)) > 2) say('layer', at, show);
@@ -254,11 +254,11 @@ export function check(text, file = 'input.css', options = {}) {
 
 	// The ring. Taking it away is fine only where something is drawn in its place: in the same rule,
 	// or in a rule beside it for the same thing in focus (a slider puts its ring on the knob).
-	const DRAWS = d => (d.prop === 'outline' && !/^(none|0|0px)\b/.test(d.value)) || (/^(box-shadow|border(-color)?|background(-color)?|opacity)$/.test(d.prop) && !/^(none|0)$/.test(d.value));
+	const DRAWS = d => (d.prop === 'outline' && !/^(none|0|0px)(?![\w.])/.test(d.value)) || (/^(box-shadow|border(-color)?|background(-color)?|opacity)$/.test(d.prop) && !/^(none|0)$/.test(d.value));
 	const tidy = p => p.replace(/\s+/g, ' ').trim();
 	function rings() {
 		for (const block of closed) {
-			const gone = block.decls.find(d => (d.prop === 'outline' && /^(none|0|0px)\b/.test(d.value)) || (d.prop === 'outline-style' && d.value === 'none') || (d.prop === 'outline-width' && zero(d.value)));
+			const gone = block.decls.find(d => (d.prop === 'outline' && /^(none|0|0px)(?![\w.])/.test(d.value)) || (d.prop === 'outline-style' && d.value === 'none') || (d.prop === 'outline-width' && zero(d.value)));
 			if (!gone || block.frame) continue;
 			if (/:focus:not\(\s*:focus-visible\s*\)/.test(block.prelude)) continue;
 			if (/:focus/.test(block.prelude) && block.decls.some(d => d !== gone && DRAWS(d))) continue;
