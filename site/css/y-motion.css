@@ -1,0 +1,20 @@
+/* Docs-only dress for the Motion and On video pages. None of this is part of the system. */
+
+
+/* ---- the six states, held still side by side: the held ones must not answer the pointer */
+.ds-state > .sw-btn { justify-self: start; pointer-events: none; }
+
+/* ---- where a thing that has gone used to be */
+.ds-ghost { display: grid; place-items: center; min-height: 2.75rem; margin: 0; border: var(--sw-line-width) dashed var(--sw-line); border-radius: var(--sw-radius-2); font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+
+/* ---- one recipe, small: every stage the same height so a grid of them lines up */
+.ds-recipe { display: grid; align-content: center; justify-items: start; gap: 0.375rem; min-height: 9.5rem; }
+.ds-recipe-top { align-content: start; }
+.ds-recipe > :is(h2, h3, p) { margin: 0; }
+
+/* ---- the seven sizes of type on video, set inside a frame so they are in proportion */
+.ds-vtype { position: absolute; inset: var(--sw-v-title-y) var(--sw-v-title-x); display: grid; align-content: center; gap: calc(var(--sw-v) * 0.5); margin: 0; padding: 0; list-style: none; }
+.ds-vtype > li { display: flex; align-items: baseline; justify-content: space-between; gap: calc(var(--sw-v) * 2); line-height: 1.12; }
+.ds-vtype > li > :first-child { min-width: 0; white-space: nowrap; letter-spacing: -0.01em; }
+.ds-vtype small { flex: none; font-size: max(var(--sw-v-size-small), 0.6875rem); font-weight: 500; color: var(--sw-ink-2); }
+

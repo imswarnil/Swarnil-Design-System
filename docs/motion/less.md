@@ -5,25 +5,34 @@ order: 70
 icon: access
 ---
 
-## Some people cannot have it
+For some readers movement on a screen brings on dizziness, nausea or a headache, and it can cost them the rest of the day. Every phone and computer has a setting for it, and this system treats that setting as an instruction. On the left is what most readers see. On the right is what a reader who asked for less sees.
 
-For some readers movement on a screen is not a matter of taste. It brings on dizziness, nausea or a headache, and it can cost them the rest of the day. Every phone and computer has a setting for this, and a browser passes it on as `prefers-reduced-motion`.
+::: example replay two nocode
+<div><p class="sw-small"><b>With motion</b></p><aside class="sw-note sw-in-build" style="width:100%">{{icon info}}<div><p><strong>Saved.</strong> The next letter goes out on the first.</p></div></aside><p class="sw-small">An entrance plays</p></div>
+<div><p class="sw-small"><b>With less motion</b></p><aside class="sw-note" style="width:100%">{{icon info}}<div><p><strong>Saved.</strong> The next letter goes out on the first.</p></div></aside><p class="sw-small">The thing is simply there</p></div>
+<div><p class="sw-msg sw-out-fade sw-to-bottom" style="--sw-out-delay:1.2s">{{icon check}}Copied. The link is on your clipboard.</p><p class="sw-small">An exit plays, and the thing is gone</p></div>
+<div><p class="ds-ghost">Nothing here</p><p class="sw-small">The thing is simply gone</p></div>
+<div><div class="sw-v-frame"><img class="sw-v-ground" src="/assets/owner/talk.jpg" alt="" loading="lazy"><div class="sw-v-lower sw-in-build sw-out-build" style="--sw-hold: 2s"><span class="sw-v-lower-tile">S<img class="sw-v-face" src="/assets/owner/me.jpg" alt="" loading="lazy"></span><span class="sw-v-lower-text"><b class="sw-v-lower-name">Swarnil Singhai</b><small class="sw-v-lower-line">imswarnil.com</small></span></div></div><p class="sw-small">A thing arrives, stays and leaves</p></div>
+<div><div class="sw-v-frame"><img class="sw-v-ground" src="/assets/owner/talk.jpg" alt="" loading="lazy"><div class="sw-v-lower"><span class="sw-v-lower-tile">S<img class="sw-v-face" src="/assets/owner/me.jpg" alt="" loading="lazy"></span><span class="sw-v-lower-text"><b class="sw-v-lower-name">Swarnil Singhai</b><small class="sw-v-lower-line">imswarnil.com</small></span></div></div><p class="sw-small">The thing is there, and stays</p></div>
+<div><p class="sw-loading" role="status"><span class="sw-loader" aria-hidden="true"></span>Loading the comments</p><p class="sw-small">A loader turns</p></div>
+<div><p class="sw-loading"><span class="sw-loader" aria-hidden="true" style="animation:none"></span>Loading the comments</p><p class="sw-small">It is still, and the words still say what is happening</p></div>
+:::
 
-This system treats that setting as an instruction, not a suggestion.
+Press **Replay** to see the left column again. The right column has nothing to replay.
 
 ## What they get
 
 | With motion | With less motion |
 | --- | --- |
-| An entrance plays | The thing is simply there |
-| An exit plays, and the thing is gone | The thing is simply gone |
-| A thing arrives, stays and leaves | The thing is there, and stays |
 | A hover fades a ground in | The ground changes at once |
 | A button gives under a press | Nothing moves; the ground still changes |
 | A menu drops from its button | The menu is open |
 | The page cross-fades to the next | The next page appears |
-| A loader turns, a waiting line moves | Both are still |
+| A waiting line moves on a stream's waiting scene | It is still |
 | A sheet crosses between two shots | A cut |
+| The lines of a drawing are drawn, one after another | The drawing is there, whole |
+| A new count comes up from under its line | The new count is there |
+| A field shakes at a wrong answer | The field has its heavier edge and the reason in words, as it always does |
 
 Nothing is lost that carries meaning. Grounds, the ring, the current page and every word are exactly as they were. Only the travelling stops.
 
@@ -41,40 +50,30 @@ Motion is added inside a guard. It is never added everywhere and then taken away
 }
 ```
 
-This way round matters. If the still state is written first and is complete, a reader who wants less motion is not relying on anybody remembering to switch something off. A new part cannot forget them, because there is nothing to forget.
-
 ::: do
-The still state first, complete. Then the movement, inside `@media (prefers-reduced-motion: no-preference)`.
+The still state first, complete. Then the movement, inside `@media (prefers-reduced-motion: no-preference)`. A new part cannot forget these readers, because there is nothing to forget.
 :::
 ::: dont
 Movement everywhere, and one rule at the end that sets every duration to almost nothing. An endless loop with a tiny duration does not stop. It spins faster.
 :::
 
-## Nothing starts hidden
+## Three things that could go wrong, and do not
 
-The dangerous kind of entrance is one that hides a thing in the stylesheet and waits for something else to show it. If that something never runs, the thing is never seen.
-
-Here an entrance only writes its first frame inside the animation, and the animation only exists inside the guard. So with less motion there is no first frame, and the thing is drawn as it is. `data-sw-reveal` pauses an animation and nothing more: with no animation there is nothing to pause, and with no script nothing is ever paused.
-
-## A thing that leaves
-
-An exit on its own must still end with the thing gone, or a message that was meant to disappear would sit on the page for good. With less motion a thing that has only an exit is hidden at once.
-
-A thing with both an entrance and an exit, such as a lower third, stays. On a page that is the safe choice: it is better that a reader sees something a little too long than not at all.
-
-## The script checks too
-
-`system.js` asks the same question before it splits a title into words or holds an entrance until it is seen. With less motion it does neither. The title stays one piece of text, which is also what a screen reader gets either way.
+- **Nothing starts hidden.** An entrance only writes its first frame inside the animation, and the animation only exists inside the guard. With less motion there is no first frame, and the thing is drawn as it is. `data-sw-reveal` pauses an animation and nothing more: with no animation there is nothing to pause, and with no script nothing is ever paused.
+- **A thing that leaves still ends up gone.** With less motion a thing that has only an exit is hidden at once, or a message meant to disappear would sit on the page for good. A thing with an entrance and an exit, such as a lower third, stays: better seen a little too long than not at all.
+- **The script checks too.** `system.js` asks the same question before it splits a title into words or holds an entrance until it is seen. With less motion it does neither.
 
 ## How to test it
 
 Turn the setting on and use the page. It takes a minute.
 
-- **macOS**: System Settings, Accessibility, Display, Reduce motion.
-- **Windows**: Settings, Accessibility, Visual effects, Animation effects off.
-- **iOS**: Settings, Accessibility, Motion, Reduce Motion.
-- **Android**: Settings, Accessibility, Remove animations. On some phones it is under Colour and motion.
-- **In a browser's developer tools**: the rendering panel can emulate `prefers-reduced-motion: reduce` without changing the machine.
+| Where | The setting |
+| --- | --- |
+| macOS | System Settings, Accessibility, Display, Reduce motion |
+| Windows | Settings, Accessibility, Visual effects, Animation effects off |
+| iOS | Settings, Accessibility, Motion, Reduce Motion |
+| Android | Settings, Accessibility, Remove animations. On some phones it is under Colour and motion |
+| A browser's developer tools | The rendering panel can emulate `prefers-reduced-motion: reduce` without changing the machine |
 
 Then look for three things:
 

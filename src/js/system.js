@@ -1,5 +1,9 @@
 // The system's script. Everything in the stylesheet works without it; this adds the handful of
 // behaviours HTML does not have yet. It is driven by attributes, binds once, and holds no state.
+// It listens on the document, so a press works on markup that arrived after the page did. The few
+// things that are set up when the page arrives (a title split into words, an entrance held until it is
+// on screen, a carousel's count, a range's line) are set up again by one call: SwarnilSystem.scan().
+// An app calls it after it has drawn a new page. Loading the file a second time does nothing.
 //   <details data-sw-menu>            closes when you press outside it or press Escape
 //   <button data-sw-open="#id">       opens that <dialog>;  <button data-sw-close> closes the one it is in
 //   <button data-sw-copy="text">      copies the text (or, with no value, the code or text beside it)
@@ -8,7 +12,7 @@
 //   <h2 data-sw-split="words">        gives each word the element's entrance, one beat apart
 //   <div data-sw-reveal>              holds an entrance until the thing is on screen
 (() => {
-	if (window.__swSystem) return;
+	if (typeof window === 'undefined' || window.__swSystem) return;
 	window.__swSystem = true;
 	const doc = document;
 
@@ -76,7 +80,7 @@
 
 	// ---- motion: both are extras. Without this script an entrance simply plays when the page arrives.
 	const still = matchMedia('(prefers-reduced-motion: reduce)');
-	const MOTION = /^sw-(in|out|from|to)-|^sw-(quick|slow|ease-cross)$/;
+	const MOTION = /^sw-(in|out|from|to)-|^sw-(quick|slow|ease-cross|ease-over)$/;
 
 	// data-sw-split="words" | "letters": each word (or letter) gets the element's entrance, a beat apart.
 	// The whole line is kept once, out of sight, for anyone who is listening and not looking.
@@ -131,6 +135,13 @@
 	addEventListener('scroll', later, { passive: true });
 	addEventListener('resize', later);
 	if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
-	// for markup that arrives later: SwarnilSystem.scan()
-	window.SwarnilSystem = Object.assign(window.SwarnilSystem || {}, { scan: start });
+	// for markup that arrives later: SwarnilSystem.scan(). It is said to the whole document as 'sw-scan',
+	// so every file of the script that sets something up hears it, in whatever order they were joined.
+	// A file that hangs its set-up on SwarnilSystem by name (a function that takes nothing) is called too.
+	doc.addEventListener('sw-scan', start);
+	const api = (window.SwarnilSystem = window.SwarnilSystem || {});
+	api.scan = () => {
+		doc.dispatchEvent(new Event('sw-scan'));
+		for (const name of Object.keys(api)) if (name !== 'scan' && typeof api[name] === 'function' && !api[name].length) api[name]();
+	};
 })();

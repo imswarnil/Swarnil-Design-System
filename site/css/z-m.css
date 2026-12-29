@@ -1,0 +1,27 @@
+/* Docs-only dress for what the Motion section gained on 2026-12-29: the fifth curve, Drawing a line and
+   Once. None of this is part of the system. */
+
+
+/* ---- a drawing made for a page of the docs: ink lines with round ends, and no fill unless a shape asks.
+   What moves it is the system's own sw-in-draw; this is only what it looks like. */
+.ds-pen { display: block; flex: none; width: 100%; height: auto; overflow: visible; fill: none; stroke: var(--sw-ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ds-pen-sign { max-width: 21rem; }
+.ds-pen-scene { max-width: 10rem; }
+.ds-pen-mark { width: 3.5rem; }
+.ds-pen-done { width: 3rem; }
+.ds-pen-soft { fill: var(--sw-soft); }
+.ds-pen-ink { fill: var(--sw-ink); }
+.ds-pen-on { stroke: var(--sw-bg); }
+/* the letter of the mark, set in the reader's own typeface like the mark itself */
+.ds-pen-letter { fill: var(--sw-bg); stroke: none; font-family: var(--sw-font); font-size: 40px; font-weight: var(--sw-weight-mark); font-stretch: var(--sw-stretch-mark); text-anchor: middle; transform-box: fill-box; transform-origin: center; }
+/* an icon shown large enough for its lines to be followed */
+.sw-icon.ds-pen-icon { width: 4rem; height: 4rem; stroke-width: 1.5; }
+
+/* ---- one thing in the middle of its cell, every cell the same height so a grid of them lines up */
+.ds-pen-box { display: grid; place-items: center; min-height: 8.5rem; }
+.ds-pen-box > .sw-mark { gap: 0.875rem; }
+.ds-pen-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sw-space-5); }
+
+/* ---- a once-motion on a small stage of its own: room round it, because a ring and a shake leave the thing */
+.ds-once { display: grid; place-items: center; min-height: 7.5rem; padding-block: var(--sw-space-3); }
+.ds-once > .sw-field { width: min(100%, 15rem); }

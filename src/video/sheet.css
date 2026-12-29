@@ -1,7 +1,9 @@
 /* The change from one shot to the next. A cut needs nothing from here and is the right answer nearly
    every time. The rest are one family: the next shot arrives with an entrance from the motion page, or
-   a single sheet of ink crosses and the cut happens under it. One sheet, one straight edge, one length
-   of time. Nothing in strips, nothing that turns, nothing that calls itself a wipe from 1998. */
+   a single sheet crosses and the cut happens under it. The sheet is a plain one with a straight edge,
+   or it is one of the two shapes a video here already has: the square of the mark, grown from its
+   corner until it is the frame, and the bar of a lower third, opened until it is a card. One sheet,
+   one length of time. Nothing in strips, nothing that turns, nothing that calls itself a wipe from 1998. */
 @layer sw.video {
 	/* two shots, one on the other. The second in the markup is the one you end on. */
 	.sw-v-cut { position: absolute; inset: 0; overflow: hidden; }
@@ -19,12 +21,57 @@
 	/* the shot under a sheet: it is not seen arriving, it is simply there when the sheet moves on */
 	.sw-v-cut > .sw-v-shot-under { --sw-in-delay: calc(var(--sw-at, 0s) + var(--sw-time-4)); --sw-in-time: var(--sw-time-1); }
 
+	/* ---- the square. The sheet starts as the mark in its corner, grows until it is the frame, and goes
+	   back to being the mark. One scene replaces another under it, so it moves on the even curve. */
+	.sw-v-sheet-square { --sw-v-sq: calc(3.5417 * var(--sw-v)); --sw-in-ease: var(--sw-ease-cross); --sw-out-ease: var(--sw-ease-cross); }
+	/* ---- the bar. The sheet starts as the bar of a lower third, in the page's colour, and opens until it
+	   is the frame: the bar that named a chapter becomes the card that starts it. --sw-v-bar is how long
+	   the bar was. With an exit it then clears like any other sheet. */
+	.sw-v-sheet-bar { --sw-v-bar: calc(31 * var(--sw-v)); --sw-in-ease: var(--sw-ease-cross); background: var(--sw-bg); color: var(--sw-ink); }
+	/* ---- the rule. Not a sheet at all but its edge: one upright hairline that crosses with a reveal,
+	   so the eye has something to follow. It goes on the cut beside a next shot that is wiped in. */
+	.sw-v-sheet-rule { --sw-in-time: var(--sw-time-5); border-left: var(--sw-ring) solid var(--sw-on-media); background: none; opacity: 0; }
+	/* ---- apart. A push with the page showing between the two shots, like two prints slid along a table */
+	.sw-v-cut-apart { --sw-v-gutter: calc(2.5 * var(--sw-v)); background: var(--sw-bg); }
+
 	@media (prefers-reduced-motion: reduce) {
 		.sw-v-sheet { display: none; }
+		/* a sheet that a card is written on has nowhere to go: it stays, as the card's ground */
+		.sw-v-sheet-bar:has(> *) { display: grid; }
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		/* the shot you are leaving goes soft under the one that is coming into focus */
 		.sw-v-shot-soften { animation: sw-v-soften var(--sw-time-5) var(--sw-ease-cross) var(--sw-at, 0s) forwards; }
 		@keyframes sw-v-soften { to { filter: blur(var(--sw-blur)); } }
+		/* a cut on a beat: the next shot is simply there, a little large, and settles for one beat */
+		.sw-v-shot-land { animation: sw-v-land var(--sw-time-5) var(--sw-ease-glide) var(--sw-at, 0s) backwards; }
+		@keyframes sw-v-land { from { opacity: 0; scale: 1.045; } 1% { opacity: 1; scale: 1.045; } }
+
+		.sw-v-sheet-square[class*='sw-in-'] { --sw-in-name: sw-v-square-in; }
+		.sw-v-sheet-square[class*='sw-out-'] { --sw-out-name: sw-v-square-out; }
+		@keyframes sw-v-square-in {
+			from { clip-path: inset(var(--sw-v-safe-y) var(--sw-v-safe-x) calc(100% - var(--sw-v-safe-y) - var(--sw-v-sq)) calc(100% - var(--sw-v-safe-x) - var(--sw-v-sq)) round calc(0.28 * var(--sw-v-sq))); }
+			to { clip-path: inset(0 round 0px); }
+		}
+		@keyframes sw-v-square-out {
+			from { clip-path: inset(0 round 0px); }
+			to { clip-path: inset(var(--sw-v-safe-y) var(--sw-v-safe-x) calc(100% - var(--sw-v-safe-y) - var(--sw-v-sq)) calc(100% - var(--sw-v-safe-x) - var(--sw-v-sq)) round calc(0.28 * var(--sw-v-sq))); }
+		}
+		.sw-v-sheet-bar[class*='sw-in-'] { --sw-in-name: sw-v-bar-in; }
+		@keyframes sw-v-bar-in {
+			from { opacity: 0; clip-path: inset(calc(100% - var(--sw-v-title-y) - 6.8667 * var(--sw-v)) calc(100% - var(--sw-v-safe-x) - var(--sw-v-bar)) var(--sw-v-title-y) var(--sw-v-safe-x) round var(--sw-v-radius-lg)); }
+			16% { opacity: 1; }
+			to { clip-path: inset(0 round 0px); }
+		}
+		.sw-v-sheet-rule[class*='sw-in-'] { --sw-in-name: sw-v-rule-cross; --sw-out-name: none; }
+		@keyframes sw-v-rule-cross {
+			from { opacity: 0; translate: calc((var(--sw-dx) + 1) * 50%) 0; }
+			1% { opacity: 1; }
+			to { opacity: 1; translate: calc((1 - var(--sw-dx)) * 50%) 0; }
+		}
+		.sw-v-cut-apart > .sw-in-slide { --sw-in-name: sw-v-apart-in; }
+		.sw-v-cut-apart > .sw-out-slide { --sw-out-name: sw-v-apart-out; }
+		@keyframes sw-v-apart-in { from { translate: calc(var(--sw-dx) * (100% + var(--sw-v-gutter))) calc(var(--sw-dy) * (100% + var(--sw-v-gutter))); } }
+		@keyframes sw-v-apart-out { to { translate: calc(var(--sw-dx) * (100% + var(--sw-v-gutter))) calc(var(--sw-dy) * (100% + var(--sw-v-gutter))); } }
 	}
 }

@@ -1,0 +1,39 @@
+/* The documentation's own dress for the chart, table, console, dashboard and account pages.
+   None of it is part of the system: every class starts ds-. */
+
+/* how a dashboard is set out, drawn small: each part under a hairline, the main chart the only large one */
+.ds-a1-plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'head head' 'figs figs' 'main main' 'one two' 'when when'; gap: var(--sw-space-4) var(--sw-space-6); width: min(100%, 40rem); margin-inline: auto; }
+.ds-a1-plan > span { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.125rem; min-width: 0; padding-top: var(--sw-space-3); border-top: var(--sw-line-width) solid var(--sw-line); font-size: var(--sw-size-caption); line-height: 1.35; color: var(--sw-ink-3); }
+.ds-a1-plan > span > b { font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); color: var(--sw-ink); }
+.ds-a1-plan > span > em { margin-top: var(--sw-space-3); font-style: normal; }
+/* the title row: the words on the left, the switch on the right, and no rule over it */
+.ds-a1-plan > span:first-child { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sw-space-4); padding-top: 0; border-top: 0; }
+.ds-a1-switch { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; gap: 0.1875rem; }
+.ds-a1-plan > span > .ds-a1-switch { margin-top: 0; }
+.ds-a1-switch > i { width: 1.75rem; height: 0.75rem; border-radius: var(--sw-radius-pill); background: var(--sw-soft); }
+.ds-a1-switch > i:nth-child(2) { background: var(--sw-ink-3); }
+.ds-a1-plan svg { display: block; width: 100%; overflow: visible; fill: none; stroke: var(--sw-ink); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.ds-a1-plan svg path { vector-effect: non-scaling-stroke; }
+.ds-a1-plan svg path + path { stroke: var(--sw-ink-3); stroke-width: 1; stroke-dasharray: 4 3; }
+.ds-a1-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sw-space-4); }
+.ds-a1-figs > i { display: grid; gap: 0.4375rem; }
+.ds-a1-figs > i::before { content: ''; width: 2.25rem; height: 0.625rem; border-radius: 0.125rem; background: var(--sw-ink); }
+.ds-a1-figs svg { height: 0.875rem; }
+.ds-a1-line { height: 6.5rem; margin-top: var(--sw-space-3); border-bottom: var(--sw-line-width) solid var(--sw-line); }
+.ds-a1-bars { display: grid; gap: 0.3125rem; }
+.ds-a1-bars > i { height: 0.5rem; border-radius: 0 0.125rem 0.125rem 0; background: var(--sw-ink); }
+.ds-a1-rows { display: grid; }
+.ds-a1-rows > i { display: flex; align-items: center; justify-content: space-between; height: 0.8125rem; border-bottom: var(--sw-line-width) solid var(--sw-line); }
+.ds-a1-rows > i::before { content: ''; width: 36%; height: 0.25rem; border-radius: 0.125rem; background: var(--sw-soft-2); }
+.ds-a1-rows > i::after { content: ''; width: calc(var(--v) * 0.4); height: 0.25rem; margin-right: calc(40% - var(--v) * 0.4); background: var(--sw-ink); }
+.ds-a1-heat { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 0.125rem; }
+.ds-a1-heat > i { height: 0.625rem; border-radius: 0.125rem; background: var(--sw-soft); }
+.ds-a1-heat > i[data-s='1'] { background: var(--sw-soft-2); }
+.ds-a1-heat > i[data-s='2'] { background: var(--sw-ink-3); }
+.ds-a1-heat > i[data-s='3'] { background: var(--sw-ink); }
+
+/* the end of a tool's top bar, with the account menu held open under the face */
+.ds-a1-bar { width: min(100%, 34rem); min-height: 18.5rem; margin-inline: auto; border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-2); }
+.ds-a1-bar-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sw-space-3); padding: var(--sw-space-2) var(--sw-space-3) var(--sw-space-2) var(--sw-space-4); border-bottom: var(--sw-line-width) solid var(--sw-line); }
+.ds-a1-bar-top > span { display: flex; align-items: center; gap: 0.25rem; }
+.ds-a1-bar-top .sw-menu { margin-left: 0.25rem; }

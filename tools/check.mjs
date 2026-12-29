@@ -40,7 +40,7 @@ export const RULES = {
 	'font-face': 'A font file. The system loads none: the words are set in the reader\'s own typeface.',
 	shadow: 'A shadow. The only one is var(--sw-float), for a thing that floats over the page; a hairline drawn inside is fine.',
 	time: 'A length of time typed in by hand. Use var(--sw-time-1) to var(--sw-time-5).',
-	curve: 'A curve typed in by hand. Use var(--sw-ease), var(--sw-ease-leave), var(--sw-ease-glide) or var(--sw-ease-cross).',
+	curve: 'A curve typed in by hand. Use var(--sw-ease), var(--sw-ease-leave), var(--sw-ease-glide), var(--sw-ease-cross) or var(--sw-ease-over).',
 	layer: 'A z-index typed in by hand. Over the page, use var(--sw-z-bar), var(--sw-z-menu), var(--sw-z-dialog) or var(--sw-z-top); inside one part, -2 to 2 is enough.',
 	important: '!important. A rule outside the system\'s layers already wins; say it there.',
 	outline: 'The keyboard\'s ring taken away with nothing put in its place.',

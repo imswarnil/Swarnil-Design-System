@@ -2,7 +2,7 @@
    is small print; there is no icon unless it says what is being counted, and no number that is not
    true. */
 @layer sw.parts {
-	.sw-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: var(--sw-space-5) var(--sw-gap); }
+	.sw-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--sw-stats-min, 7.5rem), 1fr)); gap: var(--sw-space-5) var(--sw-gap); }
 	/* written label first and number second (a <dt> then a <dd>), shown the other way up */
 	.sw-stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.125rem; min-width: 0; }
 	.sw-stat-num { font-size: 1.75rem; font-weight: var(--sw-weight-title); line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--sw-ink); }
@@ -19,4 +19,20 @@
 	/* one number on its own, as large as a title */
 	.sw-stat-lg .sw-stat-num { font-size: var(--sw-size-h1); line-height: 1.05; letter-spacing: -0.04em; }
 	.sw-stat-lg .sw-stat-label { font-size: var(--sw-size-ui); }
+
+	/* ---- a figure that is followed from one period to the next: how far it moved since the period
+	   before (sw-stat-change), and a small line of where it has been (sw-stat-line, holding a sw-spark).
+	   With either, the stat is a small grid: the number with its change beside it, the label, the line. */
+	.sw-stats:has(.sw-stat-line) { --sw-stats-min: 9.5rem; }
+	/* four of them stand four across or two by two, never three and one left over: under the width
+	   that holds four, the least a column may be jumps from a quarter of the row to a half */
+	.sw-stats:has(.sw-stat-line):has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(clamp(25% - var(--sw-gap), (4 * 9.5rem + 3 * var(--sw-gap) - 100%) * 999, 50% - var(--sw-gap)), 1fr)); }
+	.sw-stat:has(> .sw-stat-change, > .sw-stat-line) { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'num change' 'label label' 'line line'; align-items: baseline; justify-content: start; gap: 0.125rem var(--sw-space-2); }
+	.sw-stat:has(> .sw-stat-change, > .sw-stat-line) > .sw-stat-num { grid-area: num; }
+	.sw-stat:has(> .sw-stat-change, > .sw-stat-line) > .sw-stat-label { grid-area: label; }
+	/* which way and how far, never whether that is good: there is no colour to say it with */
+	.sw-stat-change { grid-area: change; display: inline-flex; align-items: center; gap: 0.1875rem; min-width: 0; font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); line-height: 1.2; color: var(--sw-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.sw-stat-change > .sw-icon { flex: none; width: 0.875rem; height: 0.875rem; }
+	.sw-stat-line { grid-area: line; margin-top: var(--sw-space-3); }
+	.sw-stat-line > .sw-spark { display: block; width: 100%; height: 1.75rem; }
 }

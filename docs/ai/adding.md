@@ -5,6 +5,8 @@ order: 70
 icon: plus
 ---
 
+::: art add-test
+
 ## First, try the page without it
 
 Every part in this system got in the same way: a page was tried without it, and the page was worse. Most of the time the page is better, and the part is never written.
@@ -100,7 +102,7 @@ An example is written as the HTML itself, and the page shows it running with its
 
 ```text
   ::: example
-  <span class="sw-tally"><span class="sw-tally-number">93</span> tokens</span>
+  <span class="sw-tally"><span class="sw-tally-number">96</span> tokens</span>
   :::
 
   ::: do

@@ -1,0 +1,15 @@
+/* Lost. The page a wrong address lands on. On one side, what happened in plain words, the address
+   that was asked for, and a search. On the other, the few places most people were looking for.
+   The number is small print, as a fact. No drawing, no joke, and nothing as tall as the window. */
+@layer sw.parts {
+	.sw-lost { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-7) var(--sw-space-8); align-items: start; }
+	.sw-lost-says { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); align-content: start; }
+	.sw-lost-says > .sw-lead { max-width: 34rem; }
+	/* the address that led nowhere, as it was typed, so that a slip in it can be seen */
+	.sw-lost-asked { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.5rem; font-size: var(--sw-size-small); line-height: 1.6; color: var(--sw-ink-3); }
+	.sw-lost-asked code { min-width: 0; padding: 0.125em 0.4375em; border-radius: var(--sw-radius-1); background: var(--sw-soft); font: 0.9375em/1.4 var(--sw-mono); color: var(--sw-ink); overflow-wrap: anywhere; }
+	/* the search: one field and its button on a line */
+	.sw-lost-find { display: flex; flex-wrap: wrap; gap: var(--sw-space-2); max-width: 30rem; margin-top: var(--sw-space-3); }
+	.sw-lost-find > .sw-input-with { flex: 1 1 12rem; }
+	@media (min-width: 60rem) { .sw-lost { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+}

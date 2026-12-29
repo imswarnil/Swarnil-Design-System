@@ -9,7 +9,7 @@
 //   <label class="sw-upload"><input type="file"> says the chosen file's name in .sw-upload-says, and marks the
 //                                               area (data-sw-over) while a file is held over it
 (() => {
-	if (window.__swFeedback) return;
+	if (typeof window === 'undefined' || window.__swFeedback) return;
 	window.__swFeedback = true;
 	const doc = document;
 
@@ -68,6 +68,8 @@
 
 	const start = () => { for (const el of doc.querySelectorAll('.sw-range')) fill(el); mixed(); };
 	if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
+	// a range or a tick box that arrives later is set up by SwarnilSystem.scan()
+	doc.addEventListener('sw-scan', start);
 
 	// ---- a place to drop a file: say what was chosen, and show that a file is over it
 	doc.addEventListener('change', e => {

@@ -15,6 +15,9 @@
 //   ::: page name [800]   a whole page in a frame of its own (the build writes it to /demos/…): for a pattern
 //   ::: raw               HTML set between the runs of text, as it is
 import { icon } from './icons.mjs';
+import { SAMPLE } from './sample.mjs';
+import { art } from './art.mjs';
+import { toJsx } from './jsx.mjs';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -110,15 +113,29 @@ const RAW = '\u0001';
 const words = text => [...String(text).matchAll(/"([^"]*)"|(\S+)/g)].map(m => (m[1] !== undefined ? m[1] : m[2]));
 const figure = p => `<figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy">${p.caption ? `<figcaption>${inline(p.caption)}</figcaption>` : ''}</figure>`;
 const CALL = { note: 'info', tip: 'tip', warn: 'warn' };
-const FLAGS = new Set(['column', 'left', 'flush', 'wide', 'tall', 'soft', 'dark', 'both', 'nocode', 'replay', 'open', 'frame', 'short', 'grid']);
+const FLAGS = new Set(['column', 'left', 'flush', 'wide', 'tall', 'soft', 'dark', 'both', 'nocode', 'replay', 'open', 'frame', 'short', 'grid', 'two', 'four']);
 
 // In the HTML of an example, {{icon play}} and {{brand youtube}} (with a size in pixels if it is not 18)
 // become the short form a page really uses: an <svg> that points into the sprite, /icons.svg.
 const ICON_SIZE = [[14, ' sw-icon-xs'], [16, ' sw-icon-sm'], [18, ''], [20, ' sw-icon-md'], [24, ' sw-icon-lg'], [Infinity, ' sw-icon-xl']];
-export const expand = html => String(html).replace(/\{\{\s*(icon|brand)\s+([a-z0-9-]+)(?:\s+(\d+))?\s*\}\}/g, (all, kind, name, size) => `<svg class="sw-icon${kind === 'brand' ? ' sw-brand' : ''}${ICON_SIZE.find(([px]) => Number(size || 18) <= px)[1]}" aria-hidden="true"><use href="/icons.svg#${kind === 'brand' ? 'brand-' : ''}${name}"/></svg>`);
+// {{bar Videos}}, {{foot}}, {{crumbs Home / Videos / A title}}, {{share}}, {{ad leaderboard}} and {{skip}}
+// are the sample site's own bar, foot and so on (site/sample.mjs), written out in full before the icons are.
+export const expand = html => String(html)
+	.replace(/\{\{\s*(bar|foot|crumbs|share|ad|skip|app)\b([^}]*)\}\}/g, (all, part, rest) => SAMPLE[part](rest.trim()))
+	.replace(/\{\{\s*art\s+([a-z0-9-]+)\s*\}\}/g, (all, name) => art(name))
+	.replace(/\{\{\s*(icon|brand)\s+([a-z0-9-]+)(?:\s+(\d+))?\s*\}\}/g, (all, kind, name, size) => `<svg class="sw-icon${kind === 'brand' ? ' sw-brand' : ''}${ICON_SIZE.find(([px]) => Number(size || 18) <= px)[1]}" aria-hidden="true"><use href="/icons.svg#${kind === 'brand' ? 'brand-' : ''}${name}"/></svg>`);
 
 // what a block can ask the build for (a table of tokens, the classes of a stylesheet): set by build.mjs
 export const hooks = {};
+
+// The code folded under an example, written twice: the HTML that drew it, and the same thing as JSX for
+// React (site/jsx.mjs). Each has the pair of buttons that changes between the two (site/js/code.js,
+// site/css/z-f.css). With no script the HTML shows and the buttons are not drawn.
+function exampleCode(html, open = false) {
+	const pick = as => `<span class="ds-code-pick" role="group" aria-label="Show the code as">${[['html', 'HTML'], ['react', 'React']].map(([id, name]) => `<button type="button" data-ds-code-as="${id}" aria-pressed="${id === as}">${name}</button>`).join('')}</span>`;
+	const view = (as, code, says) => `<div class="ds-code-view" data-ds-code-view="${as}">${codeBlock(code, 'html', as === 'html' ? 'HTML' : 'React').replace('<span class="sw-code-lang">html</span>', pick(as) + says)}</div>`;
+	return `<details class="ds-ex-code"${open ? ' open' : ''}><summary>${icon('code', 14)}Code${icon('down', 14)}</summary>${view('html', html, '<a class="sw-code-lang ds-code-also" href="/start/frameworks/">Vue, Svelte and Astro take this as it is</a>')}${view('react', toJsx(html), '<span class="sw-code-lang">jsx</span>').replace('class="language-html"', 'class="language-jsx"')}</details>`;
+}
 
 function block(kind, rest, body) {
 	if (CALL[kind]) return `<aside class="sw-note${kind === 'warn' ? ' sw-note-warn' : ''}">${icon(CALL[kind], 18)}<div>${rest.trim() ? `<p><strong>${inline(rest.trim())}</strong></p>` : ''}${markdown(body)}</div></aside>`;
@@ -129,7 +146,7 @@ function block(kind, rest, body) {
 		const html = expand(noScript(body)).trim();
 		const stage = theme => `<div class="ds-stage"${theme ? ` data-sw-theme="${theme}"` : ''}>${html}</div>`;
 		const tools = `<p class="ds-ex-tools">${has('replay') ? `<button type="button" class="sw-btn sw-btn-sm sw-btn-quiet" data-ds-replay>${icon('repeat', 14)}Replay</button>` : ''}${has('both') || has('dark') ? '' : `<button type="button" class="sw-btn sw-btn-sm sw-btn-quiet" data-ds-flip aria-pressed="false" title="Show this in the other theme">${icon('palette', 14)}Other theme</button>`}</p>`;
-		const code = has('nocode') ? '' : `<details class="ds-ex-code"${has('open') ? ' open' : ''}><summary>${icon('code', 14)}Code${icon('down', 14)}</summary>${codeBlock(html, 'html', 'HTML')}</details>`;
+		const code = has('nocode') ? '' : exampleCode(html, has('open'));
 		return `${RAW}<figure class="ds-ex${flags.map(f => ` ds-ex-${f}`).join('')}">${tools}${has('both') ? `<div class="ds-ex-pair">${stage('light')}${stage('dark')}</div>` : stage(has('dark') ? 'dark' : '')}${code}</figure>`;
 	}
 	if (kind === 'do' || kind === 'dont') {
@@ -147,7 +164,43 @@ function block(kind, rest, body) {
 		const html = expand(noScript(body)).trim();
 		const src = hooks.demo ? hooks.demo(name, html) : '';
 		if (!src) return '';
-		return `${RAW}<figure class="ds-ex ds-ex-page"><p class="ds-ex-tools"><button type="button" class="sw-btn sw-btn-sm sw-btn-quiet" data-ds-width="1280" aria-pressed="true">${icon('monitor', 14)}Wide</button><button type="button" class="sw-btn sw-btn-sm sw-btn-quiet" data-ds-width="390" aria-pressed="false">${icon('phone', 14)}Phone</button><a class="sw-btn sw-btn-sm sw-btn-quiet" href="${esc(src)}">${icon('external', 14)}Open</a></p><div class="ds-stage ds-page" data-ds-page style="--ds-h: ${tall}px"><iframe src="${esc(src)}" title="${esc(name)}, as a whole page"></iframe></div><details class="ds-ex-code"><summary>${icon('code', 14)}Code${icon('down', 14)}</summary>${codeBlock(html, 'html', 'HTML')}</details></figure>`;
+		return `${RAW}<figure class="ds-ex ds-ex-page"><p class="ds-ex-tools"><button type="button" class="sw-btn sw-btn-sm sw-btn-quiet" data-ds-width="1280" aria-pressed="true">${icon('monitor', 14)}Wide</button><button type="button" class="sw-btn sw-btn-sm sw-btn-quiet" data-ds-width="390" aria-pressed="false">${icon('phone', 14)}Phone</button><a class="sw-btn sw-btn-sm sw-btn-quiet" href="${esc(src)}">${icon('external', 14)}Open</a></p><div class="ds-stage ds-page" data-ds-page style="--ds-h: ${tall}px"><iframe src="${esc(src)}" title="${esc(name)}, as a whole page" allowfullscreen></iframe></div>${exampleCode(html)}</figure>`;
+	}
+	// a part with its pieces numbered: the thing itself, then a line for each piece as  selector | name | what it is
+	// and, if the pin should not sit on the piece's top left corner, where: | top | right | bottom | left
+	if (kind === 'anatomy') {
+		const flags = words(rest).filter(f => FLAGS.has(f));
+		const cut = body.split(/^---\s*$/m);
+		const html = expand(noScript(cut[0])).trim();
+		const pins = (cut[1] || '').split('\n').map(l => l.split('|').map(c => c.trim())).filter(c => c.length >= 2 && c[0]);
+		return `${RAW}<figure class="ds-ex ds-anatomy${flags.map(f => ` ds-ex-${f}`).join('')}" data-ds-anatomy><div class="ds-stage">${html}</div><ol class="ds-pins">${pins.map(([sel, name, says, at]) => `<li data-ds-pin="${esc(sel)}"${at ? ` data-ds-at="${esc(at)}"` : ''}><b>${inline(name)}</b>${says ? `<span>${inline(says)}</span>` : ''}</li>`).join('')}</ol></figure>`;
+	}
+	// what moves when: a line for each thing as  name | from | to , in thousandths of a second
+	if (kind === 'track') {
+		const rows = body.split('\n').map(l => l.split('|').map(c => c.trim())).filter(c => c.length >= 3 && c[0]).map(([name, a, b, ...more]) => ({ name, a: Number(a) || 0, b: Number(b) || 0, more: more.map(Number).filter(n => !Number.isNaN(n)) }));
+		if (!rows.length) return '';
+		const total = Number(words(rest).find(w => /^\d+$/.test(w))) || Math.max(...rows.map(x => Math.max(x.b, ...x.more)));
+		// with the word "minutes" the numbers are seconds of a whole video, and are written 1:20
+		const long = words(rest).includes('minutes');
+		const clock = n => `${Math.floor(n / 60)}:${String(Math.round(n % 60)).padStart(2, '0')}`;
+		const sec = n => (long ? clock(n) : `${(n / 1000).toFixed(2).replace(/0$/, '')} s`);
+		const step = long ? (total <= 120 ? 30 : total <= 360 ? 60 : 120) : total <= 600 ? 100 : total <= 1500 ? 250 : total <= 4000 ? 500 : total <= 10000 ? 1000 : total <= 24000 ? 2000 : 5000;
+		const ticks = []; for (let t = 0; t <= total; t += step) ticks.push(t);
+		// a thing that comes back (a lower third at each chapter) can have several blocks:  name | 20 | 24 | 60 | 64
+		const spans = x => { const out = [[x.a, x.b]]; for (let n = 0; n + 1 < x.more.length; n += 2) out.push([x.more[n], x.more[n + 1]]); return out; };
+		return `${RAW}<figure class="ds-track" style="--ds-total:${total}"><ol>${rows.map(x => `<li><b>${inline(x.name)}</b><span class="ds-track-lane">${spans(x).map(([a2, b2]) => `<i style="--a:${a2};--b:${b2}"></i>`).join('')}</span><small>${x.more.length ? `${spans(x).length} times` : `${sec(x.a)} to ${sec(x.b)}`}</small></li>`).join('')}</ol><p class="ds-track-rule" aria-hidden="true"><span></span><span class="ds-track-ticks">${ticks.map(t => `<i style="--a:${t}">${long ? clock(t) : t ? sec(t).replace(' s', '') : '0'}</i>`).join('')}</span><span>${long ? 'minutes' : 'seconds'}</span></p></figure>`;
+	}
+	// a thing to try the entrances on: the element marked data-ds-play takes the classes that are picked
+	if (kind === 'play') {
+		const given = words(rest);
+		const flags = given.filter(f => FLAGS.has(f));
+		const FAMILIES = ['build', 'slide', 'fade', 'wipe', 'line', 'blur', 'scale', 'rise'];
+		const family = given.find(w => FAMILIES.includes(w)) || 'build';
+		const side = given.find(w => ['left', 'right', 'top', 'bottom'].includes(w)) || 'left';
+		const html = expand(noScript(body)).trim();
+		const pick = (attr, value, label, on) => `<button type="button" class="sw-tag" data-ds-${attr}="${value}" aria-pressed="${on ? 'true' : 'false'}">${label}</button>`;
+		const cap = w => w[0].toUpperCase() + w.slice(1);
+		return `${RAW}<figure class="ds-ex ds-play${flags.map(f => ` ds-ex-${f}`).join('')}" data-ds-playground data-ds-family="${family}" data-ds-side="${side}"><div class="ds-stage">${html}</div><div class="ds-play-bar"><p class="ds-play-set"><span>Arrives</span>${FAMILIES.map(f => pick('family', f, cap(f), f === family)).join('')}</p><p class="ds-play-set"><span>From the</span>${['left', 'right', 'top', 'bottom'].map(x => pick('side', x, cap(x), x === side)).join('')}</p><p class="ds-play-set"><span>Pace</span>${pick('tempo', 'quick', 'Quick', false)}${pick('tempo', '', 'Usual', true)}${pick('tempo', 'slow', 'Slow', false)}</p><p class="ds-play-set ds-play-end">${pick('leave', '1', 'And leaves', false)}<button type="button" class="sw-btn sw-btn-sm" data-ds-again>${icon('repeat', 14)}Replay</button></p></div><p class="ds-play-code"><code data-ds-classes></code><button type="button" class="sw-btn sw-btn-sm sw-btn-quiet" data-sw-copy="" data-ds-copy>${icon('copy', 14)}<span>Copy</span></button></p></figure>`;
 	}
 	if (kind === 'cards') {
 		const links = [...body.matchAll(/^\s*[-*]\s+(?:([a-z-]+)\s+)?\[([^\]]+)\]\(([^)\s]+)\)\s*(.*)$/gm)].filter(m => safeUrl(m[3]));

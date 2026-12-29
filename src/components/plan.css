@@ -1,0 +1,41 @@
+/* Plan. What an account is, said once: a card with the reader's name on it, and beside it what the
+   account opens, as a short list of ticks with one button under it. There is one plan and it is
+   free, so there is no table of tiers and no price.
+   The dash is the page a member lands on: who they are across the top, then a few parts, each a
+   small head and one thing under it, set apart by a hairline and never by a box. */
+@layer sw.parts {
+	/* ---- the plan: the card and what it opens, side by side on the soft ground */
+	.sw-plan { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-5); align-items: center; padding: var(--sw-space-4); border-radius: var(--sw-radius-3); background: var(--sw-soft); }
+	/* the account drawn as what it is. Put sw-flip beside it, so it reads the other way round. */
+	.sw-plan-card { display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: var(--sw-space-5); aspect-ratio: 8 / 5; padding: var(--sw-space-5); border-radius: var(--sw-radius-2); }
+	.sw-plan-card > p { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.125rem; line-height: 1.3; }
+	.sw-plan-card small { font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+	.sw-plan-card b { overflow: hidden; font-size: var(--sw-size-h2); font-weight: var(--sw-weight-title); letter-spacing: -0.025em; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
+	.sw-plan-card span:not([class]) { font-size: var(--sw-size-ui); color: var(--sw-ink-2); }
+	/* what it is called, what it costs, what it opens */
+	.sw-plan-says { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-4); align-content: start; min-width: 0; padding: var(--sw-space-2); }
+	.sw-plan-name { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sw-space-4); font-size: var(--sw-size-h3); font-weight: var(--sw-weight-strong); line-height: 1.2; }
+	.sw-plan-name > b { font-size: var(--sw-size-h1); font-weight: var(--sw-weight-title); line-height: 1; letter-spacing: var(--sw-tracking-title); }
+	.sw-plan-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); }
+	.sw-plan-list > li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0 var(--sw-space-3); font-size: var(--sw-size-ui); line-height: 1.45; color: var(--sw-ink-2); }
+	.sw-plan-list > li > .sw-icon { width: 1rem; height: 1rem; margin-top: 0.1875rem; color: var(--sw-ink); }
+	.sw-plan-list b { display: block; font-weight: var(--sw-weight-strong); color: var(--sw-ink); }
+	@media (min-width: 48rem) {
+		.sw-plan { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sw-space-7); padding: var(--sw-space-5); }
+		.sw-plan-says { padding: var(--sw-space-2) var(--sw-space-4) var(--sw-space-2) 0; }
+	}
+
+	/* ---- the dash: who you are here, then a few parts */
+	.sw-dash-who { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sw-space-4) var(--sw-space-6); }
+	.sw-dash-who > :first-child { display: flex; align-items: center; gap: var(--sw-space-4); min-width: 0; }
+	.sw-dash { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-7) var(--sw-space-8); align-items: start; }
+	.sw-dash-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-4); align-content: start; min-width: 0; padding-top: var(--sw-space-5); border-top: var(--sw-line-width) solid var(--sw-line); }
+	.sw-dash-part > .sw-head { margin-bottom: 0; }
+	/* the member's own card, on their page: the size of a card, not of the column */
+	.sw-dash-part > .sw-plan-card { width: min(100%, 22rem); }
+	@media (min-width: 56rem) {
+		.sw-dash { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		/* a part that takes the whole width: where you stopped, the way out */
+		.sw-dash-wide { grid-column: 1 / -1; }
+	}
+}

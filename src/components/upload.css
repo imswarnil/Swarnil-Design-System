@@ -19,4 +19,7 @@
 	.sw-upload-says { font-weight: var(--sw-weight-strong); color: var(--sw-ink); overflow-wrap: anywhere; }
 	.sw-upload-says:empty { display: none; }
 	.sw-upload[data-sw-has] { border-style: solid; }
+	/* slim: one line across the top of a screen that already shows the files, such as a library while files arrive */
+	.sw-upload-slim { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem var(--sw-space-3); padding: var(--sw-space-4) var(--sw-space-5); }
+	.sw-upload-slim > .sw-icon { margin-bottom: 0; }
 }

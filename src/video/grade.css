@@ -1,0 +1,21 @@
+/* Grade. The one thing done to a picture's colours, and it is done to every picture alike: that is
+   what makes a channel look like one channel. A look is a short list of filter functions, kept in
+   --sw-grade. On a picture or a video the class is its look. On anything else (a page, a post, a
+   gallery, a frame) it is the look of every picture and video inside, and of nothing but those: the
+   words, the bars and the grounds stay the seven greys. On a page the class is sw-grade-<look>; on a
+   frame it is sw-v-grade-<look>. One look to a site. sw-grade-none takes it off a single picture: a
+   screenshot, a diagram, a still that was graded in the edit.
+
+   The numbers are not typed here first. They are site/grade.mjs's, which also writes each look as a
+   .cube file for an editor, so that a photograph on a page and a shot in a video get the same sums.
+   test/grade.test.mjs fails when this file and that one stop agreeing. */
+@layer sw.video {
+	.sw-grade-base, .sw-v-grade-base { --sw-grade: contrast(1.1) saturate(0.9); }
+	.sw-grade-warm, .sw-v-grade-warm { --sw-grade: sepia(0.2) contrast(1.1) saturate(1.12); }
+	.sw-grade-cool, .sw-v-grade-cool { --sw-grade: invert(1) sepia(0.2) invert(1) contrast(1.06) saturate(1.12); }
+	.sw-grade-mono, .sw-v-grade-mono { --sw-grade: grayscale(1) contrast(1.15); }
+	.sw-grade-none, .sw-v-grade-none { --sw-grade: none; }
+
+	/* where a look lands: on the picture that wears the class, and on every picture inside a thing that wears it */
+	:is(img, video):is([class*='sw-grade-'], [class*='sw-v-grade-']), :is([class*='sw-grade-'], [class*='sw-v-grade-']) :is(img, video) { filter: var(--sw-grade); }
+}

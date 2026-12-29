@@ -1,0 +1,20 @@
+/* ---- the chat and the outline, shown in a page of the docs */
+/* a chat standing on a stage: it needs a height, because its thread is the thing that scrolls */
+.ds-chat { width: 100%; --sw-chat-height: 34rem; text-align: left; }
+.ds-chat-short { --sw-chat-height: 22rem; }
+.ds-chat-tall { --sw-chat-height: 40rem; }
+/* one turn, or the box, with no thread round it */
+.ds-chat-solo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-6); width: min(100%, var(--sw-measure)); --sw-pad: 0px; text-align: left; }
+.ds-chat-solo > .sw-chat-box { margin-block: 0; }
+/* as tall as what it holds, so nothing in it scrolls and a numbered pin stays on its piece at any width */
+.ds-chat-whole { --sw-chat-height: auto; --sw-pad: 2rem; }
+/* the things under an answer, drawn showing: on the page they wait for the pointer */
+.ds-chat-show .sw-chat-acts { opacity: 1; }
+/* a chat at a phone's width */
+.ds-chat-phone { width: 22rem; max-width: 100%; margin-inline: auto; border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-3); overflow: hidden; --sw-chat-height: 32rem; text-align: left; }
+.ds-ex-flush > .ds-stage:has(> .ds-chat) { min-height: 0; }
+/* an outline on a stage */
+.ds-outline { width: min(100%, 44rem); text-align: left; }
+.ds-outline-narrow { width: min(100%, 21rem); }
+/* a whole screen of the tool at a phone's width */
+.ds-a3-phone { width: 22rem; max-width: 100%; margin-inline: auto; border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-3); overflow: hidden; --sw-app-height: 36rem; text-align: left; }

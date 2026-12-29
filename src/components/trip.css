@@ -1,7 +1,9 @@
 /* Trip. A journey written up. At the top the picture sits beside the facts: where, when, how long,
    what it cost. Under that the route is a list of numbered stops joined by one line, and between
    two stops it can say how you got from one to the next. For things done in an order with no
-   travelling between them, use steps. */
+   travelling between them, use steps.
+   On the page that lists every trip, each is a card with its picture beside it and its stops said
+   on one line, numbered the same way. */
 @layer sw.parts {
 	/* the picture beside the facts */
 	.sw-trip { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-5) var(--sw-space-7); align-items: start; }
@@ -26,4 +28,15 @@
 	.sw-route-leg > .sw-icon { width: 0.9375rem; height: 0.9375rem; }
 	/* where the traveller is now, or the stop this page is about */
 	.sw-route > li[aria-current]::before { background: var(--sw-ink); color: var(--sw-bg); }
+
+	/* ---- the travel page: the trips, one under another, with room between them */
+	.sw-trips { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-7); }
+	.sw-trips .sw-tags { margin-bottom: var(--sw-space-3); }
+	/* the picture takes the smaller share here: there are several trips, and each has words to read */
+	@media (min-width: 40rem) { .sw-trips > li > .sw-card-side { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+	/* the stops of one trip on one line, for its card: numbered, joined by a short line */
+	.sw-trip-stops { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sw-space-2) 0; margin-top: var(--sw-space-4); counter-reset: sw-stop; font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); line-height: 1.3; color: var(--sw-ink); }
+	.sw-trip-stops > li { display: inline-flex; align-items: center; gap: 0.4375rem; counter-increment: sw-stop; white-space: nowrap; }
+	.sw-trip-stops > li::before { content: counter(sw-stop); display: grid; place-items: center; width: 1.375rem; height: 1.375rem; border-radius: var(--sw-radius-1); background: var(--sw-soft); font-size: var(--sw-size-caption); font-variant-numeric: tabular-nums; line-height: 1; }
+	.sw-trip-stops > li:not(:last-child)::after { content: ''; width: 1.25rem; height: var(--sw-line-width); margin-inline: 0.25rem 0.6875rem; background: var(--sw-ink-3); }
 }

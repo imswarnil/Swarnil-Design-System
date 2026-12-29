@@ -1,7 +1,7 @@
 /* On video: the documentation's own dress for the pages that show frames. Not part of the system. */
 
 /* a frame that is not flush with its stage gets the corner a picture has on a page */
-.ds-ex:not(.ds-ex-flush) > .ds-stage > .sw-v-frame { border-radius: var(--sw-radius-2); }
+.ds-ex:not(.ds-ex-flush) > .ds-stage .sw-v-frame { border-radius: var(--sw-radius-2); }
 /* over a photograph the stage's two buttons need a ground of their own to be read */
 .ds-ex-flush:has(.sw-v-frame) > .ds-ex-tools .sw-btn { background: var(--sw-bg); color: var(--sw-ink-2); }
 .ds-ex-flush:has(.sw-v-frame) > .ds-ex-tools .sw-btn:hover { background: var(--sw-soft); color: var(--sw-ink); }
@@ -10,7 +10,7 @@
 /* a short on an ordinary stage: as wide as a phone */
 .ds-stage > .sw-v-frame-tall { width: min(100%, 17.5rem); }
 /* a frame in the page's colour on a stage in the page's colour needs an edge to be seen at all */
-.ds-ex:not(.ds-ex-flush) > .ds-stage > .sw-v-frame-page, .ds-rule .sw-v-frame-page { outline: var(--sw-line-width) solid var(--sw-line); outline-offset: calc(-1 * var(--sw-line-width)); }
+.ds-ex:not(.ds-ex-flush) > .ds-stage .sw-v-frame-page, .ds-rule .sw-v-frame-page { outline: var(--sw-line-width) solid var(--sw-line); outline-offset: calc(-1 * var(--sw-line-width)); }
 /* the stage's two buttons sit top right, which is where a frame keeps its mark: move them out of its way */
 .ds-ex-flush:has(.sw-v-mark) > .ds-ex-tools { right: auto; left: 0.5rem; }
 .ds-ex-flush:has(.sw-v-mark):has(.sw-v-chip-corner) > .ds-ex-tools { left: 50%; translate: -50% 0; }

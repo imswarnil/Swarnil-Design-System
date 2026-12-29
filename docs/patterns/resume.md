@@ -1,79 +1,135 @@
 ---
 title: A resume
-summary: A working life on one page, read in a minute and then printed. Two columns, one joined line of years, and it fits a sheet.
-order: 80
+summary: A working life on one page, read in a minute and then printed. Work and study on two joined lines, skills as a cloud, and it fits a sheet.
+group: Work
+order: 51
 icon: work
 css: cv
 ---
 
-::: shape resume
-
-A resume is read fast by somebody deciding whether to write to you. They look for three things in this order: who you are and how to reach you, what you have done lately, and whether you know the thing they need. The shape puts those three where the eye lands, and then gets out of the way.
-
-It is also the one page on a site that is still printed. So it is built to fit a sheet of paper, with nothing of the site round it.
-
-## The whole page
-
 The person here is made up, and so is every line about them.
 
-::: page "a resume" 1180
-<a class="sw-skip sw-print-off" href="#main">Skip to the page</a>
-<header class="sw-bar sw-print-off"><div class="sw-wrap sw-bar-in"><a class="sw-mark" href="#" aria-label="swarnil, first page"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></a><nav class="sw-nav" aria-label="Main"><a href="#">{{icon play 16}}Videos</a><a href="#">{{icon pen 16}}Writing</a><a href="#">{{icon box 16}}Projects</a><a href="#" aria-current="true">{{icon person 16}}About</a></nav><div class="sw-bar-end"><details class="sw-menu sw-menu-end sw-bar-menu" data-sw-menu><summary class="sw-bar-btn" aria-label="Menu">{{icon menu}}</summary><div class="sw-menu-panel"><a href="#">{{icon play}}Videos</a><a href="#">{{icon pen}}Writing</a><a href="#">{{icon box}}Projects</a><a href="#" aria-current="true">{{icon person}}About</a></div></details></div></div></header>
+::: page "a resume" 1400
+{{skip}}
+{{bar About}}
 <main id="main" class="sw-cv sw-section">
-<nav class="sw-crumbs sw-print-off" aria-label="Where you are"><ol><li><a href="#">{{icon home 14}}Home</a></li><li><a href="#">About</a></li><li><span aria-current="page">Resume</span></li></ol></nav>
+{{crumbs Home / About / Resume}}
 <header class="sw-cv-top">
 <div class="sw-cv-who"><span class="sw-face sw-face-lg" aria-hidden="true">A</span><div><h1 class="sw-cv-name">A. Reader</h1><p class="sw-cv-role">Developer who writes. Lisbon, and anywhere with a connection.</p></div></div>
 <div class="sw-stack sw-stack-3">
-<p class="sw-cv-reach"><a href="#">{{brand github}}GitHub</a><a href="#">{{icon globe}}areader.example</a><a href="#">{{icon rss}}Writing</a></p>
-<p class="sw-btns sw-print-off"><a class="sw-btn sw-btn-ink" href="#">{{icon send 16}}Hire me</a><a class="sw-btn" href="#">{{icon download 16}}Resume as a PDF</a></p>
+<p class="sw-cv-reach"><a href="#main">{{brand github}}GitHub</a><a href="#main">{{icon globe}}areader.example</a><a href="#main">{{icon rss}}Writing</a></p>
+<p class="sw-btns"><a class="sw-btn sw-btn-ink" href="#main">{{icon send 16}}Hire me</a><a class="sw-btn" href="#main">{{icon print 16}}Print, or save as a PDF</a></p>
 </div>
 </header>
 <div class="sw-cv-cols">
 <div class="sw-cv-main">
 <section class="sw-cv-part"><h2 class="sw-cv-title">{{icon person}}In short</h2><p class="sw-cv-says">I build small, fast websites and write down how they work. Most of the last ten years went into publishing tools: the things writers type into and readers never notice.</p></section>
-<section class="sw-cv-part"><h2 class="sw-cv-title">{{icon history}}Experience and education</h2>
+<section class="sw-cv-part"><h2 class="sw-cv-title">{{icon company}}Experience</h2>
 <ol class="sw-timeline">
 <li><div class="sw-timeline-row"><span class="sw-timeline-mark">{{icon company}}</span><span class="sw-timeline-when">2022 to now</span><span class="sw-timeline-head"><span class="sw-timeline-name">Lead developer</span><span class="sw-timeline-at">A small studio · Lisbon</span></span></div><div class="sw-timeline-more"><ul><li>Rebuilt the publishing tool four magazines write in, and took a page's weight down by two thirds.</li><li>Wrote the house rules for markup and reviewed every change against them.</li></ul></div></li>
 <li><div class="sw-timeline-row"><span class="sw-timeline-mark">{{icon company}}</span><span class="sw-timeline-when">2018 to 2022</span><span class="sw-timeline-head"><span class="sw-timeline-name">Developer</span><span class="sw-timeline-at">An agency · Porto</span></span></div><div class="sw-timeline-more"><ul><li>Built sites for museums and two newspapers, each with an editor the staff could learn in an afternoon.</li><li>Started the agency's accessibility checks, which every project still runs.</li></ul></div></li>
 <li><div class="sw-timeline-row"><span class="sw-timeline-mark">{{icon pen}}</span><span class="sw-timeline-when">2016 to 2018</span><span class="sw-timeline-head"><span class="sw-timeline-name">Writer and editor</span><span class="sw-timeline-at">A weekly about the web</span></span></div><div class="sw-timeline-more"><p>A column a week on how things on the web are made, and the editing of everybody else's.</p></div></li>
+</ol>
+</section>
+<section class="sw-cv-part"><h2 class="sw-cv-title">{{icon cap}}Education</h2>
+<ol class="sw-timeline">
+<li><div class="sw-timeline-row"><span class="sw-timeline-mark">{{icon cap}}</span><span class="sw-timeline-when">2019</span><span class="sw-timeline-head"><span class="sw-timeline-name">Typography, an evening course</span><span class="sw-timeline-at">An art school · Porto</span></span></div></li>
 <li><div class="sw-timeline-row"><span class="sw-timeline-mark">{{icon cap}}</span><span class="sw-timeline-when">2012 to 2016</span><span class="sw-timeline-head"><span class="sw-timeline-name">Computer science, first degree</span><span class="sw-timeline-at">A university · Coimbra</span></span></div></li>
 </ol>
+</section>
+<section class="sw-cv-part"><h2 class="sw-cv-title">{{icon box}}Projects</h2>
+<ul class="sw-rows sw-rows-tight">
+<li><a class="sw-row" href="#main"><span class="sw-row-text"><span class="sw-row-name">Receipts</span><span class="sw-row-line">Adds up a folder of receipts and says where the month went.</span></span><span class="sw-row-end">Tool · 2026</span></a></li>
+<li><a class="sw-row" href="#main"><span class="sw-row-text"><span class="sw-row-name">Plain</span><span class="sw-row-line">A theme for a blog with one column and nothing else.</span></span><span class="sw-row-end">Theme · 2023</span></a></li>
+</ul>
 </section>
 </div>
 <aside class="sw-cv-side" aria-label="At a glance">
 <section class="sw-cv-part"><h2 class="sw-cv-title">{{icon eye}}At a glance</h2>
-<dl class="sw-facts"><div><dt>Based in</dt><dd>Lisbon</dd></div><div><dt>Works</dt><dd>Remote, or two days on site</dd></div><div><dt>Free from</dt><dd>March</dd></div><div><dt>Speaks</dt><dd>Portuguese, English</dd></div></dl>
+<dl class="sw-facts"><div><dt>Based in</dt><dd>Lisbon</dd></div><div><dt>Works</dt><dd>Remote, or two days on site</dd></div><div><dt>Free from</dt><dd>March</dd></div></dl>
 </section>
 <section class="sw-cv-part"><h2 class="sw-cv-title">{{icon wrench}}Skills</h2>
-<ul class="sw-cv-list">
-<li><span class="sw-tile sw-tile-sm">{{brand html 16}}</span><span><b>HTML and CSS</b><small>Every day, for ten years</small></span></li>
-<li><span class="sw-tile sw-tile-sm">{{brand javascript 16}}</span><span><b>JavaScript</b><small>In the browser and on a server</small></span></li>
-<li><span class="sw-tile sw-tile-sm">{{brand node 16}}</span><span><b>Node</b><small>Build tools and small services</small></span></li>
-<li><span class="sw-tile sw-tile-sm">{{icon access 16}}</span><span><b>Accessibility</b><small>Audits, and fixing what they find</small></span></li>
-<li><span class="sw-tile sw-tile-sm">{{icon pen 16}}</span><span><b>Writing</b><small>Docs people finish reading</small></span></li>
+<div>
+<ul class="sw-cloud">
+<li class="sw-cloud-4">HTML and CSS<span class="sw-sr">, every day</span></li>
+<li class="sw-cloud-3">JavaScript<span class="sw-sr">, most days</span></li>
+<li class="sw-cloud-2">Node<span class="sw-sr">, most weeks</span></li>
+<li class="sw-cloud-4">Accessibility<span class="sw-sr">, every day</span></li>
+<li>Python<span class="sw-sr">, now and then</span></li>
+<li class="sw-cloud-3">Writing<span class="sw-sr">, most days</span></li>
+<li class="sw-cloud-2">Build tools<span class="sw-sr">, most weeks</span></li>
+<li class="sw-cloud-3">Page weight<span class="sw-sr">, most days</span></li>
+<li>SQL<span class="sw-sr">, now and then</span></li>
+<li class="sw-cloud-2">Typography<span class="sw-sr">, most weeks</span></li>
+<li class="sw-cloud-2">Print styles<span class="sw-sr">, most weeks</span></li>
+<li>Teaching<span class="sw-sr">, now and then</span></li>
+</ul>
+<p class="sw-cloud-key">The larger the word, the more often it is used.</p>
+</div>
+</section>
+<section class="sw-cv-part"><h2 class="sw-cv-title">{{icon talk}}Languages</h2>
+<div class="sw-stack sw-stack-3">
+<div class="sw-meter"><div class="sw-meter-top"><span class="sw-meter-name" id="cv-pt">Portuguese</span><span class="sw-meter-says">First language</span></div><div class="sw-meter-bar" role="meter" aria-labelledby="cv-pt" aria-valuemin="0" aria-valuemax="6" aria-valuenow="6" aria-valuetext="First language, level 6 of 6" style="--sw-at: 100%"></div></div>
+<div class="sw-meter"><div class="sw-meter-top"><span class="sw-meter-name" id="cv-en">English</span><span class="sw-meter-says">C1, works in it</span></div><div class="sw-meter-bar" role="meter" aria-labelledby="cv-en" aria-valuemin="0" aria-valuemax="6" aria-valuenow="5" aria-valuetext="C1, level 5 of 6" style="--sw-at: 83.3%"></div></div>
+<div class="sw-meter"><div class="sw-meter-top"><span class="sw-meter-name" id="cv-es">Spanish</span><span class="sw-meter-says">A2, gets by</span></div><div class="sw-meter-bar" role="meter" aria-labelledby="cv-es" aria-valuemin="0" aria-valuemax="6" aria-valuenow="2" aria-valuetext="A2, level 2 of 6" style="--sw-at: 33.3%"></div></div>
+<p class="sw-small">A full bar is the sixth of the six European levels, A1 to C2.</p>
+</div>
+</section>
+<section class="sw-cv-part"><h2 class="sw-cv-title">{{icon verified}}Certificates</h2>
+<ul class="sw-certs">
+<li><article class="sw-cert"><span class="sw-tile sw-tile-sm">{{icon verified 16}}</span><div class="sw-cert-text"><h3 class="sw-cert-name">Web accessibility specialist</h3><p class="sw-cert-by">An accessibility association</p></div><p class="sw-cert-foot"><span><time datetime="2023-05">Given May 2023</time><span class="sw-cert-no">No. WA-20418</span></span><a class="sw-cert-check" href="#main">Check it{{icon external 14}}</a></p></article></li>
+<li><article class="sw-cert"><span class="sw-tile sw-tile-sm">{{icon verified 16}}</span><div class="sw-cert-text"><h3 class="sw-cert-name">Fast pages, measured</h3><p class="sw-cert-by">A school for web developers</p></div><p class="sw-cert-foot"><span><time datetime="2021-09">Given September 2021</time><span class="sw-cert-no">No. FP-7731</span></span><a class="sw-cert-check" href="#main">Check it{{icon external 14}}</a></p></article></li>
 </ul>
 </section>
 </aside>
 </div>
-<div class="sw-share sw-print-off"><span class="sw-share-label">Share</span><button class="sw-btn sw-btn-sm" type="button">{{icon link 16}}<span>Copy link</span></button><a class="sw-btn sw-btn-sm sw-btn-icon" href="#" aria-label="Send by email">{{icon mail 16}}</a></div>
+{{share}}
 </main>
-<footer class="sw-foot sw-print-off"><div class="sw-wrap"><div class="sw-foot-end"><span class="sw-mark sw-mark-sm"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span><span class="sw-cluster sw-cluster-4"><a href="#">Privacy</a><a href="#">Terms</a></span></div></div></footer>
+{{foot short}}
 :::
 
-## What goes where
+## What the page holds
 
-| Where | What | Why there |
-| --- | --- | --- |
-| The top, left | A face, the name, one line that says what the person does and where | It is the first thing read, and the one thing remembered. |
-| The top, right | Where to find them, and the one button | Somebody who is already convinced should not have to look for it. |
-| The main column | A short paragraph, then the years on one joined [timeline](/components/timeline/) | Work and study are one story in one order, so they share one line. A mark says which is which. |
-| The side column | What is looked up: where, when free, languages, skills | Read in a glance, and never in order. |
+1. **The top, at the start**: a face, the name, and one line that says what the person does and where.
+2. **The top, at the end**: where to find them, and the one ink button. Somebody already convinced should not have to look for it.
+3. **The main column**: a short paragraph, then work on one joined [timeline](/components/timeline/), study on another, and two or three projects.
+4. **The side column**: what is looked up and never read in order. Where and when free, skills as a [cloud](/components/cloud/), languages as [bars](/components/progress/), [certificates](/components/cert/) as small sheets.
 
-The page is its own width: the main column, a gap and the side column, centred. It is the same rule as a [sidebar](/patterns/sidebars/) on any other page.
+The page is its own width: the main column, a gap and the side column, centred. No space is left over beside either.
 
-## The years are one line
+## On paper
 
-Jobs and study go on the same [timeline](/components/timeline/), newest first. The mark at the start of each entry says what kind it was: a building for a job, a cap for study, a pen for writing. Under a job, say two things that changed because the person was there. Do not list duties.
+A resume is the one page on a site that is still printed. Print it and the site round it is gone, and so are the trail, the buttons and the share row. Nothing has to be marked: the resume's stylesheet leaves them off. The sheet is set a step smaller than the screen, so what is left fits one A4 sheet with a margin of 14 mm, and paper is white whichever way the screen was set. The bars and the joined lines are printed. "Check it" is not: on paper a certificate is checked by its number.
+
+::: raw
+<div class="ds-cvplans">
+<figure class="ds-cvplan"><div class="ds-cvplan-page"><span class="ds-cvplan-off">The bar</span><span class="ds-cvplan-off">The trail</span><span>The name, where to find them</span><span class="ds-cvplan-off">The buttons</span><div class="ds-cvplan-cols"><span>Work, study, projects</span><span>At a glance</span></div><span class="ds-cvplan-off">Share</span><span class="ds-cvplan-off">The footer</span></div><figcaption><b>On the screen</b>Dashed parts belong to the screen</figcaption></figure>
+<figure class="ds-cvplan"><div class="ds-cvplan-page ds-cvplan-a4"><span>The name, where to find them</span><div class="ds-cvplan-cols"><span>Work, study, projects</span><span>At a glance</span></div></div><figcaption><b>On paper</b>One A4 sheet, nothing round it</figcaption></figure>
+</div>
+:::
+
+Anything else that should stay off the sheet takes `sw-print-off`. Keep every entry open: a timeline entry that folds shut prints shut, and paper cannot be pressed.
+
+## Work and study are two lines
+
+Jobs go on one joined line, newest first, and study on a line of its own under it. A reader looking for the degree finds it under its own title and not between two jobs. Under a job, say two things that changed because the person was there.
+
+::: example column
+<div class="sw-stack sw-stack-6 ds-fit-lg ds-fit-mid">
+<section class="sw-cv-part"><h3 class="sw-cv-title">{{icon company}}Experience</h3>
+<ol class="sw-timeline">
+<li><div class="sw-timeline-row"><span class="sw-timeline-mark">{{icon company}}</span><span class="sw-timeline-when">2022 to now</span><span class="sw-timeline-head"><span class="sw-timeline-name">Lead developer</span><span class="sw-timeline-at">A small studio · Lisbon</span></span></div></li>
+<li><div class="sw-timeline-row"><span class="sw-timeline-mark">{{icon company}}</span><span class="sw-timeline-when">2018 to 2022</span><span class="sw-timeline-head"><span class="sw-timeline-name">Developer</span><span class="sw-timeline-at">An agency · Porto</span></span></div></li>
+</ol>
+</section>
+<section class="sw-cv-part"><h3 class="sw-cv-title">{{icon cap}}Education</h3>
+<ol class="sw-timeline">
+<li><div class="sw-timeline-row"><span class="sw-timeline-mark">{{icon cap}}</span><span class="sw-timeline-when">2019</span><span class="sw-timeline-head"><span class="sw-timeline-name">Typography, an evening course</span><span class="sw-timeline-at">An art school · Porto</span></span></div></li>
+<li><div class="sw-timeline-row"><span class="sw-timeline-mark">{{icon cap}}</span><span class="sw-timeline-when">2012 to 2016</span><span class="sw-timeline-head"><span class="sw-timeline-name">Computer science, first degree</span><span class="sw-timeline-at">A university · Coimbra</span></span></div></li>
+</ol>
+</section>
+</div>
+:::
 
 ::: do
 "Rebuilt the publishing tool four magazines write in, and took a page's weight down by two thirds."
@@ -82,54 +138,97 @@ Jobs and study go on the same [timeline](/components/timeline/), newest first. T
 "Responsible for front-end development and stakeholder communication across multiple projects."
 :::
 
-## The side column has no ground
+## Skills are a cloud
 
-It is a column of small blocks set apart by space. No soft panel behind it, no border round it, no box at its foot asking for something. The button that asks is at the top, beside the name, where it is seen first.
+`sw-cloud` sets each skill at one of four weights by how often it is used: larger and nearer to ink for every day, smaller and greyer for now and then. One line under it says what the sizes mean, and each word carries the same thing for a screen reader.
+
+::: example
+<div class="ds-fit-sm">
+<ul class="sw-cloud">
+<li class="sw-cloud-4">HTML and CSS<span class="sw-sr">, every day</span></li>
+<li class="sw-cloud-3">JavaScript<span class="sw-sr">, most days</span></li>
+<li class="sw-cloud-2">Node<span class="sw-sr">, most weeks</span></li>
+<li class="sw-cloud-4">Accessibility<span class="sw-sr">, every day</span></li>
+<li>Python<span class="sw-sr">, now and then</span></li>
+<li class="sw-cloud-3">Writing<span class="sw-sr">, most days</span></li>
+<li class="sw-cloud-2">Build tools<span class="sw-sr">, most weeks</span></li>
+<li>SQL<span class="sw-sr">, now and then</span></li>
+</ul>
+<p class="sw-cloud-key">The larger the word, the more often it is used.</p>
+</div>
+:::
 
 ::: do
-Small titles, facts and a list of skills on the page's own white, each a clear distance from the next.
+<ul class="sw-cloud ds-fit-sm"><li class="sw-cloud-4">Accessibility</li><li class="sw-cloud-3">Writing</li><li class="sw-cloud-2">Node</li><li>SQL</li></ul>
+---
+Size and ink say how much. A dozen words at most, and only a few of them large.
 :::
 ::: dont
-A grey panel down the right-hand side with the skills in it, and a boxed "Work with me" at the bottom.
+<span class="sw-tags ds-fit-sm"><span class="sw-tag">Accessibility</span><span class="sw-tag">Writing</span><span class="sw-tag">Node</span><span class="sw-tag">SQL</span><span class="sw-tag">Teamwork</span><span class="sw-tag">Communication</span><span class="sw-tag">Agile</span></span>
+---
+Twenty tags all the same size, half of them words every resume has.
 :::
 
-## Skills say what they are for
+## A bar has to count something
 
-A skill is a name, a line about how it has been used, and the mark of the thing when it has one. No bars, no stars, no percentages: nobody is 80 per cent of a language.
+Languages are [meters](/components/progress/): a bar of ink with words beside it. The bar is a place on a scale somebody else keeps, here the six European levels, and a line under the bars says so.
 
-## On paper
+::: do
+<div class="sw-meter ds-fit-sm"><div class="sw-meter-top"><span class="sw-meter-name" id="cv-do-en">English</span><span class="sw-meter-says">C1, works in it</span></div><div class="sw-meter-bar" role="meter" aria-labelledby="cv-do-en" aria-valuemin="0" aria-valuemax="6" aria-valuenow="5" aria-valuetext="C1, level 5 of 6" style="--sw-at: 83.3%"></div></div>
+---
+A level on a named scale, or years out of the years worked. The words beside the bar say which.
+:::
+::: dont
+<div class="sw-meter ds-fit-sm"><div class="sw-meter-top"><span class="sw-meter-name" id="cv-dont-js">JavaScript</span><span class="sw-meter-says">80%</span></div><div class="sw-meter-bar" role="meter" aria-labelledby="cv-dont-js" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" style="--sw-at: 80%"></div></div>
+---
+A percentage of a skill, or stars. Nobody is 80 per cent of a language.
+:::
 
-Print this page and the bar, the breadcrumbs, the buttons, the share row and the footer are gone. What is left is the name, where to find the person, and the two columns, on one A4 sheet with a margin of 14 mm. Paper is white whichever way the screen was set.
+## Certificates are small sheets
 
-Two things make that happen.
+A [certificate](/components/cert/) says four things: what it is, who gave it, when, and how to check it. On the screen the check is a link to the body that gave it. On paper it is the number.
 
-- The resume's own stylesheet has the print rules: the sheet, the smaller type, the narrower side column, and no entry of the timeline split across two pages.
-- Anything that belongs to the screen carries `sw-print-off`.
+::: example
+<ul class="sw-certs ds-fit-lg">
+<li><article class="sw-cert"><span class="sw-tile sw-tile-sm">{{icon verified 16}}</span><div class="sw-cert-text"><h3 class="sw-cert-name">Web accessibility specialist</h3><p class="sw-cert-by">An accessibility association</p></div><p class="sw-cert-foot"><span><time datetime="2023-05">Given May 2023</time><span class="sw-cert-no">No. WA-20418</span></span><a class="sw-cert-check" href="#certificates-are-small-sheets">Check it{{icon external 14}}</a></p></article></li>
+<li><article class="sw-cert"><span class="sw-tile sw-tile-sm">{{icon verified 16}}</span><div class="sw-cert-text"><h3 class="sw-cert-name">Fast pages, measured</h3><p class="sw-cert-by">A school for web developers</p></div><p class="sw-cert-foot"><span><time datetime="2021-09">Given September 2021</time><span class="sw-cert-no">No. FP-7731</span></span><a class="sw-cert-check" href="#certificates-are-small-sheets">Check it{{icon external 14}}</a></p></article></li>
+</ul>
+:::
 
-```html
-<header class="sw-bar sw-print-off">…</header>
-<main class="sw-cv">
-	<nav class="sw-crumbs sw-print-off">…</nav>
-	<header class="sw-cv-top">…</header>
-	<div class="sw-cv-cols">…</div>
-	<div class="sw-share sw-print-off">…</div>
-</main>
-<footer class="sw-foot sw-print-off">…</footer>
-```
+## The side column has no ground
 
-Keep entries open on a resume. A timeline entry that folds shut prints shut, and paper cannot be pressed.
+::: do
+{{art cv-plain}}
+---
+Small titles, facts and skills on the page's own white, each a clear distance from the next.
+:::
+::: dont
+{{art cv-panel}}
+---
+A grey panel down the side with the skills in it, and a boxed "Work with me" at its foot.
+:::
+
+## The row that leads here
+
+On the resume the button that asks is at the top, beside the name. On a page that leads to the resume, such as [a project](/patterns/project/), the asking is one row after the content: `sw-cv-ask`.
+
+::: example column
+<section class="sw-cv-ask"><div><p class="sw-cv-ask-title">{{icon work}}Work with me</p><p class="sw-cv-ask-line">Want something like this built, or a hand with what you already have?</p></div><p class="sw-btns"><a class="sw-btn" href="#the-row-that-leads-here">{{icon send 16}}Hire me</a><a class="sw-btn sw-btn-quiet" href="#the-row-that-leads-here">{{icon page 16}}Resume</a></p></section>
+:::
+
+"Hire me" goes to one address, a profile where the person can be written to. It is never a form on the site.
 
 ## On a phone
 
-The top stacks: the name, then where to find the person, then the buttons. The side column goes under the main one, so the order is: in short, the years, at a glance, skills. Press **Phone** on the frame above.
+The top stacks: the name, where to find the person, the buttons. The side column goes under the main one, so the order is: in short, experience, education, projects, at a glance, skills, languages, certificates. Press **Phone** on the frame above.
 
 ## The word
 
-It is "Resume" everywhere a reader sees it, with no accents: in the bar, in the breadcrumbs, in the title and on the button.
+It is "Resume" everywhere a reader sees it, with no accents: in the bar, in the trail, in the title and on the button.
 
 ## Related
 
-- [Timeline](/components/timeline/): the joined line of years.
-- [Facts](/components/facts/) and [Face](/components/face/): what the top and the side are made of.
-- [Sidebars](/patterns/sidebars/): the rule about what sits beside the text.
+- [Timeline](/components/timeline/): the joined lines of years.
+- [Cloud](/components/cloud/), [Certificate](/components/cert/) and [Progress and meter](/components/progress/): what the side column is made of.
+- [Facts](/components/facts/) and [Face](/components/face/): the top and the first facts.
 - [A project](/patterns/project/): where the work itself is shown at length.

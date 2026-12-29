@@ -18,11 +18,18 @@
 	.sw-nav > a:hover, .sw-nav > button:hover, .sw-nav > details > summary:hover { color: var(--sw-ink); background: var(--sw-soft); }
 	.sw-nav > a:hover .sw-icon, .sw-nav > a[aria-current] .sw-icon { color: var(--sw-ink); }
 	/* where you are: a soft ground and a heavier word. Never a colour, never an underline. */
-	.sw-nav > a[aria-current] { color: var(--sw-ink); font-weight: 650; background: var(--sw-soft); }
+	.sw-nav > a[aria-current], .sw-nav > details > summary[aria-current] { color: var(--sw-ink); font-weight: 650; background: var(--sw-soft); }
 
 	.sw-bar-end { display: flex; align-items: center; gap: 0.25rem; margin-left: 0.625rem; padding-left: 0.625rem; border-left: var(--sw-line-width) solid var(--sw-line); }
 	.sw-bar-btn { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; color: var(--sw-ink-2); transition: color var(--sw-time-2), background-color var(--sw-time-2); }
 	.sw-bar-btn:hover { color: var(--sw-ink); background: var(--sw-soft); }
+	/* the one thing the bar asks for (subscribe, sign in): a small button, the first to go when room runs out */
+	.sw-bar-ask { margin-left: 0.25rem; }
+	/* signed in: a face where Subscribe was, and a menu under it */
+	.sw-bar-me { margin-left: 0.25rem; }
+	.sw-bar-me > summary { display: grid; border-radius: var(--sw-radius-pill); transition: opacity var(--sw-time-2); }
+	.sw-bar-me > summary:hover { opacity: 0.8; }
+	@media (max-width: 29.99rem) { .sw-bar-ask { display: none; } }
 
 	/* on a phone the words go into a menu */
 	.sw-bar .sw-bar-menu { display: none; }

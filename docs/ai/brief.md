@@ -5,6 +5,8 @@ order: 20
 icon: send
 ---
 
+::: art one-file-names
+
 ## One file, five names
 
 Every tool wants the same thing: the [rule sheet](/ai/rules/). They differ only in what the file is called and where they look for it. The site serves the sheet under each name, so nothing has to be renamed by hand.

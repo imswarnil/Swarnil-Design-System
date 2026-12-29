@@ -1,21 +1,10 @@
 ---
 title: Adverts
 summary: Where an advert may sit and where it may not. It is always labelled, its place is held before it loads, and it is never inside a sentence.
-order: 150
+order: 15
 icon: megaphone
+group: The site
 ---
-
-An advert is somebody else's message on your page. The system gives it a place and a label and nothing more: the [advert](/components/advert/) part is a slot that says "Advert" above it and holds its size. It loads nothing by itself.
-
-Three rules cover every case.
-
-1. **It is labelled.** The word "Advert" is above every slot, in plain small print, always.
-2. **Its place is held.** The slot is the size of what will arrive before anything arrives, so the page never jumps.
-3. **It sits between things, never inside one.** Between two sections, between two rows, beside the text. Never inside a paragraph, a sentence, a form or a picture.
-
-## The whole page
-
-One post with all three places an advert is allowed on it: between two sections of the text, in the sidebar, and at the foot before the footer.
 
 ::: page "a post with adverts" 1180
 <a class="sw-skip" href="#main">Skip to the page</a>
@@ -49,6 +38,14 @@ One post with all three places an advert is allowed on it: between two sections 
 <footer class="sw-foot"><div class="sw-wrap"><div class="sw-foot-end"><span class="sw-mark sw-mark-sm"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span><span class="sw-cluster sw-cluster-4"><a href="#">Privacy</a><a href="#">Terms</a></span></div></div></footer>
 :::
 
+One post with the three places an advert is allowed on it: between two sections of the text, in the sidebar, and at the foot before the footer. Press **Phone** to see the leaderboard become a banner.
+
+An advert is somebody else's message on your page. The system gives it a place and a label and nothing more: the [advert](/components/advert/) part is a slot that says "Advert" above it and holds its size. It loads nothing by itself.
+
+1. **It is labelled.** The word "Advert" is above every slot, in plain small print, always.
+2. **Its place is held.** The slot is the size of what will arrive before anything arrives, so the page never jumps.
+3. **It sits between things, never inside one.** Between two sections, between two rows, beside the text.
+
 ## Where one may sit
 
 | Place | Size | Rule |
@@ -58,6 +55,8 @@ One post with all three places an advert is allowed on it: between two sections 
 | In a list, as one of the rows | In the list | A row among rows, with the same line above it as its neighbours. No more than one to every six rows. |
 | At the foot, after the content and before the footer | Leaderboard, 728 by 90 | Centred in the page's width. On a phone the same slot is the 320 by 100 banner. |
 | Under a video and above what to watch next | Leaderboard | Between the two, never over the player. |
+
+In a list it is a row among rows:
 
 ::: example column
 <ul class="sw-rows ds-fit-md">
@@ -69,11 +68,11 @@ One post with all three places an advert is allowed on it: between two sections 
 
 ## Where one may not
 
-- **Above the title.** The first thing on a page is what the page is.
-- **Inside a paragraph, or between a heading and its first paragraph.** An advert never interrupts a sentence or a thought.
-- **Over a picture or a video**, or laid on anything.
+::: art ad-top ad-inside ad-over ad-fixed
+
+And three more that a drawing does not show.
+
 - **In the bar or the footer.**
-- **Fixed to the edge of the window**, following the reader down the page.
 - **On a [letter](/patterns/letter/), a lesson, a [resume](/patterns/resume/), a [sign in](/patterns/forms/), an account page or any form.** Those pages have one job and it is not this.
 - **Dressed as content.** A slot never borrows the look of a row, a card or a post. The label stays even when the advert is for something of your own.
 
@@ -90,7 +89,11 @@ An advert in the middle of a sentence, with no label a reader would recognise, i
 
 ## The place is held
 
-A slot knows its size from its class, so it takes that room the moment the page is drawn. When the advert arrives nothing below it moves, and if nothing arrives the slot stays a quiet block of the soft ground.
+::: example nocode
+<div style="width:min(100%,34rem)">{{art ad-sizes}}</div>
+:::
+
+A slot knows its size from its class, so it takes that room the moment the page is drawn. If nothing arrives it stays a quiet block of the soft ground.
 
 | Class | Size | Where |
 | --- | --- | --- |
@@ -104,7 +107,7 @@ A slot knows its size from its class, so it takes that room the moment the page 
 
 ## How many
 
-A page is for its reader first. On a post: one in the text for every six or so sections, one in the sidebar, one at the foot. On a list: one to every six rows. If a page would need more than three to be worth it, the page is too thin, not the adverts too few.
+On a post: one in the text for every six or so sections, one in the sidebar, one at the foot. On a list: one to every six rows. If a page would need more than three to be worth it, the page is too thin, not the adverts too few.
 
 ## Nothing loads until you say so
 
@@ -112,7 +115,7 @@ The slot is HTML and CSS. No script from an advertising network is on the page u
 
 ## On a phone
 
-A leaderboard does not fit, so the same slot becomes the 320 by 100 banner by itself. The sidebar's rectangle follows the text with the rest of the sidebar. An advert in the text or in a list is already as wide as what it sits in. Nothing is ever fixed to the bottom of the screen. Press **Phone** on the frame above.
+A leaderboard does not fit, so the same slot becomes the 320 by 100 banner by itself. The sidebar's rectangle follows the text with the rest of the sidebar. An advert in the text or in a list is already as wide as what it sits in. Nothing is ever fixed to the bottom of the screen.
 
 ## Related
 

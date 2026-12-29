@@ -15,9 +15,12 @@
 	.sw-toast[data-sw-leaving] { visibility: hidden; }
 
 	@media (prefers-reduced-motion: no-preference) {
-		.sw-toast { animation: sw-toast-in var(--sw-time-3) var(--sw-ease) backwards; }
+		.sw-toast { animation: sw-toast-in var(--sw-time-3) var(--sw-ease-over) backwards; }
+		/* the mark before the words lands a beat after the line it is on */
+		.sw-toast > .sw-icon { animation: sw-toast-mark var(--sw-time-3) var(--sw-ease-over) var(--sw-beat) backwards; }
 		.sw-toast[data-sw-leaving] { visibility: visible; animation: sw-toast-out var(--sw-time-2) var(--sw-ease-leave) forwards; }
 		@keyframes sw-toast-in { from { opacity: 0; translate: 0 var(--sw-shift-1); } }
 		@keyframes sw-toast-out { to { opacity: 0; translate: 0 var(--sw-shift-1); } }
+		@keyframes sw-toast-mark { from { opacity: 0; scale: 0.4; } }
 	}
 }

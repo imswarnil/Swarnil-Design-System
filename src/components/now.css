@@ -1,0 +1,47 @@
+/* Now. What one person is doing this month, typed in by hand and dated. The page is a ledger: the
+   name of each part down the left, what is in it on the right, a hairline between two parts.
+   A thing being listened to, watched or read is a small card: its cover, where it is from, its
+   name, who made it, and how far in. Nothing is read from another service, and nothing on it moves. */
+@layer sw.parts {
+	/* ---- the page: one column of parts, a little wider than a post's text, alone in the middle */
+	.sw-now { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100% - 2 * var(--sw-pad), 58rem); margin-inline: auto; }
+	.sw-now > .sw-hero { padding-top: 0; }
+	/* one part: its name, then what is in it */
+	.sw-now-part { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--sw-space-4) var(--sw-gap); padding-block: var(--sw-space-6); border-top: var(--sw-line-width) solid var(--sw-line); }
+	.sw-now-part > :not(.sw-now-name) { min-width: 0; }
+	.sw-now-name { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0 0.625rem; font-size: var(--sw-size-h3); font-weight: var(--sw-weight-strong); line-height: 1.3; letter-spacing: -0.015em; }
+	.sw-now-name > .sw-icon { margin-top: 0.1875rem; color: var(--sw-ink-2); }
+	/* since when, or as of when: said under the name */
+	.sw-now-name small { display: block; margin-top: 0.125rem; font-size: var(--sw-size-small); font-weight: var(--sw-weight-body); letter-spacing: 0; color: var(--sw-ink-3); }
+	@media (min-width: 48rem) {
+		.sw-now-part { grid-template-columns: 12.5rem minmax(0, 1fr); }
+		/* the name stays in view while a long part goes by */
+		.sw-now-name { position: sticky; top: calc(var(--sw-bar) + var(--sw-space-5)); }
+	}
+
+	/* ---- one thing being listened to, watched or read */
+	.sw-np { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0 var(--sw-space-4); }
+	/* its cover: a square. A picture if there is one, and if not the icon for what kind of thing it is */
+	.sw-np-cover { display: grid; place-items: center; overflow: hidden; width: 3.5rem; aspect-ratio: 1; border-radius: var(--sw-radius-2); background: var(--sw-soft); color: var(--sw-ink-2); }
+	.sw-np-cover > img { width: 100%; height: 100%; object-fit: cover; }
+	.sw-on-soft .sw-np-cover, .sw-widget-soft .sw-np-cover { background: var(--sw-bg); }
+	.sw-np-says { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.125rem; min-width: 0; }
+	/* where it is from, and a word for how it stands: on now, finished, next */
+	.sw-np-from { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.4375rem; font-size: var(--sw-size-caption); line-height: 1.4; color: var(--sw-ink-3); }
+	.sw-np-from > .sw-icon { width: 0.875rem; height: 0.875rem; }
+	.sw-np-from > .sw-tag { height: 1.25rem; padding: 0 0.4375rem; font-size: 0.6875rem; }
+	.sw-np-name { font-size: var(--sw-size-body); font-weight: var(--sw-weight-strong); line-height: 1.3; letter-spacing: -0.01em; }
+	.sw-np-by { font-size: var(--sw-size-ui); line-height: 1.4; color: var(--sw-ink-2); }
+	/* how far in: a thin bar that stands still. Set --sw-at on it; say the same thing in words under it. */
+	.sw-np-bar { height: 0.1875rem; max-width: 16rem; margin-block: 0.4375rem 0.1875rem; border-radius: var(--sw-radius-pill); background: linear-gradient(var(--sw-ink), var(--sw-ink)) no-repeat left / var(--sw-at, 0%) 100% var(--sw-soft-2); }
+	.sw-np-note { font-size: var(--sw-size-small); line-height: 1.45; color: var(--sw-ink-3); }
+	/* the one that is on at the moment: its cover in ink */
+	.sw-np[aria-current] > .sw-np-cover { background: var(--sw-ink); color: var(--sw-bg); }
+
+	/* several of them, one under another with a hairline between */
+	.sw-np-list { display: grid; grid-template-columns: minmax(0, 1fr); }
+	.sw-np-list > li { padding-block: var(--sw-space-4); }
+	.sw-np-list > li:first-child { padding-top: 0; }
+	.sw-np-list > li:last-child { padding-bottom: 0; }
+	.sw-np-list > li + li { border-top: var(--sw-line-width) solid var(--sw-line); }
+}

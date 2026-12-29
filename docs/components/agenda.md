@@ -1,6 +1,6 @@
 ---
 title: Agenda
-summary: What is coming and when. The next thing set large, then the days in order, the hour first.
+summary: What is coming and when. The next thing set large, then the days in order, the hour first, then what goes out most weeks.
 group: Data
 order: 142
 css: agenda
@@ -84,6 +84,24 @@ Monday to Sunday across the top with a column each. Five of the seven are empty,
 </div>
 :::
 
+### Counted in blocks
+
+`sw-agenda-count` in place of `sw-agenda-in` writes the same wait as blocks: days, hours, minutes. Give it an `aria-label` that says the wait as one sentence.
+
+::: example
+<div class="sw-agenda-next" style="width:100%">
+<time class="sw-agenda-date" datetime="2027-03-06"><small>Mar</small><b>6</b></time>
+<div class="sw-agenda-next-says">
+<p class="sw-agenda-kind">{{icon record}}<b>Next</b><span>Live</span></p>
+<p class="sw-agenda-name">Questions about moving, answered live</p>
+<p class="sw-agenda-at"><b>16:00</b><span>Saturday, about an hour</span></p>
+</div>
+<p class="sw-agenda-count" role="timer" aria-label="In 2 days, 5 hours and 12 minutes"><span><b>2</b><small>days</small></span><span><b>5</b><small>hours</small></span><span><b>12</b><small>min</small></span></p>
+</div>
+:::
+
+The blocks are only as true as the moment they were written. Use them where a server writes the page as it is asked for, or a script keeps them. On a page built once, use the words.
+
 ## The days
 
 `sw-agenda` is an ordered list. Each `sw-agenda-day` has a block for its date and a list of what is on it. One thin line runs down behind the date blocks and joins the days into one run.
@@ -108,6 +126,18 @@ A day that has gone by gets `data-sw-past`. It stays in the list and reads quiet
 </ol>
 ```
 
+## Most weeks
+
+`sw-agenda-usual` is the habit and not the promise: a block for each day something usually goes out, with a [tile](/components/tile/) for the kind, the hour, the day and what it is. It goes under the days.
+
+::: example column
+<ul class="sw-agenda-usual" style="width:100%">
+<li><span class="sw-tile">{{icon video}}</span><time class="sw-agenda-hour">18:00</time><span class="sw-agenda-what"><b>Wednesdays</b><span>A new video</span></span></li>
+<li><span class="sw-tile">{{icon phone}}</span><time class="sw-agenda-hour">10:00</time><span class="sw-agenda-what"><b>Saturdays</b><span>A short</span></span></li>
+<li><span class="sw-tile">{{icon mail}}</span><time class="sw-agenda-hour">09:00</time><span class="sw-agenda-what"><b>Mondays</b><span>Notes for the week</span></span></li>
+</ul>
+:::
+
 ## A row
 
 The hour comes first, in heavy figures that line up down the page, because "when" is what the reader is scanning for. Then the name, with a small line under it. Then one word at the end for the kind of thing.
@@ -126,4 +156,5 @@ On a phone the kind moves under the name and the date block gets smaller. Nothin
 - Every date is a `<time>` with a `datetime`, so it can be read as a date and not as two loose words.
 - It is an ordered list of days, each with its own list. A screen reader says how many days and how many things.
 - A past day is quieter and still passes for contrast. It is never struck through.
+- The blocks that count the wait carry `role="timer"` and one sentence in an `aria-label`, so they are read as a length of time and not as three loose numbers.
 - Nothing here depends on the script, and nothing moves.

@@ -71,7 +71,7 @@ icon: press
 ---
 ```
 
-`css` names the part's stylesheet, and the build then prints that file's classes and tokens at the foot of the page. An example is its HTML between `::: example` and `:::`, and it is shown running with its code under it. `::: do` and `::: dont` make a pair. `::: tokens colour` draws a table of tokens from `tokens/tokens.json`, so a value is never typed into a page.
+`css` names the part's stylesheet, and the build then prints that file's classes and tokens at the foot of the page. An example is its HTML between `::: example` and `:::`, and it is shown running with its code under it. `::: do` and `::: dont` make a pair. `::: anatomy` labels the pieces of a part, `::: track` draws a timeline, `::: play` lets a reader try an entrance, `::: art` sets a drawing, and `::: page` holds a whole page that is also written to `/demos/`; `AGENTS.md` lists them all. `::: tokens colour` draws a table of tokens from `tokens/tokens.json`, so a value is never typed into a page.
 
 The build writes each page three times: as HTML, as Markdown at the same address ending `.md`, and into `llms.txt` and `llms-full.txt`. It also writes `rules.md`, `components.json`, `tokens.json`, `tokens.css`, `tailwind.css`, `icons.svg`, `search.json` and `sitemap.xml`. `docs/ai/adding.md` is the full account of how a part is added.
 

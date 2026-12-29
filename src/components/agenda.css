@@ -1,5 +1,6 @@
 /* Agenda. What is coming and when: the next thing set large, then the days on one joined line, each
-   with a block for its date and a row for each thing, the hour first.
+   with a block for its date and a row for each thing, the hour first. After them, what goes out
+   most weeks, a block for each day.
    It is a list read from the top. It is never a table and never a grid of seven days. */
 @layer sw.parts {
 	/* the block a date stands in: the month small, the day large */
@@ -22,10 +23,27 @@
 	/* how long until then, at the far end when there is room */
 	.sw-agenda-in { display: inline-flex; align-items: center; gap: var(--sw-space-2); font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); color: var(--sw-ink-2); white-space: nowrap; }
 	.sw-agenda-next > .sw-agenda-in { grid-column: 1 / -1; }
+	/* the same wait counted in blocks: days, hours, minutes. Only where something keeps it true,
+	   the server that writes the page when it is asked for or a script; otherwise say it in words */
+	.sw-agenda-count { display: flex; gap: var(--sw-space-2); }
+	.sw-agenda-count > span { display: grid; justify-items: center; align-content: center; gap: 0.25rem; width: 4rem; height: 4.5rem; border-radius: var(--sw-radius-2); background: var(--sw-bg); line-height: 1; }
+	.sw-agenda-count b { font-size: 1.625rem; font-weight: var(--sw-weight-title); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+	.sw-agenda-count small { font-size: var(--sw-size-caption); color: var(--sw-ink-3); }
+	.sw-agenda-next > .sw-agenda-count { grid-column: 1 / -1; }
 	@media (min-width: 48rem) {
 		.sw-agenda-next { grid-template-columns: auto minmax(0, 1fr) auto; padding: var(--sw-space-5) var(--sw-space-6); }
-		.sw-agenda-next > .sw-agenda-in { grid-column: auto; }
+		.sw-agenda-next > :is(.sw-agenda-in, .sw-agenda-count) { grid-column: auto; }
 	}
+
+	/* ---- most weeks: what goes out on which day, a block for each on the soft ground. It is the
+	   habit, not a promise: the days above are the promise. */
+	.sw-agenda-usual { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--sw-space-3); }
+	.sw-agenda-usual > li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--sw-space-4) var(--sw-space-3); padding: var(--sw-space-5); border-radius: var(--sw-radius-3); background: var(--sw-soft); }
+	.sw-agenda-usual > li > .sw-tile { background: var(--sw-bg); }
+	.sw-agenda-usual > li > .sw-agenda-hour { justify-self: end; }
+	.sw-agenda-usual > li > .sw-agenda-what { grid-column: 1 / -1; }
+	.sw-agenda-usual .sw-agenda-what > b { font-size: var(--sw-size-h3); letter-spacing: -0.015em; }
+	.sw-agenda-usual .sw-agenda-what > span { font-size: var(--sw-size-ui); color: var(--sw-ink-2); }
 
 	/* ---- the days, on one line that joins their date blocks */
 	.sw-agenda { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -56,5 +74,6 @@
 		.sw-agenda-row { grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0.25rem var(--sw-space-3); }
 		.sw-agenda-hour { font-size: 1.0625rem; }
 		.sw-agenda-row > .sw-agenda-in { grid-column: 2; }
+		.sw-agenda-usual > li { gap: var(--sw-space-3) var(--sw-space-2); padding: var(--sw-space-4); }
 	}
 }

@@ -17,7 +17,7 @@
 
 	/* tabs: a few views of the same thing. The one you are on has the soft ground. */
 	.sw-tabs { display: flex; flex-wrap: wrap; gap: 0.125rem; }
-	.sw-tabs > a, .sw-tabs > button { display: inline-flex; align-items: center; gap: 0.375rem; height: 2.125rem; padding: 0 0.8125rem; border-radius: var(--sw-radius-pill); font-size: var(--sw-size-ui); color: var(--sw-ink-2); white-space: nowrap; transition: color var(--sw-time-2), background-color var(--sw-time-2); }
+	.sw-tabs > a, .sw-tabs > button { display: inline-flex; align-items: center; gap: 0.375rem; height: var(--sw-control-sm); padding: 0 0.8125rem; border-radius: var(--sw-radius-pill); font-size: var(--sw-size-ui); color: var(--sw-ink-2); white-space: nowrap; transition: color var(--sw-time-2), background-color var(--sw-time-2); }
 	.sw-tabs > a:hover, .sw-tabs > button:hover { color: var(--sw-ink); background: var(--sw-soft); }
 	.sw-tabs > [aria-current], .sw-tabs > [aria-selected='true'] { color: var(--sw-ink); font-weight: 650; background: var(--sw-soft); }
 	.sw-tabs .sw-icon { width: 1rem; height: 1rem; }

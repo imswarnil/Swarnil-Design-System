@@ -20,11 +20,9 @@ It is small on purpose. Seven greys, the typeface already on the reader's machin
 
 ## Three ways in
 
-If you want to **understand it**, read [The idea](/start/idea/) and then [the principles](/start/principles/). Ten minutes.
+To **understand it**, read the idea and then the principles: ten minutes. To **build with it**, one line of HTML puts the whole system on a page. To **brief a tool**, hand it [the rule sheet](/ai/rules/), which is one file written to be pasted.
 
-If you want to **build with it**, go to [Use it](/start/use/): one line of HTML puts the whole system on a page.
-
-If you are **briefing a tool**, hand it [the rule sheet](/ai/rules/). It is one file, and it is written to be pasted.
+::: pages
 
 ::: note It documents itself
 This site is built on the stylesheet it describes. The bar across the top, this note, the table of tokens: each is the part its own page is about. Every example is the real thing running, not a picture of it.

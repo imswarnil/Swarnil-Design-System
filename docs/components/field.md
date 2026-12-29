@@ -7,131 +7,110 @@ css: field
 icon: cursor
 ---
 
-::: example column
-<div class="sw-field" style="max-width:24rem;width:100%;margin-inline:auto">
+::: anatomy
+<div class="sw-field" style="width:min(100%,22rem)">
 <label class="sw-label" for="f-name">Your name</label>
 <input class="sw-input" id="f-name" type="text" autocomplete="name" aria-describedby="f-name-help">
 <p class="sw-help" id="f-name-help">As you would like it shown beside a comment.</p>
 </div>
+---
+.sw-label | The label | Always there and always in words. A placeholder is not a label: it is gone after the first letter | left
+.sw-input | The field | Outlined in the grey of small print, which is three to one against the page. A hairline would not be enough | right
+.sw-help | The help | Only if the question needs explaining: what the answer is for, or what shape it takes | left
 :::
 
-## When to use it
+```html
+<div class="sw-field">
+	<label class="sw-label" for="name">Your name</label>
+	<input class="sw-input" id="name" type="text" autocomplete="name" aria-describedby="name-help">
+	<p class="sw-help" id="name-help">As you would like it shown beside a comment.</p>
+</div>
+```
 
-- For anything a person has to type: a name, an address, a search, a note.
-- One field for one answer. If the answer is one of a few known things, it is a [choice](/components/choice/), a [radio](/components/radio/) or a select, and nobody has to type.
-
-## What a field is made of
-
-`sw-field` holds three things, one under another: a `sw-label`, the `sw-input`, and a line of `sw-help` if the question needs explaining. The label is always there and always in words. A placeholder is not a label: it disappears the moment someone starts typing.
-
-The outline is the grey of small print, which is three to one against the page, so a field can be found by someone who does not see well. A hairline would not be enough.
+One field for one answer. If the answer is one of a few known things, it is a [choice](/components/choice/), a [radio](/components/radio/) or a select, and nobody has to type.
 
 ## It answers
 
-Step into a field and its outline turns to ink and doubles, and a quiet ring spreads round it and settles. The second line is drawn inside the field, so nothing beside it moves. Press Tab through this form to see it.
+Step into a field and its outline turns to ink and doubles, and a quiet ring spreads round it and settles. The second line is drawn inside the field, so nothing beside it moves. Press Tab through this form.
 
 ::: example column
 <form class="sw-form" style="width:100%;margin-inline:auto" onsubmit="return false">
 <div class="sw-field"><label class="sw-label" for="a-name">Name</label><input class="sw-input" id="a-name" type="text" autocomplete="name"></div>
 <div class="sw-field"><label class="sw-label" for="a-place">Where are you writing from? <small>Optional</small></label><input class="sw-input" id="a-place" type="text" placeholder="A city, a country"></div>
+<div class="sw-form-end"><button class="sw-btn sw-btn-ink" type="submit">Leave the note</button></div>
 </form>
 :::
 
-Someone who has asked their machine for less motion gets the same ring without the spread.
+With less motion asked for, the ring is there without the spread.
 
 ## Kinds
 
-The same class dresses a line of text, several lines, and a select. Several lines get squarer corners, because a pill cannot hold a paragraph.
+One class dresses a line of text, several lines, a select, a date and a number.
 
-::: example column
-<div class="sw-form" style="width:100%;margin-inline:auto">
-<div class="sw-field"><label class="sw-label" for="k-note">A note</label><textarea class="sw-input" id="k-note" rows="3" placeholder="Say hello, or say what you were looking for"></textarea></div>
-<div class="sw-field"><label class="sw-label" for="k-about">What is it about?</label><select class="sw-input" id="k-about"><option>A video</option><option>A post</option><option>Working together</option><option>Something else</option></select></div>
-<div class="sw-form-row">
-<div class="sw-field"><label class="sw-label" for="k-day">Day</label><input class="sw-input" id="k-day" type="date"></div>
-<div class="sw-field"><label class="sw-label" for="k-count">How many</label><input class="sw-input" id="k-count" type="number" min="1" max="12" value="2" inputmode="numeric"></div>
-</div>
-</div>
+::: example two nocode
+<div><div class="sw-field"><label class="sw-label" for="k-note">A note</label><textarea class="sw-input" id="k-note" rows="3" placeholder="Say hello, or say what you were looking for"></textarea></div><p class="sw-small"><b>Several lines.</b> A <code>&lt;textarea&gt;</code>. Squarer corners, because a pill cannot hold a paragraph</p></div>
+<div><div class="sw-field"><label class="sw-label" for="k-about">What is it about?</label><select class="sw-input" id="k-about"><option>A video</option><option>A post</option><option>Working together</option><option>Something else</option></select></div><p class="sw-small"><b>A select.</b> For more than five known answers</p></div>
+<div><div class="sw-field"><label class="sw-label" for="k-day">Day</label><input class="sw-input" id="k-day" type="date"></div><p class="sw-small"><b>A date.</b> The browser's own chooser</p></div>
+<div><div class="sw-field"><label class="sw-label" for="k-count">How many</label><input class="sw-input" id="k-count" type="number" min="1" max="12" value="2" inputmode="numeric"></div><p class="sw-small"><b>A number.</b> With <code>inputmode</code>, so a phone shows the right keys</p></div>
 :::
 
-## Sizes
+## With something beside it
 
-Two, the same two as a [button](/components/button/), so a field and its button share a line. `sw-input-sm` is for a toolbar or a filter above a list.
-
-::: example
-<input class="sw-input" type="text" aria-label="Default size" placeholder="Default" style="max-width:14rem">
-<input class="sw-input sw-input-sm" type="text" aria-label="Small size" placeholder="Small" style="max-width:11rem">
+::: example two nocode
+<div><div class="ds-spec"><input class="sw-input" type="text" aria-label="Default size" placeholder="Default" style="max-width:11rem"><input class="sw-input sw-input-sm" type="text" aria-label="Small size" placeholder="Small" style="max-width:8rem"></div><p class="sw-small"><b>Two sizes.</b> The same two as a button. <code>sw-input-sm</code> is for a toolbar or a filter above a list</p></div>
+<div><label class="sw-input-with"><span class="sw-sr">Search the site</span>{{icon search}}<input class="sw-input" type="search" placeholder="A video, a post, a tool"></label><p class="sw-small"><b>An icon at its start.</b> <code>sw-input-with</code> wraps the field: a search, an address</p></div>
+<div><div class="sw-field"><label class="sw-label" for="w-link">Your site</label><span class="sw-input-with">{{icon link}}<input class="sw-input" id="w-link" type="url" value="https://example.com" inputmode="url"><button class="sw-btn sw-btn-sm sw-btn-quiet sw-btn-icon sw-input-end" type="button" aria-label="Clear">{{icon close 16}}</button></span></div><p class="sw-small"><b>A button at its end.</b> <code>sw-input-end</code> on a small quiet button: clear what was typed, show what is hidden</p></div>
+<div><form class="sw-field" onsubmit="return false"><label class="sw-label" for="ask-mail">Email address</label><div class="sw-ask"><input class="sw-input" id="ask-mail" type="email" autocomplete="email"><button class="sw-btn sw-btn-ink" type="submit">Send</button></div></form><p class="sw-small"><b>Its button on the same line.</b> <code>sw-ask</code>, for a form that asks for one thing. On a phone the button drops under</p></div>
 :::
 
-## With an icon, and with a button inside
+## States
 
-`sw-input-with` wraps the field. An icon goes at its start: a search, an address. A small quiet button with `sw-input-end` goes at its end: clear what was typed, show what is hidden.
-
-::: example column
-<div class="sw-form" style="width:100%;margin-inline:auto">
-<label class="sw-input-with"><span class="sw-sr">Search the site</span>{{icon search}}<input class="sw-input" type="search" placeholder="A video, a post, a tool"></label>
-<div class="sw-field"><label class="sw-label" for="w-link">Your site</label><span class="sw-input-with">{{icon link}}<input class="sw-input" id="w-link" type="url" value="https://example.com" inputmode="url"><button class="sw-btn sw-btn-sm sw-btn-quiet sw-btn-icon sw-input-end" type="button" aria-label="Clear">{{icon close 16}}</button></span></div>
-</div>
-:::
-
-## A field and its button on one line
-
-`sw-ask` is the row for a form that asks for one thing. The field takes the room and the button sits beside it, and on a phone the button drops under. The label still goes above.
-
-::: example column
-<form class="sw-field" style="max-width:28rem;width:100%;margin-inline:auto" onsubmit="return false">
-<label class="sw-label" for="ask-mail">Email address</label>
-<div class="sw-ask">
-<input class="sw-input" id="ask-mail" type="email" autocomplete="email">
-<button class="sw-btn sw-btn-ink" type="submit">Send me the letter</button>
-</div>
-</form>
+::: example grid nocode
+<div><div class="sw-field"><label class="sw-label" for="s-opt">A line about you <small>Optional</small></label><input class="sw-input" id="s-opt" type="text"></div><p class="sw-small"><b>Optional.</b> A <code>&lt;small&gt;</code> in the label. Mark these, not the required ones</p></div>
+<div><div class="sw-field"><label class="sw-label" for="s-off">Your address</label><input class="sw-input" id="s-off" type="text" value="Not yours to change" disabled></div><p class="sw-small"><b>Disabled.</b> Faint, and it cannot be reached</p></div>
+<div><div class="sw-field"><label class="sw-label" for="s-read">The rule sheet</label><input class="sw-input" id="s-read" type="text" value="/rules.md" readonly></div><p class="sw-small"><b>Read only.</b> It can be selected and copied, and sits on the soft ground to say it will not change</p></div>
 :::
 
 ## When something is wrong
 
 There is no red. A field that was filled in wrongly keeps the heavy ink outline, and the reason is written under it with a mark before the words. The line arrives with a short rise, so it is noticed.
 
-::: example column replay
-<div class="sw-field" style="max-width:24rem;width:100%;margin-inline:auto">
+::: example replay
+<div class="sw-field" style="width:min(100%,24rem)">
 <label class="sw-label" for="e-site">Your site</label>
 <input class="sw-input" id="e-site" type="url" inputmode="url" value="https://example" aria-invalid="true" aria-describedby="e-site-error">
 <p class="sw-error" id="e-site-error">{{icon alert}}That address is missing its ending, such as .com</p>
 </div>
 :::
 
-- Say what is wrong and how to put it right, in one sentence. "That address is missing its ending", not "Invalid input".
 - Say it when the person leaves the field or sends the form. Not on every key.
 - Keep what they typed. Never empty a field because it was wrong.
 
-## States
-
-::: example column
-<div class="sw-form" style="width:100%;margin-inline:auto">
-<div class="sw-field"><label class="sw-label" for="s-off">Disabled</label><input class="sw-input" id="s-off" type="text" value="Not yours to change" disabled></div>
-<div class="sw-field"><label class="sw-label" for="s-read">Read only</label><input class="sw-input" id="s-read" type="text" value="https://design.imswarnil.com/rules.md" readonly></div>
-</div>
-:::
-
-Disabled is faint and cannot be reached. Read only can be selected and copied, and sits on the soft ground to say it will not change.
-
-## Words in a field
-
-- The label is a noun or a short question: **Your name**, **What is it about?** No colon.
-- Mark the fields that are optional, not the ones that are required. Most should be required, or not there.
-- Help text says what the answer is for or what shape it takes. If every field needs help text, the labels are wrong.
-- A placeholder is an example of an answer, never the question.
+## Do and do not
 
 ::: do
 <div class="sw-field" style="width:100%"><label class="sw-label" for="d-1">Your site</label><input class="sw-input" id="d-1" type="url" placeholder="https://example.com"></div>
 ---
-The question is above the field and stays there.
+The question is above the field and stays there. The placeholder is an example of an answer.
 :::
 ::: dont
 <div class="sw-field" style="width:100%"><input class="sw-input" type="url" placeholder="Your site" aria-label="Your site"></div>
 ---
 The question is inside the field and is gone after the first letter.
 :::
+::: do
+<div class="sw-field" style="width:100%"><label class="sw-label" for="d-2">Your site</label><input class="sw-input" id="d-2" type="url" value="https://example" aria-invalid="true"><p class="sw-error">{{icon alert}}That address is missing its ending, such as .com</p></div>
+---
+What is wrong and how to put it right, in one sentence.
+:::
+::: dont
+<div class="sw-field" style="width:100%"><label class="sw-label" for="d-3">Your site:</label><input class="sw-input" id="d-3" type="url" value="https://example" aria-invalid="true"><p class="sw-error">{{icon alert}}Invalid input</p></div>
+---
+A colon after the label, and a reason that names nothing.
+:::
+
+- The label is a noun or a short question: **Your name**, **What is it about?**
+- If every field needs help text, the labels are wrong.
 
 ## Accessibility
 

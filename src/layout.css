@@ -50,4 +50,6 @@
 	.sw-section { padding-block: var(--sw-space-8); }
 	.sw-section + .sw-section { padding-top: 0; }
 	.sw-section-ruled { border-top: var(--sw-line-width) solid var(--sw-line); padding-top: var(--sw-space-8); }
+	/* a ruled section keeps its room under the hairline when it follows another section */
+	.sw-section + .sw-section-ruled { padding-top: var(--sw-space-8); }
 }

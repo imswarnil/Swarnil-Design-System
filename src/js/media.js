@@ -2,15 +2,16 @@
 // Every one of these parts works without it; this only adds to them. It is driven by attributes,
 // listens on the document (so markup that arrives later is covered), and is safe to load twice.
 //   <div class="sw-carousel" data-sw-carousel>   before and next buttons, and the count (2 / 5)
+//   <ul class="sw-carousel-thumbs">             small pictures that bring their large one in, and say which is showing
 //   <a href="large.jpg" data-sw-zoom>            opens the picture in the lightbox
 //   <figure class="sw-audio" data-sw-audio>      the drawn player in place of the browser's own
 //   <button data-sw-play>  in a .sw-player       plays the video in the frame, or loads data-sw-embed
 //   <button data-sw-seek="75">                   in a list of chapters: moves the video to that second
 //   <div class="sw-scene">  with a <video>       plays while it is on screen, and only if motion is allowed
 //   <div class="sw-marquee" data-sw-marquee>     writes the copies that let the row come round
-// After adding markup by hand: SwarnilMedia.scan()
+// After adding markup by hand: SwarnilSystem.scan(), the one call for the whole script
 (() => {
-	if (window.__swMedia) return;
+	if (typeof window === 'undefined' || window.__swMedia) return;
 	window.__swMedia = true;
 	const doc = document;
 	const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -38,6 +39,8 @@
 		const before = root.querySelector('[data-sw-before]'), next = root.querySelector('[data-sw-next]');
 		if (before) before.disabled = at === 0;
 		if (next) next.disabled = at >= n - 1;
+		// the small pictures under it, if it has them: the one whose large picture is showing says so
+		root.querySelectorAll('.sw-carousel-thumbs a').forEach((a, i) => { if (i === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
 		if (!root.hasAttribute('data-sw-on')) root.setAttribute('data-sw-on', '');
 	}
 	function move(root, by) {
@@ -53,7 +56,8 @@
 	// ---- lightbox: one window for the whole page, made the first time a picture asks for it
 	let box = null, group = [], shown = 0;
 	function lightbox() {
-		if (box) return box;
+		// an app may have swapped the whole body since: the window is put back, not made twice
+		if (box) { if (!box.isConnected) { box.removeAttribute('open'); doc.body.append(box); } return box; }
 		box = doc.createElement('dialog');
 		box.className = 'sw-lightbox';
 		box.setAttribute('aria-label', 'Picture');
@@ -225,6 +229,14 @@
 		if (!t) return;
 		const turn = t.closest('[data-sw-before], [data-sw-next]');
 		if (turn && turn.closest('[data-sw-carousel]')) { move(turn.closest('[data-sw-carousel]'), turn.hasAttribute('data-sw-next') ? 1 : -1); return; }
+		// a small picture brings its large one in where it stands: without this the link moves the whole page to it
+		const thumb = t.closest('.sw-carousel-thumbs a');
+		if (thumb && thumb.closest('[data-sw-carousel]') && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+			const root = thumb.closest('[data-sw-carousel]'), track = root.querySelector('.sw-carousel-track');
+			const to = track && track.children[[...root.querySelectorAll('.sw-carousel-thumbs a')].indexOf(thumb)];
+			if (to) { e.preventDefault(); track.scrollTo({ left: to.offsetLeft - track.children[0].offsetLeft, behavior: still.matches ? 'auto' : 'smooth' }); }
+			return;
+		}
 		const pic = t.closest('[data-sw-zoom]');
 		if (pic && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); zoom(pic); return; }
 		const chapter = t.closest('[data-sw-seek]');
@@ -287,5 +299,6 @@
 	if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', scan); else scan();
 	// pictures can change a carousel's width after the first look
 	addEventListener('load', scan);
+	doc.addEventListener('sw-scan', scan);
 	window.SwarnilMedia = { scan };
 })();

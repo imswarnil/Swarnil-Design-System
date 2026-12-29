@@ -5,6 +5,8 @@ order: 40
 icon: prompt
 ---
 
+::: art prompt-slots
+
 Each of these stands on its own. Copy it, fill in what is in square brackets, and send it. They all point the tool at the [rule sheet](/ai/rules/) first, because a tool that has read it needs very little else.
 
 If the tool cannot fetch a page, paste the sheet from [/rules.md](/rules.md) above the prompt and delete the line that tells it to read the address.

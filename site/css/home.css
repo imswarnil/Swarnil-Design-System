@@ -4,11 +4,27 @@
 
 .ds-home > main { display: grid; grid-template-columns: minmax(0, 1fr); }
 .ds-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-7) var(--sw-space-8); align-items: center; padding-block: var(--sw-space-7) var(--sw-space-8); }
-@media (min-width: 64rem) { .ds-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); min-height: min(38rem, calc(100svh - var(--sw-bar) - 7rem)); } }
+@media (min-width: 64rem) { .ds-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 .ds-hero-words { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-4); justify-items: start; }
 .ds-hero-words .sw-display { text-wrap: balance; }
-.ds-hero-words .sw-lead { max-width: 32rem; }
+.ds-hero-words .sw-lead { max-width: 30rem; }
 .ds-hero-words .sw-btns { margin-top: var(--sw-space-2); }
+
+/* ---- the scene: a page in a window, the same site on a phone, and a frame from a video. Each is the
+   real thing in a frame of its own, drawn at its own width and scaled; a ring in the page's colour
+   keeps the two in front apart from the window behind them, so that nothing needs a shadow. */
+.ds-framed { --ds-zoom: 0.5; display: block; aspect-ratio: var(--ds-ratio, 16 / 10); overflow: hidden; background: var(--sw-bg); pointer-events: none; }
+.ds-framed > iframe { width: var(--ds-w); height: var(--ds-h); }
+.ds-scene { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0 7% 0 5%; }
+.ds-scene-win, .ds-scene-phone, .ds-scene-frame { display: block; overflow: hidden; border: var(--sw-line-width) solid var(--sw-line); background: var(--sw-bg); transition: border-color var(--sw-time-2); }
+.ds-scene-win:hover, .ds-scene-phone:hover { border-color: var(--sw-ink-3); }
+.ds-scene-win { border-radius: var(--sw-radius-3); margin-bottom: 9%; }
+.ds-scene-phone { position: absolute; right: 0; bottom: 2.25rem; width: 22%; border-radius: clamp(0.75rem, 2vw, 1.375rem); box-shadow: 0 0 0 0.375rem var(--sw-bg); }
+.ds-scene-phone .ds-framed { --ds-zoom: 0.36; }
+.ds-scene-frame { position: absolute; left: 0; bottom: 2.25rem; width: 44%; border: 0; border-radius: var(--sw-radius-2); box-shadow: 0 0 0 0.375rem var(--sw-bg); }
+.ds-scene-frame .sw-v-lower { --sw-hold: 3.4s; }
+.ds-scene > figcaption { margin-top: var(--sw-space-3); color: var(--sw-ink-3); text-align: center; }
+@media (max-width: 39.99rem) { .ds-scene { padding-inline: 0 4%; } .ds-scene-phone { width: 26%; } .ds-scene-frame { width: 52%; } .ds-scene-phone, .ds-scene-frame { box-shadow: 0 0 0 0.25rem var(--sw-bg); } }
 
 /* ---- the stage: one small post, and the list of what is taken out of it */
 .ds-sub { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-5); align-items: stretch; }
@@ -74,8 +90,6 @@
 .ds-home-facts span { font-size: var(--sw-size-small); line-height: 1.4; color: var(--sw-ink-2); max-width: 13rem; }
 .ds-home-facts + .sw-section { padding-top: var(--sw-space-8); }
 
-.ds-home-parts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
-
 /* ---- two things side by side: words, and the thing they are about */
 .ds-home-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-6) var(--sw-space-8); align-items: center; }
 @media (min-width: 60rem) { .ds-home-two { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .ds-home-two-flip > :first-child { order: 2; } .ds-home-two-flip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
@@ -84,48 +98,16 @@
 .ds-home-btns { margin-top: var(--sw-space-5); }
 .ds-home-code .sw-code pre { max-height: 22rem; overflow: auto; }
 
-/* a frame from a video with a lower third on it: the same entrance a page uses, on the video beat */
-.ds-home-frame { border-radius: var(--sw-radius-3); }
-.ds-home-frame .sw-v-lower { --sw-hold: 3.2s; }
-
-/* ---- the nine rules, numbered, in columns that never leave one hanging */
-.ds-home-nine { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0 var(--sw-space-7); }
-.ds-home-nine li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: var(--sw-space-2); padding: var(--sw-space-4) 0; border-top: var(--sw-line-width) solid var(--sw-line); }
-.ds-home-nine i { font: var(--sw-size-small)/1.7 var(--sw-mono); font-style: normal; color: var(--sw-ink-3); }
-.ds-home-nine b { display: block; font-size: var(--sw-size-body); font-weight: var(--sw-weight-strong); line-height: 1.3; }
-.ds-home-nine small { display: block; margin-top: 0.1875rem; font-size: var(--sw-size-ui); line-height: 1.45; color: var(--sw-ink-2); }
+/* ---- the idea: the post with five things taken out of it, and the nine rules beside it */
+.ds-home-idea { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-7) var(--sw-space-8); align-items: start; }
+@media (min-width: 68rem) { .ds-home-idea { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; } }
+.ds-home-nine { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: var(--sw-line-width) solid var(--sw-line); }
+.ds-home-nine li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: var(--sw-space-2); align-items: baseline; padding: 0.5625rem 0; border-top: var(--sw-line-width) solid var(--sw-line); }
+.ds-home-nine i { font: var(--sw-size-small)/1.4 var(--sw-mono); font-style: normal; color: var(--sw-ink-3); }
+.ds-home-nine b { font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); line-height: 1.35; }
 
 .ds-home-end { display: grid; gap: var(--sw-space-3); justify-items: start; border-top: var(--sw-line-width) solid var(--sw-line); padding-top: var(--sw-space-8); }
 .ds-home-end .sw-btns { margin-top: var(--sw-space-3); }
-
-/* ---- a drawing for each part: a picture with words under it, and no box */
-.ds-home-map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sw-space-6) var(--sw-space-4); }
-.ds-home-map a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
-.ds-home-map b { margin-top: 0.625rem; font-size: var(--sw-size-body); font-weight: var(--sw-weight-strong); line-height: 1.3; }
-.ds-home-map small { display: none; font-size: var(--sw-size-ui); line-height: 1.45; color: var(--sw-ink-2); text-wrap: pretty; }
-.ds-home-map a:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
-.ds-art { display: block; width: 100%; height: auto; border-radius: var(--sw-radius-3); background: var(--sw-soft); transition: background-color var(--sw-time-2); }
-.ds-home-map a:hover .ds-art { background: var(--sw-soft-2); }
-.ds-home-map a:hover .ds-art .a-soft, .ds-home-map a:hover .ds-art .a-pic { fill: var(--sw-line); }
-.a-bg { fill: var(--sw-bg); }
-.a-ink { fill: var(--sw-ink); }
-.a-mid { fill: var(--sw-ink-3); }
-.a-soft { fill: var(--sw-soft-2); }
-.a-pic { fill: var(--sw-soft-2); }
-.a-edge { stroke: var(--sw-line); }
-.a-rule { fill: none; stroke: var(--sw-line); }
-.a-dashed { stroke-dasharray: 3 4; }
-.a-dash { fill: none; stroke: var(--sw-ink-3); stroke-dasharray: 3 4; }
-.a-stroke { fill: none; stroke: var(--sw-ink); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
-.a-tick { fill: none; stroke: var(--sw-bg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.a-text { fill: var(--sw-ink); font-family: var(--sw-font); }
-.a-mono { fill: var(--sw-ink-2); font-family: var(--sw-mono); }
-@media (min-width: 40rem) { .ds-home-map small { display: block; } }
-@media (min-width: 60rem) {
-	.ds-home-map { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--sw-space-7) var(--sw-gap, var(--sw-space-5)); }
-	.ds-home-map li { grid-column: span 3; }
-	.ds-home-map li:nth-child(-n + 3) { grid-column: span 4; }
-}
 
 /* ---- the foundations on one sheet: six panels, hairlines between them, nothing boxed */
 .ds-sheet { display: grid; grid-template-columns: minmax(0, 1fr); border-top: var(--sw-line-width) solid var(--sw-line); }
@@ -161,23 +143,43 @@
 	.ds-sheet-wide { grid-column: span 2; }
 }
 
-/* ---- six page shapes: three across, then two, then one, so that none is left hanging */
-.ds-home-shapes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-6) var(--sw-gap, var(--sw-space-5)); }
-.ds-home-shapes a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
-.ds-home-shapes .ds-plan { margin-bottom: 0.5rem; transition: border-color var(--sw-time-2); }
-.ds-home-shapes a:hover .ds-plan { border-color: var(--sw-ink-3); }
-.ds-home-shapes b { font-size: var(--sw-size-body); font-weight: var(--sw-weight-strong); line-height: 1.3; }
-.ds-home-shapes small { font-size: var(--sw-size-ui); line-height: 1.45; color: var(--sw-ink-2); text-wrap: pretty; }
-@media (min-width: 40rem) { .ds-home-shapes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 60rem) { .ds-home-shapes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* ---- how a thing arrives: a specimen. The word is the example, and its classes sit beside it */
-.ds-arrive { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--sw-space-8); border-top: var(--sw-line-width) solid var(--sw-line); }
-.ds-arrive li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; padding: var(--sw-space-4) 0; border-bottom: var(--sw-line-width) solid var(--sw-line); min-width: 0; overflow: hidden; }
-.ds-arrive-word { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; min-width: 0; }
-.ds-arrive-word b { display: inline-block; font-size: var(--sw-size-h1); font-weight: var(--sw-weight-title); line-height: var(--sw-leading-title); letter-spacing: var(--sw-tracking-title); }
-.ds-arrive-word small { font-size: var(--sw-size-small); color: var(--sw-ink-3); }
-.ds-arrive code { font: var(--sw-size-small)/1.3 var(--sw-mono); color: var(--sw-ink-2); }
-.ds-arrive-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sw-space-3) var(--sw-space-4); margin-top: var(--sw-space-5); }
-@media (min-width: 40rem) { .ds-arrive li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem var(--sw-space-4); } }
-@media (min-width: 60rem) { .ds-arrive { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* ---- whole pages, in a row you move sideways */
+.ds-home-pages .ds-tile { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.ds-home-pages .ds-tile small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.ds-home-pages .ds-thumb-page { height: auto; aspect-ratio: 16 / 10; }
+.ds-home-pages .sw-carousel-bar { justify-content: flex-start; }
+
+/* ---- the parts: each cell is the part itself, taken from its own page of the documentation */
+.ds-bento { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--sw-gap, var(--sw-space-5)); }
+.ds-cell > a { margin-bottom: var(--sw-space-6); }
+/* a cell is two rows of the grid it stands in, so that the stages in one line are one height and the names line up */
+.ds-cell { display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--sw-space-3); min-width: 0; }
+.ds-cell-stage { display: grid; place-items: center; min-width: 0; min-height: 11rem; overflow: hidden; border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-3); background: var(--sw-bg); pointer-events: none; transition: border-color var(--sw-time-2); }
+.ds-cell:hover > .ds-cell-stage { border-color: var(--sw-ink-3); }
+.ds-cell-stage > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sw-space-4); max-width: 100%; padding: var(--sw-space-5); zoom: 0.85; }
+.ds-cell-fill > .ds-cell-stage > div { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+.ds-cell > a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.125rem; align-content: start; }
+.ds-cell > a b { font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); }
+.ds-cell > a small { font-size: var(--sw-size-small); line-height: 1.45; color: var(--sw-ink-2); text-wrap: pretty; }
+.ds-cell > a:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+@media (min-width: 48rem) {
+	.ds-bento { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+	.ds-cell-7, .ds-cell-5 { grid-column: span 6; }
+	.ds-cell-4 { grid-column: span 4; }
+}
+@media (min-width: 68rem) { .ds-cell-7 { grid-column: span 7; } .ds-cell-5 { grid-column: span 5; } }
+
+/* ---- one way of arriving: the bar in a video, and a bar on a page, on stages of the same shape */
+.ds-home-move .ds-ex, .ds-home-video .ds-ex { margin: 0; }
+.ds-home-onpage { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: var(--sw-space-4); border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-3); background: var(--sw-bg); }
+.ds-home-onpage > .sw-follow { width: min(100%, 27rem); }
+.ds-home-video > .sw-head-sm { margin-top: var(--sw-space-7); }
+@media (max-width: 47.99rem) {
+	/* on a phone a cell is the part and its name: the line about it is one press away */
+	.ds-cell-stage { min-height: 8rem; max-height: 19rem; place-items: start center; }
+	.ds-cell > a small { display: none; }
+	.ds-cell > a { margin-bottom: var(--sw-space-5); }
+	/* the four drawings: two to a line, each with its name; the line about it is on its own page */
+	.ds-home-video .ds-art-fig figcaption span { display: none; }
+}

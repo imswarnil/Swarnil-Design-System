@@ -6,11 +6,11 @@ order: 70
 icon: layout
 ---
 
-## The widths
-
 A page is cut to a few widths and no others. Each bar is drawn to scale against the widest.
 
 ::: measures
+
+## The widths
 
 At the usual size of type those four are 1664, 1216, 688 and 300 pixels. Three more distances belong to the page and not to anything on it.
 
@@ -22,12 +22,6 @@ At the usual size of type those four are 1664, 1216, 688 and 300 pixels. Three m
 
 ## The wrap
 
-`sw-wrap` is the page. It is as wide as the window lets it be, up to `--sw-wrap`, with the same air on each side. Everything on a page sits in one.
-
-`sw-wrap-wide` is for the few pages that want the whole window: a course with its list of lessons, a series, a player.
-
-`sw-col` is one column of running text, centred. Inside a wrap it takes the wrap's width up to the measure.
-
 ::: example flush nocode
 <div class="ds-mini sw-stack sw-stack-3">
 <div class="sw-wrap sw-wrap-wide"><div class="ds-block">sw-wrap sw-wrap-wide</div></div>
@@ -35,6 +29,10 @@ At the usual size of type those four are 1664, 1216, 688 and 300 pixels. Three m
 <div class="sw-col"><div class="ds-block">sw-col</div></div>
 </div>
 :::
+
+- **`sw-wrap` is the page.** It is as wide as the window lets it be, up to `--sw-wrap`, with the same air on each side. Everything on a page sits in one.
+- **`sw-wrap-wide` is for the few pages that want the whole window**: a course with its list of lessons, a series, a player.
+- **`sw-col` is one column of running text, centred.** Inside a wrap it takes the wrap's width up to the measure.
 
 ```html
 <main class="sw-wrap">…</main>
@@ -48,7 +46,11 @@ The three are drawn small here so that they fit on a stage. On a real page they 
 
 Most pages are text with something beside it: a list of contents, the author, what to read next. `sw-split` lays that out, and it has one rule.
 
-**The pair is exactly its text, a gap and the rail, and the pair is centred.** It is cut to its own width, 43 + 4.5 + 18.75 = 66.25rem, and not to the page's. So the text fills its column, the rail sits right beside it, and whatever room is left goes equally to the two margins.
+**The pair is exactly its text, a gap and the rail, and the pair is centred.**
+
+::: art split-tight split-phone
+
+It is cut to its own width, 43 + 4.5 + 18.75 = 66.25rem, and not to the page's. So the text fills its column, the rail sits right beside it, and whatever room is left goes equally to the two margins.
 
 ::: example flush nocode
 <div class="ds-mini"><div class="sw-split">
@@ -71,11 +73,9 @@ Most pages are text with something beside it: a list of contents, the author, wh
 | `sw-rail` | The rail itself: a stack of whatever sits in it, `--sw-space-6` apart |
 | `sw-rail-stick` | Keeps the rail, or one group inside it, in view while the text goes by. It stops under the bar, level with where the text started |
 
-The rail is on the right unless there is a reason. Reading starts at the left, and the words are what the page is for.
-
-Put `sw-rail-stick` on the rail itself to keep all of it in view. To keep only part of it, leave the rail plain and put `sw-rail-stick` on a group inside: the rail runs the height of the text, so the group has somewhere to stay.
-
-A page that needs wider text, such as a video with its player, sets the whole width with `--sw-split`. The rail keeps its width and the text takes the rest.
+- **The rail is on the right unless there is a reason.** Reading starts at the left, and the words are what the page is for.
+- **To keep all of the rail in view**, put `sw-rail-stick` on the rail itself. To keep only part of it, leave the rail plain and put `sw-rail-stick` on a group inside: the rail runs the height of the text, so the group has somewhere to stay.
+- **A page that needs wider text**, such as a video with its player, sets the whole width with `--sw-split`. The rail keeps its width and the text takes the rest.
 
 ```html
 <div class="sw-split" style="--sw-split: 76rem">…</div>

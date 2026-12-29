@@ -1,0 +1,46 @@
+/* Prompt. Two things a reader takes away whole: words to hand to a model, and a piece of code to
+   paste. In a list each is one line of the page: what it is at the start, the thing itself at the
+   end, a hairline between two of them. On its own page a prompt marks the blanks to fill, and
+   shows what went in beside what came back. The window the words sit in is the code part's. */
+@layer sw.parts {
+	/* ---- the list: prompts, snippets, or both */
+	.sw-prompts { display: grid; grid-template-columns: minmax(0, 1fr); }
+	.sw-prompts > li { padding-block: var(--sw-space-5); }
+	.sw-prompts > li:first-child { padding-top: 0; }
+	.sw-prompts > li:last-child { padding-bottom: 0; }
+	.sw-prompts > li + li { border-top: var(--sw-line-width) solid var(--sw-line); }
+
+	/* ---- one of them in a list: what it is, then the thing itself. Side by side when there is room. */
+	.sw-prompt, .sw-snip { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-4) var(--sw-space-7); align-items: start; }
+	@media (min-width: 48rem) { .sw-prompt, .sw-snip { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+	.sw-prompt-says { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem var(--sw-space-4); align-content: start; min-width: 0; }
+	.sw-prompt-says > .sw-tile { grid-row: 1 / span 3; }
+	.sw-prompt-says > :not(.sw-tile) { grid-column: 2; }
+	.sw-prompt-name { font-size: var(--sw-size-body); font-weight: var(--sw-weight-strong); line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }
+	.sw-prompt-name > a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: transparent; transition: text-decoration-color var(--sw-time-2); }
+	.sw-prompt-name > a:hover { text-decoration-color: currentColor; }
+	.sw-prompt-for { font-size: var(--sw-size-ui); line-height: 1.45; color: var(--sw-ink-2); text-wrap: pretty; }
+	.sw-prompt-says > .sw-tags { margin-top: 0.375rem; }
+
+	/* the words of a prompt, the first few lines of them, and the button that takes all of them */
+	.sw-prompt-words { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); justify-items: start; min-width: 0; padding: var(--sw-space-4) var(--sw-space-5); border-radius: var(--sw-radius-2); background: var(--sw-soft); }
+	.sw-prompt-words > p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; font: var(--sw-size-small) / 1.6 var(--sw-mono); color: var(--sw-ink-2); overflow-wrap: anywhere; }
+	.sw-prompt-words > .sw-btn { background: var(--sw-bg); }
+	.sw-prompt-words > .sw-btn:hover { background: var(--sw-soft-2); }
+	/* the code of a snippet, its first six lines: the copy button still takes the whole of it */
+	.sw-snip > .sw-code { min-width: 0; }
+	.sw-snip > .sw-code code { display: block; max-height: calc(6 * 1.4rem); overflow-y: clip; }
+
+	/* ---- a blank in a prompt: the part the reader replaces with their own */
+	.sw-prompt-slot { padding: 0 0.3125em; border: var(--sw-line-width) dashed currentColor; border-radius: var(--sw-radius-1); font-style: normal; }
+
+	/* ---- what went in, beside what came back */
+	.sw-prompt-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); }
+	@media (min-width: 40rem) { .sw-prompt-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	.sw-prompt-given, .sw-prompt-back { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-2); align-content: start; min-width: 0; padding: var(--sw-space-4) var(--sw-space-5); border-radius: var(--sw-radius-2); font-size: var(--sw-size-ui); line-height: 1.5; }
+	.sw-prompt-given { border: var(--sw-line-width) solid var(--sw-line); color: var(--sw-ink-2); }
+	.sw-prompt-back { background: var(--sw-soft); color: var(--sw-ink); }
+	.sw-prompt-given > small, .sw-prompt-back > small { display: flex; align-items: center; gap: 0.375rem; font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); color: var(--sw-ink-3); }
+	.sw-prompt-back ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; padding-left: 1.25rem; list-style: decimal; }
+	.sw-prompt-back li::marker { color: var(--sw-ink-3); font-variant-numeric: tabular-nums; }
+}

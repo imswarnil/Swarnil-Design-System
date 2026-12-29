@@ -7,38 +7,27 @@ css: share
 icon: share
 ---
 
-::: example
+::: anatomy
 <div class="sw-share">
 <span class="sw-share-label">Share</span>
 <button class="sw-btn sw-btn-sm" type="button" data-sw-copy="https://design.imswarnil.com/components/share/" data-sw-toast="Link copied">{{icon link 16}}<span>Copy link</span></button>
-<a class="sw-btn sw-btn-sm sw-btn-icon sw-tip" href="#when-to-use-it" aria-label="Share on X" data-sw-tip="X">{{brand x 16}}</a>
-<a class="sw-btn sw-btn-sm sw-btn-icon sw-tip" href="#when-to-use-it" aria-label="Share on WhatsApp" data-sw-tip="WhatsApp">{{brand whatsapp 16}}</a>
-<a class="sw-btn sw-btn-sm sw-btn-icon sw-tip" href="#when-to-use-it" aria-label="Share on Reddit" data-sw-tip="Reddit">{{brand reddit 16}}</a>
-<a class="sw-btn sw-btn-sm sw-btn-icon sw-tip" href="#when-to-use-it" aria-label="Send by email" data-sw-tip="Email">{{icon mail 16}}</a>
+<a class="sw-btn sw-btn-sm sw-btn-icon sw-tip" href="#top" aria-label="Share on X" data-sw-tip="X">{{brand x 16}}</a>
+<a class="sw-btn sw-btn-sm sw-btn-icon sw-tip" href="#top" aria-label="Share on WhatsApp" data-sw-tip="WhatsApp">{{brand whatsapp 16}}</a>
+<a class="sw-btn sw-btn-sm sw-btn-icon sw-tip" href="#top" aria-label="Share on Reddit" data-sw-tip="Reddit">{{brand reddit 16}}</a>
+<a class="sw-btn sw-btn-sm sw-btn-icon sw-tip" href="#top" aria-label="Send by email" data-sw-tip="Email">{{icon mail 16}}</a>
 </div>
+---
+.sw-share-label | The word | "Share", in the grey of small print | top
+[data-sw-copy] | Copy link | The one most people want, so the only one that is spelled out | bottom
+[aria-label="Share on WhatsApp"] | A few places | Three or four your readers really use, each by its mark, with an `aria-label` and a [tooltip](/components/tooltip/) | top
+[aria-label="Send by email"] | Email, last | The oldest, and it works for everyone | bottom
 :::
 
-## When to use it
-
-- Once, at the end of anything that can be passed on: a post, a video, a project, a lesson.
-- It is the same row on every page, in the same place. A reader who has found it once knows where it is.
-
-Not at the top of a page, not floating at the side, and not twice. A page that cannot be passed on, such as an account page or a search, has none.
-
-## What is in it
-
-The row is built from small [buttons](/components/button/). In order:
-
-1. The word "Share", in the grey of small print.
-2. **Copy link**, with its words. It is the one most people want, so it is the only one that is spelled out.
-3. A few places, each by its mark, each with an `aria-label` and a [tooltip](/components/tooltip/).
-4. Email last, because it is the oldest and works for everyone.
-
-Pick three or four places your readers really use. Seven marks in a row is a wall, and every one of them is another company's logo on your page.
+The row is built from small [buttons](/components/button/). It goes once, at the end of anything that can be passed on: a post, a video, a project, a lesson.
 
 ## At the end of a post
 
-`sw-share-end` puts a hairline above the row and gives it room, so it closes the page.
+`sw-share-end` puts a hairline above the row and gives it room, so it closes the page. Press **Copy link** to hear it answer.
 
 ::: example column
 <div style="max-width:40rem;width:100%;margin-inline:auto">
@@ -52,6 +41,17 @@ Pick three or four places your readers really use. Seven marks in a row is a wal
 </div>
 </div>
 :::
+
+Copying shows nothing by itself, so the button answers twice: its words change to "Copied" for a moment, and a [toast](/components/toast/) says "Link copied". Both come from attributes.
+
+```html
+<button class="sw-btn sw-btn-sm" type="button"
+	data-sw-copy="https://example.com/the-page/"
+	data-sw-toast="Link copied">
+	<svg class="sw-icon sw-icon-sm" aria-hidden="true"><use href="/icons.svg#link"/></svg>
+	<span>Copy link</span>
+</button>
+```
 
 ## With Ask AI
 
@@ -76,27 +76,22 @@ A page can also be handed to an AI: "read this and answer my question". That is 
 </div>
 :::
 
-## What it says back
-
-Copying a link shows nothing by itself, so the button answers twice: its own words change to "Copied" for a moment, and a [toast](/components/toast/) says "Link copied". Both come from attributes on the button.
-
-```html
-<button class="sw-btn sw-btn-sm" type="button"
-	data-sw-copy="https://example.com/the-page/"
-	data-sw-toast="Link copied">
-	<svg class="sw-icon sw-icon-sm" aria-hidden="true"><use href="/icons.svg#link"/></svg>
-	<span>Copy link</span>
-</button>
-```
-
-## Rules
+## Do and do not
 
 ::: do
-One row, at the end, the same on every page.
+<div class="sw-share"><span class="sw-share-label">Share</span><button class="sw-btn sw-btn-sm" type="button">{{icon link 16}}<span>Copy link</span></button><a class="sw-btn sw-btn-sm sw-btn-icon" href="#top" aria-label="Share on X">{{brand x 16}}</a><a class="sw-btn sw-btn-sm sw-btn-icon" href="#top" aria-label="Send by email">{{icon mail 16}}</a></div>
+---
+One row, at the end, the same on every page. A reader who has found it once knows where it is.
 :::
 ::: dont
-A box round it, a heading over it, or a count of how many times the page was shared.
+<div style="display:grid;gap:.75rem;padding:1rem;border:1px solid var(--sw-line);border-radius:var(--sw-radius-2)"><p class="sw-h3">Share this post</p><div class="sw-share"><a class="sw-btn sw-btn-sm sw-btn-icon" href="#top" aria-label="X">{{brand x 16}}</a><a class="sw-btn sw-btn-sm sw-btn-icon" href="#top" aria-label="WhatsApp">{{brand whatsapp 16}}</a><a class="sw-btn sw-btn-sm sw-btn-icon" href="#top" aria-label="Reddit">{{brand reddit 16}}</a><a class="sw-btn sw-btn-sm sw-btn-icon" href="#top" aria-label="Bluesky">{{brand bluesky 16}}</a><a class="sw-btn sw-btn-sm sw-btn-icon" href="#top" aria-label="YouTube">{{brand youtube 16}}</a><a class="sw-btn sw-btn-sm sw-btn-icon" href="#top" aria-label="Instagram">{{brand instagram 16}}</a></div></div>
+---
+A box round it, a heading over it, six marks and no way to copy the link. Every mark is another company's logo on your page.
 :::
+
+- Not at the top of a page, not floating at the side, and not twice.
+- No count of how many times the page was shared.
+- A page that cannot be passed on, such as an account page or a search, has none.
 
 ## Accessibility
 

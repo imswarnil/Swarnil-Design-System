@@ -10,7 +10,7 @@ const mark = site => `<a class="sw-mark" href="/" aria-label="${esc(site.name)},
 export const favicon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#111112"/><text x="16" y="23.5" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-weight="800" font-size="22" fill="#ffffff">S</text></svg>')}`;
 
 // before the first paint: a theme the reader chose here earlier, so the page does not flash the other one
-const early = `(function(){try{var t=localStorage.getItem('sw-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-sw-theme',t)}catch(e){}document.documentElement.setAttribute('data-ds-js','')})()`;
+const early = `(function(){try{var t=localStorage.getItem('sw-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-sw-theme',t);if(localStorage.getItem('ds-code')==='react')document.documentElement.setAttribute('data-ds-code','react')}catch(e){}document.documentElement.setAttribute('data-ds-js','')})()`;
 
 function head({ site, title, description, url, origin, md }) {
 	const full = title ? `${title} · ${site.name}` : `${site.name}: ${site.line}`;

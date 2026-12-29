@@ -1,26 +1,20 @@
 ---
 title: Sidebars
-summary: What goes beside the text, where it starts, what stays in view, and the rule that nothing empty sits between the two.
-order: 130
+summary: What goes beside the text on each kind of page, which group stays in view, and the rule that nothing empty sits between the two.
+group: The site
+order: 13
 icon: rail
 ---
 
-::: shape post
-
-A sidebar is the narrow column beside the text. It holds what a reader looks up while they read: the contents of the page, who wrote it, what to read next. It is never where the page's main thing lives, and a page does not need one.
-
-## The whole page
-
-Scroll inside the frame. The first group goes away with the page. The second stays under the bar.
-
-::: page "a sidebar" 860
-<a class="sw-skip" href="#main">Skip to the page</a>
-<header class="sw-bar"><div class="sw-wrap sw-bar-in"><a class="sw-mark" href="#" aria-label="swarnil, first page"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></a><nav class="sw-nav" aria-label="Main"><a href="#">{{icon play 16}}Videos</a><a href="#" aria-current="true">{{icon pen 16}}Writing</a><a href="#">{{icon cap 16}}Courses</a><a href="#">{{icon box 16}}Projects</a></nav><div class="sw-bar-end"><details class="sw-menu sw-menu-end sw-bar-menu" data-sw-menu><summary class="sw-bar-btn" aria-label="Menu">{{icon menu}}</summary><div class="sw-menu-panel"><a href="#">{{icon play}}Videos</a><a href="#" aria-current="true">{{icon pen}}Writing</a><a href="#">{{icon cap}}Courses</a><a href="#">{{icon box}}Projects</a></div></details></div></div></header>
+::: page "beside a post" 980
+{{skip}}
+{{bar Writing}}
 <main id="main" class="sw-split sw-section">
 <article class="sw-stack sw-stack-4">
-<nav class="sw-crumbs" aria-label="Where you are"><ol><li><a href="#">{{icon home 14}}Home</a></li><li><a href="#">Writing</a></li><li><span aria-current="page">A desk that fits in a bag</span></li></ol></nav>
+{{crumbs Home / Writing / A desk that fits in a bag}}
 <h1 class="sw-h1">A desk that fits in a bag</h1>
-<p class="sw-lead">Six things, one of them a notebook, and what each replaced.</p>
+<p class="sw-byline"><a href="#main"><span class="sw-face sw-face-sm"><img src="/assets/owner/me.jpg" alt="" width="480" height="480"></span><b>Swarnil</b></a><time datetime="2026-11-10">10 Nov 2026</time><span>{{icon clock 14}}6 min</span></p>
+<figure class="sw-figure"><img src="/assets/photos/desk-cafe.jpg" alt="A laptop on a table in a cafe" width="1600" height="1067"></figure>
 <div class="sw-prose">
 <p>For two years the desk was a room. Then it was a table in somebody else's flat, and then it was whatever the cafe had free. What follows is what survived all three.</p>
 <h2 id="the-rule">The rule</h2>
@@ -36,21 +30,40 @@ Scroll inside the frame. The first group goes away with the page. The second sta
 <p>Less than expected. The work is the same work. What changed is how long it takes to start: the bag opens, and the desk is there.</p>
 <p>A year in, the only thing added was a second pen.</p>
 </div>
+{{share}}
 </article>
 <aside class="sw-rail" aria-label="Beside the post">
 <div class="sw-rail">
-<section class="sw-widget"><div class="sw-author sw-author-stack"><span class="sw-face" aria-hidden="true">A</span><p class="sw-author-name"><a href="#">A. Reader</a></p><p class="sw-author-says">Writes about small tools and the places they get used.</p></div></section>
-<section class="sw-widget sw-widget-soft"><h2 class="sw-widget-title">{{icon mail}}By post</h2><p>One letter a month, when there is something worth sending.</p><a class="sw-btn sw-btn-ink sw-btn-full" href="#">Get the letter</a></section>
+<section class="sw-widget"><h2 class="sw-widget-title">Written by</h2><a class="sw-widget-who" href="#main"><span class="sw-face"><img src="/assets/owner/me.jpg" alt="" width="480" height="480"></span><b>Swarnil</b><small>Makes videos, writes, builds tools</small></a><p>Writes down how things went, with the numbers left in.</p></section>
+<section class="sw-widget sw-widget-soft"><h2 class="sw-widget-title">{{icon mail}}By post</h2><p>One letter a month, when there is something worth sending.</p><form class="sw-ask" method="dialog"><label class="sw-sr" for="sb-mail">Your email address</label><input class="sw-input" id="sb-mail" type="email" placeholder="you@example.com" autocomplete="email"><button class="sw-btn sw-btn-ink sw-btn-full" type="submit">Get the letter</button></form></section>
+{{ad rectangle}}
 </div>
 <div class="sw-rail sw-rail-stick">
 <nav class="sw-toc" aria-label="On this page"><p class="sw-toc-title">On this page</p><ol><li><a href="#the-rule" aria-current="true">The rule</a></li><li><a href="#the-six">The six things</a></li><li><a href="#what-went">What went</a></li><li><a href="#what-it-changed">What it changed</a></li></ol></nav>
-<section class="sw-widget"><h2 class="sw-widget-title">{{icon pen}}Read next</h2><ul class="sw-widget-links"><li><a href="#">A flat in two weeks<small>3 Nov</small></a></li><li><a href="#">What the first winter cost<small>28 Oct</small></a></li></ul></section>
+<section class="sw-widget"><h2 class="sw-widget-title">{{icon series}}Small tools<small>Part 2 of 4</small></h2><ol class="sw-widget-links"><li><a href="#main">One pen<small>4 min</small></a></li><li><a href="#main" aria-current="true">A desk that fits in a bag<small>6 min</small></a></li><li><a href="#main">The stand, in card<small>3 min</small></a></li><li><a href="#main">What a year changed<small>5 min</small></a></li></ol></section>
 </div>
 </aside>
 </main>
+{{foot short}}
 :::
 
-A group can only stay in view inside a column as tall as the text beside it. Inside `sw-split` the rail is that column: it runs the height of the text, so a group marked `sw-rail-stick` has somewhere to stay. Put what may scroll away first and the group that stays last.
+Scroll inside the frame. The author, the letter and the advert go away with the page. The contents and the series stay under the bar.
+
+## What goes beside which page
+
+| The page | Goes away with the page | Stays in view |
+| --- | --- | --- |
+| [A post](/patterns/post/) | Who wrote it, the letter, one advert | The contents, its place in a series |
+| [A video](/patterns/video/) | What to watch next | The chapters |
+| [A project](/patterns/project/) | Nothing | The facts, then the ways to it |
+| [A lesson](/patterns/course/) | Nothing | The lessons, down the left |
+| A [letter](/patterns/letter/), a short, a sign in | No sidebar at all | |
+
+Every block is a [widget](/components/widget/): a small title and one thing under it. Three to five make a sidebar. Eight is a second page down the side of the first.
+
+## Two groups
+
+A rail can be two groups. What may scroll away goes first, the group that stays goes last, and it has to be shorter than the window or its end can never be reached.
 
 ```html
 <main class="sw-split">
@@ -62,82 +75,145 @@ A group can only stay in view inside a column as tall as the text beside it. Ins
 </main>
 ```
 
-A sidebar that is one group needs no wrapper: `<aside class="sw-rail sw-rail-stick">` stays by itself.
+The rail starts level with the first line of the page, the breadcrumbs. The group that stays stops under the bar with the same air above it that the text had when the page opened, so the sidebar seems not to move.
 
 ## No dead space
 
-A page with a sidebar is exactly three things: the text on its measure, one gap, and the sidebar. That whole is centred in the window. Nothing empty is left between the text and the sidebar, and the sidebar does not hang at the far edge of a wide screen.
+A page with a sidebar is exactly three things: the text on its measure, one gap, and the sidebar. [`sw-split`](/foundations/layout/) does the sum and centres the whole.
 
 ::: do
-The text, a gap of `--sw-space-8`, and a sidebar of `--sw-rail`, cut to their own width and centred together.
+<div class="ds-cut"><span>Text</span><span>Rail</span></div>
+---
+The text, one gap and the rail, cut to their own width and centred together.
 :::
 ::: dont
-The text on a narrow measure at the left of a wide page and the sidebar against the right edge, with a band of nothing between them.
+<div class="ds-cut ds-cut-apart"><span>Text</span><span>Rail</span></div>
+---
+The text at the left of a wide page and the rail against the far edge, with a band of nothing between them.
 :::
-
-[`sw-split`](/foundations/layout/) does the sum for you. It reads the measure, the gap and the rail's width and sets its own width from them, so there is no number to get wrong.
 
 A page with no sidebar is centred on its measure. It does not keep the gap where a sidebar would have been.
 
-## Where it starts
+## Beside a video
 
-The sidebar starts level with the first line of the page's content: the breadcrumbs, or the title when there are none. Not level with the bar, and not half way down beside the first paragraph.
+The side of [a video](/patterns/video/) starts level with the player. The chapters stay; what to watch next scrolls.
 
-The sticky group stops under the bar with the same air above it that the text had when the page opened. So when the page scrolls, the sidebar seems not to move at all.
+::: page "beside a video" 900
+{{skip}}
+{{bar Videos}}
+<main id="main" class="sw-section">
+<div class="sw-watch">
+{{crumbs Home / Videos / What the move cost}}
+<div class="sw-player"><img src="/assets/photos/canal-town.jpg" alt="Houses along a canal" width="1600" height="1067"><button type="button" class="sw-player-play" aria-label="Play: What the move cost">{{icon start}}</button><span class="sw-player-length">12:40</span></div>
+<header class="sw-watch-head">
+<h1 class="sw-h1">What the move cost</h1>
+<p class="sw-byline"><a href="#main"><span class="sw-face sw-face-sm"><img src="/assets/owner/me.jpg" alt="" width="480" height="480"></span><b>Swarnil</b></a><time datetime="2026-11-03">3 Nov 2026</time><span>{{icon clock 14}}12 min</span></p>
+</header>
+<aside class="sw-watch-side" aria-label="Beside the video">
+<section class="sw-widget sw-rail-stick"><h2 class="sw-widget-title">{{icon list}}Chapters</h2>
+<ol class="sw-chapters" aria-label="Chapters"><li><a href="#main" aria-current="true"><time>0:00</time>Why add it up at all</a></li><li><a href="#main"><time>1:10</time>The deposit and the agent</a></li><li><a href="#main"><time>3:45</time>The first shop for the kitchen</a></li><li><a href="#main"><time>6:20</time>Things nobody lists</a></li><li><a href="#main"><time>11:30</time>The total</a></li></ol>
+</section>
+</aside>
+<div class="sw-watch-about">
+<div class="sw-prose"><p>Flights, the deposit, the agent, and the first month of buying things a flat does not come with. Added up in one spreadsheet, with nothing rounded.</p><p>The total is at the end. The part worth watching is the middle, where the things nobody lists turn out to be a third of it.</p></div>
+<section class="sw-widget"><h2 class="sw-widget-title">{{icon play}}Watch next<a href="#main">All videos</a></h2><ul class="sw-rows sw-rows-tight"><li><a class="sw-row" href="#main"><span class="sw-row-pic"><img src="/assets/photos/street-laundry.jpg" alt="" width="1600" height="1067" loading="lazy"></span><span class="sw-row-text"><span class="sw-row-name">A flat in two weeks</span><span class="sw-row-line">14 min</span></span></a></li><li><a class="sw-row" href="#main"><span class="sw-row-pic"><img src="/assets/photos/coffee-brew.jpg" alt="" width="1600" height="1067" loading="lazy"></span><span class="sw-row-text"><span class="sw-row-name">The first month, in receipts</span><span class="sw-row-line">15 min</span></span></a></li></ul></section>
+{{share}}
+</div>
+</div>
+</main>
+{{foot short}}
+:::
 
-## What goes in it
+## Beside a project
 
-| Goes in a sidebar | Why |
-| --- | --- |
-| The [contents](/components/contents/) of the page | Looked up while reading. It belongs in the group that stays. |
-| The author, said briefly | Looked at once. It can scroll away. |
-| What to read or watch next | Three or four links, not a second list of everything. |
-| A few [facts](/components/facts/) about the thing | A trip's days and cost, a project's licence and language. |
-| One [widget](/components/widget/) that asks for something | A letter, an account. One to a sidebar, on the soft ground. |
-| One [advert](/patterns/adverts/) | Labelled, in a slot that holds its size. |
+The rail of [a project](/patterns/project/) is one group and all of it stays: the facts, ending in where it is hosted, then the ways to it. Working together is a row after the story, never a box at the foot of the rail.
 
-| Stays out of it | Where it goes |
-| --- | --- |
-| The page's main action | At the top, with the title. |
-| Anything the text cannot be understood without | In the text. |
-| A second sidebar's worth of things | Under the text, as sections. |
+::: page "beside a project" 900
+{{skip}}
+{{bar Projects}}
+<main id="main" class="sw-split sw-section">
+<article class="sw-stack sw-stack-6">
+<header class="sw-stack sw-stack-3">
+{{crumbs Home / Projects / Receipts}}
+<h1 class="sw-h1">Receipts</h1>
+<p class="sw-lead">A small tool that adds up a folder of receipts and says where the month went.</p>
+<p class="sw-tags"><span class="sw-tag">{{brand node 14}}Node</span><span class="sw-tag">{{brand sqlite 14}}SQLite</span><span class="sw-tag">{{brand markdown 14}}Markdown</span></p>
+</header>
+<figure class="sw-figure"><img src="/assets/photos/desk-notebook.jpg" alt="A notebook open on a desk beside a laptop" width="1600" height="1067"></figure>
+<div class="sw-prose">
+<h2>Why it exists</h2>
+<p>The first month in a new flat produced a shoebox of paper and no idea what any of it added up to. A spreadsheet would have done. Typing the numbers in would not have happened.</p>
+<p>So the tool reads the folder the phone already saves its scans to, and writes one page: what was spent, on what, and which week it went.</p>
+<h2>What it does</h2>
+<ul><li>Reads every scan in a folder and finds the total on each.</li><li>Sorts them into six kinds, and asks only when it cannot tell.</li><li>Writes the month as one page of plain text.</li></ul>
+</div>
+<ul class="sw-rows"><li><a class="sw-row" href="#main"><span class="sw-tile">{{icon work}}</span><span class="sw-row-text"><span class="sw-row-name">Work with me</span><span class="sw-row-line">Want something like this built, or a hand with what you already have?</span></span><span class="sw-row-end">Hire me{{icon right 16}}</span></a></li></ul>
+{{share}}
+</article>
+<aside class="sw-rail sw-rail-stick" aria-label="About the project">
+<section class="sw-widget"><h2 class="sw-widget-title">{{icon info}}The facts</h2><dl class="sw-facts"><div><dt>{{icon shapes 16}}Kind</dt><dd>Command-line tool</dd></div><div><dt>{{icon date 16}}Started</dt><dd>November 2026</dd></div><div><dt>{{icon gauge 16}}State</dt><dd>In use</dd></div><div><dt>{{icon scale 16}}Licence</dt><dd>MIT</dd></div><div><dt>{{icon cloud 16}}Hosting</dt><dd>Your own machine</dd></div></dl></section>
+<section class="sw-widget"><h2 class="sw-widget-title">{{icon go}}Go to it</h2><div class="sw-btns"><a class="sw-btn sw-btn-ink sw-btn-full" href="#main">{{icon external}}Live demo</a><a class="sw-btn sw-btn-full" href="#main">{{brand github}}Repository</a></div></section>
+</aside>
+</main>
+{{foot short}}
+:::
 
-Three to five blocks is a sidebar. Eight is a second page down the side of the first.
+## Beside a lesson, on the left
 
-## Blocks are set apart by space
+When the narrow column is how you move, not what you look up, it goes first: the lessons of [a course](/patterns/course/). It is one window tall, stays where it is, and scrolls by itself. The lesson has nothing on its right. For a plain page that wants its rail on the left, `sw-split-left` does the same.
 
-A [widget](/components/widget/) is a small title and one thing under it. Widgets are separated by the gap between them. No border round each, no shadow, no ground, except the single one that asks for something.
+::: page "beside a lesson" 860
+{{skip}}
+{{bar Courses}}
+<div class="sw-lesson">
+<main id="main" class="sw-lesson-main">
+<div class="sw-topline">{{crumbs Home / Courses / A website from an empty folder / Lesson 3}}<p class="sw-lesson-jump"><a class="sw-link-more" href="#lessons">{{icon list 14}}All lessons</a></p></div>
+<div class="sw-stack sw-stack-2"><h1 class="sw-h1">One stylesheet, twenty lines</h1><p class="sw-lead">The page works. Now it should be pleasant to read, and twenty lines are enough.</p></div>
+<div class="sw-player"><img src="/assets/photos/desk-minimal.jpg" alt="A closed laptop on a wooden desk" width="1600" height="1067"><button type="button" class="sw-player-play" aria-label="Play the lesson">{{icon start}}</button><span class="sw-player-length">11:04</span></div>
+<div class="sw-prose"><h2>What to do</h2><p>Make a second file beside the first and call it <code>site.css</code>. Tell the page about it with one line in its head. Then write the rules in the video, one at a time, and look at the page after each.</p></div>
+<nav class="sw-pager" aria-label="Lessons before and after"><a href="#main" rel="prev"><small>Lesson 2</small><b>What a tag is for</b></a><a href="#main" rel="next"><small>Lesson 4</small><b>The words: a page somebody can read</b></a></nav>
+</main>
+<nav class="sw-lesson-list" id="lessons" aria-label="Lessons in this course">
+<div class="sw-lesson-of"><small>Course</small><b>A website from an empty folder</b>
+<div class="sw-meter"><div class="sw-meter-top"><label class="sw-meter-name sw-sr" for="sb-done">Lessons done</label><span class="sw-meter-says">2 of 6 done</span></div><progress id="sb-done" value="2" max="6">2 of 6</progress></div>
+</div>
+<ol class="sw-lessons">
+<li><a class="sw-tip" data-sw-tip="An empty folder and one file" href="#main" data-done><span><b>An empty folder and one file</b><small><span class="sw-tip" role="img" aria-label="Video" data-sw-tip="Video">{{icon play 14}}</span>6 min</small></span><span class="sw-tip" role="img" aria-label="Done" data-sw-tip="Done">{{icon check 16}}</span></a></li>
+<li><a class="sw-tip" data-sw-tip="What a tag is for" href="#main" data-done><span><b>What a tag is for</b><small><span class="sw-tip" role="img" aria-label="Video" data-sw-tip="Video">{{icon play 14}}</span>9 min</small></span><span class="sw-tip" role="img" aria-label="Done" data-sw-tip="Done">{{icon check 16}}</span></a></li>
+<li><a class="sw-tip" data-sw-tip="One stylesheet, twenty lines" href="#main" aria-current="page"><span><b>One stylesheet, twenty lines</b><small><span class="sw-tip" role="img" aria-label="Video" data-sw-tip="Video">{{icon play 14}}</span>11 min</small></span></a></li>
+<li><a class="sw-tip" data-sw-tip="The words: a page somebody can read" href="#main"><span><b>The words: a page somebody can read</b><small><span class="sw-tip" role="img" aria-label="Article" data-sw-tip="Article">{{icon page 14}}</span>7 min</small></span></a></li>
+<li><span class="sw-tip" data-sw-tip="A second page, and a way between them" data-locked><span><b>A second page, and a way between them</b><small><span class="sw-tip" role="img" aria-label="Video" data-sw-tip="Video">{{icon play 14}}</span>10 min</small></span><span class="sw-tip" role="img" aria-label="Needs an account" data-sw-tip="Needs an account">{{icon lock 16}}</span></span></li>
+<li><span class="sw-tip" data-sw-tip="Putting it on the web" data-locked><span><b>Putting it on the web</b><small><span class="sw-tip" role="img" aria-label="Video" data-sw-tip="Video">{{icon play 14}}</span>12 min</small></span><span class="sw-tip" role="img" aria-label="Needs an account" data-sw-tip="Needs an account">{{icon lock 16}}</span></span></li>
+</ol>
+</nav>
+</div>
+{{foot short}}
+:::
+
+## Rules
 
 ::: do
-Small titles and what is under them, each a clear distance from the next, all on the page's own colour.
+{{art rail-plain}}
+---
+Small titles and what is under them, a clear distance apart, all on the page's own colour, with one soft widget for the thing the page asks.
 :::
 ::: dont
-A stack of boxes with rounded borders, each with a heading bar, and a boxed call to action at the foot that repeats the buttons already at the top of the page.
+{{art rail-boxes}}
+---
+A stack of bordered boxes, each with a heading bar, and a boxed call to action at the foot that repeats the buttons already on the page.
 :::
 
-On a project's page that last one matters most. The ways in (the code, the live thing) are buttons at the top beside the title. The sidebar holds the facts and then those same ways in as plain links under them, not as a panel.
-
-## What stays in view
-
-Only what is about the page being read: its contents, its place in a series. The group has to be shorter than the window, or its end can never be reached.
-
-An advert, an author card and a sign up do not need to follow a reader down the page. Let them scroll away.
-
-## On the left
-
-`sw-split-left` puts the narrow column first. Use it when the column is how you move, not what you look up: the lessons of a [course](/patterns/course/), the pages of a manual. A sidebar that is looked up goes on the right.
-
-## Pages that have none
-
-A [letter](/patterns/letter/), a lesson's right-hand side, a short, a sign in, and any post that reads better alone. Leaving the sidebar off is always allowed. The text is then centred on its measure and the page is simply narrower.
+- The page's main action is at the top with the title, never in the sidebar alone.
+- Nothing the text cannot be understood without goes in the sidebar.
+- An advert, the author and the letter do not follow a reader down the page.
 
 ## On a phone
 
-There is no sidebar. Its blocks follow the text in the same order, each the full width, and nothing sticks. So put them in the order that still makes sense when read after the text: what to read next before the advert, the sign up last. Press **Phone** on the frame above.
+There is no sidebar. Its blocks follow the text in the same order, each the full width, and nothing sticks. So order them to make sense read last: what to read next before the advert, the letter after both. Press **Phone** on any frame above.
 
 ## Related
 
+- [Widget](/components/widget/): every kind of block, shown in a rail.
 - [Layout](/foundations/layout/): `sw-split`, `sw-rail` and `sw-rail-stick`.
-- [Widget](/components/widget/) and [Contents](/components/contents/): what a sidebar is made of.
-- [Adverts](/patterns/adverts/): the one that may sit in it.
+- [Contents](/components/contents/) and [Adverts](/patterns/adverts/): two things a rail holds that are not widgets.
 - [Page shapes](/patterns/page-shapes/): which kinds of page have a sidebar at all.

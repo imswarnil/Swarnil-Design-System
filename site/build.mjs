@@ -12,6 +12,8 @@ import { home } from './home.mjs';
 import { icon, ICONS, drawing } from './icons.mjs';
 import { BRANDS, mark } from './brands.mjs';
 import { install } from './hooks.mjs';
+import { art } from './art.mjs';
+import * as grade from './grade.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const at = (...p) => join(ROOT, ...p);
@@ -51,11 +53,13 @@ export function build({ quiet = false, out = '' } = {}) {
 	write(join(DIST, 'tokens.css'), banner + tokensCss);
 	write(join(DIST, 'tokens.json'), JSON.stringify(tokens.dtcg(data), null, '\t') + '\n');
 	write(join(DIST, 'tailwind.css'), tokens.tailwind(data));
+	// the looks as files an editor loads: the same numbers the classes in src/video/grade.css carry
+	for (const look of grade.LOOKS) write(join(DIST, 'luts', grade.fileName(look)), grade.cube(look));
 	const scripts = list(at('src', 'js'), '.js').map(f => read(at('src', 'js', f)).trim());
 	write(join(DIST, 'system.js'), `${banner}${scripts.join('\n\n')}\n`);
 	for (const f of sheets) write(join(DIST, 'src', relative(at('src'), f)), read(f));
 	// every icon in one file, so a page can point at one by name: <svg class="sw-icon"><use href="/icons.svg#play"/></svg>
-	write(join(DIST, 'icons.svg'), `<svg xmlns="http://www.w3.org/2000/svg">${ICONS.map(n => `<symbol id="${n}" viewBox="0 0 24 24">${drawing(n)}</symbol>`).join('')}${BRANDS.map(n => `<symbol id="brand-${n}" viewBox="0 0 24 24"><path d="${mark(n)}"/></symbol>`).join('')}</svg>
+	write(join(DIST, 'icons.svg'), `<svg xmlns="http://www.w3.org/2000/svg">${ICONS.map(n => `<symbol id="${n}" viewBox="0 0 24 24">${drawing(n).replace(/<(path|line|circle|rect|ellipse|polyline|polygon)\b/g, '<$1 pathLength="1"')}</symbol>`).join('')}${BRANDS.map(n => `<symbol id="brand-${n}" viewBox="0 0 24 24"><path d="${mark(n)}"/></symbol>`).join('')}</svg>
 `);
 
 	// what each stylesheet defines and reads, for the reference at the foot of a page and for components.json
@@ -83,7 +87,7 @@ export function build({ quiet = false, out = '' } = {}) {
 				url: index ? `/${s.id}/` : `/${s.id}/${slug}/`,
 				md: index ? `/${s.id}/index.md` : `/${s.id}/${slug}.md`,
 				title: fm.title || slug, summary: fm.summary || '', group: fm.group || '', order: Number(fm.order ?? 50),
-				css: fm.css || '', status: fm.status || '', icon: fm.icon || '', hide: fm.hide === true, wide: fm.wide === true, src: body,
+				css: fm.css || '', status: fm.status || '', icon: fm.icon || '', tile: Number(fm.tile) || 0, hide: fm.hide === true, wide: fm.wide === true, src: body,
 			});
 		}
 	}
@@ -106,8 +110,54 @@ export function build({ quiet = false, out = '' } = {}) {
 		return `<section class="ds-ref"><div class="sw-prose sw-prose-wide"><h2 id="reference">Reference</h2><p>Read from <code>${esc(relative(ROOT, f))}</code> as this page was built, so it cannot fall behind the stylesheet.</p><h3 id="classes">Classes</h3></div><p class="ds-chips">${cls.map(c => `<code>.${c}</code>`).join('')}</p>${tok.length ? `<div class="sw-prose sw-prose-wide"><h3 id="tokens-it-reads">Tokens it reads</h3></div><p class="ds-chips">${tok.map(c => `<code>${c}</code>`).join('')}</p>` : ''}<details class="sw-fold ds-sheet"><summary>The whole stylesheet${icon('down', 18)}</summary><div>${codeBlock(css.trim(), 'css', relative(at('src'), f))}</div></details></section>`;
 	};
 
-	// a section's own page: what the section is, then its pages as rows
-	const sectionIndex = s => `<ul class="ds-cards">${s.groups.map(g => `${g.title ? `<li class="ds-cards-label">${esc(g.title)}</li>` : ''}${g.pages.map(p => `<li><a href="${p.url}"><span class="sw-tile">${icon(p.icon || s.icon, 18)}</span><span><b>${esc(p.title)}</b><small>${esc(p.summary)}</small></span></a></li>`).join('')}`).join('')}</ul>`;
+	// a section's own page: what the section is, then each of its pages as a tile that shows the thing
+	// itself: the first whole page it holds, its first example, its first drawing, or what its first
+	// hook draws. Only a page with nothing to show gets an icon.
+	const demoUrl = (p, name) => `/demos/${p.section}-${p.slug}-${String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-')}/`;
+	const thumb = (p, s) => {
+		// "tile: 2" in a page's front matter picks its third block that shows something, for a page whose first
+		// one is too wide to read in a tile
+		const SHOWS = new Set(['example', 'play', 'anatomy', 'do', 'dont', 'art', 'page']);
+		const first = p.tile ? [...p.src.matchAll(/^:::\s*([a-z]+)[ \t]*([^\n]*)\n/gm)].filter(m => SHOWS.has(m[1]))[p.tile] || null : p.src.match(/^:::\s*([a-z]+)[ \t]*([^\n]*)\n/m);
+		if (p.tile && !first) warnings.push(`docs/${p.section}/${p.slug}.md asks for tile ${p.tile}, and has no such block`);
+		const kind = first ? first[1] : '';
+		const rest = first ? first[2].trim() : '';
+		if (kind === 'page') {
+			const name = [...rest.matchAll(/"([^"]*)"|(\S+)/g)].map(m => (m[1] !== undefined ? m[1] : m[2])).find(w => !/^\d+$/.test(w)) || 'demo';
+			return `<span class="ds-thumb ds-thumb-page ds-page" data-ds-page style="--ds-h:800px"><iframe src="${demoUrl(p, name)}" title="" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></span>`;
+		}
+		// a do or a do not that shows something (HTML above its line of ---) is a picture too
+		const block = first ? p.src.slice(first.index + first[0].length).split(/^:::\s*$/m)[0] : '';
+		if (kind === 'example' || kind === 'play' || kind === 'anatomy' || ((kind === 'do' || kind === 'dont') && /^---\s*$/m.test(block))) {
+			const body = block.split(/^---\s*$/m)[0];
+			const html = expand(body.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\sdata-ds-play\b/g, '').replace(/\sid="[^"]*"/g, '')).trim();
+			const frame = /class="sw-v-frame/.test(html) && !/<div><div class="sw-v-frame/.test(html);
+			return `<div class="ds-thumb${frame ? ' ds-thumb-frame' : /\b(column|flush|grid|two|four)\b/.test(rest) ? ` ds-thumb-wide${/\bfour\b/.test(rest) ? ' ds-thumb-four' : ''}` : ''}" inert aria-hidden="true"><div>${html}</div></div>`;
+		}
+		if (kind === 'art') { const one = art(rest.split(/\s+/)[0]); if (one) return `<div class="ds-thumb ds-thumb-frame ds-thumb-draw" aria-hidden="true">${one}</div>`; }
+		if (kind && hooks[kind] && kind !== 'demo') { let html = ''; try { html = hooks[kind](...rest.split(/\s+/).filter(Boolean)); } catch (err) { html = ''; } if (html) return `<div class="ds-thumb ds-thumb-wide" inert aria-hidden="true"><div>${html.replace(/\sid="[^"]*"/g, '')}</div></div>`; }
+		// a page of words and code shows the first lines of its first piece of code
+		const fence = p.src.match(/^```[a-z]*\n([\s\S]*?)\n```/m);
+		if (fence) return `<div class="ds-thumb ds-thumb-code" aria-hidden="true"><pre>${esc(fence[1].split('\n').slice(0, 10).join('\n'))}</pre></div>`;
+		return `<div class="ds-thumb ds-thumb-icon" aria-hidden="true">${icon(p.icon || s.icon, 24)}</div>`;
+	};
+	// for the first page: the nth example of a page, as it is drawn there, and a page as a tile
+	const show = (section, slug, n = 0) => {
+		const p = pages.find(x => x.section === section && x.slug === slug);
+		const all = p ? [...p.src.matchAll(/^:::\s*(?:example|play|anatomy)[^\n]*\n([\s\S]*?)\n:::\s*$/gm)] : [];
+		if (!all[n]) { warnings.push(`site/home.mjs asks for example ${n} of ${section}/${slug}, which is not there`); return ''; }
+		return expand(all[n][1].split(/^---\s*$/m)[0].replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\sdata-ds-play\b/g, '').replace(/\sid="[^"]*"/g, '')).trim();
+	};
+	const tile = (section, slug) => {
+		const p = pages.find(x => x.section === section && x.slug === slug);
+		const s = nav.find(x => x.id === section);
+		if (!p) { warnings.push(`site/home.mjs asks for ${section}/${slug}, which is not there`); return ''; }
+		return `<li class="ds-tile">${thumb(p, s)}<a href="${p.url}"><b>${esc(p.title)}</b><small>${esc(p.summary)}</small></a></li>`;
+	};
+	const PAGES_HERE = '<!--ds-pages-->';
+	hooks.pages = () => PAGES_HERE;
+	// a list to each group, so that the stylesheet can count a group's tiles and leave no line of them half empty
+	const sectionIndex = s => `<div class="ds-groups">${s.groups.map(g => `${g.title ? `<h2 class="ds-tiles-label">${esc(g.title)}</h2>` : ''}<ul class="ds-tiles ds-tiles-${s.id}">${g.pages.map(p => `<li class="ds-tile">${thumb(p, s)}<a href="${p.url}"><b>${esc(p.title)}</b><small>${esc(p.summary)}</small></a></li>`).join('')}</ul>`).join('')}</div>`;
 
 	// a page can hold whole pages (::: page): each becomes a file of its own under /demos/
 	const demos = [];
@@ -116,13 +166,14 @@ export function build({ quiet = false, out = '' } = {}) {
 	for (const p of pages) {
 		const s = nav.find(x => x.id === p.section);
 		nowDrawing = p;
-		try { p.html = renderPage(p.src) + (p.index ? sectionIndex(s) : '') + reference(p); } catch (err) { warnings.push(`${p.file} could not be drawn: ${err.message}`); p.html = `<div class="sw-prose"><p>This page could not be drawn: ${esc(err.message)}</p></div>`; }
+		// a section's own page draws its tiles where it says  ::: pages , or after everything else
+		try { const drawn = renderPage(p.src); p.html = (p.index ? (drawn.includes(PAGES_HERE) ? drawn.replace(PAGES_HERE, sectionIndex(s)) : drawn + sectionIndex(s)) : drawn) + reference(p); } catch (err) { warnings.push(`${p.file} could not be drawn: ${err.message}`); p.html = `<div class="sw-prose"><p>This page could not be drawn: ${esc(err.message)}</p></div>`; }
 		p.heads = headings(p.html);
 		p.text = plain(p.src);
 	}
 
 	// every address a page may link to, to catch a link that leads nowhere
-	const known = new Set(['/', ...pages.map(p => p.url), ...pages.map(p => p.md), '/system.css', '/system.min.css', '/system.js', '/site.css', '/site.js', '/icons.svg', '/tokens.css', '/tokens.json', '/tailwind.css', '/llms.txt', '/llms-full.txt', '/rules.md', '/components.json', '/search.json', '/sitemap.xml']);
+	const known = new Set(['/', ...pages.map(p => p.url), ...pages.map(p => p.md), '/system.css', '/system.min.css', '/system.js', '/site.css', '/site.js', '/icons.svg', '/tokens.css', '/tokens.json', '/tailwind.css', '/llms.txt', '/llms-full.txt', '/rules.md', '/components.json', '/search.json', '/sitemap.xml', ...grade.LOOKS.map(l => `/luts/${grade.fileName(l)}`)]);
 	const extra = existsSync(at('assets')) ? readdirSync(at('assets'), { recursive: true }).map(f => `/assets/${String(f).split('\\').join('/')}`) : [];
 	extra.forEach(f => known.add(f));
 	const checkLinks = (html, from) => {
@@ -158,7 +209,7 @@ export function build({ quiet = false, out = '' } = {}) {
 
 	// ---- the first page
 	const counts = { tokens: allTokens.length, colours: data.groups.find(g => g.id === 'colour').tokens.length, components: pages.filter(p => p.section === 'components' && !p.index).length, pages: pages.length, classes: defined.size, kb: Math.round(Buffer.byteLength(systemCss) / 1024), min: Math.round(Buffer.byteLength(systemMin) / 1024), wire: Math.round(gzipSync(systemMin).length / 1024) };
-	const homeHtml = homeLayout({ site, nav, origin, body: home({ site, nav, pages, counts, data }) });
+	const homeHtml = homeLayout({ site, nav, origin, body: home({ site, nav, pages, counts, data, show, tile }) });
 	checkLinks(homeHtml, 'site/home.mjs');
 	write(join(DIST, 'index.html'), homeHtml);
 	write(join(DIST, '404.html'), layout({ site, nav, section: null, origin, page: { title: 'Nothing here', summary: 'This address does not lead to a page.', url: '/404.html', html: '<div class="sw-prose"><p><a href="/">Go to the first page</a>, or pick a part from the bar above.</p></div>', heads: [], hide: true } }));

@@ -11,26 +11,33 @@ icon: strip
 <nav class="sw-tabs" aria-label="Kinds of writing"><a href="#top" aria-current="page">All</a><a href="#top">Posts</a><a href="#top">Answers</a><a href="#top">Letters</a></nav>
 :::
 
-## When to use it
+Two to six. For more, use [side navigation](/components/sidenav/). For a choice that changes what a form sends, use a [choice](/components/choice/).
 
-- To move between a few pages that are views of one thing: all writing, only posts, only answers.
-- To show one of a few panels on the same page, when a reader wants one at a time.
+## Where they sit
 
-Two to six tabs. For more, use [side navigation](/components/sidenav/). For a choice that changes what a form sends, use a [choice](/components/choice/).
+Under the title, above what they change. Or on the same line as the [breadcrumbs](/components/crumbs/), with `sw-topline`, when the title needs the room.
 
-## Tabs that are links
-
-The usual kind. Each tab is a page with its own address, so it can be shared and the back button works. The tab you are on carries `aria-current="page"`.
-
-::: example
-<nav class="sw-tabs" aria-label="Example"><a href="#tabs-that-are-links">{{icon component 16}}All parts</a><a href="#tabs-that-are-links" aria-current="page">{{icon route 16}}Navigation<span class="sw-count">7</span></a><a href="#tabs-that-are-links">{{icon list 16}}Display<span class="sw-count">20</span></a></nav>
+::: example column
+<div style="max-width:34rem;width:100%;margin-inline:auto;display:grid;gap:.75rem">
+<p class="sw-h2">Writing</p>
+<nav class="sw-tabs" aria-label="Kinds of writing"><a href="#top" aria-current="page">All</a><a href="#top">Posts</a><a href="#top">Answers</a><a href="#top">Letters</a></nav>
+<ul class="sw-rows">
+<li><a class="sw-row" href="#top"><span class="sw-tile">{{icon pen}}</span><span class="sw-row-text"><span class="sw-row-name">A flat in two weeks</span><span class="sw-row-line">Eleven viewings and one question.</span></span><span class="sw-row-end">12 Nov</span></a></li>
+<li><a class="sw-row" href="#top"><span class="sw-tile">{{icon ask}}</span><span class="sw-row-text"><span class="sw-row-name">Which camera should I buy first?</span><span class="sw-row-line">An answer, and it is shorter than you hope.</span></span><span class="sw-row-end">3 Nov</span></a></li>
+</ul>
+</div>
 :::
 
-An icon says what kind of thing the tab holds. A [count](/components/tag/) says how many. Neither is needed; use them when they help someone choose.
+## Two kinds
+
+::: example two nocode
+<div><div class="ds-spec"><nav class="sw-tabs" aria-label="Example"><a href="#top">{{icon component 16}}All parts</a><a href="#top" aria-current="page">{{icon route 16}}Navigation<span class="sw-count">7</span></a></nav></div><p class="sw-small"><b>Tabs that are links.</b> The usual kind. Each tab is a page with its own address, so it can be shared and the back button works. The one you are on carries <code>aria-current="page"</code>. An icon or a <a class="sw-link" href="/components/tag/">count</a> only when it helps someone choose</p></div>
+<div><div class="ds-spec"><div class="sw-tabs" role="tablist" aria-label="Example"><button type="button" role="tab" aria-selected="true">HTML</button><button type="button" role="tab" aria-selected="false" tabindex="-1">CSS</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Tokens only</button></div></div><p class="sw-small"><b>Tabs that show a panel.</b> Buttons, for one of a few panels on the same page when a reader wants one at a time. The working one is below</p></div>
+:::
 
 ## Tabs that show a panel
 
-Put `data-sw-tabs` on the element that holds the tabs and the panels. Each tab is a `<button role="tab">` that names its panel with `aria-controls`. The script shows that panel and hides the others. The left and right arrow keys move between tabs.
+Put `data-sw-tabs` on the element that holds the tabs and the panels. Each tab is a `<button role="tab">` that names its panel with `aria-controls`. `system.js` shows that panel and hides the others, and the left and right arrow keys move between tabs.
 
 ::: example column left
 <div data-sw-tabs class="sw-stack sw-stack-4">
@@ -41,41 +48,32 @@ Put `data-sw-tabs` on the element that holds the tabs and the panels. Each tab i
 </div>
 :::
 
-This needs `system.js`. Write every panel but the first with `hidden`, so the page is right before the script runs.
+Write every panel but the first with `hidden`, so the page is right before the script runs.
 
 ## On a phone
 
-`sw-tabs-run` keeps the tabs on one line. When they do not fit, the row scrolls sideways inside itself. The page never does.
-
-::: example column
-<div style="max-width:17rem;margin-inline:auto"><nav class="sw-tabs sw-tabs-run" aria-label="Example"><a href="#on-a-phone" aria-current="page">All</a><a href="#on-a-phone">Posts</a><a href="#on-a-phone">Answers</a><a href="#on-a-phone">Letters</a><a href="#on-a-phone">Travel</a><a href="#on-a-phone">Notes</a></nav></div>
+::: example two nocode
+<div><div class="ds-window" style="min-height:0;width:min(100%,17rem);margin-inline:auto"><nav class="sw-tabs sw-tabs-run" aria-label="Example"><a href="#top" aria-current="page">All</a><a href="#top">Posts</a><a href="#top">Answers</a><a href="#top">Letters</a><a href="#top">Travel</a><a href="#top">Notes</a></nav></div><p class="sw-small"><b>On one line.</b> <code>sw-tabs-run</code>. When the tabs do not fit, the row scrolls sideways inside itself. The page never does</p></div>
+<div><div class="ds-window" style="min-height:0;width:min(100%,17rem);margin-inline:auto"><nav class="sw-tabs" aria-label="Example"><a href="#top" aria-current="page">All</a><a href="#top">Posts</a><a href="#top">Answers</a><a href="#top">Letters</a><a href="#top">Travel</a></nav></div><p class="sw-small"><b>Wrapped.</b> Without it, tabs go onto a second line, which is fine for three or four short ones</p></div>
 :::
 
-Without it, tabs wrap onto a second line, which is fine for three or four short ones.
-
-## Where they sit
-
-Under the title, above what they change. Or on the same line as the [breadcrumbs](/components/crumbs/), with `sw-topline`, when the title needs the room.
-
-## Words
-
-- One or two words. A noun: **Posts**, not "View posts".
-- The first tab is the widest view, and it is usually **All**.
-- The same order on every page that has these tabs.
+## Do and do not
 
 ::: do
-<nav class="sw-tabs" aria-label="Example"><a href="#words" aria-current="page">All</a><a href="#words">Posts</a><a href="#words">Answers</a></nav>
+<nav class="sw-tabs" aria-label="Example"><a href="#do-and-do-not" aria-current="page">All</a><a href="#do-and-do-not">Posts</a><a href="#do-and-do-not">Answers</a></nav>
 ---
-The chosen tab is the soft ground and a heavier word.
+The chosen tab is the soft ground and a heavier word. One or two words each, nouns, the widest view first.
 :::
 ::: dont
-<nav class="sw-tabs" aria-label="Example"><a href="#words" style="border-bottom:2px solid var(--sw-ink);border-radius:0">All</a><a href="#words">Posts</a><a href="#words">Answers</a></nav>
+<nav class="sw-tabs" aria-label="Example"><a href="#do-and-do-not" style="border-bottom:2px solid var(--sw-ink);border-radius:0">View all</a><a href="#do-and-do-not">View posts</a></nav>
 ---
-An underline under the chosen tab, or a box round the whole set. The system says "you are here" one way.
+An underline under the chosen tab, and a verb on every one. The system says "you are here" one way.
 :::
+
+Keep the same order on every page that has these tabs.
 
 ## Accessibility
 
 - Tabs that are links sit in a `<nav>` with an `aria-label`, and the current one has `aria-current="page"`.
 - Tabs that show panels use `role="tablist"`, `role="tab"`, `aria-selected` and `role="tabpanel"`. Only the chosen tab is in the tab order; the arrows reach the rest.
-- A tab is at least 2.125rem tall, and the row has a little air between tabs, so a thumb can hit one.
+- A tab is `--sw-control-sm` tall, 32 pixels, and the row has a little air between tabs, so a thumb can hit one.

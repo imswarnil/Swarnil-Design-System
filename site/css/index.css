@@ -1,0 +1,69 @@
+/* ---- a section's own page: every page of it as a tile that shows the thing itself */
+.ds-groups { container-type: inline-size; margin-top: var(--sw-space-6); }
+.ds-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sw-space-6) var(--sw-gap); margin: 0; padding: 0; list-style: none; }
+.ds-tiles > li { grid-column: span 6; }
+.ds-tiles-label { margin: var(--sw-space-8) 0 var(--sw-space-5); padding-bottom: var(--sw-space-2); border-bottom: var(--sw-line-width) solid var(--sw-line); font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); line-height: var(--sw-leading-ui); letter-spacing: 0; }
+.ds-tiles-label:first-child { margin-top: 0; }
+/* No line of tiles is left half empty. The tiles of a group are counted, and the ones left over lead it:
+   one over becomes a tile across the whole line, two over become two halves. Whole pages stand two to a line. */
+@container (min-width: 34rem) {
+	.ds-tiles > li { grid-column: span 3; }
+	.ds-tiles-patterns > li:first-child:nth-last-child(odd) { grid-column: span 6; }
+	.ds-tiles-patterns > li:first-child:nth-last-child(odd) .ds-thumb-page { --ds-h: 560px !important; }
+}
+@container (min-width: 34rem) and (max-width: 48.99rem) {
+	.ds-tiles:not(.ds-tiles-patterns) > li:first-child:nth-last-child(odd) { grid-column: span 6; }
+}
+@container (min-width: 49rem) {
+	.ds-tiles:not(.ds-tiles-patterns) > li { grid-column: span 2; }
+	.ds-tiles:not(.ds-tiles-patterns) > li:first-child:nth-last-child(3n + 1) { grid-column: span 6; }
+	.ds-tiles:not(.ds-tiles-patterns) > li:first-child:nth-last-child(3n + 2), .ds-tiles:not(.ds-tiles-patterns) > li:first-child:nth-last-child(3n + 2) + li { grid-column: span 3; }
+}
+.ds-tile { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.75rem; }
+.ds-tile > a { display: grid; gap: 0.125rem; }
+.ds-tile > a::after { content: ''; position: absolute; inset: 0; border-radius: var(--sw-radius-2); }
+.ds-tile > a > b { font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); line-height: 1.3; }
+.ds-tile > a > small { font-size: var(--sw-size-small); line-height: 1.45; color: var(--sw-ink-2); }
+.ds-tile > a:focus-visible { outline: none; }
+.ds-tile > a:focus-visible::after { outline: var(--sw-ring) solid var(--sw-ink); outline-offset: var(--sw-ring-gap); }
+
+/* the picture of the page: its first example on a small stage of its own, at a little over half size,
+   cut off where the tile ends */
+.ds-thumb { position: relative; display: block; height: 10.5rem; overflow: hidden; border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-2); background: var(--sw-bg); pointer-events: none; transition: border-color var(--sw-time-2); }
+.ds-tile:hover > .ds-thumb { border-color: var(--sw-ink-3); }
+.ds-thumb > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sw-space-4); width: 100%; min-height: 100%; padding: var(--sw-space-5); zoom: 0.6; }
+.ds-thumb-wide > div { flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; }
+.ds-thumb-frame { height: auto; border: 0; background: var(--sw-soft); }
+.ds-thumb-frame > div { display: block; min-height: 0; padding: 0; zoom: 1; }
+.ds-thumb-frame .sw-v-frame { border-radius: 0; }
+.ds-thumb-frame .sw-v-frame-page { outline: var(--sw-line-width) solid var(--sw-line); outline-offset: calc(-1 * var(--sw-line-width)); border-radius: var(--sw-radius-2); }
+.ds-thumb-frame > .ds-draw { border-radius: 0; }
+/* The names under a line of tiles stay level. A tile shares the two rows of its line (the picture, the words), and its
+   picture fills the first: a live part is cut off at the height of the line, a frame or a drawing keeps its own shape
+   and stands in the middle of a soft ground. */
+.ds-tiles > .ds-tile { grid-row: span 2; grid-template-rows: subgrid; row-gap: 0.75rem; }
+.ds-tiles > .ds-tile > a { align-content: start; }
+.ds-tiles > .ds-tile > .ds-thumb:not(.ds-thumb-page, .ds-thumb-frame) { height: auto; contain: size; contain-intrinsic-block-size: 10.5rem; }
+.ds-tiles > .ds-tile > .ds-thumb-frame { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 10.5rem; }
+/* a drawing is a small thing: across a whole line it keeps to the size it was drawn for */
+.ds-tiles > .ds-tile > .ds-thumb-draw > .ds-draw { max-width: 24rem; margin-inline: auto; }
+.ds-thumb-icon { display: grid; place-items: center; background: var(--sw-soft); border: 0; color: var(--sw-ink-3); }
+.ds-thumb-icon > .sw-icon { width: 2rem; height: 2rem; }
+.ds-tiles-patterns .ds-thumb:not(.ds-thumb-page) { height: auto; aspect-ratio: 16 / 10; }
+/* a storyboard of four keeps its four cells when its tile has the whole line */
+.ds-thumb-four { container-type: inline-size; }
+@container (min-width: 30rem) {
+	.ds-thumb-four > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; align-content: start; gap: var(--sw-space-5) var(--sw-space-4); }
+	.ds-thumb-four > div > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.625rem; min-width: 0; }
+	.ds-thumb-four > div > div > p { margin: 0; }
+}
+/* a part that lives in a sidebar is shown in a tile without the page it stands beside */
+.ds-thumb .ds-beside { grid-template-columns: minmax(0, 1fr); }
+.ds-thumb .ds-beside-page { display: none; }
+/* a whole page, in a frame, at the width of the tile */
+.ds-thumb-page { --ds-w: 1280px; --ds-zoom: 0.22; display: block; height: calc(var(--ds-h, 800px) * var(--ds-zoom)); background: var(--sw-soft); }
+.ds-thumb-page > iframe { display: block; width: var(--ds-w); height: var(--ds-h, 800px); border: 0; background: var(--sw-bg); transform-origin: 0 0; transform: scale(var(--ds-zoom)); }
+
+/* a page that is words and code: the first lines of its code, as they are */
+.ds-thumb-code { border: 0; background: var(--sw-soft); }
+.ds-thumb-code > pre { margin: 0; padding: var(--sw-space-4); overflow: hidden; font: 0.6875rem/1.6 var(--sw-mono); color: var(--sw-ink-2); white-space: pre; }

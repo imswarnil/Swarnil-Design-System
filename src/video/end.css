@@ -1,18 +1,26 @@
-/* The end screen. The last twenty seconds: where the next video and the subscribe button will sit, and
-   a few plain words beside them. The dashed shapes are places, not pictures: YouTube lays its own
-   elements over them, so nothing of yours may be drawn where one is. */
+/* The end screen. The last twenty seconds: the next video, one more, and the way to subscribe, with a
+   few plain words. A platform lays elements of its own over the end of a video (a video, a playlist,
+   a round subscribe button), and each of those gets a place here: a slot. A slot can hold your own
+   picture of what goes there, so the frame is whole where the platform draws nothing; the platform's
+   element lands on top of it. Nothing else of yours may be drawn where a slot is. */
 @layer sw.video {
-	.sw-v-end { position: absolute; inset: var(--sw-v-title-top) var(--sw-v-title-x) var(--sw-v-title-y); z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: calc(3.3333 * var(--sw-v)); }
+	.sw-v-end { position: absolute; inset: var(--sw-v-title-top) var(--sw-v-title-end) var(--sw-v-title-y) var(--sw-v-title-x); z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: calc(3.3333 * var(--sw-v)); }
 	.sw-v-end-words { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: calc(1.25 * var(--sw-v)); }
 	.sw-v-end-title { font-size: var(--sw-v-size-head); font-weight: var(--sw-weight-title); line-height: 1.08; letter-spacing: var(--sw-tracking-title); text-wrap: balance; }
 	.sw-v-end-line { font-size: var(--sw-v-size-line); line-height: 1.3; color: var(--sw-ink-2); }
-	.sw-v-end-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.8333 * var(--sw-v)); }
-	.sw-v-end-label { font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-strong); line-height: 1.2; color: var(--sw-ink-2); }
-	.sw-v-end-sub { display: inline-flex; align-items: center; gap: calc(1.0417 * var(--sw-v)); }
+	.sw-v-end-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.8333 * var(--sw-v)); min-width: 0; }
+	.sw-v-end-label { display: flex; align-items: center; gap: calc(0.8333 * var(--sw-v)); font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-strong); line-height: 1.2; color: var(--sw-ink-2); }
+	/* the name of the video in a slot, under it: yours to write, because the platform shows it only on a pointer */
+	.sw-v-end-name { font-size: var(--sw-v-size-caption); font-weight: var(--sw-weight-title); line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
+	.sw-v-end-sub { display: inline-flex; align-items: center; gap: calc(1.0417 * var(--sw-v)); min-width: 0; }
 
-	/* a place YouTube will fill: a video is sixteen by nine, the subscribe button is round */
-	.sw-v-slot { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; border: var(--sw-v-rule) dashed var(--sw-ink-3); border-radius: var(--sw-v-radius); background: var(--sw-soft); font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-strong); color: var(--sw-ink-3); text-align: center; }
-	.sw-v-slot-round { width: calc(7.2917 * var(--sw-v)); aspect-ratio: 1; border-radius: var(--sw-radius-pill); font-size: calc(1.0417 * var(--sw-v)); }
+	/* a place the platform will fill: a video is sixteen by nine, the subscribe button is round */
+	.sw-v-slot { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; border: var(--sw-v-rule) dashed var(--sw-ink-3); border-radius: var(--sw-v-radius); background: var(--sw-soft); font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-strong); color: var(--sw-ink-3); text-align: center; overflow: hidden; }
+	.sw-v-slot-round { flex: none; width: calc(7.2917 * var(--sw-v)); aspect-ratio: 1; border-radius: var(--sw-radius-pill); font-size: calc(1.0417 * var(--sw-v)); }
+	/* your own picture of what goes in the place: the thumbnail of the video the element will lead to */
+	.sw-v-slot > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+	/* ready to render: the places lose their dashes, their words and their ground. A picture in one stays */
+	.sw-v-end-final .sw-v-slot { border-color: transparent; background: none; color: transparent; }
 
 	/* two videos side by side, the words in a row under them */
 	.sw-v-end-two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: calc(2.0833 * var(--sw-v)) calc(2.5 * var(--sw-v)); }
@@ -21,4 +29,41 @@
 	.sw-v-end-list { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 	.sw-v-end-list > .sw-v-end-col { gap: calc(1.6667 * var(--sw-v)); }
 	.sw-v-end-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(1.6667 * var(--sw-v)); align-items: start; }
+
+	/* ---- the next video large, one more beside it, and under that the face, the name and the place for
+	   the subscribe button. --sw-v-end-main is how much of the width the large one takes: make it
+	   smaller if the platform will not let its element grow that far. */
+	.sw-v-end-next { grid-template-columns: var(--sw-v-end-main, 58%) minmax(0, 1fr); align-items: start; align-content: center; gap: calc(2.5 * var(--sw-v)); }
+	.sw-v-end-next > .sw-v-end-col:first-child { grid-row: span 2; }
+	/* the two labels stand level whether or not one of them carries a number */
+	.sw-v-end-next .sw-v-end-label { min-height: calc(2.9167 * var(--sw-v)); }
+	.sw-v-end-next > .sw-v-end-col:first-child > .sw-v-end-name { font-size: var(--sw-v-size-name); letter-spacing: var(--sw-tracking-title); }
+	.sw-v-end-next > .sw-v-end-col:not(:first-child) > .sw-v-end-name { font-size: var(--sw-v-size-line); letter-spacing: -0.02em; }
+	.sw-v-end-next > .sw-v-end-sub { --sw-v-ask-tile: calc(5.2 * var(--sw-v)); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: calc(1.25 * var(--sw-v)); align-self: end; padding-top: calc(1.6667 * var(--sw-v)); border-top: var(--sw-v-rule) solid var(--sw-line); }
+	.sw-v-end-next > .sw-v-end-sub > .sw-v-slot-round { width: calc(6.25 * var(--sw-v)); font-size: calc(0.9375 * var(--sw-v)); }
+	.sw-v-end-sub .sw-v-ask-text > b { font-size: var(--sw-v-size-line); letter-spacing: -0.02em; }
+	.sw-v-end-sub .sw-v-ask-text > small { font-size: var(--sw-v-size-small); }
+	/* a series: the square in the label carries the number of the next part, and a row of marks says how far along this one is */
+	.sw-v-end-no { display: grid; place-items: center; flex: none; width: calc(2.9167 * var(--sw-v)); height: calc(2.9167 * var(--sw-v)); border-radius: calc(0.625 * var(--sw-v)); background: var(--sw-ink); color: var(--sw-bg); font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-title); font-variant-numeric: tabular-nums; line-height: 1; }
+	.sw-v-end-run { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: calc(0.4167 * var(--sw-v)); width: 100%; }
+	.sw-v-end-run > * { height: calc(0.4167 * var(--sw-v)); border-radius: var(--sw-radius-pill); background: var(--sw-soft-2); }
+	.sw-v-end-run > :has(~ [aria-current]) { background: var(--sw-ink-3); }
+	.sw-v-end-run > [aria-current] { background: var(--sw-ink); }
+
+	/* upright, and in a cut for a feed: one column in the safe middle. The picture, its name, then the face and the name */
+	:is(.sw-v-frame-tall, .sw-v-frame-square, .sw-v-frame-feed) > .sw-v-end { grid-template-columns: minmax(0, 1fr); align-content: center; gap: calc(2.0833 * var(--sw-v)); }
+	:is(.sw-v-frame-tall, .sw-v-frame-square, .sw-v-frame-feed) > .sw-v-end-next > .sw-v-end-col:first-child { grid-row: auto; }
+	:is(.sw-v-frame-tall, .sw-v-frame-square, .sw-v-frame-feed) > .sw-v-end-next > .sw-v-end-sub { align-self: start; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* built: the large picture opens from the left with its words, the second follows, then the row
+		   with the face, and the face lands last. It takes a second, and then nothing of yours moves. */
+		.sw-v-end-next.sw-in-build { --sw-in-name: none; --sw-in-shift: calc(2 * var(--sw-v)); }
+		.sw-v-end-next.sw-in-build > * { animation-duration: var(--sw-time-5), var(--sw-out-time, var(--sw-time-3)); animation-delay: calc(var(--sw-in-delay, 0s) + var(--sw-k, 0) * var(--sw-beat)), var(--sw-out-delay, 0s); }
+		.sw-v-end-next.sw-in-build > :nth-child(2) { --sw-k: 3; }
+		.sw-v-end-next.sw-in-build > :nth-child(3) { --sw-k: 6; }
+		.sw-v-end-next.sw-in-build > .sw-v-end-col:first-child > .sw-v-slot { --sw-dx: -1; --sw-in-round: var(--sw-v-radius); animation: sw-in-build var(--sw-time-5) var(--sw-ease-glide) var(--sw-in-delay, 0s) backwards; }
+		.sw-v-end-next.sw-in-build > .sw-v-end-sub > .sw-v-ask-tile { animation: sw-v-end-land var(--sw-time-4) var(--sw-ease-over) calc(var(--sw-in-delay, 0s) + 9 * var(--sw-beat)) backwards; }
+		@keyframes sw-v-end-land { from { opacity: 0; scale: 0.6; } }
+	}
 }

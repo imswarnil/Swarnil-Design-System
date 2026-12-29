@@ -1,6 +1,7 @@
 /* Letter. Something written to the people who asked for it, kept on the site afterwards. It is a
    sheet: who it is from, who it is to, when it was sent, the words, and a name at the end. Nothing
-   sits beside it: no sidebar, no advert. It should look written, not published. */
+   sits beside it: no sidebar, no advert. It should look written, not published.
+   The page that lists the letters numbers them, and shows the last one sent as a small sheet. */
 @layer sw.parts {
 	/* the page a letter is on: one column exactly as wide as the sheet, so what is above and below it shares its edges */
 	.sw-letter-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-6); width: min(100% - 2 * var(--sw-pad), calc(var(--sw-measure) + 2 * var(--sw-space-7))); margin-inline: auto; }
@@ -17,4 +18,17 @@
 	.sw-letter-sign > .sw-face { grid-row: 1 / span 2; }
 	.sw-letter-sign b { font-size: var(--sw-size-body); font-weight: var(--sw-weight-strong); line-height: 1.3; }
 	.sw-letter-sign small { font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+
+	/* ---- the page that lists them. A letter in the list starts with its number, set large */
+	.sw-letter-no { flex: none; min-width: 3.5rem; font-size: var(--sw-size-h1); font-weight: var(--sw-weight-title); line-height: 1; letter-spacing: -0.04em; color: var(--sw-ink-3); font-variant-numeric: tabular-nums; transition: color var(--sw-time-2); }
+	a.sw-row:hover > .sw-letter-no { color: var(--sw-ink); }
+	/* the last one sent, as a small sheet: what arrives, shown beside the field that asks for an address */
+	.sw-letter-peek { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-4); padding: var(--sw-space-5); border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-3); background: var(--sw-bg); }
+	.sw-letter-peek > .sw-letter-top { padding-bottom: var(--sw-space-4); font-size: var(--sw-size-small); }
+	.sw-letter-peek > .sw-letter-title { font-size: var(--sw-size-h2); line-height: 1.2; letter-spacing: -0.025em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; text-decoration-color: transparent; transition: text-decoration-color var(--sw-time-2); }
+	a.sw-letter-peek:hover > .sw-letter-title { text-decoration-color: currentColor; }
+	/* under the words on a phone, with room over it; beside them from a tablet up */
+	.sw-hero-split > .sw-letter-peek { margin-top: var(--sw-space-4); }
+	@media (min-width: 60rem) { .sw-hero-split > .sw-letter-peek { margin-top: 0; } }
+	.sw-letter-peek > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; font-size: var(--sw-size-ui); line-height: 1.55; color: var(--sw-ink-2); }
 }

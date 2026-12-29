@@ -1,19 +1,29 @@
-/* The mark on video. Two things: the corner mark, which is the square with its letter, top right, for
-   the whole length of a video; and the sting, which is the same square and the name alone in the frame
-   for a second and a half at the start or the end. Both are live text. There is no logo file, and
-   there is no dot. */
+/* The mark on video. Three things: the face, which is a portrait cut close and set in the square over
+   its letter, wherever a square stands for the person (a lower third, the corner, the sting, the end
+   screen, an ask); the corner mark, which is that square, top right, for the whole length of a video;
+   and the sting, which is the same square and the name alone in the frame for a second and a half at
+   the start or the end. The square stays a square with its own corner: a face is never put in a
+   circle. With no picture the letter is what shows. There is no logo file, and there is no dot. */
 @layer sw.video {
+	/* ---- the face: an img inside any square, after its letter. Three numbers on the frame, or on the
+	   img, say where the middle of the head is in the picture (across and down, 0 to 1) and how close
+	   to come. That point is brought to the middle of the square, and the picture is never let come
+	   away from an edge. */
+	.sw-v-face { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; border-radius: inherit; object-fit: cover; object-position: calc(var(--sw-v-face-x) * 100%) calc(var(--sw-v-face-y) * 100%); transform-origin: calc(var(--sw-v-face-x) * 100%) calc(var(--sw-v-face-y) * 100%); transform: translate(calc((0.5 - var(--sw-v-face-x)) * 100%), calc((0.5 - var(--sw-v-face-y)) * 100%)) scale(max(var(--sw-v-face-zoom), 0.5 / var(--sw-v-face-x), 0.5 / (1 - var(--sw-v-face-x)), 0.5 / var(--sw-v-face-y), 0.5 / (1 - var(--sw-v-face-y)))); }
+
 	/* ---- in the corner */
 	.sw-v-mark { position: absolute; top: var(--sw-v-safe-y); right: var(--sw-v-safe-x); z-index: 2; display: inline-flex; align-items: center; gap: calc(0.7292 * var(--sw-v)); background: none; color: var(--sw-ink); }
-	.sw-v-mark-tile { display: grid; place-items: center; width: calc(3.5417 * var(--sw-v)); height: calc(3.5417 * var(--sw-v)); border-radius: 28%; background: var(--sw-ink); color: var(--sw-bg); font-size: calc(2.1875 * var(--sw-v)); font-weight: var(--sw-weight-mark); font-stretch: var(--sw-stretch-mark); line-height: 1; }
+	.sw-v-mark-tile { position: relative; display: grid; place-items: center; width: calc(3.5417 * var(--sw-v)); height: calc(3.5417 * var(--sw-v)); border-radius: 28%; background: var(--sw-ink); color: var(--sw-bg); font-size: calc(2.1875 * var(--sw-v)); font-weight: var(--sw-weight-mark); font-stretch: var(--sw-stretch-mark); line-height: 1; overflow: hidden; }
 	.sw-v-mark-word { font-size: calc(2.1875 * var(--sw-v)); font-weight: var(--sw-weight-title); font-stretch: var(--sw-stretch-mark); line-height: 1; letter-spacing: -0.03em; }
 	/* when it is not in the corner: set in a line with other things (an end screen, a waiting scene) */
 	.sw-v-mark-here { position: static; }
 
 	/* ---- alone in the frame */
 	.sw-v-sting { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; gap: calc(1.6667 * var(--sw-v)); }
-	.sw-v-sting-tile { display: grid; place-items: center; flex: none; width: calc(12.5 * var(--sw-v)); height: calc(12.5 * var(--sw-v)); border-radius: 28%; background: var(--sw-ink); color: var(--sw-bg); font-size: calc(7.75 * var(--sw-v)); font-weight: var(--sw-weight-mark); font-stretch: var(--sw-stretch-mark); line-height: 1; overflow: hidden; }
+	.sw-v-sting-tile { position: relative; display: grid; place-items: center; flex: none; width: calc(12.5 * var(--sw-v)); height: calc(12.5 * var(--sw-v)); border-radius: 28%; background: var(--sw-ink); color: var(--sw-bg); font-size: calc(7.75 * var(--sw-v)); font-weight: var(--sw-weight-mark); font-stretch: var(--sw-stretch-mark); line-height: 1; overflow: hidden; }
 	.sw-v-sting-word { font-size: calc(8.3333 * var(--sw-v)); font-weight: var(--sw-weight-title); font-stretch: var(--sw-stretch-mark); line-height: 1.1; letter-spacing: -0.035em; white-space: nowrap; }
+	/* upright there is no room for the name beside the square: it goes under it */
+	.sw-v-frame-tall .sw-v-sting, .sw-v-frame-square .sw-v-sting, .sw-v-frame-feed .sw-v-sting { flex-direction: column; }
 
 	@media (prefers-reduced-motion: no-preference) {
 		/* the one entrance that belongs to the mark alone: a hairline is drawn, and opens into the square */
@@ -23,5 +33,8 @@
 			45% { clip-path: inset(49% 0 49% 0); }
 			to { clip-path: inset(0); }
 		}
+		/* the one move the camera makes on the face: it starts a little wider and comes in to where it stays */
+		.sw-v-face-push { animation: sw-v-face-push calc(var(--sw-time-5) * 2) var(--sw-ease-glide) var(--sw-in-delay, 0s) backwards; }
+		@keyframes sw-v-face-push { from { scale: 0.88; } }
 	}
 }

@@ -6,9 +6,19 @@ order: 90
 icon: access
 ---
 
+A ring where the keyboard is, a button big enough for a thumb, an error that does not need red. All three are in the stylesheet before you write a line.
+
+::: example nocode
+<button class="sw-btn ds-ringed" type="button">Where the keyboard is</button>
+<button class="sw-btn sw-btn-icon" type="button" aria-label="Search">{{icon search}}</button>
+<p class="sw-error">{{icon warn 16}}That link has expired. Ask for a new one.</p>
+:::
+
 ## Mostly already done
 
-Most of what makes a page usable by everyone is in the stylesheet before you write a line: greys that can be read, a ring that shows where the keyboard is, controls large enough to press, motion that switches off. This page says what the system does for you, and then what is still yours.
+This page says what the system does for you, and then what is still yours.
+
+::: art tab-order hit-42 zoom-200
 
 ## Contrast
 
@@ -16,35 +26,42 @@ Every pairing of words and ground that the system allows, worked out from the to
 
 ::: contrast
 
-Three things follow from that table.
-
-- **All three voices can be read on both grounds**, in light and in dark. You do not have to check a pairing before using it.
-- **Small print is a real grey, not a faint one.** `--sw-ink-3` is as light as a grey can be and still pass on the soft ground. Do not go lighter for "subtle" text.
-- **The hairline is allowed to be faint** because it is decoration: rows are still rows without it. That is why it never marks the edge of a field. A field's outline is `--sw-ink-3`.
-
-Something that cannot be used, a disabled button or field, is fainter than this on purpose. It is the one exception, and it is why "disabled" should be rare and never the only explanation.
+- **All three voices pass on both grounds**, in light and in dark. You do not have to check a pairing before using it.
+- **Small print is as light as a grey can be** and still pass on the soft ground. Do not go lighter for "subtle" text.
+- **The hairline is faint because it is decoration.** It never marks the edge of a field. A field's outline is `--sw-ink-3`.
+- **Something that cannot be used is fainter on purpose.** It is the one exception, so "disabled" should be rare and never the only explanation.
 
 ## No colour to rely on
 
-The usual warning is "do not use colour alone to say something". This system cannot break it, because there is no colour to use. Every state is said in a way that survives being printed in grey.
+There is no colour to rely on, so every state is said in a way that survives being printed in grey.
 
-| What | How it is said |
-| --- | --- |
-| A link in running text | An underline |
-| The page you are on | The soft ground, a heavier word, and `aria-current` |
-| A button that is on | The ink ground, and `aria-pressed="true"` |
-| An error | A mark, a sentence, and `aria-invalid="true"` on the field |
-| A warning | A broken rule down its side, its own icon, and a title that says so |
-| Something you cannot use | Faint, and `disabled` |
+::: example grid nocode
+<div><div class="sw-prose"><p>It is in <a href="#no-colour-to-rely-on">the first month</a>.</p></div><p class="sw-small"><b>A link.</b> An underline</p></div>
+<div><nav class="sw-tabs" aria-label="Example"><a href="#no-colour-to-rely-on" aria-current="page">Writing</a><a href="#no-colour-to-rely-on">Videos</a></nav><p class="sw-small"><b>The page you are on.</b> The soft ground and a heavier word</p></div>
+<div><p class="sw-btns"><button class="sw-btn" type="button" aria-pressed="true">{{icon bell}}Following</button><button class="sw-btn" type="button" aria-pressed="false">{{icon bell}}Follow</button></p><p class="sw-small"><b>A button that is on.</b> The ink ground</p></div>
+<div><div class="sw-field"><label class="sw-label" for="acc-state">Your name</label><input class="sw-input" id="acc-state" type="text" aria-invalid="true" aria-describedby="acc-state-error" autocomplete="off"><p class="sw-error" id="acc-state-error">{{icon warn 16}}Write a name first.</p></div><p class="sw-small"><b>An error.</b> A mark and a sentence</p></div>
+<div><aside class="sw-note sw-note-warn">{{icon warn}}<div><p><strong>This cannot be undone</strong></p></div></aside><p class="sw-small"><b>A warning.</b> A broken rule, its own icon, a title that says so</p></div>
+<div><p class="sw-btns"><button class="sw-btn" type="button" disabled>Send</button></p><p class="sw-small"><b>Something you cannot use.</b> Faint</p></div>
+:::
 
-The attribute in each row is not an extra. It is how the stylesheet finds the state, so a page cannot show a state to the eye without also telling a screen reader.
+| What | How it is said | The attribute |
+| --- | --- | --- |
+| A link in running text | An underline | |
+| The page you are on | The soft ground and a heavier word | `aria-current` |
+| A button that is on | The ink ground | `aria-pressed="true"` |
+| An error | A mark and a sentence | `aria-invalid="true"` on the field |
+| A warning | A broken rule down its side, its own icon, and a title that says so | |
+| Something you cannot use | Faint | `disabled` |
+
+The attribute is how the stylesheet finds the state, so a page cannot show one to the eye without telling a screen reader.
 
 ## The ring
 
-Whatever the keyboard is on gets a ring: two pixels of ink with three pixels of air round it. The base stylesheet draws it for every element, so a new part has one without asking. It appears for the keyboard and not for a click of the mouse.
+Whatever the keyboard is on gets a ring: two pixels of ink, three of air. The base stylesheet draws it for every element, for the keyboard and not for a click.
 
 ::: example
-<button class="sw-btn ds-ringed">Where the keyboard is</button>
+<button class="sw-btn ds-ringed" type="button">Where the keyboard is</button>
+<button class="sw-btn sw-btn-ink ds-ringed" type="button">On ink, the air shows it</button>
 :::
 
 Press Tab on this page to see the real one move. A field shows the keyboard its own way: its outline turns to ink and doubles.
@@ -63,8 +80,6 @@ Everything that can be pressed with a pointer can be reached with Tab and worked
 | Escape | Closes a menu or a window, and puts you back on what opened it |
 | Left and right | Move between tabs |
 
-Two rules keep the order sane.
-
 - **The order of the keyboard is the order of the HTML.** Write the page in the order it should be read, and never use a `tabindex` above zero to rearrange it.
 - **The first thing Tab reaches is a way past the bar.** `sw-skip` is a link that stays out of sight until the keyboard lands on it.
 
@@ -78,25 +93,45 @@ Two rules keep the order sane.
 
 ## Big enough to press
 
-A button and a field are `--sw-control` tall, 42 pixels. The small ones are 34. The least the guidelines allow is 24, drawn here beside them.
+A button and a field are `--sw-control` tall, 40 pixels. The small ones are 32. The least the guidelines allow is 24, drawn here beside them.
 
 ::: example
-<span class="ds-target" style="width: 2.625rem; height: 2.625rem">42</span>
-<span class="ds-target" style="width: 2.125rem; height: 2.125rem">34</span>
+<span class="ds-target" style="width: var(--sw-control); height: var(--sw-control)">40</span>
+<span class="ds-target" style="width: var(--sw-control-sm); height: var(--sw-control-sm)">32</span>
 <span class="ds-target" style="width: 1.5rem; height: 1.5rem">24</span>
+<button class="sw-btn" type="button">A button</button>
+<button class="sw-btn sw-btn-sm" type="button">A small one</button>
+<button class="sw-btn sw-btn-icon" type="button" aria-label="Search">{{icon search}}</button>
 :::
 
 An icon button is a full 42 pixel circle however small its drawing is, and buttons side by side keep a gap between them, so a thumb does not land on two.
 
 ## Less motion
 
-Everything that moves is written inside one guard, `prefers-reduced-motion: no-preference`. A reader who has asked their machine for less motion gets the page with nothing moving, and it is the complete page: nothing is hidden waiting for an animation that will not run.
+Everything that moves is inside one guard, `prefers-reduced-motion: no-preference`. A reader who asks for less motion gets the complete page, with nothing moving and nothing left hidden.
 
-Beyond that guard, three things are simply never done: nothing flashes, nothing goes round for ever unless it is showing that something is loading or live, and a video that starts by itself is silent. See [Less motion](/motion/less/).
+::: example column replay nocode
+<p class="sw-h3 sw-in-rise">This line rises in, unless you asked for less motion</p>
+:::
+
+Ask your machine for less motion and press **Replay**: the line is simply there.
+
+Beyond that guard, three things are never done: nothing flashes, nothing goes round for ever unless it is showing that something is loading or live, and a video that starts by itself is silent. See [Less motion](/motion/less/).
 
 ## Real elements first
 
-HTML already has the parts with the behaviour built in. Use them, and put the system's class on them for the look. A `<div>` made to act like a button has to be taught everything a `<button>` knows, and it is always missing something.
+HTML already has the parts with the behaviour built in. Use them, and put the system's class on them for the look.
+
+::: do
+<button class="sw-btn" type="button">Save</button>
+---
+A `<button>`. Tab reaches it, Enter and Space press it, a screen reader calls it a button.
+:::
+::: dont
+<div class="sw-btn">Save</div>
+---
+A `<div>` in the same dress. It looks identical and the keyboard goes straight past it.
+:::
 
 | For | Use | Not |
 | --- | --- | --- |
@@ -107,7 +142,7 @@ HTML already has the parts with the behaviour built in. Use them, and put the sy
 | A list of things | `<ul>` or `<ol>` | Lines with a break between them |
 | The title of the page | One `<h1>` | A large bold `<p>` |
 
-Headings go in order: one `<h1>`, then `<h2>` for each section, then `<h3>` inside a section, without skipping. The element says what level a heading is and the class says how it looks, so a heading can be the right level and still be small. See [Typography](/foundations/typography/).
+Headings go in order, without skipping: one `<h1>`, an `<h2>` for each section, an `<h3>` inside one. The class sets the look, so a heading can be the right level and still be small. See [Typography](/foundations/typography/).
 
 A page has the same few landmarks every time, so someone can jump between them.
 
@@ -122,7 +157,7 @@ Give each `<nav>` and `<aside>` an `aria-label`, because a page usually has more
 
 ## Names
 
-A thing that can be pressed or filled in needs a name that can be read out. Most get it from their own words. Four do not, and those are yours to name.
+A thing that can be pressed or filled in needs a name that can be read out. Four do not get one from their own words.
 
 - **An icon button** has no words, so it gets `aria-label`. An icon that sits beside words gets `aria-hidden="true"`, because the words are the name.
 - **A field** has a `<label>` tied to it with `for` and `id`. A placeholder is not a label.
@@ -137,7 +172,7 @@ A thing that can be pressed or filled in needs a name that can be read out. Most
 </div>
 :::
 
-When something has to be said to a screen reader and to nobody else, `sw-sr` keeps the words on the page and out of sight. The heading of a column of buttons is the usual case.
+`sw-sr` keeps words on the page and out of sight, for a screen reader and nobody else. The heading of a column of buttons is the usual case.
 
 ```html
 <th><span class="sw-sr">Remove</span></th>
@@ -145,7 +180,7 @@ When something has to be said to a screen reader and to nobody else, `sw-sr` kee
 
 ## Larger type, and zoom
 
-Every size in the system is in rem, so the page follows the size of type a reader has set in their browser. Zoomed to twice the size, a page becomes its own phone layout: one column, nothing cut off, nothing scrolling sideways. Text is always text, never a picture of text, so it can be enlarged, selected, searched and read out.
+Every size is in rem, so the page follows the size of type a reader has set. Zoomed to twice the size it becomes its own phone layout: one column, nothing cut off. Text is always text, never a picture of text, so it can be enlarged, selected, searched and read out.
 
 ## How to test a page
 
@@ -161,7 +196,7 @@ Ten minutes, no tools.
 
 ## What is still yours
 
-The system cannot write these for you, and they are most of what is left.
+The system cannot write these for you.
 
 - The `alt` of every picture.
 - The label of every field and the name of every icon button.

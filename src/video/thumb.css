@@ -2,9 +2,12 @@
    cut out of it. When words are wanted they stand beside the picture or under it, on the page's
    colour. It is drawn in a frame, so 1280 by 720 comes out the same as it looks here. */
 @layer sw.video {
-	.sw-v-thumb { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--sw-bg); color: var(--sw-ink); }
-	.sw-v-thumb-pic { width: 100%; height: 100%; min-height: 0; max-width: none; object-fit: cover; }
-	.sw-v-thumb-words { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: start; gap: calc(1.25 * var(--sw-v)); min-width: 0; padding: calc(2.9167 * var(--sw-v)) calc(3.3333 * var(--sw-v)); }
+	.sw-v-thumb { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--sw-bg); color: var(--sw-ink); overflow: hidden; }
+	/* the photograph, and its crop: --sw-v-thumb-at is the point of the picture that is kept where it is
+	   (across and down), and --sw-v-thumb-zoom is how close to come to it. The crop is how a weak
+	   picture becomes a strong one, so it is two numbers and not a new file. */
+	.sw-v-thumb-pic { width: 100%; height: 100%; min-height: 0; max-width: none; object-fit: cover; object-position: var(--sw-v-thumb-at, 50% 50%); transform-origin: var(--sw-v-thumb-at, 50% 50%); transform: scale(var(--sw-v-thumb-zoom, 1)); }
+	.sw-v-thumb-words { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: start; gap: calc(1.25 * var(--sw-v)); min-width: 0; padding: calc(2.9167 * var(--sw-v)) calc(3.3333 * var(--sw-v)); background: inherit; }
 	.sw-v-thumb-title { font-size: calc(6.25 * var(--sw-v)); font-weight: var(--sw-weight-title); line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
 	.sw-v-thumb-kicker { font-size: calc(2.0833 * var(--sw-v)); font-weight: var(--sw-weight-strong); line-height: 1.2; color: var(--sw-ink-2); }
 	/* the number of a part, in the square the mark's letter usually sits in */
@@ -20,4 +23,13 @@
 	.sw-v-thumb-under .sw-v-thumb-title { font-size: calc(5.4167 * var(--sw-v)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 	/* two pictures sharing the height, a strip of the page between them */
 	.sw-v-thumb-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(0.8333 * var(--sw-v)); min-height: 0; }
+
+	/* ---- for checking, never in the file you upload */
+	/* the length of the video, as a platform draws it over the low right corner of every thumbnail */
+	.sw-v-thumb-time { position: absolute; right: calc(2.2 * var(--sw-v)); bottom: calc(2.2 * var(--sw-v)); z-index: 2; padding: calc(0.5 * var(--sw-v)) calc(1.1 * var(--sw-v)); border-radius: calc(1 * var(--sw-v)); background: var(--sw-scrim); color: var(--sw-on-media); font-size: calc(3.3 * var(--sw-v)); font-weight: var(--sw-weight-strong); font-variant-numeric: tabular-nums; line-height: 1.15; }
+	/* the corner that length covers, marked: keep the subject, and anything bright, out of it */
+	.sw-v-thumb-quiet { position: absolute; right: 0; bottom: 0; z-index: 2; width: calc(26 * var(--sw-v)); height: calc(12.5 * var(--sw-v)); border: 0 dashed var(--sw-on-media); border-width: var(--sw-line-width) 0 0 var(--sw-line-width); mix-blend-mode: difference; pointer-events: none; }
+	/* the middle of an upright cover: what is left where covers are shown cut down in a grid. A square,
+	   or the shape given in --sw-v-thumb-crop */
+	.sw-v-thumb-crop { position: absolute; top: 50%; left: 0; z-index: 2; width: 100%; aspect-ratio: var(--sw-v-thumb-crop, 1); translate: 0 -50%; border: 0 dashed var(--sw-on-media); border-width: var(--sw-line-width) 0; mix-blend-mode: difference; pointer-events: none; }
 }

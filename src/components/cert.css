@@ -1,0 +1,23 @@
+/* Certificate. Something a person was given for passing: what it is, who gave it, when, and a way
+   to check that it is real. Each is a small sheet with a hairline round it, because a certificate
+   is a piece of paper. It has no ground and no shadow, and it is not for a course of the site's
+   own: that is a lesson list with a tick. */
+@layer sw.parts {
+	/* a few of them: side by side where there is room, one to a line in a narrow column */
+	.sw-certs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--sw-space-3); }
+	.sw-cert { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: var(--sw-space-3); height: 100%; padding: var(--sw-space-4); border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-2); font-size: var(--sw-size-ui); line-height: 1.4; }
+	/* the seal: the one icon that says this is a certificate */
+	.sw-cert > .sw-tile { color: var(--sw-ink); }
+	.sw-cert-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.125rem; align-content: start; min-width: 0; }
+	.sw-cert-name { font-weight: var(--sw-weight-strong); line-height: 1.3; text-wrap: balance; }
+	.sw-cert-by { font-size: var(--sw-size-small); color: var(--sw-ink-2); }
+	/* under a torn edge: when it was given, its number, and the way to check it at the far end */
+	.sw-cert-foot { grid-column: 1 / -1; align-self: end; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.125rem var(--sw-space-3); padding-top: var(--sw-space-3); border-top: var(--sw-line-width) dashed var(--sw-line); font-size: var(--sw-size-small); color: var(--sw-ink-3); font-variant-numeric: tabular-nums; }
+	.sw-cert-foot > span { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+	.sw-cert-no { font-family: var(--sw-mono); font-size: var(--sw-size-caption); overflow-wrap: anywhere; }
+	.sw-cert-check { display: inline-flex; align-items: center; gap: 0.25rem; font-weight: var(--sw-weight-strong); color: var(--sw-ink); white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: transparent; transition: text-decoration-color var(--sw-time-2); }
+	.sw-cert-check:hover { text-decoration-color: currentColor; }
+	.sw-cert-check > .sw-icon { width: 0.875rem; height: 0.875rem; color: var(--sw-ink-3); }
+	/* paper cannot be pressed: there the number is the way to check it */
+	@media print { .sw-cert-check { display: none; } .sw-cert { break-inside: avoid; } }
+}

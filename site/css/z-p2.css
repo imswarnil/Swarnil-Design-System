@@ -1,0 +1,7 @@
+/* Docs-only dress for the examples on A course and a lesson (2026-12-29). None of this is part of the
+   system. */
+
+/* ---- a lesson list drawn as narrow as the one beside a lesson, with its names cut to a line whatever
+   the window is, and room above it for the tooltip the example leaves showing */
+.ds-lesson-cut { width: min(100%, 20rem); margin-top: 2.25rem; }
+.ds-lesson-cut b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

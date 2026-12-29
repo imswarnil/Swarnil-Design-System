@@ -1,0 +1,29 @@
+/* ---- the code under an example, as HTML or as JSX. site/js/code.js sets data-ds-code on the page;
+   with no script there is no data-ds-js, the HTML shows and the pair of buttons is not drawn. */
+[data-ds-code-view='react'] { display: none; }
+[data-ds-code='react'] [data-ds-code-view='react'] { display: block; }
+[data-ds-code='react'] [data-ds-code-view='html'] { display: none; }
+.ds-code-pick { display: none; gap: 0.125rem; margin: 0 auto 0 -0.625rem; }
+[data-ds-js] .ds-code-pick { display: inline-flex; }
+[data-ds-js] .ds-code-view .sw-code-name { display: none; }
+.ds-code-pick button { height: 1.875rem; padding: 0 0.625rem; border-radius: var(--sw-radius-1); font: var(--sw-weight-strong) var(--sw-size-small) var(--sw-font); color: var(--sw-code-dim); transition: color var(--sw-time-2), background-color var(--sw-time-2); }
+.ds-code-pick button:hover { color: var(--sw-code-ink); }
+.ds-code-pick button[aria-pressed='true'] { background: color-mix(in srgb, var(--sw-code-ink) 12%, transparent); color: var(--sw-code-ink); }
+.ds-code-pick button:focus-visible { outline-color: var(--sw-code-ink); }
+/* the line beside them: what the other frameworks take. It gives way when the bar is short */
+.ds-code-also { white-space: nowrap; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.25em; transition: color var(--sw-time-2); }
+.ds-code-also:hover { color: var(--sw-code-ink); }
+.ds-code-also:focus-visible { outline-color: var(--sw-code-ink); }
+.ds-code-view { container-type: inline-size; }
+@container (max-width: 36rem) { .ds-code-also { display: none; } }
+
+/* ---- the tabs on "With a framework". Every panel is written open, so a page with no script still has all
+   four to read, one under another, and no tabs. With the script (data-ds-js is set before anything is drawn)
+   only the first shows, until site/js/code.js has closed the others and marked the set. */
+html:not([data-ds-js]) .ds-fw > .sw-tabs { display: none; }
+[data-ds-js] .ds-fw:not([data-ds-fw]) > [role='tabpanel'] ~ [role='tabpanel'] { display: none; }
+.ds-fw > [role='tabpanel'] { padding-top: var(--sw-space-5); }
+.ds-fw > [role='tabpanel'] > * + * { margin-top: 1.25em; }
+.ds-fw > [role='tabpanel'] > .sw-code { margin-block: 1.75em; }
+.ds-fw > [role='tabpanel'] > :is(p, ul, ol) { max-width: var(--sw-measure); }
+.ds-fw > [role='tabpanel'] > :last-child { margin-bottom: 0; }

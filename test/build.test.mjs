@@ -74,6 +74,19 @@ test('a page is a whole page: one title, a way past the bar, the stylesheet', ()
 	}
 });
 
+test('every script the site writes can be read by a browser', () => {
+	// a script that does not parse stops, and the page is left as if it had none: the theme, the search and
+	// the code view all go at once. Nothing else notices, so this does.
+	const parses = (code, where) => { try { new Function(code); } catch (err) { assert.fail(`${where} does not parse: ${err.message}. It is written by site/layout.mjs or joined from src/js/ and site/js/.`); } };
+	parses(read('system.js'), '/system.js');
+	parses(read('site.js'), '/site.js');
+	for (const url of ['index.html', join(listed[0].url, 'index.html')]) {
+		const inline = [...read(url).matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="(?:application\/(?:ld\+)?json|importmap)")[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).filter(Boolean);
+		assert.ok(inline.length, `${url} has no script in its head: the reader's theme is set there before anything is drawn.`);
+		inline.forEach((code, i) => parses(code, `Script ${i + 1} written into /${url}`));
+	}
+});
+
 test('llms.txt names every page, and llms-full.txt holds every one of them', () => {
 	const llms = read('llms.txt');
 	const full = read('llms-full.txt');

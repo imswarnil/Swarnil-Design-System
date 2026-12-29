@@ -1,0 +1,35 @@
+/* Filter. One line over a list that narrows it and puts it in an order: a few words to press, one
+   of them chosen, how many things are showing, and a sort. It carries `hidden` in the HTML and the
+   system's script takes that off, so with no script it is not drawn and the whole list simply shows.
+   The words are tags that can be pressed; here they are the height of a small button. */
+@layer sw.parts {
+	.sw-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sw-space-3) var(--sw-space-5); }
+	.sw-filter-by { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; min-width: 0; }
+	.sw-filter-by > .sw-icon { flex: none; margin-right: 0.3125rem; color: var(--sw-ink-3); }
+	.sw-filter .sw-tag { height: var(--sw-control-sm); padding-inline: 0.8125rem; font-size: var(--sw-size-small); }
+	/* the chosen one stays in ink while the pointer is still on it */
+	.sw-filter .sw-tag[aria-pressed='true'] { background: var(--sw-ink); color: var(--sw-bg); }
+	/* a hairline between two kinds of word: what a thing is, then which group it is in */
+	.sw-filter-by > hr { align-self: center; width: 0; height: 1.125rem; margin-inline: 0.375rem; border-top: 0; border-left: var(--sw-line-width) solid var(--sw-line); }
+	/* the end of the line: how many are showing, then the order they are in */
+	.sw-filter-end { display: flex; align-items: center; gap: var(--sw-space-4); margin-left: auto; }
+	.sw-filter-says { font-size: var(--sw-size-small); color: var(--sw-ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.sw-filter-sort { display: flex; align-items: center; gap: var(--sw-space-2); color: var(--sw-ink-3); }
+	.sw-filter-sort > .sw-icon { flex: none; }
+	.sw-filter-sort > .sw-input { width: auto; }
+	/* on a narrow window the words take the whole line, and the count and the sort stand at its two ends under them */
+	@media (max-width: 39.99rem) {
+		.sw-filter-end { flex: 1 1 100%; justify-content: space-between; margin-left: 0; }
+		/* and the hairline between the two kinds of word becomes the end of a line */
+		.sw-filter-by > hr { flex: 1 1 100%; height: 0; margin: 0; border: 0; }
+	}
+
+	/* a list that is being filtered: whichever row comes first has no hairline over it */
+	[data-sw-filtered] .sw-rows > li:nth-child(1 of :not([hidden])), .sw-rows[data-sw-filtered] > li:nth-child(1 of :not([hidden])) { border-top: 0; }
+
+	/* what is showing after a press arrives together, with a short rise */
+	@media (prefers-reduced-motion: no-preference) {
+		[data-sw-fresh] [data-sw-is]:not([hidden]) { animation: sw-filter-in var(--sw-time-3) var(--sw-ease) backwards; }
+		@keyframes sw-filter-in { from { opacity: 0; translate: 0 0.375rem; } }
+	}
+}

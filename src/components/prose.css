@@ -13,12 +13,14 @@
 	/* a link in running text is underlined, because a colour cannot say it */
 	.sw-prose a:not([class]) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--sw-ink-3); transition: text-decoration-color var(--sw-time-2); }
 	.sw-prose a:not([class]):hover { text-decoration-color: var(--sw-ink); }
-	.sw-prose ul, .sw-prose ol { padding-left: 1.375em; }
-	.sw-prose ul { list-style: disc; }
-	.sw-prose ol { list-style: decimal; }
-	.sw-prose li + li { margin-top: 0.375em; }
+	/* a list with a class, and the list inside a gallery, is a part of its own (rows, the bars of a chart,
+	   the pictures of a gallery): the text leaves it alone, the way it leaves a link with a class */
+	.sw-prose :is(ul, ol):not([class], .sw-gallery > ul) { padding-left: 1.375em; }
+	.sw-prose ul:not([class], .sw-gallery > ul) { list-style: disc; }
+	.sw-prose ol:not([class]) { list-style: decimal; }
+	.sw-prose :is(ul, ol):not([class], .sw-gallery > ul) > li + li { margin-top: 0.375em; }
 	.sw-prose li > ul, .sw-prose li > ol { margin-top: 0.375em; }
-	.sw-prose ul ul { list-style: circle; }
+	.sw-prose ul:not([class]) ul:not([class]) { list-style: circle; }
 	.sw-prose li::marker { color: var(--sw-ink-3); }
 	.sw-prose ol > li::marker { font-variant-numeric: tabular-nums; font-size: 0.875em; }
 	.sw-prose blockquote { padding-left: 1.25em; border-left: 2px solid var(--sw-ink); font-size: var(--sw-size-lead); line-height: 1.45; letter-spacing: -0.01em; }

@@ -11,68 +11,58 @@ icon: stamp
 <span class="sw-mark sw-mark-lg"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span>
 :::
 
-## What it is
+There is no logo file. Both pieces are text, so the mark is sharp at any size and follows light and dark with everything else.
 
-A capital S, heavy, in the wide cut of the reader's own typeface, on a square of ink with soft corners. Beside it, the name in lower case, in the same face.
+## What it is made of
 
-There is no logo file. Both pieces are text, so the mark is sharp at any size, follows light and dark with everything else, and looks at home on whatever it is read on.
-
-## Two forms
-
-**The square alone.** Where there is only room for a square: a favicon, a profile picture, the corner of a video.
-
-**The square and the name.** Everywhere else.
-
-::: example
-<span class="sw-mark"><span class="sw-mark-tile">S</span></span>
-<span class="sw-mark"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span>
+::: anatomy
+<span class="sw-mark sw-mark-lg"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span><span class="sw-mark-of">Design system</span></span>
+---
+.sw-mark-tile | The square | A capital S, heavy, in the wide cut of the reader's own typeface, on ink with soft corners | left
+.sw-mark-word | The name | Lower case, in the same face. It never appears without the square | top
+.sw-mark-of | What it is the mark of | Small, after a hairline: which thing of Swarnil's this is. It can be left out | bottom
 :::
 
-The name never appears without the square.
+```html
+<a class="sw-mark" href="/" aria-label="swarnil, first page">
+  <span class="sw-mark-tile">S</span>
+  <span class="sw-mark-word">swarnil</span>
+</a>
+```
 
-## Three sizes
+## Two forms, three sizes
 
-::: example
-<span class="sw-mark sw-mark-sm"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span>
-<span class="sw-mark"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span>
-<span class="sw-mark sw-mark-lg"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span>
-:::
-
-| Class | The square | Where |
-| --- | --- | --- |
-| `sw-mark-sm` | 22 px | The last line of a footer |
-| `sw-mark` | 30 px | The bar |
-| `sw-mark-lg` | 56 px | A page that stands alone: a sign in, a cover |
-
-Below 22 pixels, use the square alone.
-
-## With what it is the mark of
-
-`sw-mark-of` says, small and after a hairline, which thing of Swarnil's this is. This site uses it for "Design system".
-
-::: example
-<span class="sw-mark"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span><span class="sw-mark-of">Design system</span></span>
+::: example two
+<div><span><span class="sw-mark"><span class="sw-mark-tile">S</span></span></span><p class="sw-small"><b>The square alone.</b> A favicon, a profile picture, the corner of a video, and anything under 22 pixels</p></div>
+<div><span><span class="sw-mark sw-mark-sm"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span></span><p class="sw-small"><b>sw-mark-sm.</b> 22 px. The last line of a footer</p></div>
+<div><span><span class="sw-mark"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span></span><p class="sw-small"><b>sw-mark.</b> 30 px. The bar</p></div>
+<div><span><span class="sw-mark sw-mark-lg"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span></span><p class="sw-small"><b>sw-mark-lg.</b> 56 px. A page that stands alone: a sign in, a cover</p></div>
 :::
 
 ## Light, dark, and on a picture
 
 The square is ink and the letter is the page's colour, so in the dark the square is light and the letter is dark. Nothing needs to be done.
 
-A photograph is the same in both themes, so on one the mark must not follow the theme. `sw-mark-on` fixes it to its light form.
-
 ::: example both
 <span class="sw-mark"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span>
 :::
 
+A photograph is the same in both themes, so on one the mark must not follow the theme: `sw-mark-on` fixes it to its light form. Use the square alone, in a corner, where it can be seen.
+
 ::: example flush
-<div style="position:relative;width:100%;aspect-ratio:21/9"><img src="/assets/photos/city-sunset.jpg" alt="A city at sunset" width="1600" height="1067" style="width:100%;height:100%;object-fit:cover"><span class="sw-mark sw-mark-on" style="position:absolute;right:1.25rem;top:1.25rem"><span class="sw-mark-tile">S</span></span></div>
+<div style="position:relative;width:100%;aspect-ratio:21/9"><img src="/assets/photos/city-sunset.jpg" alt="A city at sunset" width="1600" height="1067" loading="lazy" style="width:100%;height:100%;object-fit:cover"><span class="sw-mark sw-mark-on" style="position:absolute;right:1.25rem;top:1.25rem"><span class="sw-mark-tile">S</span></span></div>
 :::
 
-On a picture, use the square alone, in a corner, over a part of the picture where it can be seen.
+## Where it lives
 
-## Room around it
+In the [bar](/components/bar/), as the way to the first page. On a page that stands alone, large and by itself. On the last line of the [footer](/components/footer/), small.
 
-Leave at least the width of the square clear on every side. Nothing sits closer than that: no line, no word, no edge of the page.
+::: example flush column
+<div class="sw-stack sw-stack-3" style="justify-items:center;text-align:center;padding:var(--sw-space-8) var(--sw-space-5)"><span class="sw-mark sw-mark-lg"><span class="sw-mark-tile">S</span></span><p class="sw-h2">Sign in</p><p class="sw-quiet">A link is sent to you. There is no password.</p></div>
+{{foot short}}
+:::
+
+Leave at least the width of the square clear on every side: no line, no word, no edge of the page.
 
 ## What never to do
 
@@ -99,19 +89,12 @@ A circle in place of the square, another typeface, capitals, or letters spread a
 
 Also never: stretched, squeezed, see-through, animated in a loop, or set on a busy part of a photograph.
 
-## In HTML
-
-As a link to the first page, in the bar:
-
-```html
-<a class="sw-mark" href="/" aria-label="swarnil, first page">
-  <span class="sw-mark-tile">S</span>
-  <span class="sw-mark-word">swarnil</span>
-</a>
-```
-
 ## Accessibility
 
 - As a link, the mark has an `aria-label` that says where it goes. Without one a screen reader says "S swarnil".
 - The square passes contrast in both themes: it is the same pairing as words on the page.
 - It does not move when pointed at. The cursor already says it is a link.
+
+## Related
+
+[Bar](/components/bar/), [Footer](/components/footer/), [Tile](/components/tile/), [The mark on video](/video/mark/).

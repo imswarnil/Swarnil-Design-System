@@ -5,6 +5,8 @@ order: 60
 icon: checks
 ---
 
+::: art check-catches
+
 ## What it is for
 
 A person can see that a page does not belong. A tool cannot, and neither can a build. The checker is the part of the rules that a machine can hold someone to: it reads CSS and flags a colour that is not a token, a font by name, a drop shadow, a length of time typed in by hand.

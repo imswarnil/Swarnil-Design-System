@@ -12,3 +12,5 @@
 /* an advert in the middle of a sentence, which an advert never is */
 .ds-wrong-line { max-width: 18rem; font-size: 0.9375rem; line-height: 1.5; }
 .ds-wrong-ad { display: inline-block; padding: 0.125rem 0.5rem; border-radius: var(--sw-radius-1); background: var(--sw-soft-2); font-size: var(--sw-size-caption); }
+/* a sheet of one of the grounds, to show its lines */
+.ds-paper { aspect-ratio: 16 / 9; margin-bottom: 0.5rem; }

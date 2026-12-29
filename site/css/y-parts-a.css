@@ -1,0 +1,62 @@
+/* Docs-only dress for the pages of the Actions, Inputs, Feedback and Navigation parts.
+   None of this is part of the system: each rule is here so that a page can show a part
+   in a state a reader would otherwise have to press, hover or wait for. */
+
+/* a cell in a grid of forms or states: the part at its own size, with a line of words under it */
+.ds-spec { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sw-space-3); min-height: 2.75rem; min-width: 0; }
+.ds-spec-mid { justify-content: center; }
+.ds-spec-col { flex-direction: column; align-items: stretch; }
+
+/* a menu drawn open and in the flow of the page, so that it can be seen without being pressed
+   and nothing under it is covered */
+.ds-open > .sw-menu-panel { position: static; margin-top: 0.5rem; animation: none; }
+.ds-open.sw-menu-end { text-align: right; }
+.ds-open.sw-menu-end > .sw-menu-panel { text-align: left; }
+
+/* a tooltip that is showing, for a picture of one. A reader's own pointer still works on the rest. */
+.ds-tip-on.sw-tip::after { display: block; opacity: 1; visibility: visible; transition: none; }
+.ds-tip-room { padding-block: 2.25rem; justify-content: center; }
+
+/* a dialog drawn where it stands in the page, open and still */
+.ds-still.sw-dialog { position: static; width: min(100%, 24rem); margin: 0; opacity: 1; scale: 1; translate: none; }
+
+/* the keyboard's ring, drawn on a thing that is not in focus, to show what focus looks like */
+.ds-ring { outline: var(--sw-ring) solid var(--sw-ink); outline-offset: var(--sw-ring-gap); }
+
+/* a small window, for a part that lives against the edge of one: a toast at its foot, a dialog over it */
+.ds-window { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--sw-space-3); width: 100%; min-height: 16rem; padding: var(--sw-space-5); overflow: hidden; isolation: isolate; border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-3); background: var(--sw-bg); text-align: left; }
+.ds-window-foot { position: absolute; inset: auto 0 var(--sw-space-4) 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--sw-space-2); padding-inline: var(--sw-space-4); }
+.ds-window-over { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--sw-space-4); background: var(--sw-scrim); }
+.ds-window-over.ds-window-low { place-items: end center; padding: var(--sw-space-5) 0 0; }
+.ds-window-low > .ds-still.sw-dialog { width: 100%; border-radius: var(--sw-radius-3) var(--sw-radius-3) 0 0; }
+.ds-window-phone { width: min(100%, 20rem); min-height: 24rem; margin-inline: auto; }
+
+/* words that stand in for a page round a part: grey, so that the part is what is read */
+.ds-dim { color: var(--sw-ink-3); }
+
+/* four names under a part read better two by two than three and one */
+@media (min-width: 40rem) { .ds-pins:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* a stage with room under a thing that drops open, without the height of a whole tall stage */
+.ds-drop { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sw-space-4); width: 100%; min-height: 12.5rem; }
+
+/* a wide thing beside a narrow one, each with its caption: a window and a phone */
+.ds-uneven { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--sw-space-6) var(--sw-gap); width: 100%; }
+@media (min-width: 52rem) { .ds-uneven { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); } }
+.ds-uneven > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.625rem; min-width: 0; }
+.ds-uneven > div > p { margin: 0; }
+.ds-window-over > .ds-still.sw-dialog { width: min(100%, 19rem); }
+
+/* a footer small enough to draw whole: the part's own air is sized for the foot of a real page */
+.ds-tight.sw-foot { margin-top: 0; padding-block: var(--sw-space-5) var(--sw-space-4); }
+.ds-tight .sw-foot-end { margin-top: var(--sw-space-5); padding-top: var(--sw-space-4); }
+
+/* a window with nothing round its edge, for a bar or a footer that runs the whole width of it */
+.ds-window-bare { padding: 0; gap: 0; min-height: 11rem; }
+.ds-window-bare > .sw-bar { position: static; animation: none; }
+.ds-window-bare > .sw-bar > .sw-bar-in { padding-inline: var(--sw-space-4); }
+.ds-window-bare > .ds-window-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); padding: var(--sw-space-4); }
+.ds-bar-line.sw-bar { border-bottom-color: var(--sw-line); }
+/* a window in two columns: a list down one side and the text beside it */
+.ds-window-split { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: var(--sw-space-5); }
+.ds-window-rail { grid-template-columns: minmax(0, 1fr) minmax(0, 10rem); gap: var(--sw-space-5); }

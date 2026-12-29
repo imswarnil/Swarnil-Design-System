@@ -1,0 +1,31 @@
+/* ---- the editor and the library, shown in a docs page */
+
+/* a frame that must stay wide (its sections folded, its panel away), so it is drawn small enough to keep
+   more than 56rem of its own width whatever the window: under that the frame would turn its parts into drawers.
+   The stage stays a flex box on purpose: where a zoomed box already measures 100% in its own small units, the
+   width asked for here is too much, and the flex box shrinks it back to fit. */
+.ds-a2-app { flex: 0 1 auto; min-width: 0; width: calc(100% / 0.7); zoom: 0.7; --sw-app-height: 40rem; }
+@media (max-width: 80rem) { .ds-a2-app { width: calc(100% / 0.55); zoom: 0.55; } }
+@media (max-width: 48rem) { .ds-a2-app { width: calc(100% / 0.42); zoom: 0.42; } }
+@media (max-width: 30rem) { .ds-a2-app { width: calc(100% / 0.28); zoom: 0.28; } }
+.ds-ex-flush > .ds-stage:has(> .ds-a2-app) { min-height: 0; }
+
+/* an editor or a library standing on a stage by itself: it takes the width, and its words start at the left */
+/* (both answer to their own width, so with nothing to say how wide they are they would close up to nothing) */
+.ds-stage > :is(.sw-editor, .sw-library), .ds-thumb > div > :is(.sw-editor, .sw-library) { flex: 1 1 100%; min-width: 0; text-align: left; }
+.ds-a2-sheet { height: 27rem; }
+.ds-anatomy .ds-a2-sheet { height: auto; }
+.ds-a2-narrow { width: min(100%, 22rem); margin-inline: auto; border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-3); overflow: hidden; }
+
+/* a state that only a pointer or a caret can bring about, drawn standing so it can be looked at */
+.ds-a2-over.sw-editor-tool { background: var(--sw-soft); color: var(--sw-ink); }
+.ds-a2-over.sw-library-file > .sw-library-pic { background: var(--sw-soft-2); }
+.ds-a2-in:is(.sw-editor-title, .sw-editor-line, .sw-editor-text) { background: var(--sw-soft); box-shadow: 0 0 0 0.375rem var(--sw-soft); }
+.ds-a2-states { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: var(--sw-space-5) var(--sw-space-4); width: 100%; }
+.ds-a2-states > div { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: var(--sw-space-2); text-align: center; }
+.ds-a2-states > div > .sw-small { margin: 0; }
+.ds-a2-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); gap: var(--sw-space-5) var(--sw-space-4); width: 100%; text-align: left; }
+.ds-a2-tiles > div { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--sw-space-3); }
+.ds-a2-tiles > div > .sw-small { margin: 0; }
+/* in a section's tile the four files of the first example stand on one line */
+.ds-thumb .sw-library-grid { --sw-library-min: 5rem; }

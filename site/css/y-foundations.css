@@ -1,0 +1,69 @@
+/* Start and Foundations: the documentation's own dress for what those pages show. None of it is the system.
+   The colours written out below belong to "what a template gives you" on the idea page: they are there
+   to be taken away, and they are the only ones on these pages. */
+
+/* ---- drawings: words and marks that sit on ink */
+.a-on { fill: var(--sw-bg); font-family: var(--sw-font); font-weight: 700; }
+.a-on-mono { font-family: var(--sw-mono); font-weight: 600; }
+
+/* ---- the idea: one small post, four times, with a little less on it each time */
+.ds-was { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 0.375rem; align-content: start; height: 16.5rem; padding: 1rem; overflow: hidden; border: var(--sw-line-width) solid var(--sw-line); border-radius: 1rem; background: var(--sw-bg); box-shadow: 0 1.25rem 2rem -1rem rgb(0 0 0 / 0.32), 0 0.125rem 0.5rem rgb(0 0 0 / 0.08); }
+.ds-was-band { display: block; justify-self: stretch; height: 2.75rem; margin: -1rem -1rem 0.5rem; background: var(--sw-soft-2); }
+.ds-was-badge { padding: 0.1875rem 0.5rem; border-radius: var(--sw-radius-pill); background: var(--sw-soft-2); color: var(--sw-ink-2); font-size: 0.625rem; font-weight: 700; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; }
+.ds-was-title { font: italic 700 1.1875rem/1.2 Georgia, 'Times New Roman', serif; color: var(--sw-ink); }
+.ds-was-line { font-size: var(--sw-size-small); line-height: 1.45; color: var(--sw-ink-2); }
+.ds-was-notes { font-size: 0.625rem; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sw-ink-3); }
+.ds-was-btn { margin-top: 0.375rem; padding: 0.5rem 0.875rem; border-radius: 0.5rem; background: var(--sw-ink); color: var(--sw-bg); font-size: 0.6875rem; font-weight: 700; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 0.5rem 1rem -0.375rem rgb(0 0 0 / 0.4); }
+/* 1: as a template gives it, colour and all */
+.ds-was-1 { box-shadow: 0 1.25rem 2rem -1rem rgb(60 40 160 / 0.5), 0 0.125rem 0.5rem rgb(0 0 0 / 0.08); }
+.ds-was-1 .ds-was-band { background: linear-gradient(110deg, #6d5efc, #c26bf5 55%, #ff7aa8); }
+.ds-was-1 .ds-was-badge { background: #ffe9a8; color: #7a4d00; }
+.ds-was-1 .ds-was-title { color: light-dark(#3b2fb8, #b9b0ff); }
+.ds-was-1 .ds-was-btn { background: linear-gradient(110deg, #6d5efc, #a45cf2); color: #fff; }
+/* 3: the typeface is the reader's own again, and nothing is in capitals */
+.ds-was-3 .ds-was-title { font: var(--sw-weight-title) 1.125rem/1.25 var(--sw-font); letter-spacing: -0.015em; }
+.ds-was-3 .ds-was-notes, .ds-was-3 .ds-was-badge, .ds-was-3 .ds-was-btn { font-size: 0.75rem; font-weight: var(--sw-weight-strong); letter-spacing: 0; text-transform: none; }
+.ds-was-3 .ds-was-notes { font-weight: var(--sw-weight-body); }
+.ds-was-3 .ds-was-btn { border-radius: var(--sw-radius-pill); }
+/* 4: what is left, set by the system's own classes on a stage of the same height */
+.ds-was-left { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; align-content: start; gap: 0.375rem; height: 16.5rem; padding: 1rem 0; }
+.ds-was-left > .sw-btn { margin-top: 0.375rem; }
+
+/* ---- a piece of a page on a stage the shape of a video frame, to stand beside one */
+.ds-onpage { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: start; gap: var(--sw-space-2); aspect-ratio: 16 / 9; padding: var(--sw-space-5); border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-3); background: var(--sw-bg); }
+
+/* ---- a token's name, large enough to point at its pieces */
+.ds-name { margin: 0; font: 600 clamp(1.5rem, 5vw, 2.5rem)/1.2 var(--sw-mono); letter-spacing: -0.02em; color: var(--sw-ink); white-space: nowrap; }
+.ds-name > span { padding: 0.125rem 0; }
+.ds-name > .ds-name-kind { color: var(--sw-ink-2); }
+.ds-name > .ds-name-first { color: var(--sw-ink-3); }
+
+/* ---- a specimen: a few things in a line, each with its name under it in small print */
+.ds-spec-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: var(--sw-space-5) var(--sw-space-6); width: 100%; }
+.ds-spec-row > * { display: grid; justify-items: center; gap: 0.5rem; margin: 0; }
+.ds-spec-row figcaption, .ds-spec-row small { font: var(--sw-size-caption)/1.3 var(--sw-mono); color: var(--sw-ink-3); }
+
+/* ---- three grounds as the steps they are, and a set of greys restated on one block */
+.ds-steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 30rem); border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-2); overflow: hidden; }
+.ds-steps3 > * { display: grid; align-content: end; gap: 0.125rem; min-height: 6rem; padding: 0.75rem 0.875rem; font-size: var(--sw-size-small); color: var(--sw-ink-2); }
+.ds-steps3 > * > code { font: 600 0.75rem/1.3 var(--sw-mono); color: var(--sw-ink); }
+.ds-set { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); padding: var(--sw-space-5); border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-2); background: var(--sw-bg); color: var(--sw-ink); }
+.ds-set-greys { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.25rem; margin: 0 0 var(--sw-space-2); padding: 0; list-style: none; }
+.ds-set-greys > li { aspect-ratio: 1; border-radius: var(--sw-radius-1); box-shadow: inset 0 0 0 var(--sw-line-width) var(--sw-line); }
+/* the same seven, moved a little towards paper: the set the themes page gives as its example */
+.ds-set-paper { --sw-bg: light-dark(#fbfaf7, #11100e); --sw-ink: light-dark(#1a1917, #f3f1ec); --sw-ink-2: light-dark(#57544d, #aba79d); --sw-ink-3: light-dark(#706d65, #8b877d); --sw-line: light-dark(#e9e6df, #292723); --sw-soft: light-dark(#f3f1ea, #1a1916); --sw-soft-2: light-dark(#e9e6dd, #23211d); }
+
+/* ---- words: a very small page with the names of its parts pinned on it */
+.ds-said-bar { padding-bottom: var(--sw-space-3); border-bottom: var(--sw-line-width) solid var(--sw-line); }
+.ds-said-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-5); align-items: start; }
+@media (min-width: 40rem) { .ds-said-split { grid-template-columns: minmax(0, 1fr) 11rem; } }
+.ds-said-rail { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+/* ---- the first thing on the colour and shape pages: small enough to be their tile on the section's page */
+.ds-set-tight { gap: var(--sw-space-2); padding: var(--sw-space-3); }
+.ds-set-tight > .ds-set-greys { margin: 0; }
+.ds-corner { display: block; width: 4rem; height: 3rem; background: var(--sw-ink); }
+.ds-name > .ds-name-step { color: var(--sw-ink); }
+
+/* two to a line on a phone: the cards are as tall as their words, so that nothing is cut */
+@media (max-width: 51.99rem) { .ds-was, .ds-was-left { height: auto; min-height: 16.5rem; } }

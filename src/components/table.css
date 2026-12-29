@@ -1,5 +1,7 @@
 /* Table. For things that have the same few facts each. Rules between rows, none between columns,
-   no stripes. On a narrow screen the table scrolls sideways inside its own box; the page does not. */
+   no stripes. On a narrow screen the table scrolls sideways inside its own box; the page does not.
+   A table in a tool is also worked: its rows are sorted, ticked, pressed and paged through. That is
+   sw-table-work, at the foot of this file. */
 @layer sw.parts {
 	.sw-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 	.sw-table table { width: 100%; font-size: var(--sw-size-ui); line-height: 1.45; }
@@ -14,4 +16,61 @@
 	.sw-table-press tbody tr { transition: background-color var(--sw-time-2); }
 	.sw-table-press tbody tr:hover { background: var(--sw-soft); }
 	.sw-table-tight th, .sw-table-tight td { padding-block: 0.5rem; }
+
+	/* a head you can press to put the rows in its order. The cell says which way with aria-sort, and
+	   the arrow follows: down for descending, turned over for ascending. */
+	.sw-table-sort { display: inline-flex; align-items: center; gap: 0.25rem; border-radius: var(--sw-radius-1); color: inherit; font: inherit; cursor: pointer; transition: color var(--sw-time-2); }
+	.sw-table-sort:hover, .sw-table th[aria-sort] > .sw-table-sort { color: var(--sw-ink); }
+	.sw-table-sort > .sw-icon { flex: none; width: 0.875rem; height: 0.875rem; }
+	.sw-table th[aria-sort='ascending'] > .sw-table-sort > .sw-icon { rotate: 180deg; }
+	.sw-table th.sw-num > .sw-table-sort { flex-direction: row-reverse; }
+
+	/* a number drawn as well as written: a thin bar in the cell beside it, --v out of --of */
+	.sw-table td.sw-table-bar { width: 28%; min-width: 4rem; vertical-align: middle; }
+	.sw-table-bar > i { display: block; width: calc(var(--v) / var(--of, 100) * 100%); min-width: 2px; height: 0.5rem; border-radius: 0 var(--sw-radius-1) var(--sw-radius-1) 0; background: var(--sw-ink); }
+
+	/* what a row is about, when that is a person or a thing with a picture: a face or a tile, the name, a line under it */
+	.sw-table-name { display: flex; align-items: center; gap: 0.625rem; min-width: 0; color: var(--sw-ink); text-align: left; }
+	.sw-table tr:has(.sw-table-name) > :is(th, td) { vertical-align: middle; }
+	.sw-table-name > span:last-child { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+	.sw-table-name b { font-weight: var(--sw-weight-strong); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: transparent; transition: text-decoration-color var(--sw-time-2); }
+	:is(a, button).sw-table-name { cursor: pointer; }
+	:is(a, button).sw-table-name:hover b { text-decoration-color: currentColor; }
+	.sw-table-name small { overflow: hidden; font-size: var(--sw-size-small); font-weight: var(--sw-weight-body); color: var(--sw-ink-3); text-overflow: ellipsis; white-space: nowrap; }
+
+	/* ---- a table that is worked. sw-table-work holds four things in this order: the tools (a search,
+	   a filter), the table, what can be done with the ticked rows, and the foot (how many, and the way
+	   to the next page). The third takes the place of the first while any row is ticked, so nothing
+	   moves; it is written after the table so that it can count the ticks. */
+	.sw-table-work { container: sw-table / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-4); }
+	.sw-table-work > :first-child { counter-reset: sw-table-picked; }
+	.sw-table-tools, .sw-table-picked { grid-area: 1 / 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sw-space-2) var(--sw-space-3); min-height: var(--sw-control); }
+	.sw-table-tools > .sw-input-with { flex: 1 1 12rem; max-width: 20rem; }
+	.sw-table-picked { visibility: hidden; font-size: var(--sw-size-ui); }
+	.sw-table-work:has(tbody .sw-table-pick input:checked) > .sw-table-picked { visibility: visible; }
+	.sw-table-work:has(tbody .sw-table-pick input:checked) > .sw-table-tools { visibility: hidden; }
+	/* how many rows are ticked: the stylesheet counts them, so the number is right with no script */
+	.sw-table-count { font-weight: var(--sw-weight-strong); font-variant-numeric: tabular-nums; }
+	.sw-table-count::before { content: counter(sw-table-picked) ' '; }
+
+	/* the rows stand a little inside their ground, like a row in a list, and the words still start at the page's edge */
+	.sw-table-work > .sw-table { margin-inline: -0.75rem; }
+	.sw-table-work :is(th, td) { vertical-align: middle; }
+	.sw-table-work :is(th, td):first-child { padding-left: 0.75rem; }
+	.sw-table-work :is(th, td):last-child { padding-right: 0.75rem; }
+	.sw-table-work tbody tr { transition: background-color var(--sw-time-2); }
+	.sw-table-work tbody tr:hover { background: var(--sw-soft); }
+	/* the cell that holds a row's tick box, and the one in the head that stands for all of them */
+	.sw-table :is(th, td).sw-table-pick { width: 2.75rem; padding-right: 0.75rem; }
+	.sw-table-pick > .sw-check { display: flex; padding-block: 0; }
+	.sw-table-work tbody tr:has(.sw-table-pick input:checked) { background: var(--sw-soft); counter-increment: sw-table-picked; }
+	/* the row whose details are open beside the table: its link carries aria-current, and the row gets an edge of ink */
+	.sw-table-work tbody tr:has([aria-current]) { background: var(--sw-soft); }
+	.sw-table-work tbody tr:has([aria-current]) > :first-child { box-shadow: inset var(--sw-ring) 0 0 var(--sw-ink); }
+
+	.sw-table-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sw-space-2) var(--sw-space-4); font-size: var(--sw-size-small); line-height: var(--sw-leading-ui); color: var(--sw-ink-3); font-variant-numeric: tabular-nums; }
+	/* a column that is only shown where there is room for it: on a phone the row keeps its name and one fact */
+	@container sw-table (max-width: 34rem) {
+		.sw-table-extra { display: none; }
+	}
 }

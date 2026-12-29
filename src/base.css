@@ -8,6 +8,8 @@
 	h1, h2, h3, h4 { font-size: inherit; font-weight: inherit; }
 	ol, ul { padding: 0; list-style: none; }
 	a { color: inherit; text-decoration: none; }
+	/* a rule drawn by the page is the hairline, wherever it stands: in a column, in a grid, between two rows */
+	hr { align-self: stretch; justify-self: stretch; height: 0; margin: 0; border: 0; border-top: var(--sw-line-width) solid var(--sw-line); }
 	img, svg, video { display: block; }
 	img, video { max-width: 100%; height: auto; }
 	button, input, textarea, select { font: inherit; color: inherit; letter-spacing: inherit; }

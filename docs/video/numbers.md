@@ -6,9 +6,23 @@ order: 110
 icon: ruler
 ---
 
-Everything on video in this system is built from a handful of numbers. This page is all of them, in the units an editor asks for: seconds, frames, pixels, and the four numbers of a curve. It names no editor on purpose. Any tool that lets you type a duration and draw a curve can use it.
+Every number on these pages, in the units an editor asks for: seconds, frames, pixels, and the four numbers of a curve.
+
+::: art frame-margins lower-measures
+
+It names no editor on purpose. Any tool that lets you type a duration and draw a curve can use it.
+
+## If you only take three
+
+- **0.7 seconds on `0.16, 1, 0.3, 1`** for anything arriving.
+- **0.4 seconds on `0.5, 0, 0.9, 0.4`** for anything leaving.
+- **96 and 108 pixels** from the left and the bottom, at 1080p, for anything with words in it.
 
 ## Lengths
+
+The five lengths, raced. Press **Replay**.
+
+::: times
 
 | Name | Seconds | What it is for on video |
 | --- | --- | --- |
@@ -20,8 +34,7 @@ Everything on video in this system is built from a handful of numbers. This page
 | `--sw-beat` | 0.08 | The gap between one thing and the next: words, rows, parts of a bar |
 | `--sw-hold` | 4 | How long a lower third stays |
 
-### In frames
-
+::: details In frames, at 24, 25, 30, 50 and 60 a second
 Rounded to the nearest whole frame, because an editor cannot place half of one.
 
 | Seconds | 24 | 25 | 30 | 50 | 60 |
@@ -33,10 +46,13 @@ Rounded to the nearest whole frame, because an editor cannot place half of one.
 | 0.4 | 10 | 10 | 12 | 20 | 24 |
 | 0.7, the video beat | 17 | 18 | 21 | 35 | 42 |
 | 4, the hold | 96 | 100 | 120 | 200 | 240 |
+:::
 
 ## Curves
 
 A curve is four numbers: the two handles of a cubic bezier, with time running across and progress running up. Every editor with a curve editor takes them, sometimes under the name "custom ease" or "bezier".
+
+::: curves
 
 | Name | The four numbers | How it feels | Used for |
 | --- | --- | --- | --- |
@@ -45,11 +61,14 @@ A curve is four numbers: the two handles of a cubic bezier, with time running ac
 | Leave | `0.5, 0, 0.9, 0.4` | Slow to start, then gone | Everything leaving |
 | Cross | `0.65, 0, 0.35, 1` | Even at both ends | A cross-fade, a blur through |
 
+The same four, as where a square is at eleven even moments.
+
+::: art strobe-glide strobe-arrive strobe-cross strobe-leave
+
 If your editor has no curve editor, the nearest presets are a strong ease out for glide, an ease in for leave, and an ease in and out for cross. They are close. They are not the same.
 
-### Where glide is at each moment
-
-To check a curve you have drawn by hand, compare it with these. A thing that takes 0.7 seconds on glide is:
+::: details Where glide is at each moment, to check a curve drawn by hand
+A thing that takes 0.7 seconds on glide is:
 
 | After | It has gone |
 | --- | --- |
@@ -59,10 +78,11 @@ To check a curve you have drawn by hand, compare it with these. A thing that tak
 | 100% of the time, 0.7 s | All of it |
 
 So it is as good as in place after a quarter of a second, and the rest is the landing.
+:::
 
 ## The frame
 
-The unit is one hundredth of the frame's width.
+The unit is one hundredth of the frame's width. The first drawing on this page is the 1080p column.
 
 | | 1920 by 1080 | 3840 by 2160 | 1080 by 1920, a short |
 | --- | --- | --- | --- |
@@ -74,6 +94,22 @@ The unit is one hundredth of the frame's width.
 | Title safe, bottom | 108 px | 216 px | 384 px |
 
 ## Type
+
+The seven sizes, in proportion to the frame they are set in.
+
+::: example flush nocode
+<div class="sw-v-frame sw-v-frame-page">
+<ul class="ds-vtype">
+<li><b style="font-size:var(--sw-v-size-number);font-weight:800">40</b><small>230 px</small></li>
+<li><b style="font-size:var(--sw-v-size-title)">What the move cost</b><small>115 px</small></li>
+<li><b style="font-size:var(--sw-v-size-head)">The first month</b><small>77 px</small></li>
+<li><b style="font-size:var(--sw-v-size-name)">Swarnil Singhai</b><small>53 px</small></li>
+<li><span style="font-size:var(--sw-v-size-caption);font-weight:500">So the first thing I did was write it down.</span><small>43 px</small></li>
+<li><span style="font-size:var(--sw-v-size-line);font-weight:500">imswarnil.com</span><small>31 px</small></li>
+<li><span style="font-size:var(--sw-v-size-small);font-weight:600">Chapter two</span><small>26 px</small></li>
+</ul>
+</div>
+:::
 
 The face is the system's own on the machine that renders: nothing is loaded. In an editor, choose a plain modern sans serif that is already installed and use it for everything.
 
@@ -91,6 +127,30 @@ Line height is 1.02 to 1.1 for a title and 1.3 for anything that runs to two lin
 
 ## The lower third
 
+The second drawing on this page is the bar. Press **Replay** to see it arrive, stay and leave. Here it stays two seconds so you do not have to wait; the bars under it are the real four.
+
+::: example replay flush nocode
+<div class="sw-v-frame">
+<img class="sw-v-ground" src="/assets/owner/talk.jpg" alt="" loading="lazy">
+<div class="sw-v-lower sw-in-build sw-out-build" style="--sw-hold: 2s"><span class="sw-v-lower-tile">S<img class="sw-v-face" src="/assets/owner/me.jpg" alt="" loading="lazy"></span><span class="sw-v-lower-text"><b class="sw-v-lower-name">Swarnil Singhai</b><small class="sw-v-lower-line">imswarnil.com</small></span></div>
+</div>
+:::
+
+::: track 5500
+Arrives | 0 | 700
+Stays | 700 | 4700
+Leaves | 4700 | 5120
+:::
+
+| | Length | Curve |
+| --- | --- | --- |
+| Arriving | 0.7 s | Glide |
+| The words, when they follow the bar | Start 0.24 s after the bar, 0.08 s apart, 0.4 s each | Glide |
+| Staying | 4 s, and a second more for every three words over six | |
+| Leaving | 0.4 s | Leave |
+| Leaving, when it was built | 0.42 s: the bar closes and the square goes last | Leave |
+
+::: details Every measure of the bar, at 1080p and 4K
 | | 1080p | 4K |
 | --- | --- | --- |
 | From the left edge | 96 px | 192 px |
@@ -103,15 +163,13 @@ Line height is 1.02 to 1.1 for a title and 1.3 for anything that runs to two lin
 | After the words, inside the bar | 42 px | 84 px |
 | How far a slide fade travels | 40 px | 80 px |
 | Blur at the start of a blur entrance | 12 px | 24 px |
+:::
 
-| | Length | Curve |
-| --- | --- | --- |
-| Arriving | 0.7 s | Glide |
-| The words, when they follow the bar | Start 0.24 s after the bar, 0.08 s apart, 0.4 s each | Glide |
-| Staying | 4 s, and a second more for every three words over six | |
-| Leaving | 0.4 s | Leave |
+A bar for a second speaker, a place or a short stands somewhere else: see [where it stands](/video/lower-thirds/#the-situation-decides-the-place). A bar that asks is an [ask](/video/asks/).
 
 ## The mark
+
+::: art mark-measures sting-measures
 
 | | 1080p | 4K |
 | --- | --- | --- |
@@ -126,6 +184,10 @@ A sting is a second and a half in all.
 
 ## Changes between shots
 
+A cut has no length. These are the others, each caught half way.
+
+::: art cut-fade cut-reveal cut-push cut-sheet
+
 | Change | Length | Curve |
 | --- | --- | --- |
 | Cross-fade | 0.7 s | Cross |
@@ -134,8 +196,11 @@ A sting is a second and a half in all.
 | Blur through | 0.7 s, to 12 px of blur at 1080p | Cross on the way out, glide on the way in |
 | Sheet | 0.4 s to cover, shut for 0.1 s, 0.7 s to clear | Glide both ways |
 | Dip | 0.4 s down, 0.1 s there, 0.7 s back | Glide |
+| The square, the bar, a cut on a beat, the rest | [The table for an editor](/video/transitions/#for-an-editor) | |
 
 ## Captions
+
+::: art caption-measures
 
 | | 1080p | 4K |
 | --- | --- | --- |
@@ -150,6 +215,10 @@ A sting is a second and a half in all.
 ## Colour
 
 Seven greys and nothing else. A video picks light or dark once and keeps it.
+
+::: swatches
+
+Each is drawn light on the left and dark on the right. As numbers to type:
 
 | What | Light | Dark |
 | --- | --- | --- |
@@ -171,9 +240,3 @@ Seven greys and nothing else. A video picks light or dark once and keeps it.
 | A short | 1080 by 1920 |
 | A thumbnail | 1280 by 720, under 2 MB |
 | A lower third exported on its own | With an alpha channel, at the size of the whole frame, so it drops in at 0, 0 |
-
-## If you only take three
-
-- **0.7 seconds on `0.16, 1, 0.3, 1`** for anything arriving.
-- **0.4 seconds on `0.5, 0, 0.9, 0.4`** for anything leaving.
-- **96 and 108 pixels** from the left and the bottom, at 1080p, for anything with words in it.

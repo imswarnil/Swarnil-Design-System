@@ -5,19 +5,35 @@
 	const $ = (sel, from = doc) => from.querySelector(sel);
 
 	// ---- a stage: play its motion again, or see it in the other theme
+	const again = ex => {
+		for (const stage of ex.querySelectorAll('.ds-stage')) {
+			const html = stage.innerHTML;
+			stage.innerHTML = '';
+			void stage.offsetWidth;
+			stage.innerHTML = html;
+		}
+	};
+	// A stage that moves plays when you get to it. One that was below the window when the page opened has
+	// finished by the time it is scrolled to, and one whose part leaves would be found empty.
+	const movers = [...doc.querySelectorAll('.ds-ex')].filter(ex => ex.querySelector('[data-ds-replay]'));
+	if (movers.length && 'IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+		const met = new WeakSet();
+		const watch = new IntersectionObserver(entries => {
+			for (const en of entries) {
+				const first = !met.has(en.target);
+				met.add(en.target);
+				if (!en.isIntersecting) continue;
+				watch.unobserve(en.target);
+				if (!first) again(en.target);
+			}
+		}, { threshold: 0.3 });
+		for (const ex of movers) watch.observe(ex);
+	}
 	doc.addEventListener('click', e => {
 		const t = e.target instanceof Element ? e.target : null;
 		if (!t) return;
 		const replay = t.closest('[data-ds-replay]');
-		if (replay) {
-			for (const stage of replay.closest('.ds-ex').querySelectorAll('.ds-stage')) {
-				const html = stage.innerHTML;
-				stage.innerHTML = '';
-				void stage.offsetWidth;
-				stage.innerHTML = html;
-			}
-			return;
-		}
+		if (replay) { again(replay.closest('.ds-ex')); return; }
 		const flip = t.closest('[data-ds-flip]');
 		if (flip) {
 			const stage = $('.ds-stage', flip.closest('.ds-ex'));
@@ -98,7 +114,8 @@
 	// ---- a whole page in a frame: fit it to its stage, show it at a phone's width, keep its theme in step
 	const frames = [...doc.querySelectorAll('[data-ds-page]')];
 	if (frames.length) {
-		const fit = () => { for (const stage of frames) { const wide = stage.getAttribute('data-ds-page') !== '390'; stage.style.setProperty('--ds-zoom', wide ? String(Math.min(1, stage.clientWidth / 1280)) : '1'); } };
+		// a stage that names a width of its own (data-ds-fit="390") is always drawn at that width and scaled to fit
+		const fit = () => { for (const stage of frames) { const own = Number(stage.getAttribute('data-ds-fit')); const wide = stage.getAttribute('data-ds-page') !== '390'; stage.style.setProperty('--ds-zoom', own ? String(stage.clientWidth / own) : wide ? String(Math.min(1, stage.clientWidth / 1280)) : '1'); } };
 		let fitting = 0;
 		addEventListener('resize', () => { clearTimeout(fitting); fitting = setTimeout(fit, 80); });
 		fit();

@@ -6,14 +6,16 @@ order: 110
 icon: layers
 ---
 
-## Two kinds of order
-
 "Layer" means two different things, and both are on this page.
+
+::: art layers-screen layers-sheet
+
+## Two kinds of order
 
 - **On the screen:** when two things overlap, which is in front. That is `z-index`, and the system has four values for it.
 - **In the stylesheet:** when two rules disagree, which wins. That is `@layer`, and the system has seven.
 
-Both exist for the same reason. Without them, the answer to "which is on top" is found by trial and error, and the trial usually ends in a very large number or an `!important`.
+Without them, "which is on top" is found by trial and error, and the trial ends in a very large number or an `!important`.
 
 ## Four heights above the page
 
@@ -31,15 +33,10 @@ Most of a page is flat. Only four kinds of thing are ever over it, and each has 
 
 ::: tokens layer
 
-The order is the order of interruption. A menu opens over the bar it dropped from. A window covers the menu. And a message that has to be seen is over all of it.
-
-Three rules.
-
-- **A `z-index` is one of the four tokens.** Never a number, and never 9999. If something will not come to the front, the question is which of the four it is. If it is none of them, it should not be in front.
+- **A `z-index` is one of the four tokens.** Never a number, and never 9999. If a thing is none of the four, it should not be in front.
 - **Most things need none.** `z-index` only matters between things that overlap, and on a flat page very little does.
-- **What happens inside a part stays inside it.** A part may put one of its own pieces behind another with `-1` or `1`. It then seals itself with `isolation: isolate`, so that small number means nothing to anything outside. A row does this to slide its soft ground in behind its words.
-
-A window opened as a real `<dialog>` does not need a height at all. The browser puts it in a layer of its own, above everything on the page.
+- **What happens inside a part stays inside it.** A part may put one of its own pieces behind another with `-1` or `1`, and then seals itself with `isolation: isolate`. A row does this to slide its soft ground in behind its words.
+- **A real `<dialog>` needs no height at all.** The browser puts it in a layer of its own, above everything on the page.
 
 ## Seven layers in the stylesheet
 
@@ -49,7 +46,7 @@ The whole stylesheet is sorted into seven layers, and their order is set by its 
 @layer sw.tokens, sw.base, sw.layout, sw.parts, sw.motion, sw.video, sw.helpers;
 ```
 
-A rule in a later layer beats a rule in an earlier one. That is the whole idea, and the part worth reading twice is this: **it beats it however the two selectors are written.** Inside the system, which layer a rule is in decides who wins. How specific its selector is only matters between two rules in the same layer.
+A rule in a later layer beats a rule in an earlier one, **however the two selectors are written.** How specific a selector is only matters between two rules in the same layer.
 
 Read this from the bottom. Each one beats everything under it.
 
@@ -79,27 +76,28 @@ Read this from the bottom. Each one beats everything under it.
 The order is the order of who should have the last word.
 
 - **Tokens are lowest**, so that restating one anywhere changes it.
-- **Parts are above layout and base.** A part knows what it needs. A button's `display` is the button's business, and no layout rule can take it away by accident.
+- **Parts are above layout and base.** A button's `display` is the button's business, and no layout rule can take it away by accident.
 - **Motion is above parts**, so an entrance can be put on any part and it will run.
 - **Helpers are last**, because a helper is a deliberate exception: `sw-sr` hides words from the eye whatever part they are in.
 
 ## Your own CSS wins
 
-Here is the reason the layers matter to someone using the system. **A rule that is in no layer beats every rule that is in one.**
-
-Your stylesheet is in no layer. So anything you write wins against the system, with the plainest selector you like, whether your file is loaded before the system's or after it.
+**A rule that is in no layer beats every rule that is in one.** Your stylesheet is in no layer, so anything you write wins, with the plainest selector, wherever your file is loaded.
 
 ```css
 /* your own stylesheet: no @layer round it */
 .sw-btn { border-radius: var(--sw-radius-2); }
 ```
 
-That rule and the system's own `.sw-btn` rule have the same selector. Yours wins, because the system's is in `sw.parts` and yours is in nothing.
+::: example two nocode
+<div><p class="sw-btns"><button class="sw-btn sw-btn-ink" type="button">Subscribe</button><button class="sw-btn" type="button">Read it</button></p><p class="sw-small"><b>The system's rule.</b> In <code>sw.parts</code></p></div>
+<div><p class="sw-btns"><button class="sw-btn sw-btn-ink" type="button" style="border-radius: var(--sw-radius-2)">Subscribe</button><button class="sw-btn" type="button" style="border-radius: var(--sw-radius-2)">Read it</button></p><p class="sw-small"><b>With yours.</b> The same selector, in no layer, and it wins</p></div>
+:::
 
-So you never need `!important` to change the system, and you never need to write a longer selector to out-rank it. Two cautions.
+You never need `!important` or a longer selector. Two cautions.
 
-- **Do not reach for `!important` anyway.** Between layers it runs the order backwards: an important rule in an early layer beats an important rule in a late one. It makes things harder to change, not easier.
-- **If you put your CSS in a layer of your own, load it after the system.** Layers are ordered by when the browser first meets them. A layer of yours that arrives first is an earlier layer, and it loses.
+- **Do not reach for `!important` anyway.** Between layers it runs the order backwards: an important rule in an early layer beats one in a late layer.
+- **If you put your CSS in a layer of your own, load it after the system.** A layer that arrives first is an earlier layer, and it loses.
 
 ```css
 @import url("https://design.imswarnil.com/system.css");
@@ -113,13 +111,13 @@ An inline `style` still beats everything, as it always has. Keep it for a knob o
 
 ## With Tailwind
 
-Tailwind 4 sorts its own output into layers too. The system's are all named under `sw.`, so the two sets cannot collide, but their order has to be said. One line does it.
+Tailwind 4 has layers too. The system's are all named under `sw.`, so the two sets cannot collide, but their order has to be said.
 
 ```css
 @layer theme, base, sw, components, utilities;
 ```
 
-That puts the whole system after Tailwind's reset and before its utilities. The reset cannot undo a part, and a utility on an element still wins, which is what you expect a utility to do. See [Use it](/start/use/).
+The system sits after Tailwind's reset and before its utilities: the reset cannot undo a part, and a utility on an element still wins. See [Use it](/start/use/).
 
 ## Rules
 

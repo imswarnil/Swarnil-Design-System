@@ -1,0 +1,14 @@
+/* Docs only, for the Work patterns. The resume drawn twice, as a window and as a sheet of paper,
+   to show which parts are left off when it is printed. */
+.ds-cvplans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); align-items: end; gap: var(--sw-space-6); margin-block: var(--sw-space-5); padding: var(--sw-space-6); border-radius: var(--sw-radius-3); background: var(--sw-soft); }
+.ds-cvplan { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--sw-space-3); margin: 0; }
+.ds-cvplan figcaption { font-size: var(--sw-size-small); color: var(--sw-ink-2); text-align: center; }
+.ds-cvplan figcaption b { display: block; font-weight: var(--sw-weight-strong); color: var(--sw-ink); }
+.ds-cvplan-page { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.375rem; width: min(100%, 17rem); padding: 0.75rem; border-radius: var(--sw-radius-1); background: var(--sw-bg); }
+/* paper is white whichever way the screen is set, and so is the drawing of it */
+.ds-cvplan-a4 { aspect-ratio: 210 / 297; color-scheme: light; }
+.ds-cvplan-page span { display: grid; place-items: center; min-height: 1.625rem; padding: 0 0.375rem; border-radius: 0.25rem; background: var(--sw-soft-2); font-size: 0.6875rem; line-height: 1.2; color: var(--sw-ink-2); text-align: center; }
+.ds-cvplan-page .ds-cvplan-off { background: none; border: var(--sw-line-width) dashed var(--sw-ink-3); color: var(--sw-ink-3); }
+.ds-cvplan-cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0.375rem; }
+.ds-cvplan-cols span { min-height: 7.5rem; }
+.ds-cvplan-a4 .ds-cvplan-cols span { min-height: 14rem; }

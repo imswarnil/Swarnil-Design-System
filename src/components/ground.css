@@ -1,0 +1,34 @@
+/* Ground. A band of a page that stands on the soft grey and can be given a paper: squared, lined,
+   ruled, hatched, marked. It is for the one part of a page that is set apart: the top of a course or
+   a series, a board, the block that asks for something. Every paper is drawn with the hairline and
+   nothing else, so it turns with the theme; it fades toward the side the words are on; and it never
+   sits behind running text. Put sw-on-soft beside it, so that what stands on it (a button, a tile,
+   a face) knows where it is. One to a page, and one paper to a ground. */
+@layer sw.parts {
+	.sw-ground { position: relative; isolation: isolate; background: var(--sw-soft); }
+	.sw-ground::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent 12%, var(--sw-ink) 70%); mask-image: linear-gradient(to right, transparent 12%, var(--sw-ink) 70%); }
+	/* squared paper */
+	.sw-ground-grid::before { background-image: linear-gradient(var(--sw-line) var(--sw-line-width), transparent var(--sw-line-width)), linear-gradient(90deg, var(--sw-line) var(--sw-line-width), transparent var(--sw-line-width)); background-size: var(--sw-space-6) var(--sw-space-6); background-position: center top; }
+	/* graph paper: the same squares, small, for something measured */
+	.sw-ground-fine::before { background-image: linear-gradient(var(--sw-line) var(--sw-line-width), transparent var(--sw-line-width)), linear-gradient(90deg, var(--sw-line) var(--sw-line-width), transparent var(--sw-line-width)); background-size: var(--sw-space-3) var(--sw-space-3); background-position: center top; }
+	/* upright lines, the way a strip of frames is cut */
+	.sw-ground-lines::before { background-image: linear-gradient(90deg, var(--sw-line) var(--sw-line-width), transparent var(--sw-line-width)); background-size: var(--sw-space-6) 100%; background-position: center top; }
+	/* ruled, the way a page of a notebook is */
+	.sw-ground-rules::before { background-image: linear-gradient(var(--sw-line) var(--sw-line-width), transparent var(--sw-line-width)); background-size: 100% var(--sw-space-6); }
+	/* hatched, the way a drawing marks what is not built yet. One square of it holds one line from corner to
+	   corner, and the two slivers that finish its neighbours' lines, so the squares meet without a seam. */
+	.sw-ground-hatch::before { background-image: linear-gradient(-45deg, var(--sw-line) calc(var(--sw-line-width) / 2), transparent calc(var(--sw-line-width) / 2), transparent calc(50% - var(--sw-line-width) / 2), var(--sw-line) calc(50% - var(--sw-line-width) / 2), var(--sw-line) calc(50% + var(--sw-line-width) / 2), transparent calc(50% + var(--sw-line-width) / 2), transparent calc(100% - var(--sw-line-width) / 2), var(--sw-line) calc(100% - var(--sw-line-width) / 2)); background-size: var(--sw-space-3) var(--sw-space-3); }
+	/* small crosses where the squares would meet, the way a printer marks a sheet. The squared paper is
+	   drawn, and then covered with the ground's own grey everywhere but round each crossing. */
+	.sw-ground-plus::before { background-image: linear-gradient(90deg, transparent calc(var(--sw-line-width) + var(--sw-space-1)), var(--sw-soft) calc(var(--sw-line-width) + var(--sw-space-1)), var(--sw-soft) calc(100% - var(--sw-space-1)), transparent calc(100% - var(--sw-space-1))), linear-gradient(transparent calc(var(--sw-line-width) + var(--sw-space-1)), var(--sw-soft) calc(var(--sw-line-width) + var(--sw-space-1)), var(--sw-soft) calc(100% - var(--sw-space-1)), transparent calc(100% - var(--sw-space-1))), linear-gradient(var(--sw-line) var(--sw-line-width), transparent var(--sw-line-width)), linear-gradient(90deg, var(--sw-line) var(--sw-line-width), transparent var(--sw-line-width)); background-size: var(--sw-space-6) var(--sw-space-6); background-position: center; }
+	/* a ruler along the foot: a short tick, and a taller one at every sixth */
+	.sw-ground-ticks::before { background-image: linear-gradient(90deg, var(--sw-line) var(--sw-line-width), transparent var(--sw-line-width)), linear-gradient(90deg, var(--sw-line) var(--sw-line-width), transparent var(--sw-line-width)); background-size: var(--sw-space-7) var(--sw-space-4), calc(var(--sw-space-7) / 6) var(--sw-space-2); background-position: left bottom; background-repeat: repeat-x; }
+	/* a mark in each corner, the way a sheet is marked for cutting. Nothing is behind the words, so nothing fades. */
+	.sw-ground-corners::before { inset: var(--sw-space-3); -webkit-mask-image: none; mask-image: none; background-image: linear-gradient(var(--sw-line), var(--sw-line)), linear-gradient(var(--sw-line), var(--sw-line)), linear-gradient(var(--sw-line), var(--sw-line)), linear-gradient(var(--sw-line), var(--sw-line)), linear-gradient(var(--sw-line), var(--sw-line)), linear-gradient(var(--sw-line), var(--sw-line)), linear-gradient(var(--sw-line), var(--sw-line)), linear-gradient(var(--sw-line), var(--sw-line)); background-size: var(--sw-space-4) var(--sw-line-width), var(--sw-line-width) var(--sw-space-4); background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom; background-repeat: no-repeat; }
+	/* the lines all the way across, for a ground with nothing written on it */
+	.sw-ground-whole::before { -webkit-mask-image: none; mask-image: none; }
+	/* inside the page's width and not across the window: it gets the corner a picture has */
+	.sw-ground-in { border-radius: var(--sw-radius-3); overflow: hidden; }
+	/* what a hero needs when it stands on one: the same room under it as over it */
+	.sw-ground > .sw-hero { padding-block: var(--sw-space-7); }
+}

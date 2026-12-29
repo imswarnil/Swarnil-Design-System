@@ -8,84 +8,64 @@ icon: link
 ---
 
 ::: example
-<a class="sw-link" href="#when-to-use-it">How the move went</a>
-<a class="sw-link sw-link-quiet" href="#when-to-use-it">Privacy</a>
-<a class="sw-link-more" href="#when-to-use-it">All writing{{icon right 16}}</a>
+<a class="sw-link" href="#top">How the move went</a>
+<a class="sw-link sw-link-quiet" href="#top">Privacy</a>
+<a class="sw-link-more" href="#top">All writing{{icon right 16}}</a>
 :::
 
-## When to use it
+For going to a place: another page, a part of this one, another site. For something that happens when it is pressed, use a [button](/components/button/).
 
-- For going to a place: another page, a part of this page, another site.
-- On its own, outside running text: under a form, in a footer, at the end of a section.
+## Four kinds, each where it lives
 
-Inside running text you do not need this class. [Prose](/components/prose/) already underlines every link in it.
-
-For something that happens when it is pressed, use a [button](/components/button/). A link that opens a menu or sends a form is a button with the wrong name.
-
-## A link on its own
-
-`sw-link` is ink with a thin line under it. The line is the grey of small print until the pointer arrives, and then it is ink.
-
-::: example column left
-<p class="sw-ui">Already have an account? <a class="sw-link" href="#a-link-on-its-own">Sign in</a></p>
+::: example two nocode
+<div><div class="ds-spec"><p class="sw-ui">Already have an account? <a class="sw-link" href="#top">Sign in</a></p></div><p class="sw-small"><b>On its own.</b> <code>sw-link</code>. Ink, with a thin line that turns from grey to ink under the pointer</p></div>
+<div><div class="ds-spec"><a class="sw-link sw-link-quiet" href="#top">Privacy</a><a class="sw-link sw-link-quiet" href="#top">Terms</a><a class="sw-link sw-link-quiet" href="#top">Sitemap</a></div><p class="sw-small"><b>The second voice.</b> <code>sw-link-quiet</code>. Small print under a form, a row in a footer. It keeps its line</p></div>
+<div><div class="ds-spec"><a class="sw-link-more" href="#top">All the videos{{icon right 16}}</a></div><p class="sw-small"><b>Leads on.</b> <code>sw-link-more</code>. Ends a section and goes to the rest of it. Heavier, an arrow after, no line until the pointer arrives</p></div>
+<div><div class="ds-spec"><a class="sw-link" href="https://github.com/" rel="noopener">The repository{{icon out}}</a></div><p class="sw-small"><b>Leaves the site.</b> An arrow inside the link, sized to the text. Only on the ones a reader would not expect</p></div>
 :::
 
-## The second voice
+At the end of a section's heading the same job is done by `sw-more`, which is part of [Rows](/components/rows/).
 
-`sw-link-quiet` is for a link that is there if you want it: the small print under a form, a row of them in a footer. It keeps its line, so it still reads as a link.
+## In running text
 
-::: example
-<a class="sw-link sw-link-quiet" href="#the-second-voice">Privacy</a>
-<a class="sw-link sw-link-quiet" href="#the-second-voice">Terms</a>
-<a class="sw-link sw-link-quiet" href="#the-second-voice">Sitemap</a>
+No class is needed. [Prose](/components/prose/) underlines every link in it.
+
+::: example column
+<div class="sw-prose" style="max-width:34rem;margin-inline:auto"><p>The flat was found in two weeks. What it cost is in <a href="#top">the first month, in receipts</a>, and the part about the agent is in <a href="#top">eleven viewings</a>.</p></div>
 :::
-
-## A link that leads on
-
-`sw-link-more` ends a section and goes to the rest of it. It is heavier, it has no line until the pointer is on it, and an arrow follows the words.
-
-::: example
-<a class="sw-link-more" href="#a-link-that-leads-on">All the videos{{icon right 16}}</a>
-<a class="sw-link-more" href="#a-link-that-leads-on">The whole course{{icon right 16}}</a>
-:::
-
-At the end of a section's heading, the same job is done by `sw-more`, which is part of [Rows](/components/rows/).
-
-## Leaving the site
-
-A link that leaves this site says so with an arrow after the words. Put the icon inside the link and it is sized to the text.
-
-::: example
-<a class="sw-link" href="https://github.com/" rel="noopener">The repository{{icon out}}</a>
-<a class="sw-link sw-link-quiet" href="https://www.youtube.com/" rel="noopener">Watch on YouTube{{icon out}}</a>
-:::
-
-Only mark the ones a reader would not expect. A row of social places is all outside links, and nobody needs seven arrows to know it.
 
 ## States
 
-The pointer turns the line to ink. The keyboard draws the ring. A link has no pressed state and is never disabled: if it cannot be followed, it is not a link, it is text.
+- **Under the pointer** the line turns to ink.
+- **In focus** the keyboard draws the ring.
+- There is no pressed state and no disabled one. A link that cannot be followed is not a link, it is text.
 
-## Words in a link
-
-- Name the place: **The first month, in receipts**, not "this post".
-- Never "click here" or "read more". Out of its sentence, the link should still say where it goes.
-- Keep the full stop outside the link.
+## Do and do not
 
 ::: do
-<p class="sw-ui" style="max-width:19rem">The numbers are in <a class="sw-link" href="#words-in-a-link">the first month, in receipts</a>.</p>
+<p class="sw-ui" style="max-width:19rem">The numbers are in <a class="sw-link" href="#top">the first month, in receipts</a>.</p>
 ---
-The link is the name of the place.
+The link is the name of the place, and the full stop is outside it.
 :::
 ::: dont
-<p class="sw-ui" style="max-width:19rem">To see the numbers, <a class="sw-link" href="#words-in-a-link">click here</a>.</p>
+<p class="sw-ui" style="max-width:19rem">To see the numbers, <a class="sw-link" href="#top">click here</a>.</p>
 ---
 "Click here" says nothing to someone moving through the page link by link.
+:::
+::: do
+<p class="sw-ui" style="max-width:19rem">It is all in <a class="sw-link" href="#top">the letter from March</a>.</p>
+---
+Underlined. With no colour, the line is the only thing that says it is a link.
+:::
+::: dont
+<p class="sw-ui" style="max-width:19rem">It is all in <a href="#top" style="font-weight:650">the letter from March</a>.</p>
+---
+Heavier words and no line. That reads as stress, not as somewhere to go.
 :::
 
 ## Accessibility
 
 - A link is an `<a>` with an `href`. Without the `href` the keyboard cannot reach it.
-- Do not take the underline off a link in a sentence. With no colour, the line is the only thing that says it is one.
-- An icon inside a link is `aria-hidden`. If it carries meaning, such as "leaves the site", the words should carry it too when it matters.
-- A link that opens a new window should say so in its words. Most should not open one.
+- An icon inside a link is `aria-hidden`. If it means "leaves the site" and that matters, the words say so too.
+- A link that opens a new window says so in its words. Most should not open one.
+- A link that opens a menu or sends a form is a button with the wrong name.

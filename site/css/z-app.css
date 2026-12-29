@@ -1,0 +1,4 @@
+/* ---- the app frame, shown in a docs page: drawn at 70 per cent so that all three of its columns fit a stage */
+.ds-app { width: calc(100% / 0.7); zoom: 0.7; --sw-app-height: 34rem; }
+.ds-app-phone { width: 22rem; max-width: 100%; margin-inline: auto; border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-3); overflow: hidden; --sw-app-height: 34rem; }
+.ds-ex-flush > .ds-stage:has(> .ds-app) { min-height: 0; }

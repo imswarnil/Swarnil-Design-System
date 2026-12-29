@@ -1,0 +1,11 @@
+/* Docs-only dress for the pages of the Display, Media, Data and Page furniture parts.
+   None of this is part of the system: each rule is here so that a page can show a part
+   in a state a reader would otherwise have to press to see. */
+
+/* a lightbox drawn where it stands in the page, open and still. The real one is a dialog that
+   fills the window; this is the same figure and the same buttons, held inside a box. */
+.ds-lightbox { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; width: 100%; padding: var(--sw-space-5) 4rem; background: var(--sw-bg); color: var(--sw-ink); }
+.ds-lightbox .sw-lightbox-figure > img { width: min(100%, 30rem); max-width: 100%; max-height: none; cursor: default; }
+.ds-lightbox :is(.sw-lightbox-close, .sw-lightbox-before, .sw-lightbox-next) { position: absolute; z-index: 1; }
+.ds-lightbox .sw-lightbox-count { position: absolute; bottom: var(--sw-space-3); }
+.ds-lightbox-many { padding-bottom: var(--sw-space-7); }

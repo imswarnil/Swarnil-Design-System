@@ -19,12 +19,17 @@
 	.sw-rows { display: grid; grid-template-columns: minmax(0, 1fr); }
 	.sw-rows > li + li { border-top: var(--sw-line-width) solid var(--sw-line); }
 	.sw-row { position: relative; isolation: isolate; display: flex; align-items: center; gap: var(--sw-space-4); padding: 0.875rem 0; }
+	/* a menu opened in a row has to lie over the rows after it */
+	.sw-row:has(.sw-menu[open]) { z-index: 1; }
 	.sw-row > * { flex: none; }
 	/* the words take what is left. A wrapper with no class is taken to be the words. */
 	.sw-row > .sw-row-text, .sw-row > :where(span, div):not([class]) { flex: 1 1 0; min-width: 0; }
 	/* the answer is a panel behind the row, a little wider than it, so the words do not move */
 	a.sw-row::before { content: ''; position: absolute; inset: 0 -0.75rem; z-index: -1; border-radius: var(--sw-radius-2); background: var(--sw-soft); opacity: 0; transition: opacity var(--sw-time-2); }
 	a.sw-row:hover::before { opacity: 1; }
+	/* the row you are on: the same ground, held. A row that is not a link (it holds a tick box, or buttons) can be the one too */
+	a.sw-row[aria-current]::before { opacity: 1; }
+	.sw-row[aria-current]:not(a)::before { content: ''; position: absolute; inset: 0 -0.75rem; z-index: -1; border-radius: var(--sw-radius-2); background: var(--sw-soft); }
 	a.sw-row:hover > .sw-tile { background: var(--sw-soft-2); color: var(--sw-ink); }
 	.sw-row-name { display: block; font-size: var(--sw-size-body); font-weight: var(--sw-weight-strong); line-height: 1.3; letter-spacing: -0.01em; }
 	.sw-row-line { display: block; margin-top: 0.125rem; font-size: var(--sw-size-ui); line-height: 1.4; color: var(--sw-ink-2); }
@@ -41,6 +46,14 @@
 	/* closer together, for a long list of short things */
 	.sw-rows-tight .sw-row { padding-block: 0.5rem; gap: var(--sw-space-3); }
 	.sw-rows-tight .sw-row-name { font-size: var(--sw-size-ui); }
+	/* three to a line on a wide page with no sidebar, where one row would run the width of the window
+	   with nothing in its middle. The list measures itself and not the window: 70rem wide or more it
+	   is three columns, narrower it is one, and never two with one left over. Each row keeps a
+	   hairline over it, so the three read as one ruled line. */
+	.sw-rows-3 { grid-template-columns: repeat(auto-fill, minmax(clamp((100% - 2 * var(--sw-gap)) / 3 - 0.0625rem, (70rem - 100%) * 999, 100%), 1fr)); column-gap: var(--sw-gap); }
+	.sw-rows-3 > li { border-top: var(--sw-line-width) solid var(--sw-line); }
+	.sw-rows-3 .sw-row { align-items: start; height: 100%; }
+	.sw-rows-3 a.sw-row::before { inset-inline: -0.5rem; }
 
 	/* ---- a card: the picture, then the words under it */
 	.sw-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); align-content: start; }
@@ -54,6 +67,9 @@
 	/* the answer is on the name. The picture is left alone. */
 	a.sw-card:hover .sw-card-name, a:hover > .sw-card-name { text-decoration-color: currentColor; }
 	.sw-card-line { display: block; margin-top: 0.25rem; font-size: var(--sw-size-ui); line-height: 1.45; color: var(--sw-ink-2); }
+	/* the one card that leads a list: the newest post beside the rows of the rest. Its name is a title. */
+	.sw-card-lead .sw-card-name { font-size: var(--sw-size-h2); font-weight: var(--sw-weight-title); line-height: 1.2; letter-spacing: -0.025em; }
+	.sw-card-lead .sw-card-line { margin-top: 0.375rem; font-size: var(--sw-size-body); }
 	.sw-card-notes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.625rem; margin-top: 0.4375rem; font-size: var(--sw-size-small); color: var(--sw-ink-3); }
 	/* the picture beside the words: for the one thing at the top of a list */
 	@media (min-width: 40rem) {
@@ -61,6 +77,19 @@
 		.sw-card-side .sw-card-name { font-size: var(--sw-size-h2); font-weight: var(--sw-weight-title); line-height: 1.2; letter-spacing: -0.025em; }
 		.sw-card-side .sw-card-line { margin-top: 0.5rem; font-size: var(--sw-size-body); }
 	}
+	/* a card's facts on one ruled line: what kind of thing it is at the start, with the icon for the
+	   kind, and at the far end the one fact that is a date or a number. Tags go on the line under it. */
+	.sw-card-facts { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem var(--sw-space-3); margin-top: var(--sw-space-3); padding-top: 0.625rem; border-top: var(--sw-line-width) solid var(--sw-line); font-size: var(--sw-size-small); line-height: 1.4; color: var(--sw-ink-3); font-variant-numeric: tabular-nums; }
+	.sw-card-facts > * { display: inline-flex; align-items: center; gap: 0.375rem; min-width: 0; }
+	.sw-card-facts > :first-child { font-weight: var(--sw-weight-strong); color: var(--sw-ink-2); }
+	.sw-card-facts .sw-icon { flex: none; width: 1rem; height: 1rem; }
+	.sw-card-facts + .sw-card-notes { margin-top: 0.625rem; }
+	/* cards that stand level: said on the grid that holds them. Each card lends its rows to the grid,
+	   so a line of cards has its names on one line, and its facts, and its tags, however long one
+	   card's words run. A card here has a picture and up to four pieces under it. */
+	.sw-card-level { row-gap: 0; margin-bottom: calc(-1 * var(--sw-space-6)); }
+	.sw-card-level > .sw-card { grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; padding-bottom: var(--sw-space-6); }
+	.sw-card-level > .sw-card > :not(.sw-card-pic) { display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; margin-top: var(--sw-space-3); }
 
 	/* ---- a few facts about a thing: what it is on the left, the answer on the right */
 	.sw-facts { display: grid; grid-template-columns: minmax(0, 1fr); }

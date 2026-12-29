@@ -1,6 +1,9 @@
 /* Lesson. One lesson of a course. The lessons stay down the left, one window tall, and the lesson
-   itself is on the right. A course is lessons in one order: no sections, no chapters inside chapters.
-   Each lesson in the list says its kind, its length, and whether it is done, open or locked.
+   itself is on the right. A course is lessons in one order, which a few named units may group:
+   one level of them, never a unit inside a unit.
+   Each lesson in the list says its kind, its length, and whether it is done, open or locked. The
+   kind and the mark are icons: the word is the icon's own name (aria-label) and its tooltip, never
+   printed on every line. Beside a lesson the units fold, and a name keeps to one line.
    On a phone the lesson comes first and the list is under it. */
 @layer sw.parts {
 	.sw-lesson { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -41,4 +44,84 @@
 	.sw-lessons a[data-done] b { color: var(--sw-ink-2); }
 	/* locked: not a link at all, and it says why in words a screen reader gets too */
 	.sw-lessons span[data-locked] b { color: var(--sw-ink-3); }
+
+	/* ---- an icon in place of a word. The kind of a lesson (a video, an article) and the mark at its
+	   end (done, needs an account) are a <span role="img" aria-label="Video" class="sw-tip"
+	   data-sw-tip="Video"> round the icon: a screen reader gets the word, a pointer that rests on it
+	   gets the tooltip, and the line is not the same word eight times over. The length stays a number. */
+	.sw-lessons small > .sw-tip { display: inline-flex; align-items: center; }
+	.sw-lessons small > .sw-tip > .sw-icon { width: 0.8125rem; height: 0.8125rem; }
+	.sw-lessons :is(a, span[data-locked]) > .sw-tip { display: grid; place-items: center; color: var(--sw-ink-3); }
+	.sw-lessons :is(a, span[data-locked]) > .sw-tip > .sw-icon { width: 1rem; height: 1rem; }
+	/* where they hang: the kind's under its icon from the start, the mark's from the end, so neither
+	   is cut off by the edge of the list */
+	.sw-lessons small > .sw-tip::after { left: -0.25rem; bottom: auto; top: calc(100% + 0.375rem); translate: 0 0; }
+	.sw-lessons :is(a, span[data-locked]) > .sw-tip::after { left: auto; right: -0.25rem; translate: 0 0; }
+	/* the keyboard cannot rest on an icon, so arriving at the line says what kind it is */
+	.sw-lessons a:focus-visible small > .sw-tip::after { opacity: 1; visibility: visible; }
+
+	/* ---- the whole of a name, on the line itself: sw-tip and data-sw-tip on the link (or on the
+	   locked line). It hangs over the name, not over the number, and the screen reader is not given
+	   it, because the name is already the link's words. */
+	.sw-lessons > li > .sw-tip::after { content: attr(data-sw-tip) / ''; left: calc(0.625rem + 1.75rem + var(--sw-space-3) - 0.5625rem); bottom: calc(100% - 0.125rem); translate: 0 0; max-width: min(100% - 2.5rem, 20rem); text-align: left; }
+	/* one tooltip at a time: over an icon, the icon's */
+	.sw-lessons > li > .sw-tip:has(.sw-tip:hover)::after { opacity: 0; }
+
+	/* ---- units: the lessons of a course in a few named groups. The numbers run on from one unit
+	   to the next, so lesson 5 is lesson 5 whichever unit it is in. One level, never a unit in a unit. */
+	.sw-units { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-6); counter-reset: sw-lesson; }
+	.sw-units .sw-lessons { counter-reset: none; }
+	.sw-unit { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-2); }
+	/* a unit's name, and after it how much is in it */
+	.sw-unit-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sw-space-3); font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); line-height: 1.4; }
+	.sw-unit-name small { font-size: var(--sw-size-small); font-weight: var(--sw-weight-body); color: var(--sw-ink-3); font-variant-numeric: tabular-nums; }
+	/* beside a lesson the units stand closer, and their names are said more quietly */
+	.sw-lesson-list .sw-units { gap: var(--sw-space-5); }
+	.sw-lesson-list .sw-unit-name { font-size: var(--sw-size-small); color: var(--sw-ink-2); }
+
+	/* ---- a unit that folds: a <details class="sw-unit-fold"> in the unit, its name the <summary>.
+	   For the list beside a lesson, where the one that holds the lesson you are on is open and the
+	   others are a line each. After the name, how many of its lessons are done, in words.
+	   A closed unit stops counting, so each list says where it starts: style="--sw-lesson-from: 4". */
+	.sw-unit-fold > summary { flex-wrap: nowrap; align-items: center; gap: var(--sw-space-2); margin-inline: -0.625rem; padding: 0.4375rem 0.625rem; border-radius: var(--sw-radius-2); cursor: pointer; list-style: none; transition: background-color var(--sw-time-2), color var(--sw-time-2); }
+	.sw-unit-fold > summary::-webkit-details-marker { display: none; }
+	.sw-unit-fold > summary:hover { background: var(--sw-soft); color: var(--sw-ink); }
+	.sw-unit-fold > summary > small { flex: none; margin-left: auto; }
+	.sw-unit-fold > summary > .sw-icon { flex: none; width: 1rem; height: 1rem; color: var(--sw-ink-3); transition: rotate var(--sw-time-3) var(--sw-ease); }
+	.sw-unit-fold[open] > summary > .sw-icon { rotate: 180deg; }
+	.sw-unit-fold > .sw-lessons { margin-top: 0.125rem; counter-reset: sw-lesson calc(var(--sw-lesson-from, 1) - 1); }
+	/* folded, the units are lines of one list, so they stand as close as its lessons do */
+	.sw-units:has(.sw-unit-fold) { gap: 0.125rem; }
+	.sw-units:has(.sw-unit-fold) [open] > .sw-lessons { margin-bottom: var(--sw-space-3); }
+	/* under the list, what a mark means for somebody who has no pointer to rest on it */
+	.sw-lesson-key { display: flex; align-items: flex-start; gap: 0.5rem; margin-top: var(--sw-space-4); padding-top: var(--sw-space-4); border-top: var(--sw-line-width) solid var(--sw-line); font-size: var(--sw-size-small); line-height: 1.45; color: var(--sw-ink-3); }
+	.sw-lesson-key > .sw-icon { flex: none; width: 0.875rem; height: 0.875rem; margin-top: 0.1875rem; }
+	.sw-lesson-key a { color: var(--sw-ink-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+	.sw-lesson-key a:hover { color: var(--sw-ink); }
+
+	/* ---- beside a lesson a name keeps to one line: longer, it ends in three dots and the whole of it
+	   is the line's tooltip. Only a line that carries the tooltip is cut, and only where there is a
+	   pointer to rest on it and the list is the narrow column: on a phone the name runs on. */
+	@media (min-width: 64rem) and (hover: hover) {
+		.sw-lesson-list .sw-lessons > li > .sw-tip b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+	}
+	/* a name that fits has nothing more to say. Where the browser can tell (the name's own line is a
+	   timeline only when there is more of it than shows), its tooltip stays away. */
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: scroll()) and (timeline-scope: --sw-lesson-cut) {
+			.sw-lessons > li > .sw-tip { timeline-scope: --sw-lesson-cut; }
+			.sw-lessons > li > .sw-tip b { scroll-timeline: --sw-lesson-cut inline; }
+			.sw-lessons > li > .sw-tip::after { --sw-lesson-more: 0; animation-name: sw-lesson-more; animation-fill-mode: both; animation-timeline: --sw-lesson-cut; }
+			.sw-lessons > li > .sw-tip:is(:hover, :focus-visible):not(:has(.sw-tip:hover))::after { opacity: var(--sw-lesson-more); }
+			@keyframes sw-lesson-more { from, to { --sw-lesson-more: 1; } }
+		}
+	}
+
+	/* ---- the course's own page: its lessons with a rail of facts beside them, as wide as the page,
+	   so the band above it and the list under it share their edges */
+	.sw-course { --sw-split: var(--sw-wrap); }
+	/* on the course's page a lesson has room for a line about it */
+	.sw-course .sw-lessons a, .sw-course .sw-lessons span[data-locked] { padding-block: 0.6875rem; }
+	.sw-course .sw-lessons b { font-size: var(--sw-size-body); font-weight: var(--sw-weight-strong); }
+	.sw-course .sw-lessons small { font-size: var(--sw-size-small); }
 }

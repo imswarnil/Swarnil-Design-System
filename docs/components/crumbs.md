@@ -7,35 +7,37 @@ css: crumbs
 icon: route
 ---
 
-::: example
+::: anatomy
 <nav class="sw-crumbs" aria-label="Where you are"><ol><li><a href="#top">{{icon home 14}}Home</a></li><li><a href="#top">Writing</a></li><li><span aria-current="page">A flat in two weeks</span></li></ol></nav>
+---
+li:first-child a | Home | First, with its icon | top
+li:nth-child(2) a | The part | A link, named as that page's own title says it. The mark before it is drawn by the stylesheet: do not type one | bottom
+[aria-current] | The page itself | The last entry. Plain text, not a link, with `aria-current="page"` | top
 :::
-
-## When to use it
-
-On every page under the first one. It answers "where am I" and "how do I go up a level" without the reader looking for either.
-
-The first page of a site has no trail.
-
-## The shape of it
-
-An ordered list inside a `<nav>`. Home first, with its icon. Then the part. Then the page itself, which is the last entry and is not a link.
 
 ```html
 <nav class="sw-crumbs" aria-label="Where you are">
-  <ol>
-    <li><a href="/">Home</a></li>
-    <li><a href="/writing/">Writing</a></li>
-    <li><span aria-current="page">A flat in two weeks</span></li>
-  </ol>
+	<ol>
+		<li><a href="/">Home</a></li>
+		<li><a href="/writing/">Writing</a></li>
+		<li><span aria-current="page">A flat in two weeks</span></li>
+	</ol>
 </nav>
 ```
 
-The mark between two entries is drawn by the stylesheet. Do not type one.
+On every page under the first one. It answers "where am I" and "how do I go up a level" without the reader looking for either. The first page of a site has no trail.
 
 ## Near the content
 
 The trail shares its left edge with the title and sits a few pixels above it. It is part of the page's head, not a strip of its own under the bar.
+
+::: example column
+<div style="max-width:34rem;width:100%;margin-inline:auto;display:grid;gap:.5rem">
+<nav class="sw-crumbs" aria-label="Where you are"><ol><li><a href="#top">{{icon home 14}}Home</a></li><li><a href="#top">Writing</a></li><li><span aria-current="page">A flat in two weeks</span></li></ol></nav>
+<p class="sw-h1">A flat in two weeks</p>
+<p class="sw-lead">Eleven viewings, one question, and what I would do differently.</p>
+</div>
+:::
 
 ::: do
 <div style="display:grid;gap:.5rem;width:100%"><nav class="sw-crumbs" aria-label="Example"><ol><li><a href="#near-the-content">Home</a></li><li><span aria-current="page">Writing</span></li></ol></nav><p class="sw-h2">Writing</p></div>
@@ -57,14 +59,15 @@ When a page has a few views, `sw-topline` puts the trail at the start of a line 
 <p class="sw-h1">Writing</p>
 :::
 
-## Words
+## How long
 
-- Each entry is the name of the page it goes to, as that page's own title says it.
-- A long title may be cut short in the trail. The full title is right underneath.
-- Three or four entries. A trail of six says the site is too deep.
+::: example two nocode
+<div><div class="ds-window" style="min-height:0"><nav class="sw-crumbs" aria-label="Example"><ol><li><a href="#top">{{icon home 14}}Home</a></li><li><a href="#top">Courses</a></li><li><a href="#top">The camera you already have</a></li><li><span aria-current="page">Lesson two: the sound</span></li></ol></nav></div><p class="sw-small"><b>It wraps.</b> On a narrow screen the trail goes onto a second line. It never scrolls sideways and never hides its middle</p></div>
+<div><div class="ds-window" style="min-height:0"><nav class="sw-crumbs" aria-label="Example"><ol><li><a href="#top">{{icon home 14}}Home</a></li><li><a href="#top">Writing</a></li><li><span aria-current="page">A flat in two weeks</span></li></ol></nav><p class="sw-h3">A flat in two weeks, and what I would do differently</p></div><p class="sw-small"><b>A long title may be cut short.</b> The full title is right underneath. Three or four entries: a trail of six says the site is too deep</p></div>
+:::
 
 ## Accessibility
 
 - `aria-label` on the `<nav>` says what it is: "Where you are".
+- An ordered list: the order is the way down from the first page.
 - The last entry carries `aria-current="page"` and is plain text.
-- The trail wraps on a narrow screen. It never scrolls sideways and never hides its middle.

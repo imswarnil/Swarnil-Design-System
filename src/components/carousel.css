@@ -35,4 +35,44 @@
 	.sw-carousel-count { min-width: 3.25rem; font-size: var(--sw-size-small); color: var(--sw-ink-3); font-variant-numeric: tabular-nums; text-align: center; }
 	/* the bar at the far end of a heading, for a carousel that is a section of a page */
 	.sw-carousel-bar-end { justify-content: flex-end; }
+
+	/* ---- small pictures under the large one: every picture there is, which one is showing, and a way
+	   straight to any of them. Each is a link to its picture, so it works with no script. The strip
+	   stands at the start of the line under the track and the bar at its end. Up to eight pictures. */
+	.sw-carousel:has(> .sw-carousel-thumbs) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+	.sw-carousel:has(> .sw-carousel-thumbs) > .sw-carousel-track { grid-column: 1 / -1; }
+	.sw-carousel-thumbs { display: flex; gap: var(--sw-space-2); min-width: 0; margin: calc(-1 * var(--sw-carousel-ring)); padding: var(--sw-carousel-ring); overflow-x: auto; scrollbar-width: none; }
+	.sw-carousel-thumbs::-webkit-scrollbar { display: none; }
+	.sw-carousel-thumbs > li { flex: 0 1 4.5rem; min-width: 2.75rem; }
+	/* the one showing is whole and has a line of ink under it; the rest stand back */
+	.sw-carousel-thumbs a { display: block; padding-bottom: 0.3125rem; border-bottom: var(--sw-ring) solid transparent; opacity: 0.5; transition: opacity var(--sw-time-2), border-color var(--sw-time-2); }
+	.sw-carousel-thumbs img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--sw-radius-1); background: var(--sw-soft); }
+	.sw-carousel-thumbs a:hover { opacity: 1; }
+	.sw-carousel-thumbs a[aria-current] { border-bottom-color: var(--sw-ink); opacity: 1; }
+
+	/* with no script, the track itself says which picture is showing: each small picture is tied to
+	   its large one, and is marked for as long as more than half of that one is in view */
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) and (timeline-scope: --sw-c1) {
+			.sw-carousel:has(> .sw-carousel-thumbs) { timeline-scope: --sw-c1, --sw-c2, --sw-c3, --sw-c4, --sw-c5, --sw-c6, --sw-c7, --sw-c8; }
+			.sw-carousel-thumbs a { animation-name: sw-carousel-here; animation-range: entry 50% exit 50%; }
+			.sw-carousel-track:has(~ .sw-carousel-thumbs) > :nth-child(1) { view-timeline: --sw-c1 inline; }
+			.sw-carousel-track:has(~ .sw-carousel-thumbs) > :nth-child(2) { view-timeline: --sw-c2 inline; }
+			.sw-carousel-track:has(~ .sw-carousel-thumbs) > :nth-child(3) { view-timeline: --sw-c3 inline; }
+			.sw-carousel-track:has(~ .sw-carousel-thumbs) > :nth-child(4) { view-timeline: --sw-c4 inline; }
+			.sw-carousel-track:has(~ .sw-carousel-thumbs) > :nth-child(5) { view-timeline: --sw-c5 inline; }
+			.sw-carousel-track:has(~ .sw-carousel-thumbs) > :nth-child(6) { view-timeline: --sw-c6 inline; }
+			.sw-carousel-track:has(~ .sw-carousel-thumbs) > :nth-child(7) { view-timeline: --sw-c7 inline; }
+			.sw-carousel-track:has(~ .sw-carousel-thumbs) > :nth-child(8) { view-timeline: --sw-c8 inline; }
+			.sw-carousel-thumbs > :nth-child(1) > a { animation-timeline: --sw-c1; }
+			.sw-carousel-thumbs > :nth-child(2) > a { animation-timeline: --sw-c2; }
+			.sw-carousel-thumbs > :nth-child(3) > a { animation-timeline: --sw-c3; }
+			.sw-carousel-thumbs > :nth-child(4) > a { animation-timeline: --sw-c4; }
+			.sw-carousel-thumbs > :nth-child(5) > a { animation-timeline: --sw-c5; }
+			.sw-carousel-thumbs > :nth-child(6) > a { animation-timeline: --sw-c6; }
+			.sw-carousel-thumbs > :nth-child(7) > a { animation-timeline: --sw-c7; }
+			.sw-carousel-thumbs > :nth-child(8) > a { animation-timeline: --sw-c8; }
+			@keyframes sw-carousel-here { from, to { border-bottom-color: var(--sw-ink); opacity: 1; } }
+		}
+	}
 }

@@ -6,26 +6,24 @@ order: 20
 icon: type
 ---
 
-## The typeface already on the machine
-
 Every word is set in the typeface the reader's machine already has. There is no font file in this system and there never will be.
-
-```css
---sw-font: ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif;
---sw-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-```
-
-That list is read from the left, and the first face the machine has is the one used. On a Mac or an iPhone that is San Francisco. On Windows it is Segoe UI. On Android it is Roboto.
 
 ::: example column left
 <p class="sw-h2">This line is set in your machine's own typeface</p>
 <p class="sw-body sw-quiet">So is this one. Open the page on another machine and both will look a little different, and both will look right.</p>
 :::
 
-Three things come of it.
+## The typeface already on the machine
+
+```css
+--sw-font: ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif;
+--sw-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+```
+
+That list is read from the left, and the first face the machine has is the one used: San Francisco on a Mac or an iPhone, Segoe UI on Windows, Roboto on Android. Three things come of it.
 
 - **Nothing is fetched.** A page is readable the moment it arrives, and no line jumps when a font lands half a second later.
-- **It looks at home.** The page uses the same face as the menus and the settings around it, so it reads as part of the machine and not as a poster stuck on it.
+- **It looks at home.** The page uses the same face as the menus and the settings around it.
 - **There is nothing to license, host or update.**
 
 `--sw-mono` is for code, and for a value that has to be read exactly: a token's name, a time, a file.
@@ -36,9 +34,7 @@ Each size is named for what it sets, never for how big it is. A page asks for "t
 
 ::: type
 
-The two largest are fluid: they grow with the window between a floor and a ceiling, so a title fills a phone without overflowing it and does not shout on a wide screen. The other seven do not change.
-
-Running text is 17 pixels, one more than most of the web. A page here is read, not glanced at.
+The two largest are fluid: they grow with the window between a floor and a ceiling, so a title fills a phone without overflowing it and does not shout on a wide screen. Running text is 17 pixels, one more than most of the web. A page here is read, not glanced at.
 
 ## Roles
 
@@ -68,13 +64,11 @@ A role is a size, a weight and a leading that belong together. Put the class on 
 | `sw-small` | `--sw-size-small` | 400 | 1.35 | Small print, `--sw-ink-3` |
 | `sw-caption` | `--sw-size-caption` | 400 | 1.35 | Small print, `--sw-ink-3` |
 
-A heading element has no look of its own. The stylesheet takes the size and weight off `h1` to `h4`, so the element says what the line **is** and the class says how it **looks**. That lets a small heading in a sidebar be a real `<h2>` and still be set as `sw-h3`.
+A heading element has no look of its own. The element says what the line **is** and the class says how it **looks**, so a small heading in a sidebar can be a real `<h2>` and still be set as `sw-h3`. Inside [Prose](/components/prose/) you do not need the classes at all.
 
 ```html
 <h2 class="sw-h3">Related videos</h2>
 ```
-
-Inside running text you do not need the classes at all. Wrap the text in [Prose](/components/prose/) and plain `<h2>`, `<p>` and `<ul>` are set for you.
 
 ### Four more, for part of a line
 
@@ -87,14 +81,23 @@ Inside running text you do not need the classes at all. Wrap the text in [Prose]
 
 ## Four weights
 
+Weight is how this system says "this matters", because it has no colour to say it with. So it is spent carefully.
+
+::: example nocode
+<div class="ds-spec-row">
+<figure><span class="sw-h1" style="font-weight:var(--sw-weight-body)">Aa</span><figcaption>400 · body</figcaption></figure>
+<figure><span class="sw-h1" style="font-weight:var(--sw-weight-strong)">Aa</span><figcaption>600 · strong</figcaption></figure>
+<figure><span class="sw-h1" style="font-weight:var(--sw-weight-title)">Aa</span><figcaption>700 · title</figcaption></figure>
+<figure><span class="sw-mark sw-mark-lg"><span class="sw-mark-tile">S</span></span><figcaption>800 · mark</figcaption></figure>
+</div>
+:::
+
 | Token | Weight | What it is for |
 | --- | --- | --- |
 | `--sw-weight-body` | 400 | Running text |
 | `--sw-weight-strong` | 600 | What matters in a line: a name, a button, the page you are on |
 | `--sw-weight-title` | 700 | Titles |
 | `--sw-weight-mark` | 800 | The letter in the mark, and nothing else |
-
-Weight is how this system says "this matters", because it has no colour to say it with. So weight is spent carefully. One heavy thing in a row is the name. Three heavy things in a row is noise.
 
 ::: do
 <p style="max-width:17rem"><span class="sw-strong">The first month, in receipts</span><br><span class="sw-small">Writing · 12 Nov 2026 · 6 min</span></p>
@@ -111,17 +114,17 @@ Everything heavy. Nothing is the name any more.
 
 Leading is the height of a line. The longer the line, the more of it the eye needs to find its way back to the start of the next one.
 
-| Token | Value | What it is for |
-| --- | --- | --- |
-| `--sw-leading-title` | 1.1 | Titles: large, short, set tight |
-| `--sw-leading-ui` | 1.35 | Short lines: rows, labels, small print |
-| `--sw-leading-body` | 1.55 | Running text |
+::: example grid nocode
+<div><p class="sw-h2" style="line-height:var(--sw-leading-title)">What the move actually cost, added up</p><p class="sw-small"><b>1.1</b> · <code>--sw-leading-title</code>. Large, short, set tight</p></div>
+<div><p class="sw-ui" style="line-height:var(--sw-leading-ui)">A morning, from the first cup to the first commit, in nine minutes.</p><p class="sw-small"><b>1.35</b> · <code>--sw-leading-ui</code>. Rows, labels, small print</p></div>
+<div><p class="sw-body" style="line-height:var(--sw-leading-body)">Eleven viewings, one question that should have been asked at the first, and a lease signed on day thirteen.</p><p class="sw-small"><b>1.55</b> · <code>--sw-leading-body</code>. Running text</p></div>
+:::
 
 A role that falls between two of these carries its own number, as the table of roles shows. You never set a line height by hand.
 
 ## The measure
 
-A column of running text is 43rem wide, `--sw-measure`. At the size of running text that is around eighty characters to a line, which is about as long as a line can be before the eye loses its place.
+A column of running text is 43rem wide, `--sw-measure`: around eighty characters to a line, which is about as long as a line can be before the eye loses its place.
 
 ::: example column left
 <div class="sw-prose"><p>This paragraph is as wide as the measure allows and no wider, however wide your window is. Make the window narrower and it follows the window. Make it wider and it stops here, because a line that runs on to the far edge of a large screen is a line nobody finishes reading.</p></div>
@@ -131,24 +134,27 @@ A column of running text is 43rem wide, `--sw-measure`. At the size of running t
 
 ## How a title is set
 
-Titles are set close: `--sw-tracking-title` pulls the letters together by a little, because large letters at their ordinary spacing look loose. A title also balances its lines, so a heading that breaks does not leave one word alone on the second line.
-
-::: example column left
-<p class="sw-h1" style="max-width:26rem">What the move actually cost, added up at last</p>
+::: do
+<p class="sw-h2" style="max-width:17rem">What the move actually cost, added up at last</p>
+---
+Set close, with `--sw-tracking-title`, and its lines balanced. A role does both for you.
+:::
+::: dont
+<p style="max-width:17rem;font-size:var(--sw-size-h2);font-weight:700;line-height:1.2;letter-spacing:.02em;text-wrap:wrap">What the move actually cost, added up at last</p>
+---
+Large letters at a loose spacing, and a last line left with a word or two on it.
 :::
 
 Running text asks the browser for its best line breaks too, which mostly means no single word left on the last line of a paragraph.
 
 ## Numbers
 
-Most of the time a figure is part of a sentence and is set like one. When figures sit under each other, `sw-num` gives every digit the same width so that the columns line up.
+When figures sit under each other, `sw-num` gives every digit the same width so that the columns line up. Use it for durations, counts, prices and anything in a table.
 
-::: example
-<ul class="sw-num" style="display:grid;gap:.25rem;text-align:right"><li>1:11</li><li>12:48</li><li>4:07</li><li>21:30</li></ul>
-<ul style="display:grid;gap:.25rem;text-align:right"><li>1:11</li><li>12:48</li><li>4:07</li><li>21:30</li></ul>
+::: example two nocode
+<div><ul class="sw-num sw-h3" style="display:grid;gap:.25rem;justify-items:end;width:6rem;margin-inline:auto"><li>1:11</li><li>12:48</li><li>4:07</li><li>21:30</li></ul><p class="sw-small sw-center"><b>With sw-num.</b> The colons line up</p></div>
+<div><ul class="sw-h3" style="display:grid;gap:.25rem;justify-items:end;width:6rem;margin-inline:auto"><li>1:11</li><li>12:48</li><li>4:07</li><li>21:30</li></ul><p class="sw-small sw-center"><b>Without.</b> Each digit is as wide as it likes</p></div>
 :::
-
-On the left, `sw-num`. On the right, the same times without it. Use it for durations, counts, prices and anything in a table.
 
 ## The one wide cut
 

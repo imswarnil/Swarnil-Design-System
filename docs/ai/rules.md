@@ -36,7 +36,7 @@ The stylesheet is the whole system. The script is optional: it closes menus, ope
 2. **The reader's own typeface.** `var(--sw-font)` for everything, `var(--sw-mono)` for code. Never name a font, load a font file or link a font service. Sizes come from `--sw-size-*` only.
 3. **Rows before boxes.** A list is rows with a hairline between them. A card is a picture with words under it. Nothing in the page gets an outline, a ground and a shadow to make it a card. A ground, `--sw-soft`, is for what must stand apart: a note, a field, a menu.
 4. **One ink button in a view.** `sw-btn sw-btn-ink` once, for the thing most wanted. The rest are `sw-btn` or `sw-btn-quiet`. Going somewhere is a link, not a button.
-5. **An icon says what a thing is.** A play mark on a video, a lock on a lesson for members. Never decoration, never to fill a gap, never in place of a word without an `aria-label`.
+5. **An icon says what a thing is.** A play mark on a video, a lock on a lesson for members. Never decoration, never to fill a gap, never in place of a word without an `aria-label` (and `role="img"` when it is not a button or a link). Where an icon says the kind of a thing, it has a tooltip and no word beside it.
 6. **Pictures are left alone.** No overlay, tint, gradient, mask, circle crop or shape on a photograph. Words go on a picture only when that is the point of the block, and then they are `var(--sw-on-media)` over `var(--sw-scrim)` at its lower edge.
 7. **Every value is a token.** Colour, type size, distance, corner, length of time, curve and z-index all read a `--sw-*` token. No hex, no font size in pixels, no `0.3s`, no `cubic-bezier()`, no `z-index: 999`.
 8. **Motion is small and can be turned off.** A thing under the pointer takes the soft ground in `--sw-time-2`. An entrance, `sw-in-*`, is for what is new or was asked for. Every animation sits inside `@media (prefers-reduced-motion: no-preference)`. Nothing goes round for ever except a loader.
@@ -67,7 +67,7 @@ On a photograph only: `--sw-on-media` (white words), `--sw-on-media-2` (the seco
 
 ::: tokens shape
 
-**Motion.** Five lengths, four curves. `--sw-ease` to arrive on a page, `--sw-ease-leave` to go, `--sw-ease-glide` for a reveal on video, `--sw-ease-cross` for one thing changing into another.
+**Motion.** Five lengths, five curves. `--sw-ease` to arrive on a page, `--sw-ease-leave` to go, `--sw-ease-glide` for a reveal on video, `--sw-ease-cross` for one thing changing into another, `--sw-ease-over` for one small thing landing (a tick, a square, a count): never anything large, never words, never an exit.
 
 ::: tokens motion
 
@@ -114,18 +114,24 @@ Use a part that exists before writing one. Each is plain HTML with a class; vari
 | Job | Classes to start from |
 | --- | --- |
 | Press something | `sw-btn` (`-ink`, `-quiet`, `-sm`, `-icon`, `-full`), in a `sw-btns` row; `sw-link` for a link standing alone |
-| Fill something in | `sw-form` of `sw-field`, each a `sw-label`, a `sw-input` and a `sw-help` or `sw-error`; `sw-check`, `sw-radio`, `sw-switch`, `sw-range`, `sw-choice`, `sw-upload` |
+| Fill something in | `sw-form` of `sw-field`, each a `sw-label`, a `sw-input` and a `sw-help` or `sw-error`; `sw-check`, `sw-radio`, `sw-switch`, `sw-range`, `sw-choice`, `sw-upload`; `sw-filter` over a list, to narrow it and put it in order; `sw-editor` for the place a post is written (a bar of tools, a page of fields with no box, a line that says it is saved) |
 | Say something back | `sw-note` (`-warn`, `-soft`), `sw-msg`, `sw-toast`, `sw-dialog`, `sw-tip`, `sw-meter`, `sw-loader`, `sw-skeleton`, `sw-empty` |
-| Find the way | `sw-bar` with `sw-nav`, `sw-sidenav`, `sw-crumbs`, `sw-tabs`, `sw-toc`, `sw-pager`, `sw-menu`, `sw-foot` |
-| Open a page | `sw-hero`, `sw-head` over a section, `sw-byline` under a title |
-| List things | `sw-rows` of `sw-row`, `sw-card`, `sw-facts`, `sw-table`, `sw-timeline`, `sw-steps`, `sw-fold`, `sw-agenda` |
+| Find the way | `sw-bar` with `sw-nav`, `sw-sidenav`, `sw-crumbs`, `sw-tabs`, `sw-toc`, `sw-pager`, `sw-menu`, `sw-foot`; `sw-app` for the frame of a tool (sections that fold, a bar, the work, a panel) |
+| Open a page | `sw-hero`, `sw-head` over a section, `sw-byline` under a title; `sw-ground` (`-grid`, `-fine`, `-lines`, `-rules`, `-hatch`, `-plus`, `-ticks`, `-corners`) with `sw-on-soft` for the one band that stands on a ground |
+| List things | `sw-rows` of `sw-row`, `sw-card`, `sw-facts`, `sw-table` (inside `sw-table-work` when its rows are sorted, ticked and paged), `sw-timeline`, `sw-steps`, `sw-fold`; `sw-strip` for a row of pictures moved sideways; `sw-qa-cols` for questions; `sw-shop` for things to be had; `sw-prompts` of `sw-prompt` or `sw-snip`; `sw-shelf` for a list in named groups, each with a side; `sw-outline` for a list in groups that is worked on (rows moved by a handle, a menu or two keys) |
+| Say when | `sw-agenda` for the days ahead; `sw-agenda-next` for the next thing, with `sw-agenda-count` counting down to it; `sw-agenda-usual` for most weeks |
+| Send them elsewhere | `sw-follow`: a mark, a name, one line and one button. Never a count of followers |
 | Label things | `sw-tag`, `sw-count`, `sw-tile`, `sw-icon`, `sw-mark`, `sw-face`, `sw-stat`, `sw-quote` |
-| Show a picture, a video, a sound | `sw-figure`, `sw-gallery`, `sw-lightbox`, `sw-carousel`, `sw-player`, `sw-short`, `sw-audio`, `sw-scene`, `sw-chart`, `sw-marquee` |
+| Say what somebody knows | `sw-cloud` (words at four weights, `sw-cloud-2` to `-4`, over a `sw-cloud-key` line); `sw-certs` of `sw-cert` (what it is, who gave it, when, a way to check it) |
+| Show a picture, a video, a sound | `sw-figure`, `sw-gallery`, `sw-lightbox`, `sw-carousel`, `sw-player`, `sw-short`, `sw-audio`, `sw-scene`, `sw-chart` (drawn as `sw-bars`, `sw-cols`, `sw-plot`, `sw-spark`, `sw-whole` or `sw-heat`), `sw-marquee`; `sw-library` for files that are kept and picked (a grid of tick boxes, a bar for what is picked) |
 | Show code | `sw-code`, `sw-kbd` |
-| End a post | `sw-author`, `sw-share`, `sw-comments`; in a sidebar, `sw-widget` and `sw-ad` |
-| A whole kind of page | `sw-watch` (a video), `sw-lesson` (a course), `sw-letter`, `sw-trip`, `sw-cv` (a resume), `sw-door` (sign in), `sw-board`, `sw-podium` |
-| Bring something in | `sw-in-fade`, `-rise`, `-slide`, `-wipe`, `-line`, `-blur`, `-scale` with `sw-from-left`, `-right`, `-top`, `-bottom`; `sw-out-*` with `sw-to-*`; `sw-stagger` on a parent |
-| In a video frame | `sw-v-frame`, holding `sw-v-lower` (a lower third), `sw-v-card` (a title), `sw-v-caption`, `sw-v-end`, `sw-v-mark`, `sw-v-sting`, `sw-v-thumb`, `sw-v-places`; `sw-v-sheet` for a change of shot; for a stream, `sw-v-chat` and `sw-v-topic` |
+| End a post | `sw-author`, `sw-share`, `sw-comments`; in a sidebar, `sw-widget` (`-who`, `-rank`, `-links`) and `sw-ad` |
+| A whole kind of page | `sw-watch` (a video; `sw-watch-wide` with the episodes beside it), `sw-eps` and `sw-run` (a series and its episodes), `sw-lesson` in `sw-units` (a course), `sw-qa` (an answer), `sw-letter`, `sw-now` with `sw-np` (a Now page), `sw-trip` and `sw-trips`, `sw-cv` (a resume), `sw-shop-item` with `sw-price` (a product), `sw-plan` and `sw-dash` (membership and the member's own page), `sw-door` (sign in), `sw-board`, `sw-podium`, `sw-topic` (a tag's page), `sw-lost` (a page not found); `sw-chat` (a thread with an assistant, and `sw-chat-box` to write in) |
+| Bring something in | `sw-in-fade`, `-rise`, `-slide`, `-wipe`, `-line`, `-blur`, `-scale`, `-build` with `sw-from-left`, `-right`, `-top`, `-bottom`; `sw-out-*` with `sw-to-*`; `sw-stagger` on a parent. `sw-in-build` opens a bar from one side and then brings in what it holds |
+| In a video frame | `sw-v-frame`, holding `sw-v-lower` (a lower third, brought in with `sw-in-build sw-out-build`; low on the left unless the situation moves it: `-right` for a second speaker, `-top` for a place or a date, `-long` for a guest; its square holds the face, `sw-v-face`), `sw-v-card` (a title), `sw-v-caption`, `sw-v-end`, `sw-v-mark`, `sw-v-sting`, `sw-v-thumb`, `sw-v-places`; `sw-v-sheet` for a change of shot; for a stream, `sw-v-chat` and `sw-v-topic` |
+| Ask the viewer for something in a video | `sw-v-ask` with `sw-v-ask-like`, `-share`, `-sub`, `-comment`, `-next` or `-follow`, low on the right of the frame, brought in with `sw-in-build sw-out-build`. One at a time, and never a count |
+| Give every picture one look | `sw-grade-base`, `-warm`, `-cool` or `-mono`, once, on what holds the pictures (or on one picture); `sw-grade-none` takes it off one. In a frame, `sw-v-grade-warm` on the frame. One look to a site |
+| Stand behind a frame with no picture | `sw-v-back` with `sw-v-back-grid`, `-lines`, `-rules`, `-hatch`, `-plus`, `-ticks` or `-corners`; for a screen that waits, one slow loop: `sw-v-back-drift`, `-travel` or `-breathe` |
 
 The whole list, each part with its classes and its HTML, is [components.json](/components.json). Read a part's page before you use it.
 

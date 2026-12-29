@@ -10,17 +10,27 @@
               blur   the thing comes into focus; with a side it travels as it does
               scale  the thing comes up to its size (a window, a picture)
               rise   the page's own: a short way up, and clear
+              build  the thing is put together: its ground opens from one side, and what stands on it
+                     follows a beat apart. The one to use when a bar with words in it comes onto a video
+              pop    one small thing comes up to its size, a little past it, and settles: a count, a
+                     badge, a square. The one family on the over curve, and never for anything large
+              draw   for an <svg>: each line in it is drawn, a beat after the one before, and a fill clears
+                     as its outline closes. A line says pathLength="1" so that it can be measured
 
    Sides      sw-from-left | right | top | bottom    where it comes FROM, so from-left moves left to right
               sw-to-left | right | top | bottom      where it goes TO
 
    Knobs      --sw-in-time  --sw-in-delay  --sw-in-ease  --sw-in-shift   (and --sw-out-*)
               --sw-hold     how long it stays, when it has an entrance and an exit
+   Pace       sw-quick | sw-slow            a step shorter, a step longer
+              sw-ease-cross | sw-ease-over  the curve: even at both ends, or a little past and back
    Rows       sw-stagger on a parent: its children arrive one --sw-beat apart
    After      sw-after-1 … sw-after-12: it starts that many beats later, and so does everything inside it.
               --sw-at says the same thing as a length of time, for a wait that is not a whole beat
               data-sw-split="words" | "letters": the script gives each word the entrance, a beat apart
    Later      data-sw-reveal: the entrance waits until the thing is on screen (needs system.js)
+   Once       sw-once-nudge | pulse | shake | count: a thing that is already there asks for one look, one
+              time, and is then still. It plays when the class is put on. A nudge takes a side: sw-to-right
 
    Everything here sits inside the reduced-motion guard. Ask for less motion and a thing with an
    entrance is simply there, and a thing with an exit is simply gone. */
@@ -29,6 +39,8 @@
    purpose: a part that is already placed (a lower third, say) keeps its own position. */
 @layer sw.base {
 	.sw-in-line { position: relative; }
+	/* a figure that ticks up is moved and cut along its own foot, which a run of text cannot be */
+	.sw-once-count { display: inline-block; }
 }
 
 @layer sw.motion {
@@ -39,6 +51,9 @@
 	@property --sw-dy { syntax: '<number>'; inherits: false; initial-value: 0; }
 	@property --sw-in-name { syntax: '*'; inherits: false; }
 	@property --sw-out-name { syntax: '*'; inherits: false; }
+	/* how many times its usual length a move takes: a build is longer than a single move */
+	@property --sw-in-x { syntax: '<number>'; inherits: false; initial-value: 1; }
+	@property --sw-out-x { syntax: '<number>'; inherits: false; initial-value: 1; }
 
 	/* an exit ends gone, whether or not anything moved */
 	[class*='sw-out-'] { pointer-events: none; }
@@ -52,13 +67,13 @@
 	@media (prefers-reduced-motion: no-preference) {
 		[class*='sw-in-'], [class*='sw-out-'] {
 			animation-name: var(--sw-in-name, none), var(--sw-out-name, none);
-			animation-duration: var(--sw-in-time, var(--sw-time-4)), var(--sw-out-time, var(--sw-time-3));
+			animation-duration: calc(var(--sw-in-time, var(--sw-time-4)) * var(--sw-in-x)), calc(var(--sw-out-time, var(--sw-time-3)) * var(--sw-out-x));
 			animation-timing-function: var(--sw-in-ease, var(--sw-ease-glide)), var(--sw-out-ease, var(--sw-ease-leave));
 			animation-delay: var(--sw-in-delay, 0s), var(--sw-out-delay, 0s);
 			animation-fill-mode: backwards, forwards;
 		}
 		/* with both, the exit waits for the entrance and then for the hold */
-		[class*='sw-in-'][class*='sw-out-'] { --sw-out-delay: calc(var(--sw-in-delay, 0s) + var(--sw-in-time, var(--sw-time-4)) + var(--sw-hold)); }
+		[class*='sw-in-'][class*='sw-out-'] { --sw-out-delay: calc(var(--sw-in-delay, 0s) + var(--sw-in-time, var(--sw-time-4)) * var(--sw-in-x) + var(--sw-hold)); }
 
 		/* ---- the families. Each names its animation and the side it comes from when none is given. */
 		.sw-in-fade { --sw-in-name: sw-in-fade; }
@@ -68,12 +83,21 @@
 		.sw-in-line { --sw-in-name: sw-in-line; --sw-dx: -1; }
 		.sw-in-blur { --sw-in-name: sw-in-blur; }
 		.sw-in-scale { --sw-in-name: sw-in-scale; }
+		.sw-in-build { --sw-in-name: sw-in-build; --sw-dx: -1; --sw-in-x: 1.75; }
+		.sw-in-pop { --sw-in-name: sw-in-pop; --sw-in-ease: var(--sw-ease-over); }
+		/* a pen is eased at both ends. The class on one line draws that line; on an <svg> or a group, see below */
+		.sw-in-draw { --sw-in-ease: var(--sw-ease-cross); }
+		.sw-in-draw:not(:has(> *)) { --sw-in-name: sw-in-draw; }
 
 		.sw-out-fade { --sw-out-name: sw-out-fade; }
 		.sw-out-slide { --sw-out-name: sw-out-slide; --sw-dx: -1; }
 		.sw-out-wipe { --sw-out-name: sw-out-wipe; --sw-dx: -1; }
 		.sw-out-blur { --sw-out-name: sw-out-blur; }
 		.sw-out-scale { --sw-out-name: sw-out-scale; }
+		.sw-out-build { --sw-out-name: sw-out-build; --sw-dx: -1; --sw-out-x: 1.75; }
+		.sw-out-draw:not(:has(> *)) { --sw-out-name: sw-out-draw; }
+		/* a nudge leans to the right unless it is given a side */
+		.sw-once-nudge { --sw-dx: 1; }
 
 		/* ---- the sides, after the families so that a side given by name wins */
 		.sw-from-left, .sw-to-left { --sw-dx: -1; --sw-dy: 0; }
@@ -85,6 +109,8 @@
 		.sw-quick { --sw-in-time: var(--sw-time-3); --sw-out-time: var(--sw-time-2); }
 		.sw-slow { --sw-in-time: var(--sw-time-5); --sw-out-time: var(--sw-time-4); }
 		.sw-ease-cross { --sw-in-ease: var(--sw-ease-cross); --sw-out-ease: var(--sw-ease-cross); }
+		/* only on the way in: a thing that leaves does not wind up first */
+		.sw-ease-over { --sw-in-ease: var(--sw-ease-over); }
 
 		/* ---- one after another: the children of a row, or the words of a line */
 		.sw-stagger > *, .sw-word { --sw-in-delay: calc(var(--sw-at, 0s) + var(--sw-i, 0) * var(--sw-beat)); }
@@ -115,6 +141,57 @@
 		.sw-after-10 { --sw-at: calc(10 * var(--sw-beat)); }
 		.sw-after-11 { --sw-at: calc(11 * var(--sw-beat)); }
 		.sw-after-12 { --sw-at: calc(12 * var(--sw-beat)); }
+
+		/* ---- a build: while the ground opens, each thing that stands on it comes in from the same side, a
+		   beat after the one before. On the way out they go first and the ground closes after them. A
+		   child with an entrance of its own keeps it. --sw-in-round is the corner the opening edge has. */
+		:is(.sw-in-build, .sw-out-build) > :not([class*='sw-in-'], [class*='sw-out-']) {
+			--sw-dx: inherit;
+			--sw-dy: inherit;
+			animation-name: var(--sw-in-name, none), var(--sw-out-name, none);
+			animation-duration: var(--sw-in-time, var(--sw-time-4)), var(--sw-out-time, var(--sw-time-3));
+			animation-timing-function: var(--sw-ease-glide), var(--sw-ease-leave);
+			animation-delay: calc(var(--sw-in-delay, 0s) + var(--sw-in-time, var(--sw-time-4)) * 0.5 + var(--sw-k, 0) * var(--sw-beat)), var(--sw-out-delay, 0s);
+			animation-fill-mode: backwards, forwards;
+		}
+		.sw-in-build > :not([class*='sw-in-'], [class*='sw-out-']) { --sw-in-name: sw-in-fade; }
+		.sw-out-build > :not([class*='sw-in-'], [class*='sw-out-']) { --sw-out-name: sw-out-fade; }
+		:is(.sw-in-build, .sw-out-build) > :nth-child(2) { --sw-k: 1; }
+		:is(.sw-in-build, .sw-out-build) > :nth-child(3) { --sw-k: 2; }
+		:is(.sw-in-build, .sw-out-build) > :nth-child(4) { --sw-k: 3; }
+		:is(.sw-in-build, .sw-out-build) > :nth-child(5) { --sw-k: 4; }
+		:is(.sw-in-build, .sw-out-build) > :nth-child(n + 6) { --sw-k: 5; }
+
+		/* ---- a drawing: each line in an <svg> or a group is drawn, a beat after the one before, and on the
+		   way out the last to come is the first to go. After the fourth they go together, so that a whole
+		   drawing is there inside --sw-time-5. A group is one stroke of the pen: what is in it draws
+		   together. A child with an entrance of its own keeps it. */
+		:is(.sw-in-draw, .sw-out-draw) > * { --sw-k: 0; --sw-j: 0; }
+		:is(.sw-in-draw, .sw-out-draw) > :not([class*='sw-in-'], [class*='sw-out-']) {
+			animation-name: var(--sw-in-name, none), var(--sw-out-name, none);
+			animation-duration: var(--sw-in-time, var(--sw-time-4)), var(--sw-out-time, var(--sw-time-3));
+			animation-timing-function: var(--sw-in-ease, var(--sw-ease-cross)), var(--sw-out-ease, var(--sw-ease-leave));
+			animation-delay: calc(var(--sw-in-delay, 0s) + var(--sw-k) * var(--sw-beat)), calc(var(--sw-out-delay, 0s) + var(--sw-j) * var(--sw-beat));
+			animation-fill-mode: backwards, forwards;
+		}
+		.sw-in-draw > :not([class*='sw-in-'], [class*='sw-out-']) { --sw-in-name: sw-in-draw; }
+		.sw-out-draw > :not([class*='sw-in-'], [class*='sw-out-']) { --sw-out-name: sw-out-draw; }
+		:is(.sw-in-draw, .sw-out-draw) > :nth-child(2) { --sw-k: 1; }
+		:is(.sw-in-draw, .sw-out-draw) > :nth-child(3) { --sw-k: 2; }
+		:is(.sw-in-draw, .sw-out-draw) > :nth-child(n + 4) { --sw-k: 3; }
+		:is(.sw-in-draw, .sw-out-draw) > :nth-last-child(2) { --sw-j: 1; }
+		:is(.sw-in-draw, .sw-out-draw) > :nth-last-child(3) { --sw-j: 2; }
+		:is(.sw-in-draw, .sw-out-draw) > :nth-last-child(n + 4) { --sw-j: 3; }
+		/* an icon out of the sprite: its lines are inside a <use>, where they cannot be reached one at a
+		   time. What a <use> is given it hands down, and every shape in /icons.svg counts its own length
+		   as 1, so each stroke starts with the others and takes the whole time. An icon written out in
+		   the page is drawn line by line. */
+		/* a chart's line: a chart keeps its line one thickness at any size, and a line like that cannot be
+		   measured either. It runs from left to right, so uncovering it from the left is the same picture.
+		   The class goes on the chart's <svg> or on one line; the rules behind the line stay where they are. */
+		:is(.sw-plot-area, .sw-spark) > .sw-in-draw > path, :is(.sw-plot-line, .sw-spark path).sw-in-draw { --sw-in-name: sw-in-wipe; --sw-dx: -1; }
+		:is(.sw-plot-area, .sw-spark) > .sw-out-draw > path, :is(.sw-plot-line, .sw-spark path).sw-out-draw { --sw-out-name: sw-out-wipe; --sw-dx: -1; }
+		.sw-plot-area > :is(.sw-in-draw, .sw-out-draw) > .sw-plot-grid { animation: none; }
 
 		/* ---- waiting to be seen: held on its first frame until the script lets go */
 		[data-sw-wait], [data-sw-wait] *, [data-sw-wait]::after, [data-sw-wait] *::after { animation-play-state: paused !important; }
@@ -168,6 +245,22 @@
 		@keyframes sw-in-scale {
 			from { opacity: 0; scale: 0.96; }
 		}
+		/* from under half its size, so that the little it goes past can be seen on something small */
+		@keyframes sw-in-pop {
+			from { opacity: 0; scale: 0.4; }
+		}
+		/* one dash as long as the line, set back by a little more than its length so that not even a round
+		   end shows, and let forward. What fills the shape clears late, as its outline closes. */
+		@keyframes sw-in-draw {
+			from { stroke-dasharray: var(--sw-in-dash, 1 2); stroke-dashoffset: var(--sw-in-back, 1.02); fill-opacity: 0; }
+			65% { fill-opacity: 0; }
+			to { stroke-dasharray: var(--sw-in-dash, 1 2); stroke-dashoffset: 0; }
+		}
+		/* the ground of a build: a wipe whose opening edge can keep the thing's own corner */
+		@keyframes sw-in-build {
+			from { clip-path: inset(calc(max(0, var(--sw-dy)) * 100%) calc(max(0, -1 * var(--sw-dx)) * 100%) calc(max(0, -1 * var(--sw-dy)) * 100%) calc(max(0, var(--sw-dx)) * 100%) round var(--sw-in-round, 0px)); }
+			to { clip-path: inset(0 round var(--sw-in-round, 0px)); }
+		}
 
 		/* ---- the exits. Only the last frame is written. */
 		@keyframes sw-out-fade {
@@ -189,6 +282,48 @@
 		}
 		@keyframes sw-out-scale {
 			to { opacity: 0; scale: 0.96; }
+		}
+		/* the fill goes first, and the line goes back the way it was written */
+		@keyframes sw-out-draw {
+			from { stroke-dasharray: var(--sw-in-dash, 1 2); stroke-dashoffset: 0; }
+			35% { fill-opacity: 0; }
+			to { stroke-dasharray: var(--sw-in-dash, 1 2); stroke-dashoffset: var(--sw-in-back, 1.02); fill-opacity: 0; }
+		}
+		/* it waits while what stood on it goes, and then closes */
+		@keyframes sw-out-build {
+			from, 30% { clip-path: inset(0 round var(--sw-in-round, 0px)); }
+			to { clip-path: inset(calc(max(0, var(--sw-dy)) * 100%) calc(max(0, -1 * var(--sw-dx)) * 100%) calc(max(0, -1 * var(--sw-dy)) * 100%) calc(max(0, var(--sw-dx)) * 100%) round var(--sw-in-round, 0px)); }
+		}
+
+		/* ---- once: a thing that is already there asks for one look, and is then still. The reason is a
+		   change: a count went up, an answer was wrong, there is one thing left to press. Each plays one
+		   time, when the class is put on, and none of them is an entrance: put one on a thing that has an
+		   entrance and the once is what plays. sw-after-N makes it wait, as it does an entrance. */
+		.sw-once-nudge { animation: sw-once-nudge var(--sw-time-4) var(--sw-ease) var(--sw-in-delay, 0s) backwards; }
+		.sw-once-pulse { animation: sw-once-pulse var(--sw-time-5) var(--sw-ease) var(--sw-in-delay, 0s) backwards; }
+		.sw-once-shake { animation: sw-once-shake var(--sw-time-4) var(--sw-ease-cross) var(--sw-in-delay, 0s) backwards; }
+		.sw-once-count { animation: sw-once-count var(--sw-time-4) var(--sw-ease-over) var(--sw-in-delay, 0s) backwards; }
+		/* a short way the way it points, off quickly, and back gently */
+		@keyframes sw-once-nudge {
+			40% { translate: calc(var(--sw-dx) * var(--sw-shift-1)) calc(var(--sw-dy) * var(--sw-shift-1)); animation-timing-function: var(--sw-ease-cross); }
+		}
+		/* a ring in the colour of the words leaves the thing, and clears once it is most of the way out */
+		@keyframes sw-once-pulse {
+			from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sw-ink) 45%, transparent); }
+			45% { box-shadow: 0 0 0 calc(var(--sw-shift-1) * 0.75) color-mix(in srgb, var(--sw-ink) 28%, transparent); }
+			to { box-shadow: 0 0 0 var(--sw-shift-1) color-mix(in srgb, var(--sw-ink) 0%, transparent); }
+		}
+		/* no: side to side, less each time */
+		@keyframes sw-once-shake {
+			20% { translate: calc(var(--sw-shift-1) * -0.75) 0; }
+			40% { translate: calc(var(--sw-shift-1) * 0.625) 0; }
+			60% { translate: calc(var(--sw-shift-1) * -0.375) 0; }
+			80% { translate: calc(var(--sw-shift-1) * 0.25) 0; }
+		}
+		/* the new figure comes up from under its own foot, a little past its line, and settles */
+		@keyframes sw-once-count {
+			from { translate: 0 100%; clip-path: inset(0 0 100%); }
+			to { translate: 0 0; clip-path: inset(0); }
 		}
 
 		/* ---- the two things that are allowed to go round: something live, and something loading */

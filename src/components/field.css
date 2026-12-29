@@ -30,7 +30,7 @@
 	/* an icon inside the field, at its start: a search, an address */
 	.sw-input-with { position: relative; display: block; }
 	.sw-input-with > .sw-icon { position: absolute; left: 0.9375rem; top: 50%; translate: 0 -50%; color: var(--sw-ink-3); pointer-events: none; }
-	.sw-input-with:has(> .sw-icon) > .sw-input { padding-left: 2.625rem; }
+	.sw-input-with:has(> .sw-icon) > .sw-input { padding-left: var(--sw-control); }
 	/* and a small button at its end: clear what was typed, show what is hidden */
 	.sw-input-end { position: absolute; right: 0.25rem; top: 50%; translate: 0 -50%; }
 	.sw-input-with:has(> .sw-input-end) > .sw-input { padding-right: 2.875rem; }

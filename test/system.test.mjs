@@ -155,6 +155,9 @@ test('the tokens come out whole in each of the three shapes', () => {
 	assert.match(tw, /--color-ink: var\(--sw-ink\);/);
 	assert.match(tw, /--font-sans: var\(--sw-font\);/);
 	assert.doesNotMatch(tw, /#[0-9a-f]{6}/i, 'tailwind.css must point at the tokens, not restate their values.');
+	// the system's steps carry sw- so that a bare number keeps Tailwind's own meaning: px-8 is 2rem, not the eighth step
+	assert.match(tw, /--spacing-sw-1: var\(--sw-space-1\);/);
+	assert.doesNotMatch(tw, /--spacing-1:/, 'tailwind.css must not take over Tailwind\'s own numbered steps.');
 });
 
 test('every pairing of words and ground the system allows can be read', () => {

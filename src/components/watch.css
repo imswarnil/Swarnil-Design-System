@@ -26,4 +26,17 @@
 		.sw-watch > .sw-watch-about { grid-area: about; }
 		.sw-watch > .sw-watch-after { grid-column: 1 / -1; }
 	}
+
+	/* ---- the wide cut, for an episode or anything else watched in a run. The page is as wide as the
+	   window lets it be, the player is large, and the side is wider, for the run of episodes and the
+	   people in it. Under the player the words keep their measure and the chapters stand beside
+	   them, so no room is left empty between the words and the side. */
+	.sw-watch-wide { --sw-split: var(--sw-wrap-wide); }
+	@media (min-width: 60rem) { .sw-watch-wide { --sw-rail: 21rem; column-gap: var(--sw-space-6); } }
+	@media (min-width: 80rem) { .sw-watch-wide { --sw-rail: 24rem; } }
+	/* the title and, at the far end of its line, what can be done with the video */
+	.sw-watch-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sw-space-3) var(--sw-space-5); }
+	/* the words about it, and beside them what is in it */
+	.sw-watch-notes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-6); align-items: start; }
+	@media (min-width: 76rem) { .sw-watch-notes { grid-template-columns: minmax(0, var(--sw-measure)) minmax(0, 1fr); gap: var(--sw-space-7); } }
 }

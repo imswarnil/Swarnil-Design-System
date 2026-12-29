@@ -1,0 +1,39 @@
+/* Shop. A thing that can be had: its picture on one side, and on the other its name, one line,
+   what you get, what it costs and one way to get it. A product looks the same on the shelf and on
+   its own page; on its own page it comes first and what is in it follows. There is no basket and
+   no checkout: the button goes to wherever the thing is sold. No stars, and no count of buyers. */
+@layer sw.parts {
+	/* ---- the shelf: one product to a line, a hairline between two of them */
+	.sw-shop { display: grid; grid-template-columns: minmax(0, 1fr); }
+	.sw-shop > li { padding-block: var(--sw-space-7); }
+	.sw-shop > li:first-child { padding-top: 0; }
+	.sw-shop > li:last-child { padding-bottom: 0; }
+	.sw-shop > li + li { border-top: var(--sw-line-width) solid var(--sw-line); }
+
+	/* ---- one product: the picture, then what is said about it. Side by side when there is room. */
+	.sw-shop-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-5) var(--sw-space-8); align-items: center; }
+	@media (min-width: 48rem) { .sw-shop-item { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); } }
+	.sw-shop-pic { display: block; overflow: hidden; aspect-ratio: 3 / 2; border-radius: var(--sw-radius-3); background: var(--sw-soft); }
+	.sw-shop-pic > img { width: 100%; height: 100%; object-fit: cover; }
+	.sw-shop-says { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); align-content: start; justify-items: start; min-width: 0; }
+	.sw-shop-name { font-size: var(--sw-size-h2); font-weight: var(--sw-weight-title); line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
+	.sw-shop-name > a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: transparent; transition: text-decoration-color var(--sw-time-2); }
+	.sw-shop-name > a:hover { text-decoration-color: currentColor; }
+	.sw-shop-line { max-width: var(--sw-measure); font-size: var(--sw-size-body); line-height: 1.5; color: var(--sw-ink-2); text-wrap: pretty; }
+	/* what you get: a short list, a tick before each line */
+	.sw-shop-get { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4375rem; font-size: var(--sw-size-ui); line-height: 1.45; }
+	.sw-shop-get > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sw-space-2); align-items: start; }
+	.sw-shop-get .sw-icon { width: 1rem; height: 1rem; margin-top: 0.1875rem; color: var(--sw-ink-3); }
+	/* the price, and beside it the one way to get the thing */
+	.sw-shop-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sw-space-3) var(--sw-space-5); margin-top: var(--sw-space-2); }
+	/* where the button goes, in small print: said once, under it */
+	.sw-shop-note { max-width: 30rem; font-size: var(--sw-size-small); line-height: 1.45; color: var(--sw-ink-3); }
+
+	/* ---- a price: the number, what it was if it was more, and what it is for */
+	.sw-price { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sw-space-2); line-height: 1.2; font-variant-numeric: tabular-nums; }
+	.sw-price > b { font-size: var(--sw-size-h2); font-weight: var(--sw-weight-title); letter-spacing: -0.03em; color: var(--sw-ink); }
+	.sw-price > s { font-size: var(--sw-size-ui); color: var(--sw-ink-3); }
+	.sw-price > small { font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+	/* on the product's own page the number is as large as a title */
+	.sw-price-lg > b { font-size: var(--sw-size-h1); line-height: 1.05; letter-spacing: -0.04em; }
+}

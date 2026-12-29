@@ -1,0 +1,68 @@
+/* Back. What stands behind when a frame has no picture: a title card, a waiting scene before a
+   stream, a screen that does not fill the frame, a sentence worth reading. It takes the place
+   sw-v-ground has, as an element of its own under everything else in the frame, and it is one of
+   the papers a ground has on a page, sized for the frame: a square is a sixteenth of the frame's
+   width, so a wide frame is sixteen squares by nine. It is drawn with the hairline and nothing
+   else, and it fades toward the lower left, where the words are.
+
+   A back may be given one of three loops, and a loop is the one thing here that moves and does not
+   stop: sw-v-back-drift (the paper slides up and to the left by one square), sw-v-back-travel (it
+   slides to the left by one square) and sw-v-back-breathe (it fades down and comes back). Each ends
+   exactly where it began, because the paper has moved by one of its own repeats, so a recording
+   of one cycle can be laid end to end. A cycle is --sw-v-back-time: forty video beats, 28 seconds.
+   Only translate and opacity change, so nothing is painted again while it runs. With less motion
+   asked for it stands still. */
+@layer sw.video {
+	.sw-v-back {
+		/* one repeat of the paper, across and down */
+		--sw-v-back-x: calc(6.25 * var(--sw-v));
+		--sw-v-back-y: var(--sw-v-back-x);
+		/* its line: 2 pixels at 1080p */
+		--sw-v-back-rule: max(1px, calc(0.1042 * var(--sw-v)));
+		--sw-v-back-time: calc(var(--sw-time-5) * 40);
+		position: absolute;
+		inset: 0;
+		z-index: -2;
+		display: block;
+		overflow: hidden;
+		pointer-events: none;
+		-webkit-mask-image: linear-gradient(to top right, transparent 22%, var(--sw-ink) 68%);
+		mask-image: linear-gradient(to top right, transparent 22%, var(--sw-ink) 68%);
+	}
+	/* the paper itself: one repeat larger than the frame on the side it comes from, so that it can move by one */
+	.sw-v-back::before { content: ''; position: absolute; inset: 0 calc(-1 * var(--sw-v-back-x)) calc(-1 * var(--sw-v-back-y)) 0; background-size: var(--sw-v-back-x) var(--sw-v-back-y); }
+	/* squared: sixteen by nine */
+	.sw-v-back-grid::before { background-image: linear-gradient(var(--sw-line) var(--sw-v-back-rule), transparent var(--sw-v-back-rule)), linear-gradient(90deg, var(--sw-line) var(--sw-v-back-rule), transparent var(--sw-v-back-rule)); }
+	/* upright lines, the way a strip of frames is cut */
+	.sw-v-back-lines::before { background-image: linear-gradient(90deg, var(--sw-line) var(--sw-v-back-rule), transparent var(--sw-v-back-rule)); }
+	/* ruled */
+	.sw-v-back-rules::before { background-image: linear-gradient(var(--sw-line) var(--sw-v-back-rule), transparent var(--sw-v-back-rule)); }
+	/* hatched, two lines to a square. One repeat holds one line from corner to corner and the two slivers that finish its neighbours' lines. */
+	.sw-v-back-hatch { --sw-v-back-x: calc(3.125 * var(--sw-v)); }
+	.sw-v-back-hatch::before { background-image: linear-gradient(-45deg, var(--sw-line) calc(var(--sw-v-back-rule) / 2), transparent calc(var(--sw-v-back-rule) / 2), transparent calc(50% - var(--sw-v-back-rule) / 2), var(--sw-line) calc(50% - var(--sw-v-back-rule) / 2), var(--sw-line) calc(50% + var(--sw-v-back-rule) / 2), transparent calc(50% + var(--sw-v-back-rule) / 2), transparent calc(100% - var(--sw-v-back-rule) / 2), var(--sw-line) calc(100% - var(--sw-v-back-rule) / 2)); }
+	/* a small cross where the squares meet: the squared paper, seen only round each crossing */
+	.sw-v-back-plus::before { background-image: linear-gradient(var(--sw-line) var(--sw-v-back-rule), transparent var(--sw-v-back-rule)), linear-gradient(90deg, var(--sw-line) var(--sw-v-back-rule), transparent var(--sw-v-back-rule)); -webkit-mask-image: linear-gradient(90deg, var(--sw-ink) calc(var(--sw-v-back-rule) + 1.0417 * var(--sw-v)), transparent calc(var(--sw-v-back-rule) + 1.0417 * var(--sw-v)), transparent calc(100% - 1.0417 * var(--sw-v)), var(--sw-ink) calc(100% - 1.0417 * var(--sw-v))), linear-gradient(var(--sw-ink) calc(var(--sw-v-back-rule) + 1.0417 * var(--sw-v)), transparent calc(var(--sw-v-back-rule) + 1.0417 * var(--sw-v)), transparent calc(100% - 1.0417 * var(--sw-v)), var(--sw-ink) calc(100% - 1.0417 * var(--sw-v))); mask-image: linear-gradient(90deg, var(--sw-ink) calc(var(--sw-v-back-rule) + 1.0417 * var(--sw-v)), transparent calc(var(--sw-v-back-rule) + 1.0417 * var(--sw-v)), transparent calc(100% - 1.0417 * var(--sw-v)), var(--sw-ink) calc(100% - 1.0417 * var(--sw-v))), linear-gradient(var(--sw-ink) calc(var(--sw-v-back-rule) + 1.0417 * var(--sw-v)), transparent calc(var(--sw-v-back-rule) + 1.0417 * var(--sw-v)), transparent calc(100% - 1.0417 * var(--sw-v)), var(--sw-ink) calc(100% - 1.0417 * var(--sw-v))); -webkit-mask-size: var(--sw-v-back-x) var(--sw-v-back-y); mask-size: var(--sw-v-back-x) var(--sw-v-back-y); -webkit-mask-composite: source-in; mask-composite: intersect; }
+	/* a ruler along the foot, in the margin where nothing important goes: a tick, and a taller one at every fifth */
+	.sw-v-back-ticks { --sw-v-back-y: 0px; }
+	.sw-v-back-ticks::before { background-image: linear-gradient(90deg, var(--sw-line) var(--sw-v-back-rule), transparent var(--sw-v-back-rule)), linear-gradient(90deg, var(--sw-line) var(--sw-v-back-rule), transparent var(--sw-v-back-rule)); background-size: var(--sw-v-back-x) calc(3.125 * var(--sw-v)), calc(var(--sw-v-back-x) / 5) calc(1.5625 * var(--sw-v)); background-position: left bottom; background-repeat: repeat-x; }
+	/* a mark in each corner of the area nothing important leaves, the way a viewfinder shows it. It does not fade and it does not travel. */
+	.sw-v-back-corners { -webkit-mask-image: none; mask-image: none; }
+	.sw-v-back-corners::before { inset: var(--sw-v-safe-y) var(--sw-v-safe-x); background-image: linear-gradient(var(--sw-line), var(--sw-line)), linear-gradient(var(--sw-line), var(--sw-line)), linear-gradient(var(--sw-line), var(--sw-line)), linear-gradient(var(--sw-line), var(--sw-line)), linear-gradient(var(--sw-line), var(--sw-line)), linear-gradient(var(--sw-line), var(--sw-line)), linear-gradient(var(--sw-line), var(--sw-line)), linear-gradient(var(--sw-line), var(--sw-line)); background-size: calc(3.125 * var(--sw-v)) var(--sw-v-back-rule), var(--sw-v-back-rule) calc(3.125 * var(--sw-v)); background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom; background-repeat: no-repeat; }
+	/* all the way across, for a frame with nothing written low on its left */
+	.sw-v-back-whole { -webkit-mask-image: none; mask-image: none; }
+	/* a repeat and a line are whole numbers of pixels where the browser can round, so a paper that stands still has every line as sharp as the next */
+	@supports (width: round(1.5px, 1px)) {
+		.sw-v-back { --sw-v-back-x: round(calc(6.25 * var(--sw-v)), 1px); --sw-v-back-rule: max(1px, round(calc(0.1042 * var(--sw-v)), 1px)); }
+		.sw-v-back-hatch { --sw-v-back-x: round(calc(3.125 * var(--sw-v)), 1px); }
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.sw-v-back-drift::before { animation: sw-v-back-drift var(--sw-v-back-time) linear infinite; }
+		.sw-v-back-travel::before { animation: sw-v-back-travel var(--sw-v-back-time) linear infinite; }
+		/* a breath is a quarter of a cycle down and a quarter back: two breaths to a cycle */
+		.sw-v-back-breathe { animation: sw-v-back-breathe calc(var(--sw-v-back-time) / 4) var(--sw-ease-cross) infinite alternate; }
+		@keyframes sw-v-back-drift { to { translate: calc(-1 * var(--sw-v-back-x)) calc(-1 * var(--sw-v-back-y)); } }
+		@keyframes sw-v-back-travel { to { translate: calc(-1 * var(--sw-v-back-x)) 0; } }
+		@keyframes sw-v-back-breathe { to { opacity: 0.3; } }
+	}
+}

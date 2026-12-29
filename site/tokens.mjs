@@ -52,22 +52,61 @@ export function dtcg(data) {
 	return out;
 }
 
-// tailwind.css: for a project on Tailwind 4. Import it after tokens.css and the names become
-// utilities (bg-soft, text-ink-2, rounded-2, p-5, duration-2 …) that still follow the theme.
+// tailwind.css: for a project on Tailwind 4. The tokens under Tailwind's own names, so that a utility
+// (bg-soft, text-ink-2, rounded-2, gap-sw-4, duration-sw-2 …) reads the value a part reads and follows
+// the theme. Every name below was built with the Tailwind 4 command line and its utility read back.
+//   TAILWIND      the lines a project pastes. The first sets the order of the layers: the system after
+//                 Tailwind's reset, so the reset cannot undo a part, and before its utilities, so a
+//                 utility on a part (class="sw-btn px-8") wins.
+//   the names     a token keeps its own name (ink-2, soft, measure, pill) where Tailwind has none for it.
+//                 Where Tailwind already gives a bare number a meaning (p-5, duration-150) that number
+//                 stays Tailwind's, and the system's step is sw- and its number (p-sw-5, duration-sw-2).
+//   breakpoints   the one place a value is written out: a media query cannot read a custom property.
+//   dark:         follows data-sw-theme where a page sets it, and the reader's machine where it does not.
+export const TAILWIND = ['@layer theme, base, sw, components, utilities;', '', '@import "tailwindcss";', '@import "./swarnil/system.css";', '@import "./swarnil/tailwind.css";'];
 export function tailwind(data) {
 	const all = flat(data);
 	const pick = (re, to) => all.filter(t => re.test(t.name)).map(t => `\t${to(t.name)}: var(${t.name});`);
 	const lines = [
-		...pick(/^--sw-(bg|ink|ink-2|ink-3|line|soft|soft-2)$/, n => n.replace('--sw-', '--color-')),
+		...pick(/^--sw-(bg|ink|ink-2|ink-3|line|soft|soft-2)$/, n => (n === '--sw-bg' ? '--color-page' : n.replace('--sw-', '--color-'))),
 		...pick(/^--sw-(font|mono)$/, n => (n === '--sw-font' ? '--font-sans' : '--font-mono')),
 		...pick(/^--sw-size-/, n => n.replace('--sw-size-', '--text-')),
-		...pick(/^--sw-space-/, n => n.replace('--sw-space-', '--spacing-')),
+		...pick(/^--sw-weight-(strong|title)$/, n => n.replace('--sw-weight-', '--font-weight-')),
+		...pick(/^--sw-leading-/, n => n.replace('--sw-', '--')),
+		...pick(/^--sw-tracking-/, n => n.replace('--sw-', '--')),
+		...pick(/^--sw-space-/, n => n.replace('--sw-space-', '--spacing-sw-')),
+		...pick(/^--sw-(control|control-sm|bar|pad)$/, n => n.replace('--sw-', '--spacing-')),
 		...pick(/^--sw-radius-/, n => n.replace('--sw-radius-', '--radius-')),
-		...pick(/^--sw-time-/, n => n.replace('--sw-time-', '--transition-duration-')),
+		...pick(/^--sw-time-/, n => n.replace('--sw-time-', '--transition-duration-sw-')),
 		...pick(/^--sw-ease/, n => (n === '--sw-ease' ? '--ease-arrive' : n.replace('--sw-ease-', '--ease-'))),
 		...pick(/^--sw-(measure|rail|wrap|wrap-wide)$/, n => n.replace('--sw-', '--container-')),
+		...pick(/^--sw-z-/, n => n.replace('--sw-z-', '--z-index-')),
 	];
-	return `/* Swarnil Design System for Tailwind 4. Import after tokens.css. */\n@theme inline {\n\t--color-*: initial;\n${lines.join('\n')}\n}\n`;
+	const widths = data.breakpoints.map(b => `\t--breakpoint-${b.name}: ${b.value};`);
+	return `/* Swarnil Design System for Tailwind 4: the tokens under Tailwind's names.
+   Save system.css and this file into the project, then paste these lines into the stylesheet Tailwind builds:
+
+${TAILWIND.map(line => (line ? `   ${line}` : '')).join('\n')}
+
+   The first line puts the system after Tailwind's reset and before its utilities. For the utilities
+   and none of the parts, import tokens.css in place of system.css and leave the first line out. */
+@theme inline {
+	--color-*: initial;
+${lines.join('\n')}
+}
+
+/* The widths at which the system's own layouts change, as variants: rail:flex, max-tablet:hidden.
+   A media query cannot read a custom property, so these are the one place a value is written out. */
+@theme {
+${widths.join('\n')}
+}
+
+/* dark: follows the theme a page was given with data-sw-theme, and the reader's machine where it was given none. */
+@custom-variant dark {
+	&:where([data-sw-theme='dark'], [data-sw-theme='dark'] *) { @slot; }
+	@media (prefers-color-scheme: dark) { &:not([data-sw-theme='light'], [data-sw-theme='light'] *) { @slot; } }
+}
+`;
 }
 
 // A plain list for the rule sheet and for tools that want one flat object.

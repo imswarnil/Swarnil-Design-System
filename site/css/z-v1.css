@@ -1,0 +1,44 @@
+/* On video, round of 2026-12-29: the documentation's own dress for the pages about the face in the
+   square, the places a lower third stands, the asks, the end screen and the thumbnails. Not part of
+   the system. */
+
+/* ---- a square on its own, at a size given in --ds-v-sq, to show the face at the sizes it is seen */
+.ds-v-sizes { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: var(--sw-space-5); }
+.sw-v-frame.ds-v-sq { flex: none; width: var(--ds-v-sq, 6rem); aspect-ratio: 1; overflow: visible; background: none; }
+.ds-v-sq > .sw-v-sting-tile { width: 100%; height: 100%; font-size: calc(var(--ds-v-sq, 6rem) * 0.62); }
+.ds-v-told { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); align-items: start; width: 100%; gap: var(--sw-space-5) var(--sw-gap); }
+.ds-v-told > div { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--sw-space-3); }
+.ds-v-told small { font-size: var(--sw-size-small); line-height: var(--sw-leading-ui); color: var(--sw-ink-2); }
+.ds-v-told small > b { display: block; color: var(--sw-ink); }
+/* in a do or a do not the two sizes stand side by side */
+.ds-rule .ds-v-sizes { gap: var(--sw-space-4); }
+
+/* ---- the whole portrait with what the square keeps drawn on it, and the three numbers beside it */
+.ds-v-crop { position: relative; flex: none; width: min(100%, 15rem); border-radius: var(--sw-radius-2); overflow: hidden; }
+.ds-v-crop > img { display: block; width: 100%; height: auto; opacity: 0.55; }
+.ds-v-crop > i { position: absolute; left: calc((var(--ds-v-x) - 0.5 / var(--ds-v-z)) * 100%); top: calc((var(--ds-v-y) - 0.5 / var(--ds-v-z)) * 100%); width: calc(100% / var(--ds-v-z)); aspect-ratio: 1; border: 2px dashed var(--sw-on-media); border-radius: 20%; background: url(/assets/owner/me.jpg) calc(var(--ds-v-x) * 100%) calc(var(--ds-v-y) * 100%) / calc(var(--ds-v-z) * 100%) no-repeat; }
+.ds-v-crop-says { display: grid; flex: 1 1 14rem; gap: var(--sw-space-4); min-width: 0; max-width: 24rem; }
+.ds-v-crop-says > p { margin: 0; line-height: var(--sw-leading-ui); }
+.ds-v-crop-says code { font: 0.875rem var(--sw-mono); }
+.ds-v-crop-says small { display: block; margin-top: 0.25rem; font-size: var(--sw-size-small); line-height: var(--sw-leading-ui); color: var(--sw-ink-2); }
+
+/* ---- four frames of four shapes in one row, all the same height, to show one bar in each */
+.ds-v-frames { display: grid; grid-template-columns: 1.7778fr 0.5625fr 1fr 0.8fr; align-items: start; gap: var(--sw-space-4); width: 100%; }
+.ds-v-frames > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.625rem; min-width: 0; }
+.ds-v-frames > div > p { margin: 0; }
+.ds-v-frames .sw-v-frame { border-radius: var(--sw-radius-1); }
+@media (max-width: 44rem) {
+	.ds-v-frames { grid-template-columns: 0.5625fr 1fr 0.8fr; }
+	.ds-v-frames > :first-child { grid-column: 1 / -1; }
+}
+
+/* ---- one thumbnail at the sizes it is really seen: each frame as wide as --ds-v-w says, in one row
+   that wraps, standing on one line */
+.ds-v-seen { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: var(--sw-space-5) var(--sw-space-4); width: 100%; }
+.ds-v-seen > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; flex: 0 1 var(--ds-v-w, 12rem); min-width: 0; max-width: 100%; }
+.ds-v-seen > div > p { margin: 0; }
+.ds-v-seen .sw-v-frame { border-radius: var(--sw-radius-1); }
+.ds-v-seen-same { align-items: flex-start; }
+/* three thumbnails of one series in a row, as on a channel page */
+.ds-v-set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; width: 100%; }
+.ds-v-set .sw-v-frame { border-radius: var(--sw-radius-1); }

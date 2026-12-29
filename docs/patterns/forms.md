@@ -1,14 +1,11 @@
 ---
 title: Forms and signing in
 summary: A form asks for as little as it can, answers in one plain line, and the page you sign in on has nothing else on it.
-order: 120
+order: 14
 icon: enter
 css: door
+group: The site
 ---
-
-## A form asks for as little as it can
-
-Every field is a small cost to the person filling it in. So a form here asks for what it needs to do its job and nothing it would merely like to have. A sign up is a name and an address. A sign in is an address.
 
 ::: example column
 <form class="sw-form ds-fit" method="dialog">
@@ -18,6 +15,10 @@ Every field is a small cost to the person filling it in. So a form here asks for
 <div class="sw-form-end"><button class="sw-btn sw-btn-ink" type="submit">Make my account</button><p class="sw-form-note">You can forget the account again at any time.</p></div>
 </form>
 :::
+
+## A form asks for as little as it can
+
+Every field is a small cost to the person filling it in. So a form here asks for what it needs to do its job and nothing it would merely like to have. A sign up is a name and an address. A sign in is an address.
 
 The parts are the [field](/components/field/), the [tick box](/components/checkbox/) and the [form](/components/form/) that stands them together. Four things hold for every form built from them.
 
@@ -163,9 +164,13 @@ The page does not move on. The form gives way to one line that says what happene
 :::
 
 ::: do
+{{art door-two}}
+---
 Two light halves, one field, the page exactly as tall as the window.
 :::
 ::: dont
+{{art door-busy}}
+---
 A dark panel with a picture behind the words, the site's bar and footer still round the form, and a page that scrolls to reach the button.
 :::
 

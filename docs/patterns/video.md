@@ -1,39 +1,31 @@
 ---
 title: A video
-summary: The player first, its chapters beside it, the words under it, and more to watch after.
-order: 30
+summary: The player first, its chapters and the channel beside it, the words under it, and more to watch after.
+group: Watching
+order: 20
 icon: video
 css: watch
 ---
 
-::: shape video
-
-A video page is for watching. The reader presses play before reading anything, so the player is the first thing on the page and the largest. The chapters are looked up while it plays, so they sit beside it and stay still. Everything else waits underneath.
-
-## The whole page
-
-::: page "a video" 900
-<a class="sw-skip" href="#main">Skip to the page</a>
-<header class="sw-bar"><div class="sw-wrap sw-bar-in">
-<a class="sw-mark" href="#main" aria-label="swarnil, first page"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></a>
-<nav class="sw-nav" aria-label="Main"><a href="#main" aria-current="true">{{icon play 16}}Videos</a><a href="#main">{{icon pen 16}}Writing</a><a href="#main">{{icon cap 16}}Courses</a><a href="#main">{{icon box 16}}Projects</a><a href="#main">{{icon person 16}}About</a></nav>
-<div class="sw-bar-end"><button type="button" class="sw-bar-btn" aria-label="Search">{{icon search}}</button><button type="button" class="sw-bar-btn" aria-label="Light or dark" data-sw-theme-toggle>{{icon contrast}}</button><details class="sw-menu sw-menu-end sw-bar-menu" data-sw-menu><summary class="sw-bar-btn" aria-label="Menu">{{icon menu}}</summary><div class="sw-menu-panel"><a href="#main" aria-current="true">{{icon play}}Videos</a><a href="#main">{{icon pen}}Writing</a><a href="#main">{{icon cap}}Courses</a><a href="#main">{{icon box}}Projects</a><a href="#main">{{icon person}}About</a></div></details></div>
-</div></header>
+::: page "a video" 1500
+{{skip}}
+{{bar Videos}}
 <main id="main" class="sw-section">
 <div class="sw-watch">
-<nav class="sw-crumbs" aria-label="Where you are"><ol><li><a href="#main">{{icon home 14}}Home</a></li><li><a href="#main">Videos</a></li><li><span aria-current="page">What the move cost</span></li></ol></nav>
+{{crumbs Home / Videos / What the move cost}}
 <div class="sw-player">
-<img src="/assets/photos/desk-notebook.jpg" alt="A notebook open on a desk beside a laptop" width="1600" height="1067">
+<img src="/assets/photos/city-sunset.jpg" alt="A city at sunset, seen from above" width="1600" height="1067">
 <button type="button" class="sw-player-play" aria-label="Play: What the move cost">{{icon start}}</button>
 <span class="sw-player-length">12:40</span>
 </div>
 <header class="sw-watch-head">
-<p class="sw-tags"><span class="sw-tag">{{icon video}}Video</span><span class="sw-tag">Money</span></p>
+<p class="sw-tags"><span class="sw-tag">{{icon video}}Video</span><a class="sw-tag" href="#main">Money</a></p>
 <h1 class="sw-h1">What the move cost</h1>
 <p class="sw-byline"><a href="#main"><span class="sw-face sw-face-sm"><img src="/assets/owner/me.jpg" alt="" width="480" height="480"></span><b>Swarnil</b></a><time datetime="2026-11-03">3 Nov 2026</time><span>{{icon clock 14}}12 min</span></p>
 </header>
 <aside class="sw-watch-side" aria-label="Beside the video">
-<section class="sw-widget sw-rail-stick"><h2 class="sw-widget-title">{{icon list}}Chapters</h2>
+<div class="sw-rail sw-rail-stick">
+<section class="sw-widget"><h2 class="sw-widget-title">{{icon list}}Chapters</h2>
 <ol class="sw-chapters" aria-label="Chapters">
 <li><a href="#main" aria-current="true"><time>0:00</time>Why add it up at all</a></li>
 <li><a href="#main"><time>1:10</time>The deposit and the agent</a></li>
@@ -43,88 +35,116 @@ A video page is for watching. The reader presses play before reading anything, s
 <li><a href="#main"><time>11:30</time>The total</a></li>
 </ol>
 </section>
+<section class="sw-follow" aria-label="On YouTube">
+<span class="sw-tile">{{brand youtube}}</span>
+<div class="sw-follow-text">
+<p class="sw-follow-name">On YouTube</p>
+<p class="sw-follow-line">Every video is there first.</p>
+</div>
+<a class="sw-btn sw-btn-ink" href="#main">{{icon bell 16}}Subscribe</a>
+</section>
+</div>
 </aside>
 <div class="sw-watch-about">
 <div class="sw-prose">
 <p>Every receipt from the first month in a new flat, added up on camera. The deposit and the agent are the numbers everyone expects. The surprise was the week of small things after them.</p>
 <p>The spreadsheet from the video is in <a href="#main">the post that goes with it</a>.</p>
 </div>
-<section class="sw-stack sw-stack-2">
+<section>
 <div class="sw-head sw-head-sm">{{icon camera}}<h2 class="sw-head-title">Made with</h2></div>
 <ul class="sw-rows sw-rows-tight">
 <li><a class="sw-row" href="#main"><span class="sw-tile sw-tile-sm">{{icon camera}}</span><span class="sw-row-text"><span class="sw-row-name">The camera on the desk</span></span><span class="sw-row-end">Camera{{icon right 16}}</span></a></li>
 <li><a class="sw-row" href="#main"><span class="sw-tile sw-tile-sm">{{icon mic}}</span><span class="sw-row-text"><span class="sw-row-name">A clip-on microphone</span></span><span class="sw-row-end">Sound{{icon right 16}}</span></a></li>
 </ul>
 </section>
-<div class="sw-share sw-share-end"><span class="sw-share-label">Share</span><button class="sw-btn sw-btn-sm" type="button">{{icon link 16}}<span>Copy link</span></button><a class="sw-btn sw-btn-sm sw-btn-icon" href="#main" aria-label="Share on X">{{brand x 16}}</a><a class="sw-btn sw-btn-sm sw-btn-icon" href="#main" aria-label="Share on WhatsApp">{{brand whatsapp 16}}</a></div>
+<section>
+<div class="sw-head sw-head-sm">{{icon talk}}<h2 class="sw-head-title">Comments</h2><span class="sw-count">2</span><a class="sw-more" href="#main">{{icon enter 16}}Sign in to write</a></div>
+<ul class="sw-comments">
+<li class="sw-comment"><span class="sw-face" aria-hidden="true">A</span><div><p class="sw-comment-who"><b>Anna</b><time datetime="2026-11-05">5 Nov</time></p><div class="sw-comment-says"><p>The week of small things is the part nobody warned us about. We are doing the same sum next month.</p></div></div></li>
+<li class="sw-comment"><span class="sw-face" aria-hidden="true">M</span><div><p class="sw-comment-who"><b>Marek</b><time datetime="2026-11-04">4 Nov</time></p><div class="sw-comment-says"><p>Is the agent's fee in the total, or on top of it?</p></div></div></li>
+</ul>
+</section>
+{{share}}
 </div>
-<aside class="sw-watch-after sw-ad sw-ad-leaderboard" aria-label="Advert"><span class="sw-ad-says">Advert</span><div class="sw-ad-slot"><span>Leaderboard</span><small>728 by 90</small></div></aside>
+<div class="sw-watch-after">{{ad leaderboard}}</div>
 <section class="sw-watch-after" aria-label="More to watch">
 <div class="sw-head">{{icon play}}<h2 class="sw-head-title">More to watch</h2><a class="sw-more" href="#main">All videos{{icon right 16}}</a></div>
 <div class="sw-grid-3">
-<a class="sw-card" href="#main"><span class="sw-card-pic"><img src="/assets/photos/desk-coffee.jpg" alt="A desk with a cup of coffee and a notebook" width="1600" height="1067" loading="lazy"></span><span><span class="sw-card-name">Coffee before code</span><span class="sw-card-notes"><span>Video</span><span>9 min</span></span></span></a>
-<a class="sw-card" href="#main"><span class="sw-card-pic"><img src="/assets/photos/camera-street.jpg" alt="A camera held up in a street" width="1600" height="1067" loading="lazy"></span><span><span class="sw-card-name">One lens for a year</span><span class="sw-card-notes"><span>Video</span><span>14 min</span></span></span></a>
-<a class="sw-card" href="#main"><span class="sw-card-pic"><img src="/assets/photos/canal-evening.jpg" alt="A canal at dusk between two rows of houses" width="1600" height="1067" loading="lazy"></span><span><span class="sw-card-name">Blue hour by the canal</span><span class="sw-card-notes"><span>Video</span><span>6 min</span></span></span></a>
+<a class="sw-card" href="#main"><span class="sw-card-pic"><img src="/assets/photos/canal-town.jpg" alt="Houses along a canal with small boats" width="1600" height="1067" loading="lazy"></span><span><span class="sw-card-name">A flat in two weeks</span><span class="sw-card-notes"><span>14:06</span><span>9 Oct 2026</span></span></span></a>
+<a class="sw-card" href="#main"><span class="sw-card-pic"><img src="/assets/photos/camera-street.jpg" alt="A camera held up in a street" width="1600" height="1067" loading="lazy"></span><span><span class="sw-card-name">One lens for a year</span><span class="sw-card-notes"><span>14:00</span><span>18 Sep 2026</span></span></span></a>
+<a class="sw-card" href="#main"><span class="sw-card-pic"><img src="/assets/photos/mountain-road.jpg" alt="A road bending along the side of a mountain" width="1600" height="1067" loading="lazy"></span><span><span class="sw-card-name">Two hours for forty kilometres</span><span class="sw-card-notes"><span>9:40</span><span>4 Sep 2026</span></span></span></a>
 </div>
 </section>
 </div>
 </main>
-<footer class="sw-foot"><div class="sw-wrap">
-<div class="sw-foot-end"><span class="sw-mark sw-mark-sm"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span><span>Made by one person.</span><span class="sw-cluster sw-cluster-4"><a href="#main">Privacy</a><a href="#main">Terms</a></span></div>
-</div></footer>
+{{foot short}}
 :::
 
-## What goes where
+The names and comments in the frame are samples.
 
-`sw-watch` is the grid this page is cut on. Its children are named, so the same markup reads in the right order on a phone.
+## What the page holds
 
-| Region | The part | Why it sits there |
-| --- | --- | --- |
-| Above the player | [Breadcrumbs](/components/crumbs/) | On the player's left edge, where the page starts. |
-| First and largest | [Player](/components/player/) | It is what the page is for. Nothing is written on the picture but the one button and the length. |
-| Beside the player | `sw-watch-side`, holding the [chapters](/components/player/) | Looked up while watching, so they are level with the player. With `sw-rail-stick` on the list they stay in view while the words go by. |
-| Under the player | `sw-watch-head`: a [tag](/components/tag/) for the kind, the title, the [byline](/components/byline/) | The title belongs to the picture above it, so nothing comes between them. |
-| Under the title | `sw-watch-about`: [prose](/components/prose/), then what it was made with as [rows](/components/rows/), then [share](/components/share/) | Read after watching, or not at all. On the measure, like any text. |
-| After all of that | `sw-watch-after`: an [advert](/components/advert/), then more to watch as [cards](/components/card/) | They are for a reader who has finished. They run the whole width of the page. |
+1. **The trail**, on the player's left edge, where the page starts.
+2. **The [player](/components/player/)**, first and largest. Nothing is on the picture but the one button and the length.
+3. **Beside it, what is used while watching**: the chapters, level with the player, and under them [the channel](/components/follow/). The pair stays in view while the words go by.
+4. **Under it, the kind, the title and the [byline](/components/byline/)**. Nothing comes between the picture and its title.
+5. **The words**: what the video is about, what it was made with as [rows](/components/rows/), what people wrote back as [comments](/components/comment/), then [share](/components/share/).
+6. **After all of that, across the page**: one [advert](/components/advert/), then more to watch as [cards](/components/card/).
+
+::: shape video
+
+## The cut
+
+`sw-watch` is the grid. Its children are named, so the same markup reads in the right order on a phone. The page is cut the way a post is: the text, a gap and the side, centred, so nothing empty sits beside the words. To give the player more room, set `--sw-split` on it.
 
 ```html
 <div class="sw-watch">
   <nav class="sw-crumbs">…</nav>
   <div class="sw-player">…</div>
   <header class="sw-watch-head">…</header>
-  <aside class="sw-watch-side">…</aside>
+  <aside class="sw-watch-side">
+    <div class="sw-rail sw-rail-stick">chapters, the channel</div>
+  </aside>
   <div class="sw-watch-about">…</div>
-  <section class="sw-watch-after">…</section>
+  <div class="sw-watch-after">an advert</div>
+  <section class="sw-watch-after">more to watch</section>
 </div>
 ```
 
-The page is cut the way a post is: the text, a gap and the side, centred. The player takes the width of the text column, so the words under it fill that column and nothing empty sits beside them. To give the player more room, set `--sw-split` on `sw-watch`, the same knob [the split](/foundations/layout/) reads.
-
-## The rules of this shape
+## Rules
 
 ::: do
-The chapters to the right of the player, level with its top, the time first and then what happens.
+<ol class="sw-chapters ds-fit-sm" aria-label="Chapters">
+<li><a href="#rules" aria-current="true"><time>0:00</time>Why add it up at all</a></li>
+<li><a href="#rules"><time>1:10</time>The deposit and the agent</a></li>
+<li><a href="#rules"><time>3:45</time>The first shop for the kitchen</a></li>
+</ol>
+---
+Chapters beside the player, the time first, the one playing marked.
 :::
 ::: dont
-The chapters under the description, where a reader has to leave the picture to find them.
+<p class="sw-ui sw-quiet ds-fit-sm">0:00 Why add it up at all, 1:10 The deposit and the agent, 3:45 The first shop for the kitchen, 6:20 Things nobody lists.</p>
+---
+Chapters as a line of text in the description, a scroll away from the picture they move.
 :::
-
 ::: do
+{{art video-after}}
+---
 More to watch after the video and its words, across the page, under an advert that says it is one.
 :::
 ::: dont
+{{art video-beside}}
+---
 A column of other videos beside the player. It competes with the one the reader came for, and it pushes the chapters out.
 :::
-
 ::: do
-The picture left alone: a play button in the middle and the length in the corner.
+One ink button on the page: the one that subscribes.
 :::
 ::: dont
-A title, a badge or a mark laid over the poster. The title is directly underneath, in the page's own type.
+Subscribe under the title, again beside the player, and again in a box before the comments.
 :::
-
 ::: do
-What the video was made with as a short list of rows under the description, each with an icon that says what it is.
+What it was made with as two or three rows, each with an icon that says what it is.
 :::
 ::: dont
 A box of products with pictures, prices and stars beside the player.
@@ -132,20 +152,11 @@ A box of products with pictures, prices and stars beside the player.
 
 ## On a phone
 
-Under sixty rem the grid is one column, in the order of the markup:
-
-1. The bar, then the trail.
-2. The player, at the full width of the screen less the padding.
-3. The kind, the title and the byline.
-4. The chapters. They come before the description on a phone, because they are used while the video plays and the description is not.
-5. The description, what it was made with, the share row.
-6. The advert, which becomes the mobile banner, and more to watch, one card to a row and then two.
-
-If a video has more than eight or so chapters, put them in a [fold](/components/fold/) on a phone, so the title is not a screen away from the description.
+One column, in the order of the markup: the trail, the player at the full width, the kind, the title and the byline, then the chapters and the channel, then the words. The chapters come before the description, because they are used while the video plays. The advert becomes the mobile banner. More to watch is one card to a line. Past eight or so chapters, put them in a [fold](/components/fold/). Press **Phone** on the frame above.
 
 ## Related
 
-- [Page shapes](/patterns/page-shapes/).
-- [A short](/patterns/short/), the upright one, which has a different shape.
-- [A list of things](/patterns/list/), for the page of all videos.
-- [Player](/components/player/), [card](/components/card/), [rows](/components/rows/), [advert](/components/advert/).
+- [The videos page](/patterns/videos/): where this one is found.
+- [A series and an episode](/patterns/series/): the same page with the run of episodes in place of the chapters.
+- [A short](/patterns/short/): the upright one, which has a different shape.
+- [Player](/components/player/), [follow](/components/follow/), [comment](/components/comment/), [card](/components/card/), [advert](/components/advert/).

@@ -1,13 +1,23 @@
-/* Chart. A few numbers drawn so they can be compared: bars, a line, and a small line that sits beside
-   a figure. Ink and grey only. Every number is also written out, beside its mark or in the table
-   under the chart, so nothing is said by the drawing alone.
-   One series is ink. A second is grey and dashed. There is no third: split the chart in two. */
+/* Chart. A few numbers drawn so they can be compared. Six forms, and no more: bars lying down for
+   amounts of different things, columns for one thing over a few periods, a line for one thing over
+   many, a small line beside a figure, a whole cut into its parts, and a grid of squares for when.
+   Ink and grey only. One series is the subject and is ink; what it is compared with is grey, and has
+   a different mark as well (a dashed line), so the two are told apart by more than a shade.
+   Every number is also written out: at the end of its mark, under the pointer or the keyboard, and in
+   the table folded under the chart. Nothing is said by the drawing alone. */
 @layer sw.parts {
 	.sw-chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-4); min-width: 0; }
 	/* what the chart shows, said in words first */
 	.sw-chart > figcaption { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.125rem; }
-	.sw-chart > figcaption > b { font-size: var(--sw-size-body); font-weight: var(--sw-weight-strong); line-height: 1.3; letter-spacing: -0.01em; }
+	.sw-chart > figcaption:first-child { margin-top: 0; }
+	.sw-chart > figcaption > b { font-size: var(--sw-size-body); font-weight: var(--sw-weight-strong); line-height: 1.3; letter-spacing: -0.01em; color: var(--sw-ink); }
 	.sw-chart > figcaption > span { font-size: var(--sw-size-small); line-height: 1.45; color: var(--sw-ink-3); text-wrap: pretty; }
+	/* the table of the same numbers, folded under the drawing: it needs no rule over it here */
+	.sw-chart > details.sw-fold { border: 0; }
+	.sw-chart > .sw-fold > summary { justify-content: flex-start; gap: 0.375rem; width: fit-content; padding: 0; font-size: var(--sw-size-small); color: var(--sw-ink-2); }
+	.sw-chart > .sw-fold > summary:hover { color: var(--sw-ink); }
+	.sw-chart > .sw-fold > summary > .sw-icon { width: 1rem; height: 1rem; }
+	.sw-chart > .sw-fold > div { max-width: none; padding: var(--sw-space-3) 0 0; }
 
 	/* ---- bars: a name, a thin bar from the left, and its number at the bar's end.
 	   Each row gives its value as --v, out of --of on the list (a hundred when it is not given). */
@@ -15,14 +25,29 @@
 	.sw-bars > li { display: grid; grid-template-columns: var(--sw-bars-name, 6.5rem) minmax(0, 1fr); align-items: center; gap: var(--sw-space-3); margin-inline: -0.5rem; padding: 0.3125rem 0.5rem; border-radius: var(--sw-radius-1); transition: background-color var(--sw-time-2); }
 	.sw-bars > li:hover { background: var(--sw-soft); }
 	.sw-bars-name { overflow: hidden; font-size: var(--sw-size-ui); color: var(--sw-ink-2); text-overflow: ellipsis; white-space: nowrap; }
-	.sw-bars-bar { display: flex; align-items: center; gap: var(--sw-space-2); min-width: 0; padding-right: 2.75rem; }
+	/* --sw-bars-end is the room kept at the right for the number of the longest bar */
+	.sw-bars-bar { display: flex; align-items: center; gap: var(--sw-space-2); min-width: 0; padding-right: var(--sw-bars-end, 3rem); }
 	.sw-bars-bar > i { flex: none; width: calc(var(--v) / var(--of) * 100%); min-width: 2px; height: 0.875rem; border-radius: 0 var(--sw-radius-1) var(--sw-radius-1) 0; background: var(--sw-ink); }
-	.sw-bars-bar > b { flex: none; margin-right: -2.75rem; font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); font-variant-numeric: tabular-nums; }
+	.sw-bars-bar > b { flex: none; margin-right: calc(var(--sw-bars-end, 3rem) * -1); font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); font-variant-numeric: tabular-nums; }
 	/* a row that is there to be compared against, not looked at: grey */
 	.sw-bars > li[data-sw-quiet] .sw-bars-bar > i { background: var(--sw-ink-3); }
 
-	/* ---- a line: the scale up the left, the plot, the labels along the foot */
-	.sw-plot { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: var(--sw-plot-height, 13rem) auto; gap: var(--sw-space-2) 0.625rem; padding: var(--sw-space-2) 3.25rem 0 0; }
+	/* ---- columns: one thing counted over a few periods, a week of days or a year of months. A bar
+	   standing on a line, its number on its cap and its name under it. Past twelve of them, draw a line. */
+	.sw-cols { --of: 100; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+	.sw-cols > li { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--sw-cols-height, 9rem) auto; gap: 0.4375rem; min-width: 0; }
+	/* the bar stands on the foot of this box; the number sits on the bar */
+	.sw-cols-bar { display: flex; flex-direction: column-reverse; align-items: center; gap: 0.3125rem; min-width: 0; border-bottom: var(--sw-line-width) solid var(--sw-line); }
+	.sw-cols-bar > i { flex: none; width: min(100% - 0.25rem, 1rem); height: calc(var(--v) / var(--of) * (100% - 1.5rem)); min-height: 2px; border-radius: var(--sw-radius-1) var(--sw-radius-1) 0 0; background: var(--sw-ink); transition: background-color var(--sw-time-2); }
+	.sw-cols-bar > b { flex: none; font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
+	.sw-cols-name { overflow: hidden; font-size: var(--sw-size-caption); line-height: 1.3; color: var(--sw-ink-3); text-align: center; white-space: nowrap; }
+	.sw-cols > li[data-sw-quiet] .sw-cols-bar > i { background: var(--sw-ink-3); }
+	.sw-cols > li[data-sw-quiet] .sw-cols-bar > b { font-weight: var(--sw-weight-body); color: var(--sw-ink-2); }
+
+	/* ---- a line: the scale up the left, the plot, the labels along the foot.
+	   --sw-plot-end is the room kept at the right for the names of the lines. --sw-plot-height is how
+	   tall the plot stands; on a phone it is never taller than it is wide, or the line turns to teeth. */
+	.sw-plot { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: min(var(--sw-plot-height, 13rem), 60vw) auto; gap: var(--sw-space-2) 0.625rem; padding: var(--sw-space-2) var(--sw-plot-end, 3.25rem) 0 0; }
 	.sw-plot-y { position: relative; min-width: 1.5rem; font-size: var(--sw-size-caption); color: var(--sw-ink-3); font-variant-numeric: tabular-nums; }
 	.sw-plot-y > span { position: absolute; right: 0; bottom: var(--y); line-height: 1; translate: 0 50%; }
 	.sw-plot-area { position: relative; }
@@ -31,23 +56,86 @@
 	.sw-plot-grid { stroke: var(--sw-line); stroke-width: 1; }
 	.sw-plot-line { stroke: var(--sw-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 	/* the second series: grey, and dashed, so it is told apart by more than its shade */
-	.sw-plot-line-2 { stroke: var(--sw-ink-3); stroke-dasharray: 5 4; }
+	.sw-plot-line-2 { stroke: var(--sw-ink-3); stroke-width: 1.5; stroke-dasharray: 5 4; }
 	/* each line is named where it ends, so no key is needed for two */
 	.sw-plot-end { position: absolute; left: 100%; bottom: var(--y); margin-left: 0.625rem; font-size: var(--sw-size-small); font-weight: var(--sw-weight-strong); font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; translate: 0 50%; }
-	.sw-plot-end-2 { color: var(--sw-ink-3); }
-	/* the points: nothing at rest, a mark and its number under the pointer or the keyboard */
-	.sw-plot-points > li { position: absolute; left: var(--x); top: 0; bottom: 0; width: 1.75rem; margin-left: -0.875rem; outline: 0; }
-	.sw-plot-points > li::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: var(--sw-line-width); background: var(--sw-ink-3); opacity: 0; }
-	.sw-plot-points i { position: absolute; left: 50%; bottom: var(--y); width: 0.625rem; height: 0.625rem; margin: 0 0 -0.3125rem -0.3125rem; border: var(--sw-ring) solid var(--sw-bg); border-radius: var(--sw-radius-pill); background: var(--sw-ink); opacity: 0; }
-	.sw-plot-points b { position: absolute; left: calc(50% + 0.75rem); bottom: calc(var(--y) + 0.75rem); z-index: 1; display: grid; gap: 0.0625rem; padding: 0.4375rem 0.6875rem; border-radius: var(--sw-radius-1); background: var(--sw-ink); color: var(--sw-bg); font-size: var(--sw-size-caption); font-weight: 500; line-height: 1.3; white-space: nowrap; opacity: 0; pointer-events: none; }
-	.sw-plot-points b > span { font-size: var(--sw-size-ui); font-weight: var(--sw-weight-title); font-variant-numeric: tabular-nums; }
-	.sw-plot-points > li[data-sw-left] b { left: auto; right: calc(50% + 0.75rem); }
+	.sw-plot-end-2 { font-weight: var(--sw-weight-body); color: var(--sw-ink-3); }
+
+	/* the points: nothing at rest; under the pointer or the keyboard, a rule down the plot, a mark on
+	   each line and the numbers. The points share the width between them, so the nearest one answers
+	   wherever the pointer is: nobody has to land on a line two pixels thick. */
+	.sw-plot-points { position: absolute; inset: 0; display: flex; }
+	.sw-plot-points > li { --sw-plot-at: 50%; position: relative; flex: 1 1 0; min-width: 0; outline: 0; }
+	.sw-plot-points > li:first-child { --sw-plot-at: 0%; flex-grow: 0.5; }
+	.sw-plot-points > li:last-child { --sw-plot-at: 100%; flex-grow: 0.5; }
+	.sw-plot-points > li:only-child { --sw-plot-at: 50%; }
+	.sw-plot-points > li::before { content: ''; position: absolute; left: var(--sw-plot-at); top: 0; bottom: 0; width: var(--sw-line-width); margin-left: calc(var(--sw-line-width) / -2); background: var(--sw-ink-3); opacity: 0; }
+	.sw-plot-points i { position: absolute; left: var(--sw-plot-at); bottom: var(--y); width: 0.625rem; height: 0.625rem; margin: 0 0 -0.3125rem -0.3125rem; border: var(--sw-ring) solid var(--sw-bg); border-radius: var(--sw-radius-pill); background: var(--sw-ink); opacity: 0; }
+	/* a second mark, on the line it is compared with: it reads --y2 */
+	.sw-plot-points i + i { bottom: var(--y2); background: var(--sw-ink-3); }
+	/* the numbers: when it was in small print, then a row for each line, the number first. They stand
+	   above the point and to one side of it, and never higher than the plot, so they cover no caption. */
+	.sw-plot-points b { position: absolute; left: calc(var(--sw-plot-at) + 0.75rem); bottom: min(calc(var(--y) + 0.75rem), calc(100% - 4.25rem)); z-index: 1; display: grid; gap: 0.1875rem; padding: 0.4375rem 0.6875rem; border-radius: var(--sw-radius-1); background: var(--sw-ink); color: var(--sw-bg); font-size: var(--sw-size-caption); font-weight: 500; line-height: 1.3; white-space: nowrap; opacity: 0; pointer-events: none; }
+	.sw-plot-points b > span { display: flex; align-items: baseline; gap: 0.375rem; font-size: var(--sw-size-ui); font-weight: var(--sw-weight-title); font-variant-numeric: tabular-nums; }
+	.sw-plot-points b > span > small { font-size: var(--sw-size-caption); font-weight: 500; }
+	/* with two lines, each row starts with a stroke of its line: whole for the first, broken for the second */
+	.sw-plot-points b > span:not(:only-of-type)::before { content: ''; align-self: center; flex: none; width: 0.875rem; border-top: var(--sw-ring) solid currentColor; }
+	.sw-plot-points b > span + span::before { border-top-style: dashed; }
+	.sw-plot-points > li[data-sw-left] b { left: auto; right: calc(100% - var(--sw-plot-at) + 0.75rem); }
 	.sw-plot-points > li:is(:hover, :focus-visible)::before, .sw-plot-points > li:is(:hover, :focus-visible) :is(i, b) { opacity: 1; }
 	.sw-plot-x { grid-column: 2; position: relative; height: 1rem; font-size: var(--sw-size-caption); color: var(--sw-ink-3); }
 	.sw-plot-x > span { position: absolute; left: var(--x); white-space: nowrap; translate: -50% 0; }
+	/* the first and the last label keep inside the plot */
+	.sw-plot-x > span:first-child { translate: 0 0; }
+	.sw-plot-x > span:last-child { translate: -100% 0; }
+	/* on a phone every other label along the foot is left out, so that two never touch */
+	@media (max-width: 30rem) {
+		.sw-plot-x > span:nth-child(even):not(:last-child) { display: none; }
+	}
 
 	/* ---- a small line beside a figure: which way it has been going, and nothing more exact */
 	.sw-spark { position: relative; display: inline-block; width: var(--sw-spark-width, 5rem); height: 1.5rem; vertical-align: middle; }
 	.sw-spark > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 	.sw-spark path { fill: none; stroke: var(--sw-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+	/* ---- a whole and its parts, without a pie: one bar, cut where each part ends, and each part
+	   named under its own piece. A part's share of the width is its --v. Two to four parts. */
+	.sw-whole { display: flex; gap: 0.125rem; }
+	.sw-whole > li { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; flex: var(--v) 1 0px; min-width: 0; font-size: var(--sw-size-small); line-height: 1.35; }
+	.sw-whole > li > i { height: 0.875rem; margin-bottom: 0.5rem; background: var(--sw-ink); }
+	.sw-whole > li:first-child > i { border-radius: var(--sw-radius-1) 0 0 var(--sw-radius-1); }
+	.sw-whole > li:last-child > i { border-radius: 0 var(--sw-radius-1) var(--sw-radius-1) 0; }
+	.sw-whole > li:only-child > i { border-radius: var(--sw-radius-1); }
+	.sw-whole-name { color: var(--sw-ink-2); white-space: nowrap; }
+	.sw-whole > li > b { font-size: var(--sw-size-ui); font-weight: var(--sw-weight-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
+	/* the last part's words end where the bar ends, so a narrow last part cannot push them off the page */
+	.sw-whole > li:last-child:not(:first-child) { justify-items: end; }
+	.sw-whole > li:last-child:not(:first-child) > i { justify-self: stretch; }
+	/* a part that is there for comparison is grey; what is left over, the unused part of a limit, is the soft ground */
+	.sw-whole > li[data-sw-quiet] > i { background: var(--sw-ink-3); }
+	.sw-whole > li[data-sw-rest] > i { background: var(--sw-soft-2); }
+
+	/* ---- when: a grid of squares, a row for each day and a column for each stretch of hours, each
+	   square a step of grey for how much. It is a real table, so each square has its number in it.
+	   The numbers show when the pointer or the keyboard is on the grid; the largest is always shown. */
+	.sw-heat { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-2); }
+	.sw-heat table { width: calc(100% + 0.25rem); border-collapse: separate; border-spacing: 0.125rem; table-layout: fixed; margin: -0.125rem; font-size: var(--sw-size-caption); line-height: 1; font-variant-numeric: tabular-nums; }
+	.sw-heat th { padding: 0; font-weight: var(--sw-weight-body); color: var(--sw-ink-3); text-align: left; white-space: nowrap; }
+	.sw-heat thead th { padding-bottom: 0.25rem; }
+	.sw-heat abbr { text-decoration: none; }
+	.sw-heat tr > :first-child { width: 2.5rem; }
+	.sw-heat thead td { height: auto; background: none; }
+	.sw-heat td { height: 1.75rem; padding: 0; border-radius: 0.25rem; background: var(--sw-soft); color: var(--sw-ink); font-weight: var(--sw-weight-strong); text-align: center; }
+	.sw-heat td > span { opacity: 0; transition: opacity var(--sw-time-2); }
+	.sw-heat:is(:hover, :focus-visible) td > span, .sw-heat td[data-sw-top] > span { opacity: 1; }
+	/* the five steps, from nothing to the most: ink let into the soft ground a step at a time */
+	.sw-heat [data-sw-step='1'] { background: color-mix(in srgb, var(--sw-ink) 16%, var(--sw-soft)); }
+	.sw-heat [data-sw-step='2'] { background: color-mix(in srgb, var(--sw-ink) 38%, var(--sw-soft)); }
+	.sw-heat [data-sw-step='3'] { background: color-mix(in srgb, var(--sw-ink) 64%, var(--sw-soft)); color: var(--sw-bg); }
+	.sw-heat [data-sw-step='4'] { background: var(--sw-ink); color: var(--sw-bg); }
+	/* which shade is more, said once under the grid */
+	.sw-heat-key { display: flex; align-items: center; justify-content: flex-end; gap: 0.1875rem; font-size: var(--sw-size-caption); color: var(--sw-ink-3); }
+	.sw-heat-key > i { width: 0.75rem; height: 0.75rem; border-radius: 0.1875rem; background: var(--sw-soft); }
+	.sw-heat-key > i:first-of-type { margin-left: 0.375rem; }
+	.sw-heat-key > i:last-of-type { margin-right: 0.375rem; }
 }

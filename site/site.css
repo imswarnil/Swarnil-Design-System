@@ -79,8 +79,14 @@ body > main, .ds-shell { flex: 1; }
 .ds-rule-dont .ds-rule-label { border-top-style: dashed; border-top-color: var(--sw-ink-3); }
 .ds-rule-says { font-size: var(--sw-size-ui); line-height: 1.5; color: var(--sw-ink-2); }
 .ds-rule-says > * + * { margin-top: 0.5rem; }
+.ds-rule-says a { color: var(--sw-ink); text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: 0.2em; }
 .ds-rule-says code { padding: 0.125em 0.375em; border-radius: var(--sw-radius-1); background: var(--sw-soft); font: 0.875em var(--sw-mono); color: var(--sw-ink); }
 .ds-rule > .ds-stage { order: -1; }
+/* a pair that shows something shares its lines: the two stages are one height, and the labels and the words under them start level */
+.ds-rules:has(.ds-stage) > .ds-rule { grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--sw-space-3); }
+.ds-rules:has(.ds-stage) > .ds-rule > .ds-stage { grid-row: 1; order: 0; }
+.ds-rules:has(.ds-stage) > .ds-rule > .ds-rule-label { grid-row: 2; }
+.ds-rules:has(.ds-stage) > .ds-rule > .ds-rule-says { grid-row: 3; }
 
 /* ---- tokens, and the classes a stylesheet defines */
 .ds-swatch { display: inline-flex; overflow: hidden; width: 3rem; height: 1.75rem; border-radius: 0.5rem; box-shadow: inset 0 0 0 var(--sw-line-width) color-mix(in srgb, var(--sw-ink) 14%, transparent); vertical-align: middle; }
@@ -180,8 +186,9 @@ body > main, .ds-shell { flex: 1; }
 	.ds-curves .ds-run > i { animation: ds-run 1.4s both; }
 	.ds-times .ds-run > i { animation: ds-run both var(--sw-ease); }
 	[data-ds-curves] > li:hover .ds-run > i { animation-name: ds-run-again; }
-	@keyframes ds-run { from { margin-left: 0; } to { margin-left: calc(100% - 0.625rem); } }
-	@keyframes ds-run-again { from { margin-left: 0; } to { margin-left: calc(100% - 0.625rem); } }
+	/* it stops a little short of the end of its track, so a curve that goes past where it lands has room to */
+	@keyframes ds-run { from { margin-left: 0; } to { margin-left: calc(88% - 0.625rem); } }
+	@keyframes ds-run-again { from { margin-left: 0; } to { margin-left: calc(88% - 0.625rem); } }
 }
 
 /* ---- the stand-in a motion page moves about: an ink plate with a few words on it */

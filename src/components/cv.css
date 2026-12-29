@@ -1,6 +1,7 @@
 /* Resume. A working life on one page, read in a minute and then printed. The name and where to
-   find the person are at the top, side by side. Under that, two columns: the years on one joined
-   line, and beside them what somebody would glance at. The side column has no ground behind it.
+   find the person are at the top, side by side. Under that, two columns: work on one joined line
+   and study on another, and beside them what somebody would glance at: skills as a cloud,
+   languages as bars, certificates as small sheets. The side column has no ground behind it.
    On paper it is one sheet, with nothing of the site round it. */
 @layer sw.parts {
 	.sw-cv { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-6); width: min(100% - 2 * var(--sw-pad), 66rem); margin-inline: auto; }
@@ -29,14 +30,32 @@
 	.sw-cv-list b { display: block; font-weight: var(--sw-weight-strong); }
 	.sw-cv-list small { display: block; font-size: var(--sw-size-small); color: var(--sw-ink-3); }
 
+	/* the row that asks for work, on a page that leads here: after everything a project has to say, or
+	   at the foot of a page about the person. A few words at the start, the buttons at the end, a
+	   hairline above and below. It is a line of the page, never a box on it, never the last thing in
+	   a sidebar. */
+	.sw-cv-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sw-space-4) var(--sw-space-6); padding-block: var(--sw-space-5); border-block: var(--sw-line-width) solid var(--sw-line); }
+	.sw-cv-ask > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; flex: 1 1 16rem; min-width: 0; }
+	.sw-cv-ask-title { display: flex; align-items: center; gap: var(--sw-space-2); font-size: var(--sw-size-h3); font-weight: var(--sw-weight-title); line-height: 1.3; letter-spacing: -0.015em; }
+	.sw-cv-ask-title > .sw-icon { color: var(--sw-ink-2); }
+	.sw-cv-ask-line { max-width: 26rem; font-size: var(--sw-size-ui); line-height: 1.45; color: var(--sw-ink-2); text-wrap: pretty; }
+
 	@media print {
 		@page { size: A4; margin: 14mm; }
-		.sw-cv { width: 100%; gap: var(--sw-space-5); font-size: 10.5pt; }
-		.sw-cv-cols { grid-template-columns: minmax(0, 1fr) 13.5rem; gap: var(--sw-space-5) var(--sw-space-6); }
+		/* paper is smaller than a window, so the whole sheet is set a step smaller and a working life
+		   still fits one side of it */
+		:root:has(.sw-cv) { font-size: 81.25%; }
+		.sw-cv { width: 100%; gap: var(--sw-space-5); padding-block: 0; font-size: 10.5pt; }
+		.sw-cv-cols { grid-template-columns: minmax(0, 1fr) 15.5rem; gap: var(--sw-space-5) var(--sw-space-6); }
 		.sw-cv-main, .sw-cv-side { gap: var(--sw-space-5); }
 		.sw-cv-name { font-size: 22pt; }
 		.sw-cv a { text-decoration: none; }
-		.sw-cv .sw-timeline > li, .sw-cv .sw-cv-list > li { break-inside: avoid; }
+		.sw-cv :is(.sw-timeline > li, .sw-cv-list > li, .sw-meter) { break-inside: avoid; }
+		/* a bar is a ground, and so is the line that joins the years: grounds are left off paper unless asked for */
+		.sw-cv :is(.sw-meter-bar, .sw-meter-steps > li, .sw-meter > progress, .sw-timeline > li::before) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+		/* what belongs to the screen is left off the sheet without being asked: the site round the
+		   resume, and inside it the trail, the buttons and the share row */
+		:root:has(.sw-cv) :is(.sw-skip, .sw-bar, .sw-foot), .sw-cv :is(.sw-crumbs, .sw-btns, .sw-share, .sw-cv-ask) { display: none; }
 	}
 }
 

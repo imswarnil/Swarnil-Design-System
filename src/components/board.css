@@ -1,7 +1,8 @@
 /* Board. Notes people left, pinned up on a ground that is wider and taller than its frame, so you
-   move about on it: it scrolls both ways, by touch, by wheel, and by the arrow keys once the
-   keyboard is on it. The notes are not in tidy rows on purpose. The same notes can be read as a
-   plain list, and the switch that does it needs no script. */
+   move about on it. With no script it scrolls both ways, by touch, by wheel, and by the arrow keys
+   once the keyboard is on it. With the system's script it is a canvas: hold it and drag, zoom in and
+   out, or let it fill the screen. The notes are not in tidy rows on purpose. The same notes can be
+   read as a plain list, and the switch that does it needs no script. */
 @layer sw.parts {
 	.sw-board { position: relative; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; height: var(--sw-board-h, 27rem); border-radius: var(--sw-radius-3); background-color: var(--sw-soft); background-image: linear-gradient(var(--sw-line) var(--sw-line-width), transparent var(--sw-line-width)), linear-gradient(90deg, var(--sw-line) var(--sw-line-width), transparent var(--sw-line-width)); background-size: 2rem 2rem; background-attachment: local; }
 	.sw-board-in { display: grid; grid-template-columns: repeat(var(--sw-board-cols, 5), 16rem); align-items: start; gap: var(--sw-space-6) var(--sw-space-6); width: max-content; padding: var(--sw-space-7) var(--sw-space-7) var(--sw-space-8); }
@@ -23,25 +24,47 @@
 	.sw-board-in > :nth-child(4n + 4) { rotate: 1.5deg; margin-top: 1.75rem; }
 	.sw-board-in > :nth-child(3n) { margin-left: 1rem; }
 
+	/* the frame may be narrower than the sheet it holds: as a flex or grid item it would otherwise be as wide as every note side by side */
+	.sw-board-frame { min-width: 0; }
 	/* the line above the board: what it is, how to move, and the switch */
 	.sw-board-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sw-space-2) var(--sw-space-5); margin-bottom: var(--sw-space-3); font-size: var(--sw-size-small); color: var(--sw-ink-3); }
+	/* how to hold it is said only once the script has hold of it, and only where there is room to say it */
+	.sw-board-hint { display: none; }
+	.sw-board-hint > .sw-icon { display: inline-block; width: 0.875rem; height: 0.875rem; margin-right: 0.3125rem; vertical-align: -0.125rem; }
+	@media (min-width: 40rem) { .sw-board-frame:has(.sw-board[data-sw-board-on]) .sw-board-hint { display: inline; } }
 
-	/* how to move it is said only where there is room to say it */
-	@media (max-width: 39.99rem) { .sw-board-hint { display: none; } }
+	/* ---- with the system's script the board is a canvas. Nothing scrolls: the sheet is moved and
+	   scaled by three numbers the script keeps on the board, and the squared ground goes with it.
+	   The wheel is handed back to the page, which is why it no longer holds on to an overscroll. */
+	.sw-board[data-sw-board-on] { overflow: hidden; overscroll-behavior: auto; touch-action: none; user-select: none; cursor: grab; background-attachment: scroll; background-position: var(--sw-board-x, 0px) var(--sw-board-y, 0px); background-size: calc(2rem * var(--sw-board-zoom, 1)) calc(2rem * var(--sw-board-zoom, 1)); }
+	.sw-board[data-sw-board-on] > .sw-board-in { transform-origin: 0 0; translate: var(--sw-board-x, 0px) var(--sw-board-y, 0px); scale: var(--sw-board-zoom, 1); }
+	.sw-board[data-sw-held] { cursor: grabbing; }
+
+	/* the controls: zoom out, how far in it is (press it for 100 per cent), zoom in, fill the screen.
+	   One small pill in the corner, in the page's colour with a hairline. Drawn only when the script is there to answer them. */
+	.sw-board-tools { display: none; }
+	.sw-board[data-sw-board-on] > .sw-board-tools { position: absolute; right: var(--sw-space-3); bottom: var(--sw-space-3); z-index: 1; display: flex; align-items: center; gap: 0.125rem; padding: 0.1875rem; border: var(--sw-line-width) solid var(--sw-line); border-radius: var(--sw-radius-pill); background: var(--sw-bg); cursor: auto; }
+	.sw-board-level { min-width: 3.375rem; padding-inline: 0.5rem; font-variant-numeric: tabular-nums; }
+	/* the last button carries two marks, and shows the one for where it would take you */
+	.sw-board-tools [aria-pressed='false'] > .sw-icon + .sw-icon, .sw-board-tools [aria-pressed='true'] > .sw-icon:has(+ .sw-icon) { display: none; }
+
+	/* filling the screen: the browser does it where it will, and where it will not the board is pinned over the page */
+	.sw-board:fullscreen { border-radius: 0; }
+	.sw-board[data-sw-full] { position: fixed; inset: 0; z-index: var(--sw-z-top); width: auto; height: auto; border-radius: 0; }
+	.sw-board:is(:fullscreen, [data-sw-full]) > .sw-board-tools { right: var(--sw-space-5); bottom: var(--sw-space-5); }
 
 	/* read as a list: a tick box with data-sw-board-list anywhere inside the frame turns the board into rows */
-	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board { height: auto; overflow: visible; border-radius: 0; background: none; }
-	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board-in { grid-template-columns: minmax(0, 1fr); gap: 0; width: auto; padding: 0; }
+	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board { height: auto; overflow: visible; border-radius: 0; background: none; touch-action: auto; user-select: auto; cursor: auto; }
+	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board-in { grid-template-columns: minmax(0, 1fr); gap: 0; width: auto; padding: 0; translate: none; scale: none; }
 	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board-note { rotate: none; margin: 0; padding: var(--sw-space-4) 0; border: 0; border-top: var(--sw-line-width) solid var(--sw-line); border-radius: 0; background: none; color: inherit; color-scheme: inherit; }
 	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board-note > :is(img, video) { width: min(100%, 20rem); }
 	/* a note that keeps a ground of its own in the list keeps some room round its words */
 	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board-note.sw-flip { margin-block: var(--sw-space-3); padding: var(--sw-space-4); border-radius: var(--sw-radius-2); }
-	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board-hint { display: none; }
-}
+	.sw-board-frame:has([data-sw-board-list]:checked) :is(.sw-board-hint, .sw-board-tools) { display: none; }
 
-/* with the system's script a mouse can take hold of the board */
-@layer sw.parts {
-	.sw-board { cursor: grab; }
-	.sw-board[data-sw-held] { cursor: grabbing; user-select: none; }
-	.sw-board-frame:has([data-sw-board-list]:checked) .sw-board { cursor: auto; }
+	/* a step taken with a button or a key is eased. A drag, a pinch and the wheel are not: they follow the hand. */
+	@media (prefers-reduced-motion: no-preference) {
+		.sw-board[data-sw-eased] { transition: background-position var(--sw-time-3) var(--sw-ease), background-size var(--sw-time-3) var(--sw-ease); }
+		.sw-board[data-sw-eased] > .sw-board-in { transition: translate var(--sw-time-3) var(--sw-ease), scale var(--sw-time-3) var(--sw-ease); }
+	}
 }

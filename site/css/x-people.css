@@ -1,0 +1,20 @@
+/* Dress for the pages about widgets, sidebars and people. Nothing here is part of the system. */
+
+/* A widget shown where it lives: a piece of a page on the left, the rail on the right. The page is
+   real and said quietly, because the rail is what the example is about. */
+.ds-beside { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-6) var(--sw-space-7); align-items: start; width: 100%; text-align: left; }
+.ds-beside > * { min-width: 0; }
+@media (min-width: 44rem) { .ds-beside { grid-template-columns: minmax(0, 1fr) 17.5rem; } }
+.ds-beside-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-3); align-content: start; font-size: var(--sw-size-ui); line-height: 1.6; color: var(--sw-ink-3); }
+.ds-beside-page > :first-child { font-size: var(--sw-size-h2); font-weight: var(--sw-weight-title); line-height: 1.2; letter-spacing: -0.025em; color: var(--sw-ink-2); text-wrap: balance; }
+.ds-beside-page > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--sw-radius-2); }
+/* a rail on its own in a rule's stage */
+.ds-rail { width: min(100%, 17.5rem); text-align: left; }
+
+/* how a page with a rail is cut, drawn: the text, a gap, the rail */
+.ds-cut { display: flex; justify-content: center; gap: 7%; width: 100%; height: 7.5rem; padding: 0 var(--sw-space-2); }
+.ds-cut > span { display: grid; place-items: center; border-radius: var(--sw-radius-2); background: var(--sw-soft-2); font-size: var(--sw-size-small); color: var(--sw-ink-2); }
+.ds-cut > :first-child { flex: 0 0 48%; }
+.ds-cut > :last-child { flex: 0 0 24%; }
+.ds-cut-apart { justify-content: space-between; }
+.ds-cut-apart > :first-child { flex-basis: 36%; }

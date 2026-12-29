@@ -5,6 +5,8 @@ order: 50
 icon: terminal
 ---
 
+::: art mcp-asks
+
 ## What it is
 
 A tool that speaks the Model Context Protocol can be given this system as something to ask questions of, the way it is given a file system or a database. It asks for the rule sheet, looks up a part before using it, and checks its own CSS before it says it is done.

@@ -14,15 +14,21 @@ icon: quote
 </figure>
 :::
 
-## When to use it
-
-For words that are somebody else's and are worth setting apart: a line from a book, something a person said to you, a sentence from a letter.
-
-It is not for making your own sentence look important. If the words are yours and they matter, they are already in the text.
+For words that are somebody else's and worth setting apart. It is not for making your own sentence look important: if the words are yours and they matter, they are already in the text.
 
 ## The shape of it
 
-A `<figure>` holding a `<blockquote>` and a `<figcaption>`. A rule of ink runs down the left. The words are one size up from the text, in ink. Underneath, in small print, who said them and where.
+::: anatomy column
+<figure class="sw-quote ds-fit-lg ds-fit-mid">
+<blockquote><p>We took the fourth flat we saw. We only knew it was the right one after the eleventh.</p></blockquote>
+<figcaption class="sw-quote-by"><span class="sw-face sw-face-sm" aria-hidden="true">M</span><b>Marek</b><span>in a letter</span></figcaption>
+</figure>
+---
+.sw-quote | The rule | A line of ink down the left. No quotation marks drawn large, no ground, no box | left
+blockquote | The words | One size up from the text, in ink, exactly as they were said | top
+.sw-quote-by b | Who | The name, in a `cite` or a `b`, with a small face before it when it is a person | bottom
+.sw-quote-by > span:last-child | Where | The book, the year, the letter | bottom
+:::
 
 ```html
 <figure class="sw-quote">
@@ -30,19 +36,6 @@ A `<figure>` holding a `<blockquote>` and a `<figcaption>`. A rule of ink runs d
   <figcaption class="sw-quote-by"><cite>Who said them</cite><span>Where, when</span></figcaption>
 </figure>
 ```
-
-There are no quotation marks drawn large, no ground and no box. The rule and the size already say it is a quotation.
-
-## With a face
-
-When the words are a person's, a small [face](/components/face/) goes before the name: their picture, or their first letter.
-
-::: example column
-<figure class="sw-quote">
-<blockquote><p>We took the fourth flat we saw. We only knew it was the right one after the eleventh.</p></blockquote>
-<figcaption class="sw-quote-by"><span class="sw-face sw-face-sm" aria-hidden="true">M</span><b>Marek</b><span>in a letter</span></figcaption>
-</figure>
-:::
 
 ## The one line a page turns on
 
@@ -55,9 +48,17 @@ When the words are a person's, a small [face](/components/face/) goes before the
 </figure>
 :::
 
-## In running text
+## In a post
 
-Inside [prose](/components/prose/) a plain `<blockquote>` gets the same rule and size without any class. Use the full part when the quotation stands between two sections and needs its source underneath.
+Inside [prose](/components/prose/) a plain `<blockquote>` gets the same rule and size with no class. The full part is for a quotation that stands between two sections and needs its source underneath.
+
+::: example column
+<div class="sw-stack sw-stack-6 ds-fit-lg ds-fit-mid">
+<div class="sw-prose"><p>By the fourth viewing I had stopped looking at kitchens and started asking one thing of whoever opened the door.</p><blockquote><p>What would you change, if it were yours?</p></blockquote><p>Nobody had the same answer twice, and every answer was about the flat next door.</p></div>
+<figure class="sw-quote"><blockquote><p>We took the fourth flat we saw. We only knew it was the right one after the eleventh.</p></blockquote><figcaption class="sw-quote-by"><span class="sw-face sw-face-sm" aria-hidden="true">M</span><b>Marek</b><span>in a letter</span></figcaption></figure>
+<div class="sw-prose"><p>The eleventh was the one that made the fourth look good.</p></div>
+</div>
+:::
 
 ## Rules
 
@@ -74,10 +75,14 @@ A box, a giant quotation mark, italics, capitals, changed words, and no source.
 
 - Quote exactly. If you cut words out, say so in the text around it.
 - Always say who. A quotation with no source is a slogan.
-- No reviews or praise that nobody actually gave.
+- No praise that nobody actually gave.
 
 ## Accessibility
 
 - `<blockquote>` tells a screen reader the words are quoted. Do not build a quote from a `<div>`.
 - The source is in the `<figcaption>`, and the name is in a `<cite>` or a `<b>`.
 - The words are ink on the page: the strongest contrast there is.
+
+## Related
+
+[Prose](/components/prose/), [Face](/components/face/), [A letter](/patterns/letter/).

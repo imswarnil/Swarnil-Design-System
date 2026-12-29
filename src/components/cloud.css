@@ -1,0 +1,17 @@
+/* Cloud. A handful of words set at four weights by how much each one counts: the skills on a resume
+   by how often they are used, the topics of a site by how much is filed under each. The weight is
+   size and ink, never colour, and one line under the cloud says what the sizes mean.
+   It is not a row of tags: a tag sorts a thing, and every tag is the same size. */
+@layer sw.parts {
+	.sw-cloud { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.875rem; font-size: var(--sw-size-small); line-height: 1.3; color: var(--sw-ink-3); }
+	.sw-cloud > li { min-width: 0; overflow-wrap: anywhere; }
+	/* the four weights. With no class a word is the lightest; each step up is a size larger and a step nearer to ink. */
+	.sw-cloud-2 { font-size: var(--sw-size-ui); color: var(--sw-ink-2); }
+	.sw-cloud-3 { font-size: var(--sw-size-h3); font-weight: var(--sw-weight-strong); letter-spacing: -0.015em; color: var(--sw-ink); }
+	.sw-cloud-4 { font-size: var(--sw-size-h2); font-weight: var(--sw-weight-title); line-height: 1.15; letter-spacing: -0.025em; color: var(--sw-ink); }
+	/* a word that leads somewhere answers with a line under it */
+	.sw-cloud a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: transparent; transition: text-decoration-color var(--sw-time-2), color var(--sw-time-2); }
+	.sw-cloud a:hover { color: var(--sw-ink); text-decoration-color: currentColor; }
+	/* what the sizes mean, in words, under the cloud */
+	.sw-cloud-key { margin-top: var(--sw-space-3); font-size: var(--sw-size-caption); line-height: 1.4; color: var(--sw-ink-3); }
+}

@@ -36,5 +36,7 @@
 	@media (prefers-reduced-motion: no-preference) {
 		.sw-v-wait::after { animation: sw-v-wait calc(var(--sw-time-5) * 3) var(--sw-ease-cross) infinite alternate; }
 		@keyframes sw-v-wait { to { translate: 150% 0; } }
+		/* built (sw-in-build), a piece that has a ground opens with its own corner on the leading edge */
+		:is(.sw-v-topic, .sw-v-chat, .sw-v-cam):is(.sw-in-build, .sw-out-build) { --sw-in-round: var(--sw-v-radius-lg); }
 	}
 }

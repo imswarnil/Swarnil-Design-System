@@ -1,6 +1,7 @@
-/* The frame. Everything made for video sits in one: sixteen by nine, or nine by sixteen for a short.
-   It is the picture area and nothing else: not a player, and it has no controls. Every size inside it
-   is a share of its width, so a part drawn for 1920 pixels looks the same on a stage 300 pixels wide.
+/* The frame. Everything made for video sits in one: sixteen by nine, nine by sixteen for a short, and
+   a square or four by five for a cut that goes out to a feed. It is the picture area and nothing else:
+   not a player, and it has no controls. Every size inside it is a share of its width, so a part drawn
+   for 1920 pixels looks the same on a stage 300 pixels wide.
 
    --sw-v is the unit: one hundredth of a 16:9 frame's width, which is 19.2px at 1080p and 38.4px at 4K.
    The frame also carries the safe margins and the seven sizes of type a frame uses, so that no part
@@ -15,6 +16,8 @@
 		--sw-v-title-x: calc(10 * var(--sw-v));
 		--sw-v-title-y: calc(5.625 * var(--sw-v));
 		--sw-v-title-top: var(--sw-v-title-y);
+		/* where words stop on the right. The same as the left, except where an app keeps its buttons there */
+		--sw-v-title-end: var(--sw-v-title-x);
 		/* type in a frame, largest first */
 		--sw-v-size-number: calc(12 * var(--sw-v));
 		--sw-v-size-title: calc(6 * var(--sw-v));
@@ -34,6 +37,10 @@
 		--sw-shift-1: calc(0.4167 * var(--sw-v));
 		--sw-shift-2: calc(2.0833 * var(--sw-v));
 		--sw-blur: calc(0.625 * var(--sw-v));
+		/* the portrait in the square: where the middle of the head is in the picture, across and down, and how close */
+		--sw-v-face-x: 0.5;
+		--sw-v-face-y: 0.45;
+		--sw-v-face-zoom: 1.4;
 		position: relative;
 		display: block;
 		width: 100%;
@@ -47,7 +54,8 @@
 		text-align: left;
 	}
 	/* a short. The unit is made larger so that type is the same size in pixels as it is in the wide
-	   frame, and words stop a fifth up from the bottom, where the app draws its own title. */
+	   frame. The app it is watched in covers three sides: words stop a fifth up from the bottom, where
+	   it draws its own title, a tenth down from the top, and short of the buttons down the right. */
 	.sw-v-frame-tall {
 		--sw-v: 1.7778cqw;
 		--sw-v-safe-x: calc(2.8125 * var(--sw-v));
@@ -55,7 +63,25 @@
 		--sw-v-title-x: calc(5.625 * var(--sw-v));
 		--sw-v-title-y: calc(20 * var(--sw-v));
 		--sw-v-title-top: calc(10 * var(--sw-v));
+		--sw-v-title-end: calc(10 * var(--sw-v));
 		aspect-ratio: 9 / 16;
+	}
+	/* a cut for a feed: a square, or four by five. Both are as wide as a short, so the unit is the
+	   short's. Nothing of the app's lies over a post, so the margins are the plain ones: a twentieth for
+	   faces, a tenth for words. Four by five is cut down to its middle square where posts are shown in
+	   a grid, so there the words keep inside that square. */
+	.sw-v-frame-square, .sw-v-frame-feed {
+		--sw-v: 1.7778cqw;
+		--sw-v-safe-x: calc(2.8125 * var(--sw-v));
+		--sw-v-safe-y: calc(2.8125 * var(--sw-v));
+		--sw-v-title-x: calc(5.625 * var(--sw-v));
+		--sw-v-title-y: calc(5.625 * var(--sw-v));
+		aspect-ratio: 1;
+	}
+	.sw-v-frame-feed {
+		--sw-v-safe-y: calc(3.5156 * var(--sw-v));
+		--sw-v-title-y: calc(10 * var(--sw-v));
+		aspect-ratio: 4 / 5;
 	}
 	.sw-v-frame-page { background: var(--sw-bg); }
 	/* nothing behind: for a layer laid over live footage by a streaming tool */
@@ -68,5 +94,9 @@
 
 	/* the two safe areas, drawn. For lining things up; it is never in the finished video. */
 	.sw-v-guides { position: absolute; inset: var(--sw-v-safe-y) var(--sw-v-safe-x); z-index: 2; border: var(--sw-line-width) dashed var(--sw-on-media); mix-blend-mode: difference; pointer-events: none; }
-	.sw-v-guides::after { content: ''; position: absolute; inset: calc(var(--sw-v-title-top) - var(--sw-v-safe-y)) calc(var(--sw-v-title-x) - var(--sw-v-safe-x)) calc(var(--sw-v-title-y) - var(--sw-v-safe-y)); border: var(--sw-line-width) dashed var(--sw-on-media); }
+	.sw-v-guides::after { content: ''; position: absolute; inset: calc(var(--sw-v-title-top) - var(--sw-v-safe-y)) calc(var(--sw-v-title-end) - var(--sw-v-safe-x)) calc(var(--sw-v-title-y) - var(--sw-v-safe-y)) calc(var(--sw-v-title-x) - var(--sw-v-safe-x)); border: var(--sw-line-width) dashed var(--sw-on-media); }
+	/* what an app lays its own buttons over, dimmed: the top, the foot and the right-hand side. The left
+	   edge is nobody's but yours, so the clear part runs out to it. */
+	.sw-v-guides-cover { border-color: transparent; mix-blend-mode: normal; }
+	.sw-v-guides-cover::after { left: calc(-1 * var(--sw-v-safe-x) - var(--sw-line-width)); border-left-color: transparent; box-shadow: 0 0 0 calc(100 * var(--sw-v)) var(--sw-scrim); }
 }

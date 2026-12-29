@@ -6,11 +6,18 @@ order: 120
 icon: contrast
 ---
 
+Dark is not a second design. It is the same page with the other value of each of the seven greys.
+
+::: example two
+<div><div data-sw-theme="light" class="sw-round sw-cluster sw-between" style="padding: 1rem 1.25rem; border: 1px solid var(--sw-line)"><span><b class="sw-strong">Always light</b><br><span class="sw-small">Writing · 6 min</span></span><button class="sw-btn sw-btn-ink" type="button">Read it</button></div></div>
+<div><div data-sw-theme="dark" class="sw-round sw-cluster sw-between" style="padding: 1rem 1.25rem; border: 1px solid var(--sw-line)"><span><b class="sw-strong">Always dark</b><br><span class="sw-small">Writing · 6 min</span></span><button class="sw-btn sw-btn-ink" type="button">Read it</button></div></div>
+:::
+
+The two blocks are the same HTML with one attribute changed. Change this page's theme with the button in the bar and neither of them moves.
+
 ## One design, two sets of greys
 
-Dark is not a second design. It is the same page with the other value of each of the seven greys. Nothing moves, nothing changes weight and no part has a rule for dark. A part asks for "the page" and "ink", and gets whichever pair the theme holds.
-
-That is possible because each colour token carries both of its values.
+No part has a rule for dark. It asks for "the page" and "ink" and gets whichever pair the theme holds, because each colour token carries both of its values.
 
 ```css
 --sw-bg: light-dark(#ffffff, #0d0d0e);
@@ -19,34 +26,15 @@ That is possible because each colour token carries both of its values.
 
 The browser picks the first or the second from one property, `color-scheme`. The system sets it to `light dark` on the whole page, which means: follow the reader's machine.
 
-So a page you build is already right in both, and **you write nothing to get dark**. If the reader's machine is dark, so is the page.
+So a page you build is already right in both, and **you write nothing to get dark**.
 
 ## Choosing one yourself
 
-Put `data-sw-theme` on an element and everything inside it is that theme, whatever the machine says.
+Put `data-sw-theme` on any element and everything inside it is that theme, whatever the machine says.
 
 ```html
 <html lang="en" data-sw-theme="dark">
 ```
-
-It works on any element, not only the page. The element takes the theme's ground and ink, and every token inside it follows.
-
-::: example column
-<div data-sw-theme="light" class="sw-round" style="padding: 1.5rem; border: 1px solid var(--sw-line)">
-<p class="sw-h3">This block is always light</p>
-<p class="sw-small">Writing · 12 Nov 2026 · 6 min</p>
-<p class="sw-btns" style="margin-top: 1rem"><button class="sw-btn sw-btn-ink">Read it</button><button class="sw-btn">Copy link</button></p>
-</div>
-<div data-sw-theme="dark" class="sw-round" style="padding: 1.5rem; border: 1px solid var(--sw-line)">
-<p class="sw-h3">This block is always dark</p>
-<p class="sw-small">Writing · 12 Nov 2026 · 6 min</p>
-<p class="sw-btns" style="margin-top: 1rem"><button class="sw-btn sw-btn-ink">Read it</button><button class="sw-btn">Copy link</button></p>
-</div>
-:::
-
-The two blocks are the same HTML. Change this page's theme with the button in the bar and neither of them moves.
-
-Use this sparingly. One dark block on a light page is a strong statement, and a page with three of them is a page in two themes. A window of code is dark in both themes for its own reason and needs nothing from you.
 
 | On the element | What you get |
 | --- | --- |
@@ -54,25 +42,33 @@ Use this sparingly. One dark block on a light page is a strong statement, and a 
 | `data-sw-theme="light"` | Light, always |
 | `data-sw-theme="dark"` | Dark, always |
 
+Use this sparingly. One dark block on a light page is a strong statement, and a page with three of them is a page in two themes. A window of code is dark in both themes for its own reason and needs nothing from you.
+
 ## A button that changes it
 
 Any button with `data-sw-theme-toggle` changes the theme of the page. This one needs the script, `system.js`.
 
-```html
-<button class="sw-btn sw-btn-icon sw-btn-quiet" data-sw-theme-toggle aria-label="Change between light and dark">
-	<svg class="sw-icon" aria-hidden="true"><use href="/icons.svg#contrast"/></svg>
-</button>
-```
+::: example
+<button class="sw-btn" type="button" data-sw-theme-toggle>{{icon contrast}}Change this page's theme</button>
+<button class="sw-btn sw-btn-icon sw-btn-quiet" type="button" data-sw-theme-toggle aria-label="Change between light and dark">{{icon contrast}}</button>
+:::
 
-The first press gives the theme the reader does not already have. After that it goes light, dark, and then back to the reader's own setting, which takes the attribute off again. The choice is kept in the browser under the name `sw-theme`.
-
-The button in the bar of this site is that button.
+The first press gives the theme the reader does not already have. After that it goes light, dark, and back to the reader's own setting. The choice is kept in the browser as `sw-theme`. The button in the bar of this site is that button.
 
 ## Stopping the flash
 
-The script remembers the choice. It does not put it back: by the time a script at the foot of the page runs, the page has already been drawn once in the other theme, and the reader sees it flash.
+The script remembers the choice. It does not put it back: by the time a script at the foot of the page runs, the page has already been drawn once in the other theme.
 
-One line in the `<head>`, before the stylesheet, puts the choice back before anything is drawn.
+::: dont
+{{art theme-flash}}
+---
+The choice read by a script at the foot of the page. The reader sees one paint in the wrong theme.
+:::
+::: do
+{{art theme-held}}
+---
+One line in the `<head>`, before the stylesheet. The choice is back before anything is drawn.
+:::
 
 ```html
 <head>
@@ -82,11 +78,9 @@ One line in the `<head>`, before the stylesheet, puts the choice back before any
 </head>
 ```
 
-It has to be written into the page, not loaded from a file, and it must not be deferred. That is the whole point of it.
-
-The `<meta>` line above it does a smaller job of the same kind. It tells the browser both themes are welcome before the stylesheet has arrived, so even the blank page before the first paint is the right colour.
-
-If a page has no theme button, it needs neither the script nor the line. It follows the machine.
+- **It has to be written into the page**, not loaded from a file, and it must not be deferred. That is the whole point of it.
+- **The `<meta>` line does a smaller job of the same kind.** Even the blank page before the first paint is the right colour.
+- **A page with no theme button needs neither.** It follows the machine.
 
 ## Making it your own
 
@@ -108,7 +102,12 @@ Each line is the light value, then the dark one. Your rule is outside the system
 
 Change all seven or none. They are a set: each was chosen against the others, and one new value among six old ones is the usual way a pairing stops being readable.
 
-As an example, this is the same set moved a little towards paper. It was checked the way the next section describes, and every pairing still passes.
+This is the same set moved a little towards paper. Every pairing still passes.
+
+::: example two nocode
+<div><div class="ds-set"><ul class="ds-set-greys" role="img" aria-label="The seven greys as they ship"><li style="background:var(--sw-bg)"></li><li style="background:var(--sw-ink)"></li><li style="background:var(--sw-ink-2)"></li><li style="background:var(--sw-ink-3)"></li><li style="background:var(--sw-line)"></li><li style="background:var(--sw-soft)"></li><li style="background:var(--sw-soft-2)"></li></ul><p class="sw-h3">A flat in two weeks</p><p class="sw-small">Writing · 12 Nov 2026 · 6 min</p><aside class="sw-note sw-note-soft"><div><p>A note, on the soft ground.</p></div></aside><p class="sw-btns"><button class="sw-btn sw-btn-ink" type="button">Read it</button><button class="sw-btn" type="button">Copy link</button></p></div><p class="sw-small"><b>As it ships.</b> Seven greys with no warmth in them</p></div>
+<div><div class="ds-set ds-set-paper"><ul class="ds-set-greys" role="img" aria-label="The seven greys moved towards paper"><li style="background:var(--sw-bg)"></li><li style="background:var(--sw-ink)"></li><li style="background:var(--sw-ink-2)"></li><li style="background:var(--sw-ink-3)"></li><li style="background:var(--sw-line)"></li><li style="background:var(--sw-soft)"></li><li style="background:var(--sw-soft-2)"></li></ul><p class="sw-h3">A flat in two weeks</p><p class="sw-small">Writing · 12 Nov 2026 · 6 min</p><aside class="sw-note sw-note-soft"><div><p>A note, on the soft ground.</p></div></aside><p class="sw-btns"><button class="sw-btn sw-btn-ink" type="button">Read it</button><button class="sw-btn" type="button">Copy link</button></p></div><p class="sw-small"><b>Towards paper.</b> The same seven jobs, and the same parts, untouched</p></div>
+:::
 
 ```css
 :root {
@@ -124,7 +123,7 @@ As an example, this is the same set moved a little towards paper. It was checked
 
 ## What must stay true
 
-If you change the greys, these are the promises the rest of the system leans on. A set that breaks one is a set in which something cannot be read.
+If you change the greys, these are the promises the rest of the system leans on.
 
 1. **Ink, the second voice and small print all reach 4.5 to 1 on the page and on the soft ground.** Small print on the soft ground is the tightest of them, and the one a new set usually fails.
 2. **Ink reaches 4.5 to 1 on the deeper ground.** A button under the pointer is ink on `--sw-soft-2`.
@@ -135,15 +134,15 @@ If you change the greys, these are the promises the rest of the system leans on.
 7. **Dark is the same set turned over**, not a second design: the dark page is nearly black, the dark ink is nearly white, and the order of the seven is the same.
 8. **There is still no eighth.** No colour for a link, a tag, an error or a hover. See [Colour](/foundations/colour/).
 
-This is the table for the greys as they ship. It is worked out from the tokens every time the site is built, so it is never out of date.
+The table for the greys as they ship, worked out from the tokens every time the site is built.
 
 ::: contrast
 
-To check a set of your own, work out the same nine pairings for both themes. The ratio is the one the Web Content Accessibility Guidelines define, and any contrast checker will give it to you from two values.
+To check a set of your own, work out the same nine pairings for both themes. Any contrast checker gives the ratio from two values.
 
 ## Other things you might change
 
-A theme is mostly the greys, but three more tokens change the character of a page, and each is one line.
+Three more tokens change the character of a page, and each is one line.
 
 ```css
 :root {

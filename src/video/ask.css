@@ -1,0 +1,167 @@
+/* An ask. The few seconds in which a video asks the viewer for something: to like it, to pass it on,
+   to subscribe, to say something, to watch the next one, to follow somewhere else. A lower third tells
+   and stands on the left; an ask asks and stands on the right, low, on the same line and wholly inside
+   the line words keep to. Each has a shape
+   of its own, so that it is known before it is read: a button of ink for a like, a pill with a button
+   at its end for passing it on, a bar that starts at the face for subscribing, a speech bubble for a
+   comment, a picture on a mat for the next video, a pill led by a mark for another place.
+   class="sw-v-ask sw-v-ask-like sw-in-build sw-out-build": built, each arrives in its own way, stays
+   for --sw-hold, and leaves. One at a time, and a count is never shown in one. */
+@layer sw.video {
+	.sw-v-ask {
+		--sw-v-ask-tile: calc(5.2 * var(--sw-v));
+		--sw-v-ask-pad: calc(0.8333 * var(--sw-v));
+		position: absolute;
+		right: var(--sw-v-title-end);
+		bottom: var(--sw-v-title-y);
+		z-index: 1;
+		display: inline-grid;
+		grid-auto-flow: column;
+		align-items: center;
+		gap: calc(1.25 * var(--sw-v));
+		max-width: calc(100% - var(--sw-v-safe-x) - var(--sw-v-title-end));
+		padding: var(--sw-v-ask-pad);
+		border-radius: var(--sw-v-radius-lg);
+		background: var(--sw-bg);
+		color: var(--sw-ink);
+		font-size: var(--sw-v-size-line);
+		line-height: 1.2;
+	}
+	/* the square: a face (an img with sw-v-face, over the letter) or an icon */
+	.sw-v-ask-tile { position: relative; display: grid; place-items: center; flex: none; width: var(--sw-v-ask-tile); height: var(--sw-v-ask-tile); border-radius: calc(1.0417 * var(--sw-v)); background: var(--sw-ink); color: var(--sw-bg); font-size: calc(var(--sw-v-ask-tile) * 0.62); font-weight: var(--sw-weight-mark); font-stretch: var(--sw-stretch-mark); line-height: 1; overflow: hidden; }
+	.sw-v-ask-tile > .sw-icon { width: 50%; height: 50%; }
+	/* the words: what is asked, and one line under it */
+	.sw-v-ask-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(0.2083 * var(--sw-v)); min-width: 0; }
+	.sw-v-ask-text > b { font-size: var(--sw-v-size-caption); font-weight: var(--sw-weight-title); line-height: 1.12; letter-spacing: -0.03em; white-space: nowrap; }
+	.sw-v-ask-text > small { display: flex; align-items: center; gap: calc(0.625 * var(--sw-v)); font-size: var(--sw-v-size-line); font-weight: 500; color: var(--sw-ink-2); white-space: nowrap; }
+	.sw-v-ask-text > small > .sw-icon { flex: none; width: calc(1.6 * var(--sw-v)); height: calc(1.6 * var(--sw-v)); }
+	/* a button drawn in the bar: it shows what to press, it is not pressed here */
+	.sw-v-ask-btn { display: inline-flex; align-items: center; justify-content: center; height: calc(4.1667 * var(--sw-v)); padding: 0 calc(2.0833 * var(--sw-v)); border-radius: var(--sw-radius-pill); background: var(--sw-ink); color: var(--sw-bg); font-size: var(--sw-v-size-line); font-weight: var(--sw-weight-strong); line-height: 1; white-space: nowrap; }
+	/* the bell beside it: quiet until the button has been pressed */
+	.sw-v-ask-bell { display: grid; place-items: center; flex: none; width: calc(4.1667 * var(--sw-v)); height: calc(4.1667 * var(--sw-v)); border-radius: var(--sw-radius-pill); background: var(--sw-soft-2); color: var(--sw-ink-2); }
+	.sw-v-ask-bell > .sw-icon { width: 50%; height: 50%; }
+
+	/* ---- like: one button of ink, a thumb in a round window at its head */
+	.sw-v-ask-like { gap: calc(1.0417 * var(--sw-v)); padding: calc(0.625 * var(--sw-v)) calc(2.2917 * var(--sw-v)) calc(0.625 * var(--sw-v)) calc(0.625 * var(--sw-v)); border-radius: var(--sw-radius-pill); background: var(--sw-ink); color: var(--sw-bg); }
+	.sw-v-ask-like > .sw-v-ask-tile { --sw-v-ask-tile: calc(4.1667 * var(--sw-v)); border-radius: var(--sw-radius-pill); background: var(--sw-bg); color: var(--sw-ink); }
+	.sw-v-ask-like .sw-v-ask-text > small { color: inherit; opacity: 0.72; }
+
+	/* ---- pass it on: a pill of the page's colour that ends in a round button, the way a message does */
+	.sw-v-ask-share { padding-left: calc(2.5 * var(--sw-v)); border-radius: var(--sw-radius-pill); }
+	.sw-v-ask-share > .sw-v-ask-tile { border-radius: var(--sw-radius-pill); }
+
+	/* ---- subscribe: a bar that starts at the face. The name, the button, and the bell for the second beat */
+	.sw-v-ask-sub { padding-right: calc(1.25 * var(--sw-v)); }
+	.sw-v-ask-sub > .sw-v-ask-bell { margin-left: calc(-0.4167 * var(--sw-v)); }
+
+	/* ---- a comment: a speech bubble. Three round corners, and one left sharp at the corner it stands in */
+	.sw-v-ask-comment { grid-auto-flow: row; max-width: min(calc(100% - var(--sw-v-safe-x) - var(--sw-v-title-end)), calc(33 * var(--sw-v))); padding: calc(1.4583 * var(--sw-v)) calc(1.875 * var(--sw-v)); border-bottom-right-radius: calc(0.3125 * var(--sw-v)); transform-origin: 100% 100%; }
+	.sw-v-ask-comment .sw-v-ask-text { gap: calc(0.625 * var(--sw-v)); }
+	.sw-v-ask-comment .sw-v-ask-text > b { white-space: normal; text-wrap: balance; }
+
+	/* ---- the next one: its picture on a mat, its name, and a line that runs out while it is up */
+	.sw-v-ask-next { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); gap: calc(0.8333 * var(--sw-v)); width: calc(22 * var(--sw-v)); padding-bottom: calc(1.25 * var(--sw-v)); }
+	.sw-v-ask-pic { width: 100%; aspect-ratio: 16 / 9; max-width: none; border-radius: calc(1.0417 * var(--sw-v)); object-fit: cover; }
+	.sw-v-ask-next > .sw-v-ask-text { gap: calc(0.1042 * var(--sw-v)); padding: 0 calc(0.625 * var(--sw-v)); }
+	.sw-v-ask-next .sw-v-ask-text > b { font-size: var(--sw-v-size-line); letter-spacing: -0.02em; white-space: normal; text-wrap: balance; }
+	.sw-v-ask-next .sw-v-ask-text > small { font-size: var(--sw-v-size-small); font-weight: var(--sw-weight-strong); }
+	.sw-v-ask-time { position: relative; display: block; height: calc(2 * var(--sw-v-rule)); margin: 0 calc(0.625 * var(--sw-v)); border-radius: var(--sw-radius-pill); background: var(--sw-line); overflow: hidden; }
+	.sw-v-ask-time::after { content: ''; position: absolute; inset: 0; background: currentColor; transform-origin: 0 50%; }
+
+	/* ---- another place: a pill led by the place's own mark, in the colour of the words */
+	.sw-v-ask-follow { gap: calc(1.0417 * var(--sw-v)); padding: var(--sw-v-ask-pad) calc(2.5 * var(--sw-v)) var(--sw-v-ask-pad) calc(1.6667 * var(--sw-v)); border-radius: var(--sw-radius-pill); }
+	.sw-v-ask-follow > .sw-icon { flex: none; width: calc(3.5417 * var(--sw-v)); height: calc(3.5417 * var(--sw-v)); }
+
+	/* ---- where it stands. Low on the right, on the line a lower third stands on at the left. */
+	/* raised, to clear captions that run the whole width */
+	.sw-v-ask-up { bottom: calc(var(--sw-v-title-y) + 11 * var(--sw-v)); }
+	/* set in a line with other things, on an end screen */
+	.sw-v-ask-here { position: static; }
+	/* upright: the right-hand side is the app's own buttons, so an ask stops short of them and stands
+	   on the raised line. The subscribe bar is too long for the width and is set in two rows. */
+	.sw-v-frame-tall .sw-v-ask:not(.sw-v-ask-here) { bottom: calc(var(--sw-v-title-y) + 4 * var(--sw-v)); }
+	.sw-v-frame-tall .sw-v-ask-up:not(.sw-v-ask-here) { bottom: calc(var(--sw-v-title-y) + 15 * var(--sw-v)); }
+	.sw-v-frame-tall .sw-v-ask-sub { grid-auto-flow: row; grid-template-columns: auto minmax(0, 1fr) auto; padding-right: var(--sw-v-ask-pad); }
+	.sw-v-frame-tall .sw-v-ask-sub > .sw-v-ask-text { grid-column: 2 / -1; padding-right: calc(1.25 * var(--sw-v)); }
+	.sw-v-frame-tall .sw-v-ask-sub > .sw-v-ask-btn { grid-column: 1 / 3; }
+	.sw-v-frame-tall .sw-v-ask-sub > .sw-v-ask-bell { margin-left: 0; }
+	.sw-v-frame-tall .sw-v-ask-comment { max-width: calc(100% - var(--sw-v-safe-x) - var(--sw-v-title-end)); }
+
+	/* ---- the builds: sw-in-build means something different to each of them */
+	@media (prefers-reduced-motion: no-preference) {
+		/* a pill or a bar keeps its own corner while it opens, and what stands in it travels a short way */
+		.sw-v-ask:is(.sw-in-build, .sw-out-build) { --sw-in-round: var(--sw-v-radius-lg); --sw-in-shift: calc(2 * var(--sw-v)); --sw-out-shift: calc(1 * var(--sw-v)); --sw-v-ask-stub: calc(var(--sw-v-ask-tile) + 2 * var(--sw-v-ask-pad)); --sw-v-ask-l: 0px; --sw-v-ask-r: 0px; }
+		:is(.sw-v-ask-like, .sw-v-ask-share, .sw-v-ask-follow):is(.sw-in-build, .sw-out-build) { --sw-in-round: var(--sw-radius-pill); }
+
+		/* like: the button lands a little past its size and settles, and then the thumb nods once */
+		.sw-v-ask-like.sw-in-build { --sw-in-name: sw-v-ask-land; --sw-in-ease: var(--sw-ease-over); --sw-in-x: 1; }
+		.sw-v-ask-like.sw-out-build { --sw-out-name: sw-out-scale; --sw-out-x: 1; }
+		.sw-v-ask-like:is(.sw-in-build, .sw-out-build) > * { --sw-in-name: none; --sw-out-name: none; }
+		.sw-v-ask-like.sw-in-build > .sw-v-ask-tile > .sw-icon { animation: sw-v-ask-nod var(--sw-time-5) var(--sw-ease-over) calc(var(--sw-in-delay, 0s) + var(--sw-in-time, var(--sw-time-4))) backwards; }
+
+		/* pass it on: the round button is there first and the pill opens out of it to the left; then the paper dart goes a little way and comes back */
+		.sw-v-ask-share:is(.sw-in-build, .sw-out-build) { --sw-dx: 1; --sw-v-ask-l: calc(100% - var(--sw-v-ask-stub)); }
+		.sw-v-ask-share.sw-in-build { --sw-in-name: sw-v-ask-open; }
+		.sw-v-ask-share.sw-out-build { --sw-out-name: sw-v-ask-shut; }
+		.sw-v-ask-share.sw-in-build > .sw-v-ask-tile > .sw-icon { animation: sw-v-ask-send var(--sw-time-5) var(--sw-ease-over) calc(var(--sw-in-delay, 0s) + var(--sw-in-time, var(--sw-time-4)) * 1.75) backwards; }
+
+		/* subscribe: the face, the bar out of it to the right, the name, the button. Two beats later the
+		   button is pressed and goes quiet, and the bell takes the ink and rings */
+		.sw-v-ask-sub:is(.sw-in-build, .sw-out-build) { --sw-v-ask-r: calc(100% - var(--sw-v-ask-stub)); --sw-v-ask-then: calc(var(--sw-in-delay, 0s) + var(--sw-time-5) * 2); }
+		.sw-v-ask-sub.sw-in-build { --sw-in-name: sw-v-ask-open; }
+		.sw-v-ask-sub.sw-out-build { --sw-out-name: sw-v-ask-shut; }
+		.sw-v-ask-sub.sw-in-build > .sw-v-ask-btn, .sw-v-ask-sub.sw-in-build > .sw-v-ask-bell {
+			animation-name: var(--sw-in-name, none), var(--sw-out-name, none), sw-v-ask-press;
+			animation-duration: var(--sw-in-time, var(--sw-time-4)), var(--sw-out-time, var(--sw-time-3)), var(--sw-time-4);
+			animation-timing-function: var(--sw-ease-glide), var(--sw-ease-leave), var(--sw-ease-over);
+			animation-delay: calc(var(--sw-in-delay, 0s) + var(--sw-in-time, var(--sw-time-4)) * 0.5 + var(--sw-k, 0) * var(--sw-beat)), var(--sw-out-delay, 0s), var(--sw-v-ask-then);
+			animation-fill-mode: backwards, forwards, forwards;
+		}
+		.sw-v-ask-sub.sw-in-build > .sw-v-ask-bell { animation-name: var(--sw-in-name, none), var(--sw-out-name, none), sw-v-ask-lit; }
+		.sw-v-ask-sub.sw-in-build > .sw-v-ask-bell > .sw-icon { transform-origin: 50% 12%; animation: sw-v-ask-ring calc(var(--sw-time-5) * 1.5) var(--sw-ease-cross) calc(var(--sw-v-ask-then) + var(--sw-time-3)) backwards; }
+
+		/* a bar or a pill that opens out of its square: the square is up to its size as the stub clears, and is the last thing to go */
+		:is(.sw-v-ask-sub, .sw-v-ask-share).sw-in-build > .sw-v-ask-tile { --sw-in-name: sw-v-ask-tile-in; animation-delay: var(--sw-in-delay, 0s), calc(var(--sw-out-delay, 0s) + var(--sw-out-time, var(--sw-time-3)) * 1.4); }
+		:is(.sw-v-ask-sub, .sw-v-ask-share).sw-out-build > .sw-v-ask-tile { --sw-out-name: sw-v-ask-tile-out; animation-duration: var(--sw-in-time, var(--sw-time-4)), calc(var(--sw-out-time, var(--sw-time-3)) * 0.35); animation-delay: var(--sw-in-delay, 0s), calc(var(--sw-out-delay, 0s) + var(--sw-out-time, var(--sw-time-3)) * 1.4); }
+
+		/* a comment: the bubble grows out of its sharp corner, and the words come up into it */
+		.sw-v-ask-comment:is(.sw-in-build, .sw-out-build) { --sw-dx: 0; --sw-dy: 1; }
+		.sw-v-ask-comment.sw-in-build { --sw-in-name: sw-v-ask-grow; --sw-in-ease: var(--sw-ease-over); --sw-in-x: 1; }
+		.sw-v-ask-comment.sw-out-build { --sw-out-name: sw-v-ask-fold; --sw-out-x: 1; }
+
+		/* the next one: the mat slides in from the edge it stands by, and its line runs out for as long as it stays */
+		.sw-v-ask-next:is(.sw-in-build, .sw-out-build) { --sw-dx: 1; --sw-in-time: var(--sw-time-5); }
+		.sw-v-ask-next.sw-in-build { --sw-in-name: sw-in-slide; --sw-in-x: 1; }
+		.sw-v-ask-next.sw-out-build { --sw-out-name: sw-out-slide; --sw-out-x: 1; }
+		.sw-v-ask-next.sw-in-build > .sw-v-ask-time::after { animation: sw-v-ask-run var(--sw-hold) linear calc(var(--sw-in-delay, 0s) + var(--sw-in-time, var(--sw-time-5))) forwards; }
+
+		/* another place: the pill comes up from below, and the mark lands in it */
+		.sw-v-ask-follow:is(.sw-in-build, .sw-out-build) { --sw-dx: 0; --sw-dy: 1; --sw-in-time: var(--sw-time-5); }
+		.sw-v-ask-follow.sw-in-build { --sw-in-name: sw-in-slide; --sw-in-x: 1; }
+		.sw-v-ask-follow.sw-out-build { --sw-out-name: sw-out-slide; --sw-out-x: 1; }
+		.sw-v-ask-follow.sw-in-build > .sw-icon { --sw-in-name: sw-v-ask-land; animation-timing-function: var(--sw-ease-over), var(--sw-ease-leave); }
+
+		@keyframes sw-v-ask-land { from { opacity: 0; scale: 0.8; } }
+		@keyframes sw-v-ask-nod { 45% { rotate: -18deg; translate: 0 -14%; } }
+		@keyframes sw-v-ask-send { 45% { translate: 22% -22%; } }
+		@keyframes sw-v-ask-press { 35% { scale: 0.9; } to { background-color: var(--sw-soft-2); color: var(--sw-ink-2); } }
+		@keyframes sw-v-ask-lit { 35% { scale: 0.9; } to { background-color: var(--sw-ink); color: var(--sw-bg); } }
+		@keyframes sw-v-ask-ring { 20% { rotate: 16deg; } 45% { rotate: -12deg; } 70% { rotate: 7deg; } }
+		@keyframes sw-v-ask-grow { from { opacity: 0; scale: 0.6; } }
+		@keyframes sw-v-ask-fold { to { opacity: 0; scale: 0.6; } }
+		@keyframes sw-v-ask-run { to { scale: 0 1; } }
+		@keyframes sw-v-ask-tile-in { from { opacity: 0; scale: 0.6; } }
+		@keyframes sw-v-ask-tile-out { to { scale: 0.6; } }
+		/* shut, it is cut down to its stub: the square and the room round it, at whichever end the square is */
+		@keyframes sw-v-ask-open {
+			from { opacity: 0; clip-path: inset(0 var(--sw-v-ask-r) 0 var(--sw-v-ask-l) round var(--sw-in-round)); }
+			22% { opacity: 1; clip-path: inset(0 var(--sw-v-ask-r) 0 var(--sw-v-ask-l) round var(--sw-in-round)); }
+			to { clip-path: inset(0 round var(--sw-in-round)); }
+		}
+		@keyframes sw-v-ask-shut {
+			from, 25% { opacity: 1; clip-path: inset(0 round var(--sw-in-round)); }
+			80% { opacity: 1; clip-path: inset(0 var(--sw-v-ask-r) 0 var(--sw-v-ask-l) round var(--sw-in-round)); }
+			to { opacity: 0; clip-path: inset(0 var(--sw-v-ask-r) 0 var(--sw-v-ask-l) round var(--sw-in-round)); }
+		}
+	}
+}
