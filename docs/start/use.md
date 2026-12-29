@@ -195,14 +195,15 @@ Save `icons.svg` into your own site first. A browser will not draw a `<use>` tha
 `/tailwind.css` is a bridge. It gives the system's tokens Tailwind's names, so a utility such as `text-ink-2` or `gap-sw-4` reads the same value a part does and follows the theme. Tailwind has to see it while it builds, so save the files into the project and import them by path.
 
 ```css
-@layer theme, base, sw, components, utilities;
+@layer theme, sw, components, utilities;
 
-@import "tailwindcss";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 @import "./swarnil/system.css";
 @import "./swarnil/tailwind.css";
 ```
 
-The first line matters. It puts the system's layers after Tailwind's reset and before its utilities, so the reset cannot undo a part and a utility on a part wins.
+The first line matters. It puts the system's layers after Tailwind's theme and before its utilities, so a utility on a part wins. Tailwind's own reset is left out, because the system has one.
 
 ::: example two nocode
 <div><p class="sw-btns"><a class="sw-btn sw-btn-ink" href="#with-tailwind-4">Read the rest</a></p><p class="sw-small"><b>class="sw-btn sw-btn-ink"</b> The part as it ships</p></div>
@@ -214,35 +215,15 @@ The first line matters. It puts the system's layers after Tailwind's reset and b
 <a class="sw-btn sw-btn-ink px-8 rounded-2 mt-sw-5" href="/writing/">Read the rest</a>
 ```
 
-If you want the utilities and none of the parts, import `tokens.css` in place of `system.css` and leave the first line out.
+If you want the utilities and none of the parts, write `@import "tailwindcss";` as usual, then import `tokens.css` and `tailwind.css` after it.
 
-::: details Everything the bridge sets
-| Tailwind's name | Points at | Classes you get |
-| --- | --- | --- |
-| `--color-*` | Cleared, then the seven greys | `bg-page`, `text-ink`, `text-ink-2`, `text-ink-3`, `border-line`, `bg-soft`, `bg-soft-2` |
-| `--font-sans`, `--font-mono` | `--sw-font`, `--sw-mono` | `font-sans`, `font-mono` |
-| `--text-*` | The nine sizes | `text-caption`, `text-small`, `text-ui`, `text-body`, `text-h3`, `text-lead`, `text-h2`, `text-h1`, `text-display` |
-| `--font-weight-*` | Two of the weights | `font-strong`, `font-title` |
-| `--leading-*`, `--tracking-*` | The three line heights and the title's spacing | `leading-title`, `leading-ui`, `leading-body`, `tracking-title` |
-| `--spacing-sw-1` to `--spacing-sw-9` | The nine distances | `p-sw-4`, `gap-sw-5`, `mt-sw-8` and every other spacing class |
-| `--spacing-control`, `-control-sm`, `-bar`, `-pad` | Four sizes the parts share | `h-control`, `h-control-sm`, `top-bar`, `scroll-mt-bar`, `px-pad` |
-| `--radius-*` | The three corners and the pill | `rounded-1`, `rounded-2`, `rounded-3`, `rounded-pill` |
-| `--transition-duration-sw-1` to `-sw-5` | The five lengths of time | `duration-sw-1` to `duration-sw-5` |
-| `--ease-*` | The six curves | `ease-arrive`, `ease-leave`, `ease-glide`, `ease-cross`, `ease-over`, `ease-spring` |
-| `--container-*` | Four widths | `max-w-measure`, `w-rail`, `max-w-wrap`, `max-w-wrap-wide` |
-| `--z-index-*` | The four levels | `z-bar`, `z-menu`, `z-dialog`, `z-top` |
-| `--breakpoint-*` | The six widths at which a layout changes | `phone:`, `grid:`, `tablet:`, `rail:`, `page:`, `margins:`, and `max-rail:` for under one |
-:::
-
-Five things to know before you use it.
+Three things to know before you use it.
 
 - **Tailwind's own colours are gone.** The bridge clears the whole palette first, so there is no `bg-red-500` and no `bg-white` either. The page is `bg-page` and words are `text-ink`.
-- **A bare number is still Tailwind's.** `p-5` is 1.25rem and `duration-150` is 150 milliseconds, as they are anywhere. The system's own steps say so: `p-sw-5` is the fifth distance, 1.5rem, and `duration-sw-2` is the second length of time.
-- **`dark:` follows the page's theme.** It answers to `data-sw-theme` where a page or a part sets one, and to the reader's machine where none is set. See [Themes](/foundations/themes/).
+- **A bare number is still Tailwind's.** `p-5` is 1.25rem as it is anywhere. The system's own steps say so: `p-sw-5` is the fifth distance, 1.5rem.
 - **A part is not a utility.** `@apply sw-btn` stops the build, and `hover:sw-btn-ink` writes nothing. Put the part's class in the HTML and a utility beside it.
-- **Tailwind's other names are left alone.** `rounded-md`, `text-lg`, `md:` and the rest still mean what Tailwind means by them. They are not the system's values, so a page that wants to belong uses the names in the table.
 
-[With a framework](/start/frameworks/) has what was built and measured, and the same lines inside React, Vue, Svelte and Astro.
+[With Tailwind](/start/tailwind/) has the steps one at a time, a project to download that already runs, every name the bridge gives, and what was built and measured.
 
 ## With an AI tool
 
@@ -258,7 +239,8 @@ Then build: a page for one post, with its title, a picture and the text.
 ## Where next
 
 ::: cards
-- braces [With a framework](/start/frameworks/) React, Vue, Svelte, Astro and Tailwind, each with its lines.
+- braces [With a framework](/start/frameworks/) React, Vue, Svelte and Astro, each with its lines.
+- blocks [With Tailwind](/start/tailwind/) The parts, Tailwind's utilities between them, and a project that already runs.
 - feather [The idea](/start/idea/) Where the system came from, in four pictures.
 - scale [Principles](/start/principles/) Nine rules, each beside what it rules out.
 - layers [Foundations](/foundations/) The decisions: colour, type, space, layout.

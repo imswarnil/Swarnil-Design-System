@@ -32,6 +32,7 @@ Read `README.md` for the folder map and `docs/ai/adding.md` for how a part is ad
 | A value | `tokens/tokens.json`. The build writes `tokens.css`, `tokens.json`, `tailwind.css` and every table in the docs from it. |
 | A part | `src/components/<name>.css`, inside `@layer sw.parts`. One file for each part. |
 | A part for a video frame | `src/video/<name>.css`, inside `@layer sw.video`. |
+| A feeling of the line figure (Nil) | `site/nil.mjs`, the one list: for each feeling the turn of every joint, at most one mark, and the steps of its loop. `node site/nil.mjs --write` puts them into `src/components/nil.css` between two marked lines; never edit those by hand. The drawing itself never changes. `docs/components/nil.md` is its page and its rules. `test/nil.test.mjs` reads every feeling. |
 | The page itself, or layout | `src/base.css`, `src/layout.css`. Rarely. |
 | Motion | `src/motion.css` holds the entrances, the exits and what opens a page. More motion is a file to a family in `src/motion/` (letters, text drawn by hand, icons, pictures, the spring as a class), each inside `@layer sw.motion` and joined straight after `motion.css`. |
 | Behaviour | `src/js/`. Every part must work without it. A file starts `if (typeof window === 'undefined' \|\| window.__swName) return;`, listens on the document, and hangs its set-up on `SwarnilSystem` as a function that takes nothing: `SwarnilSystem.scan()` calls every one of those. |
@@ -42,6 +43,7 @@ Read `README.md` for the folder map and `docs/ai/adding.md` for how a part is ad
 | The docs' own look | `site/site.css`, `site/css/`. Never put `ds-` rules in `src/`. |
 | The first page | `site/home.mjs`, `site/css/home.css`. Its parts are taken from the docs pages by position, so it cannot drift from them. |
 | How the site is built | `site/build.mjs` and the modules beside it. |
+| How it sits with Tailwind | The lines a project pastes are `TAILWIND` in `site/tokens.mjs`, and `tailwind.css` is written beside them: Tailwind's theme and utilities, never its reset (the system's `base.css` is the reset, and with both a few bare elements move). The page is `docs/start/tailwind.md`. `starters/tailwind/` is a small project the build zips with its own `system.css`, `tailwind.css`, `system.js` and `icons.svg` as `/download/swarnil-tailwind-starter.zip`; it is the only place a `package.json` names a dependency, and nothing of it is installed here. Nothing in `src/` changes for Tailwind. |
 | A rule a machine can check | `tools/check.mjs`, with a failing and a passing line in `test/check.test.mjs` and on `docs/ai/check.md`. |
 
 A new part is not done until it has a stylesheet, a page, and its root class in "The parts" table of `docs/ai/rules.md`.
@@ -58,6 +60,7 @@ A page shows a thing before it describes it: its first block comes after a sente
 | `::: track [total] [minutes]` | A timeline. Each line is `name \| from \| to`, and may go on with more pairs. Thousandths of a second, or seconds of a whole video with `minutes`. |
 | `::: play [flags] [family] [side]` | An entrance to try. The element marked `data-ds-play` takes the family, side and pace that are picked. |
 | `::: art name name` | A row of drawings, each with its name and one line. `{{art name}}` puts one inside the HTML of an example. |
+| `{{nil hello}}`, and after the feeling any of `live`, `hidden`, `sm`, `lg`, `xl`, `panel`, `"words for its label"` | The line figure in one feeling, written out as the `<svg>` a page really uses. `::: nil` is the sheet of every feeling, `::: nil moving` the same sheet live, `::: nil try` a stage with a tag for each. |
 | `::: page "name" 900` | A whole page, written to `/demos/<section>-<page>-<name>/` and shown in a frame with a Phone button. |
 | `::: pages` | On a section's own page: where its tiles go. Without it they follow the text. |
 | `{{skip}}`, `{{bar Videos}}`, `{{crumbs Home / Videos / A title}}`, `{{share}}`, `{{ad leaderboard}}`, `{{foot}}`, `{{foot short}}` | The furniture of the sample site, from `site/sample.mjs`. A whole page starts and ends with these. `{{bar Videos wide}}` is as wide as the window; `{{bar About in}}` is signed in, with a face and its menu. |
@@ -118,6 +121,8 @@ These were each said more than once. Do not bring any of them back.
 - Never two columns of running text side by side.
 - A page with no sidebar uses its width. Cards in a row line up piece by piece: picture, name, line, facts, tags.
 - A sidebar has ways in, as rows and buttons. Never a boxed call to action.
+- One drawn character, Nil, the line figure (owner's brief, 2026-12-29; he liked the name "Nil", and offered "Raya" as another). His words for it: "more live", "unique", "all emotions thats possible like emoji", "funny animate", then "keep face circle and proper spacing between hands". So: its head is one empty circle (a square head was tried and he turned it down), one line for each of the body and limbs, no face, no colour, and no line touches or crosses another except at a joint (`spacing()` in `site/nil.mjs`, held by a test: a hand "at" the chin stops short of it). A feeling is a class; there are 36, and each has one loop of its own (`sw-nil-live`): his one exception to "nothing goes round for ever". On a page or a section with little else to show, one in a view, never on a photograph, never as an icon, never to fill a gap. This reverses "no drawing on an empty or a not-found page" for this figure alone.
+- Real adverts are his (owner, 2026-12-29: "use my real ads", "create resuable ad comps and use across the site"). The part is `sw-ad`, the script `src/js/ad.js`: a slot with `data-sw-ad` (the number of an AdSense ad unit) is filled when it nears the window; never on localhost, never in a frame, never while it is not drawn. The label is "Advertisements", because AdSense allows that or "Sponsored links" and nothing else. The documentation's own three places (`page`, `rail`, `home`) are in `site/site.json` under `advert`; a place with no number is not written. Never put `data-sw-ad` on a slot inside an example or a sample page.
 
 ## Things that bite
 

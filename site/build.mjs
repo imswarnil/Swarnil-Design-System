@@ -13,21 +13,24 @@ import { icon, ICONS, drawing } from './icons.mjs';
 import { BRANDS, mark } from './brands.mjs';
 import { install } from './hooks.mjs';
 import { art } from './art.mjs';
+import { NIL, POSES, nil, mark as nilMark } from './nil.mjs';
 import * as grade from './grade.mjs';
 import * as release from './release.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const at = (...p) => join(ROOT, ...p);
+const STARTER = 'swarnil-tailwind-starter.zip';
 const read = p => readFileSync(p, 'utf8');
 const write = (p, text) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, text); };
 const list = (dir, ext) => (existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith(ext)).sort() : []);
 
 // build({ out }) writes somewhere other than dist/, which is how the tests build without disturbing the site
-export function build({ quiet = false, out = '' } = {}) {
+export function build({ quiet = false, out = '', advert = null } = {}) {
 	const DIST = out || at('dist');
 	const started = Date.now();
 	const pkg = JSON.parse(read(at('package.json')));
 	const site = { ...JSON.parse(read(at('site', 'site.json'))), version: pkg.version };
+	if (advert) site.advert = advert;
 	const origin = process.env.SITE_URL ? process.env.SITE_URL.replace(/\/$/, '') : `https://${site.host}`;
 	const data = tokens.load();
 	const allTokens = tokens.flat(data);
@@ -195,7 +198,7 @@ export function build({ quiet = false, out = '' } = {}) {
 	}
 
 	// every address a page may link to, to catch a link that leads nowhere
-	const known = new Set(['/', ...pages.map(p => p.url), ...pages.map(p => p.md), '/system.css', '/system.min.css', '/system.js', '/site.css', '/site.js', '/icons.svg', '/tokens.css', '/tokens.json', '/tailwind.css', '/llms.txt', '/llms-full.txt', '/rules.md', '/components.json', '/search.json', '/sitemap.xml', '/version.json', `/download/${pack}`, ...kept.flatMap(r => Object.keys(r.files).map(f => `/v/${r.version}/${f}`)), ...grade.LOOKS.map(l => `/luts/${grade.fileName(l)}`)]);
+	const known = new Set(['/', ...pages.map(p => p.url), ...pages.map(p => p.md), '/system.css', '/system.min.css', '/system.js', '/site.css', '/site.js', '/icons.svg', '/tokens.css', '/tokens.json', '/tailwind.css', '/llms.txt', '/llms-full.txt', '/rules.md', '/components.json', '/search.json', '/sitemap.xml', '/version.json', `/download/${pack}`, `/download/${STARTER}`, ...kept.flatMap(r => Object.keys(r.files).map(f => `/v/${r.version}/${f}`)), ...grade.LOOKS.map(l => `/luts/${grade.fileName(l)}`)]);
 	const extra = existsSync(at('assets')) ? readdirSync(at('assets'), { recursive: true }).map(f => `/assets/${String(f).split('\\').join('/')}`) : [];
 	extra.forEach(f => known.add(f));
 	const checkLinks = (html, from) => {
@@ -234,7 +237,7 @@ export function build({ quiet = false, out = '' } = {}) {
 	const homeHtml = homeLayout({ site, nav, origin, body: home({ site, nav, pages, counts, data, show, tile }) });
 	checkLinks(homeHtml, 'site/home.mjs');
 	write(join(DIST, 'index.html'), homeHtml);
-	write(join(DIST, '404.html'), layout({ site, nav, section: null, origin, page: { title: 'Nothing here', summary: 'This address does not lead to a page.', url: '/404.html', html: '<div class="sw-prose"><p><a href="/">Go to the first page</a>, or pick a part from the bar above.</p></div>', heads: [], hide: true } }));
+	write(join(DIST, '404.html'), layout({ site, nav, section: null, origin, page: { title: 'Nothing here', summary: 'This address does not lead to a page.', url: '/404.html', html: `<div style="margin-bottom:var(--sw-space-5)">${nil('confused', { hidden: true, live: true })}</div><div class="sw-prose"><p><a href="/">Go to the first page</a>, or pick a part from the bar above.</p></div>`, heads: [], hide: true } }));
 
 	// ---- the site's own files
 	// site.css and site.js, then whatever sits in site/css and site/js (a part of the documentation that needs dress of its own)
@@ -270,6 +273,20 @@ export function build({ quiet = false, out = '' } = {}) {
 		{ name: 'README.txt', data: Buffer.from(`${site.name} ${pkg.version}\n${site.line}\n\nLink system.min.css from the head of a page, and system.js if you want the script:\n\n  <link rel="stylesheet" href="system.min.css">\n  <script src="system.js" defer></script>\n\nThen write plain HTML with the sw- classes. rules.md is the whole of it on one sheet.\nThe documentation: https://${site.host}\nWhat changed in each version: https://${site.host}/start/changes/\n`) },
 	].map(e => ({ ...e, name: `swarnil-design-system-${pkg.version}/${e.name}` }));
 	write(join(DIST, 'download', pack), release.zip(inPack));
+
+	// ---- a small Tailwind project, ready to run: starters/tailwind/ with this build's own files put where it reads them
+	const starter = at('starters', 'tailwind');
+	if (existsSync(starter)) {
+		const skip = /^(node_modules\/|public\/app\.css$|src\/swarnil\/|public\/(system\.js|icons\.svg)$|\.DS_Store$)/;
+		const own = readdirSync(starter, { recursive: true, withFileTypes: true }).filter(e => e.isFile())
+			.map(e => relative(starter, join(e.parentPath, e.name)).split('\\').join('/')).filter(name => !skip.test(name) && !name.endsWith('.DS_Store')).sort();
+		const fromHere = [['src/swarnil/system.css', 'system.css'], ['src/swarnil/tailwind.css', 'tailwind.css'], ['public/system.js', 'system.js'], ['public/icons.svg', 'icons.svg']];
+		write(join(DIST, 'download', STARTER), release.zip([
+			...own.map(name => ({ name, data: readFileSync(join(starter, name)) })),
+			...fromHere.map(([name, file]) => ({ name, data: readFileSync(join(DIST, file)) })),
+			...['LICENSE', 'PROVENANCE.md'].filter(f => existsSync(at(f))).map(f => ({ name: `src/swarnil/${f}`, data: readFileSync(at(f)) })),
+		].map(e => ({ ...e, name: `swarnil-tailwind-starter/${e.name}` }))));
+	}
 	write(join(DIST, 'version.json'), JSON.stringify({
 		name: site.name, version: pkg.version, date: site.date, site: `https://${site.host}`, changes: `https://${site.host}/start/changes/`,
 		download: `https://${site.host}/download/${pack}`,
@@ -317,7 +334,16 @@ function forAi(p, { data, origin, sheetOf, classesIn, tokensIn, read }) {
 			if (g) out.push('| Token | Value | What it is for |', '| --- | --- | --- |', ...g.tokens.map(t => `| \`${t.name}\` | ${t.light ? `${t.light} (light), ${t.dark} (dark)` : `\`${t.value}\``} | ${t.for} |`));
 			continue;
 		}
+		if (kind === 'nil') {
+			const which = rest.trim();
+			if (which === 'moving') out.push('Every feeling has one loop of its own. Add `sw-nil-live` beside the feeling\'s class and it plays: `<svg class="sw-nil sw-nil-hello sw-nil-live" …>`.');
+			else if (which !== 'try') out.push('The drawing is the same for every feeling. Only the class on it changes, and the mark written after the figure, when the feeling has one:', '', '```html', nil('calm'), '```', '', '| Feeling | Class | For | The mark, written last inside the `<svg>` | Said aloud |', '| --- | --- | --- | --- | --- |', ...POSES.map(id => `| ${NIL[id].name} | \`sw-nil-${id}\` | ${NIL[id].use} | ${nilMark(id) ? `\`${nilMark(id)}\`` : 'none'} | ${NIL[id].label} |`));
+			continue;
+		}
 		if (kind === 'classes' || kind === 'reads') { const f = sheetOf(rest.trim()); if (f) out.push((kind === 'classes' ? classesIn(read(f)).map(c => `\`.${c}\``) : tokensIn(read(f)).map(c => `\`${c}\``)).join(', ')); continue; }
+		// any other block the build draws by itself (the icons, the greys) is one line long, as it is for the
+		// page: reading on for a closing line would swallow the text that follows it
+		if (hooks[kind]) continue;
 		const body = [];
 		for (i++; i < lines.length && !/^:::\s*$/.test(lines[i]); i++) body.push(lines[i]);
 		const text = expand(body.join('\n')).trim();

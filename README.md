@@ -32,7 +32,8 @@ The page [Use it](https://design.imswarnil.com/start/use/) prints that line for 
 | To | Read |
 | --- | --- |
 | Start a page | [Use it](https://design.imswarnil.com/start/use/) |
-| Use it from React, Vue, Svelte, Astro or beside Tailwind | [With a framework](https://design.imswarnil.com/start/frameworks/) |
+| Use it from React, Vue, Svelte or Astro | [With a framework](https://design.imswarnil.com/start/frameworks/) |
+| Use it with Tailwind 4 | [With Tailwind](https://design.imswarnil.com/start/tailwind/), with a starter project |
 | See every part running | [Components](https://design.imswarnil.com/components/) and [whole pages](https://design.imswarnil.com/patterns/) |
 | Hand it to an AI tool | [rules.md](https://design.imswarnil.com/rules.md), one sheet |
 | See what a version changed | [CHANGELOG.md](CHANGELOG.md), or [What changed](https://design.imswarnil.com/start/changes/) with pictures |

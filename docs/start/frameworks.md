@@ -321,12 +321,13 @@ Those are the first versions that know `light-dark()`. A linked file needs none 
 
 ## With Tailwind
 
-The two sit together in one stylesheet, with one line to say which goes first.
+The two sit together in one stylesheet, with one line to say which goes first. [With Tailwind](/start/tailwind/) is the whole of it: the steps, a project to download that already runs, and every name.
 
 ```css app.css
-@layer theme, base, sw, components, utilities;
+@layer theme, sw, components, utilities;
 
-@import "tailwindcss";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 @import "./swarnil/system.css";
 @import "./swarnil/tailwind.css";
 ```
@@ -336,14 +337,14 @@ The two sit together in one stylesheet, with one line to say which goes first.
 <div><p class="sw-btns"><a class="sw-btn sw-btn-ink" href="#with-tailwind" style="padding-inline: 2rem; border-radius: var(--sw-radius-2)">Read the rest</a></p><p class="sw-small"><b>sw-btn sw-btn-ink px-8 rounded-2</b> The part, with two utilities on it</p></div>
 :::
 
-That stylesheet was built with Tailwind 4.3 and read back in a browser. This is what came out.
+Tailwind's own reset is not among those lines. The system has one of its own, and with both a few bare elements change. That stylesheet was built with Tailwind 4.3 and read back in a browser. This is what came out.
 
 | Built | What came out |
 | --- | --- |
+| Every example and whole page on this site, against the system alone | Nothing moved, in light, in dark and on a phone |
 | `class="sw-btn px-8"` | 32px of padding each side, where the part alone has 19px. The utility wins |
 | The same, without the first line | 19px. The part wins, and no utility can change it |
-| The system imported before Tailwind, without the first line | Tailwind's reset undoes the parts: a button loses its ground and its padding |
-| Every example on this site, against the system alone | No part moved. One bare element differs: Tailwind makes `<small>` 80% of the text around it |
+| With Tailwind's reset as well | 29 places move by a pixel or two: a bare `<small>`, a bare `<code>`, a tick box with no class |
 | `dark:underline` under `data-sw-theme="dark"` | Underlined, on a machine set to light |
 | `@apply sw-btn` | The build stops: it cannot apply an unknown utility |
 | `hover:sw-btn-ink`, `md:sw-btn-ink` | Nothing is written. A part's class takes no variant |
@@ -354,7 +355,7 @@ So keep each to its job. A part's class goes in the HTML, and a utility goes bes
 .price-row { display: flex; gap: var(--sw-space-4); padding-block: var(--sw-space-3); border-top: var(--sw-line-width) solid var(--sw-line); }
 ```
 
-With Vite, set the `cssTarget` line above as well, since the stylesheet now passes through the build. [Use it](/start/use/#with-tailwind-4) lists every name the bridge gives Tailwind.
+With Vite, Next or Nuxt the stylesheet passes through the build. Keep the system as a linked file and leave its import out of those lines, or set the browsers as above. [With Tailwind](/start/tailwind/#with-vite-next-or-nuxt) has both.
 
 ## What not to do
 

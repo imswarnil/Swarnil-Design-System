@@ -57,14 +57,21 @@ export function dtcg(data) {
 // (bg-soft, text-ink-2, rounded-2, gap-sw-4, duration-sw-2 …) reads the value a part reads and follows
 // the theme. Every name below was built with the Tailwind 4 command line and its utility read back.
 //   TAILWIND      the lines a project pastes. The first sets the order of the layers: the system after
-//                 Tailwind's reset, so the reset cannot undo a part, and before its utilities, so a
-//                 utility on a part (class="sw-btn px-8") wins.
+//                 Tailwind's theme and before its utilities, so a utility on a part
+//                 (class="sw-btn px-8") wins. Tailwind's own reset is NOT among them: the system has
+//                 its own (src/base.css), and with both, 29 places in the docs moved (the size of
+//                 <small>, the face of a bare <code>, the margins of a tick box). Without it, every one
+//                 of 43,528 elements in every example and whole page sat exactly where the system alone
+//                 puts it, in light and in dark (Tailwind 4.3.5, 29 December 2026).
+//   TAILWIND_LINKED  the same for a project whose build rewrites CSS (Vite, Next, Nuxt): the system
+//                 stays a file of its own with its own <link>, and Tailwind builds only its part.
 //   the names     a token keeps its own name (ink-2, soft, measure, pill) where Tailwind has none for it.
 //                 Where Tailwind already gives a bare number a meaning (p-5, duration-150) that number
 //                 stays Tailwind's, and the system's step is sw- and its number (p-sw-5, duration-sw-2).
 //   breakpoints   the one place a value is written out: a media query cannot read a custom property.
 //   dark:         follows data-sw-theme where a page sets it, and the reader's machine where it does not.
-export const TAILWIND = ['@layer theme, base, sw, components, utilities;', '', '@import "tailwindcss";', '@import "./swarnil/system.css";', '@import "./swarnil/tailwind.css";'];
+export const TAILWIND = ['@layer theme, sw, components, utilities;', '', '@import "tailwindcss/theme.css" layer(theme);', '@import "tailwindcss/utilities.css" layer(utilities);', '@import "./swarnil/system.css";', '@import "./swarnil/tailwind.css";'];
+export const TAILWIND_LINKED = TAILWIND.filter(line => !line.includes('system.css'));
 export function tailwind(data) {
 	const all = flat(data);
 	const pick = (re, to) => all.filter(t => re.test(t.name)).map(t => `\t${to(t.name)}: var(${t.name});`);
@@ -89,8 +96,12 @@ export function tailwind(data) {
 
 ${TAILWIND.map(line => (line ? `   ${line}` : '')).join('\n')}
 
-   The first line puts the system after Tailwind's reset and before its utilities. For the utilities
-   and none of the parts, import tokens.css in place of system.css and leave the first line out. */
+   The first line puts the system after Tailwind's theme and before its utilities, so a utility on a
+   part wins: class="sw-btn px-8". Tailwind's own reset is left out on purpose. The system has its own,
+   and with both a few bare elements change (the size of small, the face of code, the margins of a tick
+   box). The steps, and the same for Vite, Next and Nuxt: https://design.imswarnil.com/start/tailwind/
+
+   For the utilities and none of the parts: @import "tailwindcss"; then tokens.css and this file. */
 @theme inline {
 	--color-*: initial;
 ${lines.join('\n')}

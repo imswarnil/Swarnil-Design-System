@@ -46,7 +46,7 @@ function build() {
 let due = null;
 function watchAll() {
 	let timer = null, go = null;
-	for (const dir of ['docs', 'src', 'tokens', 'site', 'assets', 'releases']) {
+	for (const dir of ['docs', 'src', 'tokens', 'site', 'assets', 'releases', 'starters']) {
 		if (!existsSync(join(ROOT, dir))) continue;
 		watch(join(ROOT, dir), { recursive: true }, (event, file) => {
 			if (file && /(^|\/)\.|~$/.test(String(file))) return;

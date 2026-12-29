@@ -2,6 +2,33 @@
 
 Every version of the Swarnil Design System, newest first. This file is written from `docs/start/changes.md` by `npm run release`; the same list, with pictures, is at https://design.imswarnil.com/start/changes/.
 
+## 0.4.1
+
+29 December 2026. Nil, the line figure, real adverts, and Tailwind.
+
+### Added
+
+- **A drawn character.** [Nil, the line figure](https://design.imswarnil.com/components/nil/) is a small person of one empty circle and a few lines, for a page or a section that has little else to show. It has no face. The lean of the body, where the head sits, the arms and at most one small mark say the feeling.
+- **Thirty-six feelings, each a class.** `sw-nil-hello`, `sw-nil-happy`, `sw-nil-tired`, `sw-nil-gaveup` and the rest sit beside `sw-nil` on one drawing that never changes. Swap the class and the figure moves from one feeling into the next.
+- **Each feeling does one thing.** `sw-nil-live` plays it on a loop: Hello waves, Tired nods off and jolts awake, Determined pushes and slips, Waiting taps a foot. With less motion asked for it stands still.
+- **Room round every line.** No line of the figure touches or crosses another except at a joint, and a hand keeps clear of the head, the body and the other hand.
+- **An advert slot that can be filled.** Give [an advert](https://design.imswarnil.com/components/advert/#a-real-advert) the number of a Google AdSense ad unit with `data-sw-ad`, and name the account once in the head, and the script fills it: only when the slot is near the window, never on your own machine, never in a frame, and without moving anything.
+- **A page for Tailwind.** [With Tailwind](https://design.imswarnil.com/start/tailwind/) has the steps one at a time, the lines for Vite, Next and Nuxt, every name the bridge gives, and what was built and measured.
+- **A project that already runs.** [One file to download](https://design.imswarnil.com/download/swarnil-tailwind-starter.zip): Tailwind 4, the system's files in place, and a page made of parts and utilities. `npm install`, then `npm run dev`.
+
+### Changed
+
+- **The label over an advert is "Advertisements".** It was "Advert". Google AdSense allows two labels over its adverts, "Advertisements" and "Sponsored links", and a slot that may hold a real one has to carry one of them.
+- **Rule 8 has one exception.** Nothing goes round for ever except a loader, and now the line figure doing the one thing its feeling does. It is the only loop in the system for a thing that is not waiting, working or live.
+- **An empty page may hold the figure where its tile was.** `sw-empty` spaces it as it spaces the tile. A list with nothing in it keeps its icon, and a thing that went wrong inside a page is still a note.
+- **The short page for a wrong address shows the figure**, shrugging, in [States](https://design.imswarnil.com/patterns/states/). The long one, [Page not found](https://design.imswarnil.com/patterns/not-found/), has enough to show and keeps no drawing.
+- **The lines to paste for Tailwind leave its reset out.** They were `@import "tailwindcss";` with the layer `base` in the first line. They are now Tailwind's theme and its utilities, and the system's own reset does the rest. With both resets, 29 places on this site moved by a pixel or two (a bare `<small>`, a bare `<code>`, a tick box with no class). With the new lines nothing moves. The old lines still work, and [the page](https://design.imswarnil.com/start/tailwind/#what-was-measured) keeps them for a project that needs Tailwind's reset.
+- **Nothing in the system was changed to make Tailwind work.** No class, no token and no rule.
+
+### Fixed
+
+- **A page read as Markdown lost the words after a one-line block.** The copy of a page that an AI tool reads stopped at a line such as `::: icons` and began again at the next closing line. The Icons page had lost three of its sections.
+
 ## 0.4.0
 
 29 December 2026. More to a video, more that moves, and versions that are kept.

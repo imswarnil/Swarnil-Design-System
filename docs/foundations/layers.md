@@ -114,10 +114,10 @@ An inline `style` still beats everything, as it always has. Keep it for a knob o
 Tailwind 4 has layers too. The system's are all named under `sw.`, so the two sets cannot collide, but their order has to be said.
 
 ```css
-@layer theme, base, sw, components, utilities;
+@layer theme, sw, components, utilities;
 ```
 
-The system sits after Tailwind's reset and before its utilities: the reset cannot undo a part, and a utility on an element still wins. See [Use it](/start/use/).
+The system sits after Tailwind's theme and before its utilities, so a utility on a part still wins. Tailwind's own reset is left out, because the layer `sw.base` does that work. See [With Tailwind](/start/tailwind/).
 
 ## Rules
 

@@ -15,7 +15,7 @@ icon: box
 <p class="sw-btns"><a class="sw-btn sw-btn-ink" href="#top">Write the first one</a></p>
 </div>
 ---
-.sw-tile | An icon in a tile | The same icon that stands for the thing elsewhere: a speech mark for comments, a pen for writing. Never a drawing, a mascot or a joke | left
+.sw-tile | An icon in a tile | The same icon that stands for the thing elsewhere: a speech mark for comments, a pen for writing. On a whole page with nothing on it, [the line figure](/components/nil/) may stand here in its place. Never any other drawing | left
 .sw-empty-title | What is missing | Said plainly. "Yet" is doing honest work: it says this will change | right
 .sw-empty-line | What will be here | Or how to put it there. Leave it out if the title said it all | left
 .sw-btn | One action | When the reader can do something about it. When they cannot, no button | right

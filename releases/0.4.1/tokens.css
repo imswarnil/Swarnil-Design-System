@@ -1,0 +1,123 @@
+/* Swarnil Design System 0.4.1. As simple as it can be. https://design.imswarnil.com */
+@layer sw.tokens, sw.base, sw.layout, sw.parts, sw.motion, sw.video, sw.helpers;
+
+@layer sw.tokens {
+	:root {
+		color-scheme: light dark;
+
+		/* Colour. Seven greys. Each has a light value and a dark one, and a page asks for a colour by what it is for, never by what it looks like. */
+		--sw-bg: light-dark(#ffffff, #0d0d0e);
+		--sw-ink: light-dark(#111112, #f4f4f5);
+		--sw-ink-2: light-dark(#52535a, #a9aab1);
+		--sw-ink-3: light-dark(#6e6f76, #85868d);
+		--sw-line: light-dark(#e8e8eb, #26262a);
+		--sw-soft: light-dark(#f4f4f5, #17171a);
+		--sw-soft-2: light-dark(#eaeaec, #202024);
+
+		/* On a picture. A photograph does not change with the theme, so what sits on one does not either. */
+		--sw-on-media: #ffffff;
+		--sw-on-media-2: rgb(255 255 255 / 0.72);
+		--sw-media-ink: #111112;
+		--sw-scrim: rgb(0 0 0 / 0.5);
+
+		/* Code. The one place with colour, because in code the colour is information. It is always set dark, in the colours of VS Code's default dark theme, whichever way the page is set. */
+		--sw-code-bg: #1e1e1e;
+		--sw-code-ink: #d4d4d4;
+		--sw-code-dim: #858585;
+		--sw-code-bar: #252526;
+		--sw-code-pick: #264f78;
+		--sw-code-c: #6a9955;
+		--sw-code-s: #ce9178;
+		--sw-code-n: #b5cea8;
+		--sw-code-k: #569cd6;
+		--sw-code-x: #c586c0;
+		--sw-code-f: #dcdcaa;
+		--sw-code-t: #4ec9b0;
+		--sw-code-o: #4fc1ff;
+		--sw-code-v: #9cdcfe;
+		--sw-code-l: #d7ba7d;
+		--sw-code-p: #8a8a8a;
+
+		/* Type. One typeface, and it is the reader's own: no font file is ever fetched. Nine sizes, named for what they set. */
+		--sw-font: ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif;
+		--sw-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+		--sw-size-caption: 0.75rem;
+		--sw-size-small: 0.8125rem;
+		--sw-size-ui: 0.9375rem;
+		--sw-size-body: 1.0625rem;
+		--sw-size-h3: 1.1875rem;
+		--sw-size-lead: 1.3125rem;
+		--sw-size-h2: 1.5rem;
+		--sw-size-h1: clamp(2rem, 1.45rem + 2.2vw, 2.75rem);
+		--sw-size-display: clamp(2.5rem, 1.4rem + 4.6vw, 4.5rem);
+		--sw-weight-body: 400;
+		--sw-weight-strong: 600;
+		--sw-weight-title: 700;
+		--sw-weight-mark: 800;
+		--sw-leading-title: 1.1;
+		--sw-leading-ui: 1.35;
+		--sw-leading-body: 1.55;
+		--sw-tracking-title: -0.035em;
+		--sw-stretch-mark: 100%;
+
+		/* Space. Nine steps on a base of four pixels. The distance between two things says how much they have to do with each other. */
+		--sw-space-1: 0.25rem;
+		--sw-space-2: 0.5rem;
+		--sw-space-3: 0.75rem;
+		--sw-space-4: 1rem;
+		--sw-space-5: 1.5rem;
+		--sw-space-6: 2rem;
+		--sw-space-7: 3rem;
+		--sw-space-8: 4.5rem;
+		--sw-space-9: 7rem;
+
+		/* Measure. The few widths and heights a page is cut to. */
+		--sw-measure: 43rem;
+		--sw-rail: 18.75rem;
+		--sw-side: 15rem;
+		--sw-side-slim: 4rem;
+		--sw-wrap: 76rem;
+		--sw-wrap-wide: 104rem;
+		--sw-gap: 1.5rem;
+		--sw-pad: clamp(1.25rem, 4vw, 2rem);
+		--sw-bar: 4.25rem;
+		--sw-control: 2.5rem;
+		--sw-control-sm: 2rem;
+		--sw-icon: 1.125rem;
+		--sw-icon-lg: 1.5rem;
+
+		/* Shape. Three corners and a pill, one hairline, one ring for the keyboard, and one shadow for the few things that float. */
+		--sw-radius-1: 0.375rem;
+		--sw-radius-2: 0.875rem;
+		--sw-radius-3: 1.25rem;
+		--sw-radius-pill: 999px;
+		--sw-line-width: 1px;
+		--sw-ring: 2px;
+		--sw-ring-gap: 3px;
+		--sw-float: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.2);
+
+		/* Motion. Five lengths and six curves. On a page things answer quickly and arrive gently; on video everything is counted in beats of seven tenths of a second. */
+		--sw-time-1: 0.1s;
+		--sw-time-2: 0.16s;
+		--sw-time-3: 0.24s;
+		--sw-time-4: 0.4s;
+		--sw-time-5: 0.7s;
+		--sw-beat: 0.08s;
+		--sw-hold: 4s;
+		--sw-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+		--sw-ease-leave: cubic-bezier(0.5, 0, 0.9, 0.4);
+		--sw-ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
+		--sw-ease-cross: cubic-bezier(0.65, 0, 0.35, 1);
+		--sw-ease-over: cubic-bezier(0.34, 1.56, 0.64, 1);
+		--sw-ease-spring: linear(0, 0.061 3%, 0.21 6%, 0.403 9%, 0.604 12%, 0.816 15.5%, 1 19.5%, 1.121 24%, 1.163 29.3%, 1.131 35%, 1.067 41%, 1.012 47%, 0.981 53%, 0.973 58.5%, 0.98 65%, 0.994 73%, 1.002 81%, 1.004 87.8%, 1.003 94%, 1);
+		--sw-shift-1: 0.5rem;
+		--sw-shift-2: 2.5rem;
+		--sw-blur: 0.75rem;
+
+		/* Layers. Four heights above the page, and nothing in between. */
+		--sw-z-bar: 10;
+		--sw-z-menu: 20;
+		--sw-z-dialog: 30;
+		--sw-z-top: 40;
+	}
+}

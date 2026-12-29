@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tailwind and the Swarnil Design System</title>
+<link rel="stylesheet" href="app.css">
+<script src="system.js" defer></script>
+</head>
+<body>
+
+<!-- A part, as it ships: the bar at the top. sw-wrap gives it the width and side margins of a page. -->
+<header class="sw-bar"><div class="sw-wrap sw-bar-in">
+<a class="sw-mark" href="#top" aria-label="First page"><span class="sw-mark-tile">S</span><span class="sw-mark-word">starter</span></a>
+<nav class="sw-nav" aria-label="Main"><a href="#parts" aria-current="true"><svg class="sw-icon sw-icon-sm" aria-hidden="true"><use href="icons.svg#blocks"/></svg>Parts</a><a href="#utilities"><svg class="sw-icon sw-icon-sm" aria-hidden="true"><use href="icons.svg#ruler"/></svg>Utilities</a><a href="#both"><svg class="sw-icon sw-icon-sm" aria-hidden="true"><use href="icons.svg#layers"/></svg>Both</a></nav>
+<div class="sw-bar-end"><button type="button" class="sw-bar-btn" aria-label="Light or dark" data-sw-theme-toggle><svg class="sw-icon" aria-hidden="true"><use href="icons.svg#contrast"/></svg></button><details class="sw-menu sw-menu-end sw-bar-menu" data-sw-menu><summary class="sw-bar-btn" aria-label="Menu"><svg class="sw-icon" aria-hidden="true"><use href="icons.svg#menu"/></svg></summary><div class="sw-menu-panel"><a href="#parts"><svg class="sw-icon" aria-hidden="true"><use href="icons.svg#blocks"/></svg>Parts</a><a href="#utilities"><svg class="sw-icon" aria-hidden="true"><use href="icons.svg#ruler"/></svg>Utilities</a><a href="#both"><svg class="sw-icon" aria-hidden="true"><use href="icons.svg#layers"/></svg>Both</a></div></details></div>
+</div></header>
+
+<!-- Utilities do the page's width and its margins, with the system's own values:
+     max-w-wrap is the width of a page, px-pad its side margin, py-sw-9 its ninth distance. -->
+<main id="top" class="mx-auto max-w-wrap px-pad">
+
+<section class="py-sw-9">
+<p class="sw-small">Tailwind 4 and the Swarnil Design System</p>
+<h1 class="sw-display mt-sw-3 max-w-measure">Parts from the system, the space between them from Tailwind</h1>
+<p class="sw-lead mt-sw-4 max-w-measure">A part's class goes in the HTML as it is. A utility goes beside it for a margin, a width, a grid. Both read the same seven greys, so the page turns over with the theme in one piece.</p>
+<p class="sw-btns mt-sw-6"><a class="sw-btn sw-btn-ink" href="#parts">See the parts</a><a class="sw-btn" href="https://design.imswarnil.com/start/tailwind/">Read the steps</a></p>
+</section>
+
+<!-- Parts in a grid that utilities make: one column, two from the width "grid", three from "rail". -->
+<section id="parts" class="pb-sw-9">
+<header class="sw-head"><h2 class="sw-head-title">Parts, laid out by utilities</h2><span class="sw-head-says">sw-card in grid gap-sw-5 grid:grid-cols-2 rail:grid-cols-3</span></header>
+<div class="grid gap-sw-5 grid:grid-cols-2 rail:grid-cols-3">
+<a class="sw-card" href="#top"><span class="sw-card-pic"><span class="block aspect-[3/2] w-full bg-soft-2"></span></span><span><span class="sw-card-name">Coffee before code</span><span class="sw-card-notes"><span>Video</span><span>9 min</span></span></span></a>
+<a class="sw-card" href="#top"><span class="sw-card-pic"><span class="block aspect-[3/2] w-full bg-soft-2"></span></span><span><span class="sw-card-name">A week by the canal</span><span class="sw-card-notes"><span>Travel</span><span>14 Oct</span></span></span></a>
+<a class="sw-card" href="#top"><span class="sw-card-pic"><span class="block aspect-[3/2] w-full bg-soft-2"></span></span><span><span class="sw-card-name">The camera you already have</span><span class="sw-card-notes"><span>Course</span><span>6 lessons</span></span></span></a>
+</div>
+</section>
+
+<!-- Nothing but utilities, and still the system's look: every name here is one of its tokens. -->
+<section id="utilities" class="pb-sw-9">
+<header class="sw-head"><h2 class="sw-head-title">Made of utilities alone</h2><span class="sw-head-says">rounded-3 border border-line p-sw-5, text-h2 font-title, text-small text-ink-2</span></header>
+<div class="grid gap-sw-4 grid:grid-cols-3">
+<div class="rounded-3 border border-line p-sw-5"><p class="text-h2 font-title leading-title tracking-title">7</p><p class="mt-sw-1 text-small text-ink-2">greys, and no other colour</p></div>
+<div class="rounded-3 border border-line p-sw-5"><p class="text-h2 font-title leading-title tracking-title">9</p><p class="mt-sw-1 text-small text-ink-2">distances, from p-sw-1 to p-sw-9</p></div>
+<div class="rounded-3 bg-soft p-sw-5 dark:border dark:border-line"><p class="text-h2 font-title leading-title tracking-title">6</p><p class="mt-sw-1 text-small text-ink-2">widths at which a layout changes</p></div>
+</div>
+</section>
+
+<!-- Both on one element: the part gives the look, the utility changes one thing about it. -->
+<section id="both" class="pb-sw-9">
+<header class="sw-head"><h2 class="sw-head-title">A utility on a part</h2><span class="sw-head-says">The utility wins, because of the first line of app.css</span></header>
+<div class="grid items-start gap-sw-6 rail:grid-cols-2">
+<ul class="sw-rows">
+<li><a class="sw-row" href="#top"><span class="sw-tile"><svg class="sw-icon" aria-hidden="true"><use href="icons.svg#pen"/></svg></span><span class="sw-row-text"><span class="sw-row-name">sw-btn sw-btn-ink</span><span class="sw-row-line">The part alone.</span></span><span class="sw-row-end"><span class="sw-btn sw-btn-ink sw-btn-sm">Read</span></span></a></li>
+<li><a class="sw-row" href="#top"><span class="sw-tile"><svg class="sw-icon" aria-hidden="true"><use href="icons.svg#ruler"/></svg></span><span class="sw-row-text"><span class="sw-row-name">sw-btn sw-btn-ink px-8</span><span class="sw-row-line">Wider, by one utility.</span></span><span class="sw-row-end"><span class="sw-btn sw-btn-ink sw-btn-sm px-8">Read</span></span></a></li>
+<li><a class="sw-row" href="#top"><span class="sw-tile"><svg class="sw-icon" aria-hidden="true"><use href="icons.svg#shapes"/></svg></span><span class="sw-row-text"><span class="sw-row-name">sw-btn sw-btn-ink rounded-2</span><span class="sw-row-line">The system's second corner in place of the pill.</span></span><span class="sw-row-end"><span class="sw-btn sw-btn-ink sw-btn-sm rounded-2">Read</span></span></a></li>
+</ul>
+<div>
+<aside class="sw-note"><svg class="sw-icon" aria-hidden="true"><use href="icons.svg#info"/></svg><div><p><strong>A class of your own</strong></p><p>Something that repeats is written once, from the tokens, in the layer "components" of app.css. Here it is <code>price-row</code>.</p></div></aside>
+<div class="mt-sw-5"><p class="price-row"><span>A year of the letter</span><span class="text-ink-2">Free</span></p><p class="price-row"><span>Every course</span><span class="text-ink-2">Free with an account</span></p></div>
+</div>
+</div>
+</section>
+
+<!-- A part again: a centred ask. mb-sw-9 is the one utility on it. -->
+<section class="sw-cta mb-sw-9" aria-labelledby="ask">
+<span class="sw-tile sw-tile-lg"><svg class="sw-icon sw-icon-lg" aria-hidden="true"><use href="icons.svg#bell"/></svg></span>
+<h2 class="sw-cta-title" id="ask">Change this page and watch it build</h2>
+<p class="sw-cta-line">Edit public/index.html or src/app.css while "npm run dev" is running, then reload.</p>
+<p class="sw-btns"><a class="sw-btn sw-btn-ink" href="https://design.imswarnil.com/components/">Every part</a><a class="sw-btn" href="https://design.imswarnil.com/start/tailwind/">Every name</a></p>
+</section>
+
+</main>
+</body>
+</html>

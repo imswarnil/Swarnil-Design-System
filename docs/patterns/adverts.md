@@ -20,7 +20,7 @@ group: The site
 <h2 id="the-heating">The heating</h2>
 <p>One radiator in each room and a boiler older than the lease. The first bill was a surprise and the second was a plan: one warm room, doors shut, and a timer.</p>
 </div>
-<aside class="sw-ad sw-ad-article" aria-label="Advert"><span class="sw-ad-says">Advert</span><div class="sw-ad-slot"><span>In the text</span><small>As wide as the text</small></div></aside>
+<aside class="sw-ad sw-ad-article" aria-label="Advertisements"><span class="sw-ad-says">Advertisements</span><div class="sw-ad-slot"><span>In the text</span><small>As wide as the text</small></div></aside>
 <div class="sw-prose">
 <h2 id="the-coat">The coat</h2>
 <p>Bought late, in the week everybody else bought theirs. It was the single largest thing the winter cost and the only one still in use in April.</p>
@@ -30,19 +30,19 @@ group: The site
 </article>
 <aside class="sw-rail sw-rail-stick" aria-label="Beside the post">
 <nav class="sw-toc" aria-label="On this page"><p class="sw-toc-title">On this page</p><ol><li><a href="#the-heating" aria-current="true">The heating</a></li><li><a href="#the-coat">The coat</a></li><li><a href="#the-three">The three things</a></li></ol></nav>
-<aside class="sw-ad sw-ad-rectangle" aria-label="Advert"><span class="sw-ad-says">Advert</span><div class="sw-ad-slot"><span>Rectangle</span><small>300 by 250</small></div></aside>
+<aside class="sw-ad sw-ad-rectangle" aria-label="Advertisements"><span class="sw-ad-says">Advertisements</span><div class="sw-ad-slot"><span>Rectangle</span><small>300 by 250</small></div></aside>
 </aside>
 </div>
-<div class="sw-wrap"><aside class="sw-ad sw-ad-leaderboard" aria-label="Advert"><span class="sw-ad-says">Advert</span><div class="sw-ad-slot"><span>Leaderboard</span><small>728 by 90</small></div></aside></div>
+<div class="sw-wrap"><aside class="sw-ad sw-ad-leaderboard" aria-label="Advertisements"><span class="sw-ad-says">Advertisements</span><div class="sw-ad-slot"><span>Leaderboard</span><small>728 by 90</small></div></aside></div>
 </main>
 <footer class="sw-foot"><div class="sw-wrap"><div class="sw-foot-end"><span class="sw-mark sw-mark-sm"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span><span class="sw-cluster sw-cluster-4"><a href="#">Privacy</a><a href="#">Terms</a></span></div></div></footer>
 :::
 
 One post with the three places an advert is allowed on it: between two sections of the text, in the sidebar, and at the foot before the footer. Press **Phone** to see the leaderboard become a banner.
 
-An advert is somebody else's message on your page. The system gives it a place and a label and nothing more: the [advert](/components/advert/) part is a slot that says "Advert" above it and holds its size. It loads nothing by itself.
+An advert is somebody else's message on your page. The system gives it a place and a label and nothing more: the [advert](/components/advert/) part is a slot that says "Advertisements" above it and holds its size. It loads nothing until the slot is given the number of an ad unit.
 
-1. **It is labelled.** The word "Advert" is above every slot, in plain small print, always.
+1. **It is labelled.** The word "Advertisements" is above every slot, in plain small print, always. It is one of the two labels Google AdSense allows.
 2. **Its place is held.** The slot is the size of what will arrive before anything arrives, so the page never jumps.
 3. **It sits between things, never inside one.** Between two sections, between two rows, beside the text.
 
@@ -61,7 +61,7 @@ In a list it is a row among rows:
 ::: example column
 <ul class="sw-rows ds-fit-md">
 <li><a class="sw-row" href="#where-one-may-sit"><span class="sw-tile">{{icon pen}}</span><span><span class="sw-row-name">A flat in two weeks</span><span class="sw-row-line">Eleven viewings and one question.</span></span><span class="sw-row-end">3 Nov</span></a></li>
-<li><aside class="sw-ad sw-ad-feed" aria-label="Advert"><span class="sw-ad-says">Advert</span><div class="sw-ad-slot"><span>In the list</span></div></aside></li>
+<li><aside class="sw-ad sw-ad-feed" aria-label="Advertisements"><span class="sw-ad-says">Advertisements</span><div class="sw-ad-slot"><span>In the list</span></div></aside></li>
 <li><a class="sw-row" href="#where-one-may-sit"><span class="sw-tile">{{icon pen}}</span><span><span class="sw-row-name">What the first winter cost</span><span class="sw-row-line">Heating, a coat, and three small things.</span></span><span class="sw-row-end">28 Oct</span></a></li>
 </ul>
 :::
@@ -77,7 +77,7 @@ And three more that a drawing does not show.
 - **Dressed as content.** A slot never borrows the look of a row, a card or a post. The label stays even when the advert is for something of your own.
 
 ::: do
-<aside class="sw-ad sw-ad-mobile" aria-label="Advert"><span class="sw-ad-says">Advert</span><div class="sw-ad-slot"><span>Banner</span><small>320 by 100</small></div></aside>
+<aside class="sw-ad sw-ad-mobile" aria-label="Advertisements"><span class="sw-ad-says">Advertisements</span><div class="sw-ad-slot"><span>Banner</span><small>320 by 100</small></div></aside>
 ---
 The word above it, a slot the right size on the soft ground, standing between two things.
 :::

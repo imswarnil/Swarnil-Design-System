@@ -42,7 +42,7 @@ css: lost
 {{foot}}
 :::
 
-A wrong address is the reader's bad moment and not the site's place for a joke. The page says what happened, keeps every way out in view, and gives the reader four things to try without scrolling: the address they typed, a search, the main parts of the site, and the first page.
+A wrong address is the reader's bad moment, so any joke is on the site and never on the reader. The page says what happened, keeps every way out in view, and gives the reader four things to try without scrolling: the address they typed, a search, the main parts of the site, and the first page.
 
 ## What the page holds
 
@@ -105,7 +105,7 @@ One button that says "Go home", on an otherwise empty page, or a page that sends
 :::
 
 - The server still answers with the right number. This page is what it sends along with it.
-- No drawing, no mascot, no game. An [icon in a tile](/components/tile/) is as far as it goes.
+- No drawing and no game on this page: it has enough to show. The short form of it, in [States](/patterns/states/), has little else, and there [the line figure](/components/nil/) may stand, once.
 - Never blame: "the address may be mistyped", not "you typed it wrong".
 - This page is for an address that leads nowhere. A search that finds nothing is an [empty state](/patterns/states/), on the page the search was made from.
 

@@ -1,6 +1,7 @@
-/* Advert. The slot an advert goes in: it says "Advert" above it, and it holds its place before
-   anything has loaded, so the page does not jump when something does.
-   It loads nothing itself and it is never dressed to look like part of the page. */
+/* Advert. The slot an advert goes in: it says "Advertisements" above it, and it holds its place
+   before anything has loaded, so the page does not jump when something does.
+   It is never dressed to look like part of the page. The stylesheet loads nothing: a slot is filled
+   only when it carries data-sw-ad, by the script (src/js/ad.js). */
 @layer sw.parts {
 	.sw-ad { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0.375rem; max-width: 100%; }
 	/* the word is always there, and it is plain small print */

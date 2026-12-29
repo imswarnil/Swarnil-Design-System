@@ -32,7 +32,7 @@ icon: play
 <a class="sw-card" href="#main"><span class="sw-card-pic"><img src="/assets/photos/coast-cliffs.jpg" alt="Cliffs above the sea" width="1600" height="1068" loading="lazy"></span><span><span class="sw-card-name">The coast road, end to end</span><span class="sw-card-notes"><span>11:15</span><span>14 Aug 2026</span><span>Roads</span></span></span></a>
 </div>
 </section>
-<aside class="sw-ad sw-ad-feed" aria-label="Advert"><span class="sw-ad-says">Advert</span><div class="sw-ad-slot"><span>In the list</span><small>as wide as the list</small></div></aside>
+<aside class="sw-ad sw-ad-feed" aria-label="Advertisements"><span class="sw-ad-says">Advertisements</span><div class="sw-ad-slot"><span>In the list</span><small>as wide as the list</small></div></aside>
 <section class="sw-section">
 <div class="sw-head">{{icon phone}}<h2 class="sw-head-title">Shorts</h2><span class="sw-head-says">Under a minute, upright</span><a class="sw-more" href="#main">All shorts{{icon right 16}}</a></div>
 <ul class="sw-strip sw-strip-tall" tabindex="0" aria-label="Six shorts">

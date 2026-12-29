@@ -34,7 +34,7 @@ icon: list
 <ul class="sw-rows">
 <li><a class="sw-row" href="#main"><span class="sw-row-text"><span class="sw-row-name">One lens for a year</span><span class="sw-row-line">What happens to the pictures when there is nothing to choose.</span></span><span class="sw-row-end">2 Sep{{icon right 16}}</span></a></li>
 <li><a class="sw-row" href="#main"><span class="sw-row-text"><span class="sw-row-name">Forty parts and one hover</span><span class="sw-row-line">Three ways of answering a pointer, taken out in an afternoon.</span></span><span class="sw-row-end">20 Aug{{icon right 16}}</span></a></li>
-<li><aside class="sw-ad sw-ad-feed" aria-label="Advert"><span class="sw-ad-says">Advert</span><div class="sw-ad-slot"><span>In the list</span><small>as wide as the list</small></div></aside></li>
+<li><aside class="sw-ad sw-ad-feed" aria-label="Advertisements"><span class="sw-ad-says">Advertisements</span><div class="sw-ad-slot"><span>In the list</span><small>as wide as the list</small></div></aside></li>
 <li><a class="sw-row" href="#main"><span class="sw-row-text"><span class="sw-row-name">The three seconds a thumbnail gets</span><span class="sw-row-line">One photograph, nothing written on it, and why that is enough.</span></span><span class="sw-row-end">11 Jun{{icon right 16}}</span></a></li>
 <li><a class="sw-row" href="#main"><span class="sw-row-text"><span class="sw-row-name">No web font, and nobody wrote in</span><span class="sw-row-line">What the site lost, and what the first screen gained.</span></span><span class="sw-row-end">4 Mar{{icon right 16}}</span></a></li>
 </ul>

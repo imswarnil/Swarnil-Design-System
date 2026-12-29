@@ -29,9 +29,30 @@
 		}, { threshold: 0.3 });
 		for (const ex of movers) watch.observe(ex);
 	}
+	// the line figure's stage: the switch lets it do the one thing its feeling does, or holds it still
+	doc.addEventListener('change', e => {
+		const sw = e.target instanceof Element ? e.target.closest('[data-ds-nil-live]') : null;
+		if (sw) $('[data-ds-nil-stage]', sw.closest('[data-ds-nil-try]')).classList.toggle('sw-nil-live', sw.checked);
+	});
 	doc.addEventListener('click', e => {
 		const t = e.target instanceof Element ? e.target : null;
 		if (!t) return;
+		// the line figure's stage: a tag is a feeling (its class, and the mark that is written after the figure)
+		const feel = t.closest('[data-ds-nil]');
+		if (feel) {
+			const box = feel.closest('[data-ds-nil-try]'), fig = $('[data-ds-nil-stage]', box);
+			const id = feel.dataset.dsNil;
+			fig.classList.replace(`sw-nil-${box.dataset.dsNilNow}`, `sw-nil-${id}`);
+			box.dataset.dsNilNow = id;
+			for (const m of fig.querySelectorAll('.sw-nil-mark')) m.remove();
+			if (feel.dataset.dsNilMark) fig.insertAdjacentHTML('beforeend', feel.dataset.dsNilMark);
+			$('[data-ds-nil-name]', box).textContent = feel.textContent;
+			$('[data-ds-nil-for]', box).textContent = feel.dataset.dsNilUse;
+			const cls = $('[data-ds-nil-class]', box);
+			cls.textContent = `sw-nil-${id}`; cls.setAttribute('data-sw-copy', `sw-nil-${id}`);
+			for (const b of box.querySelectorAll('[data-ds-nil]')) b.setAttribute('aria-pressed', String(b === feel));
+			return;
+		}
 		const replay = t.closest('[data-ds-replay]');
 		if (replay) { again(replay.closest('.ds-ex')); return; }
 		const flip = t.closest('[data-ds-flip]');

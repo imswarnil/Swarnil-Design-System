@@ -77,7 +77,7 @@ Four of them have a way out, and it is the way in the other way round. With both
 
 ## Loops
 
-A loop is a class put there on purpose, because the thing is waiting, working or live. It goes round until the class is taken off, and taking it off is part of the job: a bell that rings after the news has been read is only noise.
+A loop is a class put there on purpose, because the thing is waiting, working or live. It goes round until the class is taken off, and taking it off is part of the job: a bell that rings after the news has been read is only noise. One loop in the system is none of those three: [the line figure](/components/nil/) doing the one thing its feeling does, which has its own class and its own page.
 
 ::: example nocode
 <ul class="ds-y-grid">

@@ -1,0 +1,13 @@
+{
+	"name": "swarnil-tailwind-starter",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "node dev.mjs",
+		"build": "tailwindcss -i src/app.css -o public/app.css --minify"
+	},
+	"devDependencies": {
+		"@tailwindcss/cli": "^4.3.0",
+		"tailwindcss": "^4.3.0"
+	}
+}

@@ -105,7 +105,7 @@ A curve is given as its four numbers, a typeface as a list of names, a weight as
 
 `tokens.css` is the custom properties alone, in the layer `sw.tokens`, for a page that wants the values and its own parts.
 
-`tailwind.css` gives the tokens Tailwind 4's own names, so `bg-soft`, `text-ink-2`, `rounded-2`, `p-sw-5` and `duration-sw-2` exist and follow the theme. It points at the tokens, so import it after `tokens.css`. [With a framework](/start/frameworks/) has the lines for a project that wants the parts as well, and the same for React, Vue, Svelte and Astro.
+`tailwind.css` gives the tokens Tailwind 4's own names, so `bg-soft`, `text-ink-2`, `rounded-2`, `p-sw-5` and `duration-sw-2` exist and follow the theme. It points at the tokens, so import it after `tokens.css`. [With Tailwind](/start/tailwind/) has the lines for a project that wants the parts as well, and a project to download that already runs.
 
 ```css
 @import "tailwindcss";

@@ -5,6 +5,7 @@ import { icon, ICONS } from './icons.mjs';
 import { brand, BRANDS } from './brands.mjs';
 import { ratio } from './tokens.mjs';
 import { ART, artRow } from './art.mjs';
+import { NIL, POSES, nil, mark as nilMark } from './nil.mjs';
 
 export function install(hooks, { data, warn, sheetOf, classesIn, tokensIn, read }) {
 	const group = id => data.groups.find(g => g.id === id);
@@ -34,6 +35,23 @@ export function install(hooks, { data, warn, sheetOf, classesIn, tokensIn, read 
 
 	// ::: swatches : the seven greys, large, each in both themes
 	hooks.swatches = () => `<ul class="ds-greys">${group('colour').tokens.map(t => `<li><span class="ds-grey"><i style="background:${t.light}"></i><i style="background:${t.dark}"></i></span><b>${name(t)}</b><small>${esc(t.for)}</small><span class="ds-val">${t.light} · ${t.dark}</span></li>`).join('')}</ul>`;
+
+	// ::: nil          every feeling of the line figure: the drawing, its name, the moment it is for, its class,
+	//                  and a button that copies the whole <svg>
+	// ::: nil moving   all of them doing the one thing each does
+	// ::: nil try      one large figure and a tag for each feeling: press one and it moves into it
+	hooks.nil = what => {
+		if (what === 'try') {
+			const first = 'hello';
+			const tags = POSES.map(id => `<button type="button" class="sw-tag" data-ds-nil="${id}" data-ds-nil-mark="${esc(nilMark(id))}" data-ds-nil-use="${esc(NIL[id].use)}" aria-pressed="${id === first}">${esc(NIL[id].name)}</button>`).join('');
+			return `<figure class="ds-ex ds-nil-try" data-ds-nil-try data-ds-nil-now="${first}"><div class="ds-stage"><div class="ds-nil-stage">${nil(first, { live: true, classes: 'sw-nil-xl sw-nil-panel' }).replace('<svg ', '<svg data-ds-nil-stage ')}<p class="ds-nil-says" aria-live="polite"><b data-ds-nil-name>${esc(NIL[first].name)}</b><span data-ds-nil-for>${esc(NIL[first].use)}</span><code data-ds-nil-class data-sw-copy="sw-nil-${first}" title="Copy the class">sw-nil-${first}</code></p></div></div><div class="ds-nil-pick"><p class="ds-nil-tags" role="group" aria-label="A feeling">${tags}</p><p class="ds-nil-opts"><label class="sw-switch"><input type="checkbox" role="switch" data-ds-nil-live checked><span>Live</span></label></p></div></figure>`;
+		}
+		const moving = what === 'moving';
+		const cell = id => (moving
+			? `<li><div class="ds-nil-pic">${nil(id, { live: true, hidden: true, classes: 'sw-nil-panel' })}</div><b>${esc(NIL[id].name)}</b></li>`
+			: `<li><div class="ds-nil-pic">${nil(id, { hidden: true, classes: 'sw-nil-panel' })}</div><b>${esc(NIL[id].name)}</b><small>${esc(NIL[id].use)}</small><code data-sw-copy="sw-nil-${id}" title="Copy the class">sw-nil-${id}</code><button type="button" class="sw-btn sw-btn-sm sw-btn-quiet" data-sw-copy="${esc(nil(id))}">Copy the drawing</button></li>`);
+		return `<ul class="ds-nils${moving ? ' ds-nils-sm' : ''}">${POSES.map(cell).join('')}</ul>`;
+	};
 
 	// ::: icons : every icon the system carries, by the name it is asked for
 	hooks.icons = () => `<ul class="ds-icons">${ICONS.map(n => `<li><button type="button" data-sw-copy="${n}" title="Copy the name">${icon(n, 20)}<span>${n}</span></button></li>`).join('')}</ul>`;

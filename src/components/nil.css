@@ -1,0 +1,163 @@
+/* Nil, the line figure. A small person who stands for the author: it keeps trying, fails in a funny
+   way and gets up again. Its head is one empty circle, its body and limbs are single lines, and
+   it has no face: the lean of the body, the tilt of the head, the arms and at most one small mark say
+   the feeling. One in a view, where the view has little else to show.
+   It is not an icon and not decoration, and it is never set on a photograph.
+   The drawing is the same <svg> every time (it is on the part's page). A feeling is a class beside
+   sw-nil, such as sw-nil-happy, and sw-nil-live lets it do the one thing that feeling does. */
+@layer sw.parts {
+	/* How far each joint is turned, and where the figure stands. They are registered so that a change
+	   of feeling is a movement and not a cut. Unset, they are the figure standing straight, calm.
+	   0 hangs straight down; a positive turn is clockwise on the page. */
+	@property --sw-nil-arm { syntax: '<angle>'; inherits: true; initial-value: 43deg; }
+	@property --sw-nil-elbow { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+	@property --sw-nil-arm2 { syntax: '<angle>'; inherits: true; initial-value: -43deg; }
+	@property --sw-nil-elbow2 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+	@property --sw-nil-leg { syntax: '<angle>'; inherits: true; initial-value: 18deg; }
+	@property --sw-nil-knee { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+	@property --sw-nil-leg2 { syntax: '<angle>'; inherits: true; initial-value: -18deg; }
+	@property --sw-nil-knee2 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+	@property --sw-nil-lean { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+	@property --sw-nil-nod { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+	@property --sw-nil-turn { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+	@property --sw-nil-lift { syntax: '<length>'; inherits: true; initial-value: 0px; }
+	@property --sw-nil-x { syntax: '<length>'; inherits: true; initial-value: 0px; }
+	@property --sw-nil-y { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+	.sw-nil { display: block; flex: none; width: var(--sw-nil-size, 7.5rem); height: auto; aspect-ratio: 1; overflow: hidden; fill: none; stroke: var(--sw-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+	.sw-nil-sm { --sw-nil-size: 5rem; }
+	.sw-nil-lg { --sw-nil-size: 11.25rem; }
+	.sw-nil-xl { --sw-nil-size: 15rem; }
+	/* the panel behind it, where the page itself is not ground enough */
+	.sw-nil-panel { border-radius: var(--sw-radius-3); background: var(--sw-soft); }
+
+	.sw-nil-ground { stroke: var(--sw-ink-3); }
+
+	/* the joints. Each piece turns about the point where it starts, given in the units of the drawing */
+	.sw-nil-all { transform-origin: 60px 76px; translate: var(--sw-nil-x) var(--sw-nil-y); rotate: var(--sw-nil-turn); }
+	.sw-nil-top { transform-origin: 60px 76px; rotate: var(--sw-nil-lean); }
+	.sw-nil-head { transform-origin: 60px 45px; translate: 0 calc(var(--sw-nil-lift) * -1); rotate: var(--sw-nil-nod); }
+	.sw-nil-arm { transform-origin: 60px 53px; rotate: var(--sw-nil-arm); }
+	.sw-nil-arm.sw-nil-other { rotate: var(--sw-nil-arm2); }
+	.sw-nil-fore { transform-origin: 60px 64px; rotate: var(--sw-nil-elbow); }
+	.sw-nil-other > .sw-nil-fore { rotate: var(--sw-nil-elbow2); }
+	.sw-nil-leg { transform-origin: 60px 76px; rotate: var(--sw-nil-leg); }
+	.sw-nil-leg.sw-nil-other { rotate: var(--sw-nil-leg2); }
+	.sw-nil-shin { transform-origin: 60px 90.7px; rotate: var(--sw-nil-knee); }
+	.sw-nil-other > .sw-nil-shin { rotate: var(--sw-nil-knee2); }
+	/* the one small mark, written after the figure. It moves about its own middle */
+	.sw-nil-mark { transform-box: fill-box; transform-origin: center; }
+
+	/* ---- the feelings. Written by site/nil.mjs: change a pose there, then run node site/nil.mjs --write ---- */
+	.sw-nil-calm { --sw-nil-live: sw-nil-calm; --sw-nil-beats: 8; }
+	.sw-nil-hello { --sw-nil-arm: 128deg; --sw-nil-elbow: 28deg; --sw-nil-nod: -6deg; --sw-nil-live: sw-nil-hello; --sw-nil-beats: 4; }
+	.sw-nil-happy { --sw-nil-arm: 132deg; --sw-nil-arm2: -132deg; --sw-nil-leg: 23deg; --sw-nil-leg2: -23deg; --sw-nil-y: 0.9px; --sw-nil-live: sw-nil-happy; --sw-nil-beats: 4; }
+	.sw-nil-laughing { --sw-nil-arm: 40deg; --sw-nil-elbow: -55deg; --sw-nil-arm2: -96deg; --sw-nil-elbow2: -34deg; --sw-nil-leg: 20deg; --sw-nil-leg2: -26deg; --sw-nil-knee2: 18deg; --sw-nil-lean: -14deg; --sw-nil-nod: -16deg; --sw-nil-y: 0.2px; --sw-nil-live: sw-nil-laughing; --sw-nil-beats: 2; }
+	.sw-nil-proud { --sw-nil-arm: 50deg; --sw-nil-elbow: -73deg; --sw-nil-arm2: -50deg; --sw-nil-elbow2: 73deg; --sw-nil-leg: 21deg; --sw-nil-leg2: -21deg; --sw-nil-lean: -4deg; --sw-nil-nod: -12deg; --sw-nil-y: 0.6px; --sw-nil-live: sw-nil-proud; --sw-nil-beats: 6; }
+	.sw-nil-love { --sw-nil-arm: 104deg; --sw-nil-elbow: 18deg; --sw-nil-arm2: -104deg; --sw-nil-elbow2: -18deg; --sw-nil-nod: 8deg; --sw-nil-live: sw-nil-love; --sw-nil-beats: 6; }
+	.sw-nil-party { --sw-nil-arm: 142deg; --sw-nil-arm2: -142deg; --sw-nil-leg: 38deg; --sw-nil-leg2: -38deg; --sw-nil-y: -4.2px; --sw-nil-live: sw-nil-party; --sw-nil-beats: 3; }
+	.sw-nil-strong { --sw-nil-arm: 80deg; --sw-nil-elbow: 85deg; --sw-nil-arm2: -80deg; --sw-nil-elbow2: -85deg; --sw-nil-leg: 22deg; --sw-nil-leg2: -22deg; --sw-nil-nod: -6deg; --sw-nil-y: 0.7px; --sw-nil-live: sw-nil-strong; --sw-nil-beats: 4; }
+	.sw-nil-sad { --sw-nil-arm: 26deg; --sw-nil-arm2: -20deg; --sw-nil-leg: 8deg; --sw-nil-leg2: -10deg; --sw-nil-lean: 11deg; --sw-nil-nod: 38deg; --sw-nil-y: -1.1px; --sw-nil-live: sw-nil-sad; --sw-nil-beats: 8; }
+	.sw-nil-crying { --sw-nil-arm: 75deg; --sw-nil-elbow: 126deg; --sw-nil-arm2: -86deg; --sw-nil-elbow2: -87deg; --sw-nil-leg: 10deg; --sw-nil-leg2: -12deg; --sw-nil-lean: 7deg; --sw-nil-nod: 18deg; --sw-nil-y: -1px; --sw-nil-live: sw-nil-crying; --sw-nil-beats: 2; }
+	.sw-nil-missing { --sw-nil-arm: 24deg; --sw-nil-arm2: -98deg; --sw-nil-elbow2: 137deg; --sw-nil-lean: 3deg; --sw-nil-nod: 14deg; --sw-nil-live: sw-nil-missing; --sw-nil-beats: 6; }
+	.sw-nil-sorry { --sw-nil-arm: 30deg; --sw-nil-arm2: -117deg; --sw-nil-elbow2: -62deg; --sw-nil-leg: 12deg; --sw-nil-leg2: -22deg; --sw-nil-lean: -4deg; --sw-nil-nod: -9deg; --sw-nil-y: -0.8px; --sw-nil-live: sw-nil-sorry; --sw-nil-beats: 3; }
+	.sw-nil-tired { --sw-nil-arm: 30deg; --sw-nil-arm2: -30deg; --sw-nil-leg: 90deg; --sw-nil-leg2: -90deg; --sw-nil-nod: 30deg; --sw-nil-y: 28px; --sw-nil-live: sw-nil-tired; --sw-nil-beats: 8; }
+	.sw-nil-asleep { --sw-nil-arm: 18deg; --sw-nil-arm2: -22deg; --sw-nil-leg: 14deg; --sw-nil-leg2: -4deg; --sw-nil-turn: -90deg; --sw-nil-x: -8px; --sw-nil-y: 20.9px; --sw-nil-live: sw-nil-asleep; --sw-nil-beats: 8; }
+	.sw-nil-bored { --sw-nil-arm: 26deg; --sw-nil-arm2: -22deg; --sw-nil-leg: 14deg; --sw-nil-leg2: -14deg; --sw-nil-lean: -12deg; --sw-nil-nod: -32deg; --sw-nil-y: -0.5px; --sw-nil-live: sw-nil-bored; --sw-nil-beats: 6; }
+	.sw-nil-annoyed { --sw-nil-arm: 50deg; --sw-nil-elbow: -73deg; --sw-nil-arm2: -50deg; --sw-nil-elbow2: 73deg; --sw-nil-leg: 24deg; --sw-nil-leg2: -24deg; --sw-nil-nod: 8deg; --sw-nil-y: 1.1px; --sw-nil-live: sw-nil-annoyed; --sw-nil-beats: 2; }
+	.sw-nil-angry { --sw-nil-arm: 20deg; --sw-nil-arm2: -40deg; --sw-nil-leg: 27deg; --sw-nil-leg2: -27deg; --sw-nil-lean: 13deg; --sw-nil-nod: 12deg; --sw-nil-y: 1.8px; --sw-nil-live: sw-nil-angry; --sw-nil-beats: 3; }
+	.sw-nil-facepalm { --sw-nil-arm: 101deg; --sw-nil-elbow: 68deg; --sw-nil-arm2: -50deg; --sw-nil-elbow2: 73deg; --sw-nil-leg: 12deg; --sw-nil-leg2: -17deg; --sw-nil-lean: 4deg; --sw-nil-nod: -20deg; --sw-nil-y: -0.8px; --sw-nil-live: sw-nil-facepalm; --sw-nil-beats: 8; }
+	.sw-nil-no { --sw-nil-arm: 50deg; --sw-nil-elbow: -73deg; --sw-nil-arm2: -93deg; --sw-nil-leg: 20deg; --sw-nil-leg2: -20deg; --sw-nil-nod: -12deg; --sw-nil-y: 0.4px; --sw-nil-live: sw-nil-no; --sw-nil-beats: 4; }
+	.sw-nil-gaveup { --sw-nil-arm: -131deg; --sw-nil-elbow: 120deg; --sw-nil-arm2: -36deg; --sw-nil-leg: 15deg; --sw-nil-knee: 75deg; --sw-nil-leg2: 44deg; --sw-nil-knee2: 46deg; --sw-nil-lean: 101deg; --sw-nil-x: -12px; --sw-nil-y: 13.7px; --sw-nil-live: sw-nil-gaveup; --sw-nil-beats: 6; }
+	.sw-nil-surprised { --sw-nil-arm: 118deg; --sw-nil-arm2: -118deg; --sw-nil-leg: 37deg; --sw-nil-knee: -21deg; --sw-nil-leg2: -37deg; --sw-nil-knee2: 21deg; --sw-nil-y: -5.9px; --sw-nil-live: sw-nil-surprised; --sw-nil-beats: 4; }
+	.sw-nil-scared { --sw-nil-arm: 112deg; --sw-nil-elbow: 58deg; --sw-nil-arm2: -112deg; --sw-nil-elbow2: -58deg; --sw-nil-leg: 10deg; --sw-nil-knee: 22deg; --sw-nil-leg2: -10deg; --sw-nil-knee2: -22deg; --sw-nil-lean: -13deg; --sw-nil-nod: -8deg; --sw-nil-y: 1.1px; --sw-nil-live: sw-nil-scared; --sw-nil-beats: 1; }
+	.sw-nil-mindblown { --sw-nil-arm: 72deg; --sw-nil-arm2: -72deg; --sw-nil-leg: 21deg; --sw-nil-leg2: -21deg; --sw-nil-lift: 8px; --sw-nil-y: 0.6px; --sw-nil-live: sw-nil-mindblown; --sw-nil-beats: 5; }
+	.sw-nil-confused { --sw-nil-arm: 65deg; --sw-nil-elbow: 86deg; --sw-nil-arm2: -65deg; --sw-nil-elbow2: -86deg; --sw-nil-nod: 12deg; --sw-nil-live: sw-nil-confused; --sw-nil-beats: 6; }
+	.sw-nil-dizzy { --sw-nil-arm: 82deg; --sw-nil-arm2: -58deg; --sw-nil-leg: -9deg; --sw-nil-leg2: 11deg; --sw-nil-lean: 8deg; --sw-nil-nod: -14deg; --sw-nil-y: -1px; --sw-nil-live: sw-nil-dizzy; --sw-nil-beats: 4; }
+	.sw-nil-cold { --sw-nil-arm: 35deg; --sw-nil-elbow: 125deg; --sw-nil-arm2: -35deg; --sw-nil-elbow2: -125deg; --sw-nil-leg: 10deg; --sw-nil-knee: 20deg; --sw-nil-leg2: -10deg; --sw-nil-knee2: -20deg; --sw-nil-lean: 5deg; --sw-nil-nod: 14deg; --sw-nil-y: 0.8px; --sw-nil-live: sw-nil-cold; --sw-nil-beats: 1; }
+	.sw-nil-thinking { --sw-nil-arm: 50deg; --sw-nil-elbow: -73deg; --sw-nil-arm2: -81deg; --sw-nil-elbow2: -112deg; --sw-nil-nod: -9deg; --sw-nil-live: sw-nil-thinking; --sw-nil-beats: 6; }
+	.sw-nil-idea { --sw-nil-arm: 50deg; --sw-nil-elbow: -73deg; --sw-nil-arm2: -138deg; --sw-nil-elbow2: -10deg; --sw-nil-leg: 16deg; --sw-nil-leg2: -16deg; --sw-nil-nod: -6deg; --sw-nil-y: -0.3px; --sw-nil-live: sw-nil-idea; --sw-nil-beats: 5; }
+	.sw-nil-looking { --sw-nil-arm: 34deg; --sw-nil-arm2: -125deg; --sw-nil-elbow2: -43deg; --sw-nil-leg: 20deg; --sw-nil-leg2: -10deg; --sw-nil-lean: 13deg; --sw-nil-nod: 8deg; --sw-nil-y: -1px; --sw-nil-live: sw-nil-looking; --sw-nil-beats: 6; }
+	.sw-nil-determined { --sw-nil-arm: -128deg; --sw-nil-arm2: -104deg; --sw-nil-leg: 36deg; --sw-nil-leg2: -42deg; --sw-nil-knee2: 55deg; --sw-nil-lean: 26deg; --sw-nil-x: -4px; --sw-nil-y: 2.8px; --sw-nil-live: sw-nil-determined; --sw-nil-beats: 5; }
+	.sw-nil-hurry { --sw-nil-arm: 40deg; --sw-nil-elbow: -30deg; --sw-nil-arm2: -73deg; --sw-nil-elbow2: -82deg; --sw-nil-leg: 38deg; --sw-nil-knee: 29deg; --sw-nil-leg2: -57deg; --sw-nil-knee2: 43deg; --sw-nil-lean: 19deg; --sw-nil-x: 4px; --sw-nil-y: 5.7px; --sw-nil-live: sw-nil-hurry; --sw-nil-beats: 1; }
+	.sw-nil-waiting { --sw-nil-arm: 50deg; --sw-nil-elbow: -73deg; --sw-nil-arm2: -62deg; --sw-nil-elbow2: -72deg; --sw-nil-leg: 16deg; --sw-nil-leg2: -20deg; --sw-nil-lean: 3deg; --sw-nil-nod: 24deg; --sw-nil-y: -0.3px; --sw-nil-live: sw-nil-waiting; --sw-nil-beats: 3; }
+	.sw-nil-dancing { --sw-nil-arm: 125deg; --sw-nil-elbow: 35deg; --sw-nil-arm2: -75deg; --sw-nil-elbow2: -70deg; --sw-nil-leg: 8deg; --sw-nil-leg2: -40deg; --sw-nil-knee2: 55deg; --sw-nil-lean: -8deg; --sw-nil-nod: -8deg; --sw-nil-y: -1.1px; --sw-nil-live: sw-nil-dancing; --sw-nil-beats: 2; }
+	.sw-nil-zen { --sw-nil-arm: 62deg; --sw-nil-elbow: -40deg; --sw-nil-arm2: -62deg; --sw-nil-elbow2: 40deg; --sw-nil-leg: 70deg; --sw-nil-knee: -118deg; --sw-nil-leg2: -70deg; --sw-nil-knee2: 118deg; --sw-nil-y: 8.1px; --sw-nil-live: sw-nil-zen; --sw-nil-beats: 8; }
+	.sw-nil-please { --sw-nil-arm: -95deg; --sw-nil-arm2: -135deg; --sw-nil-leg: 0deg; --sw-nil-knee: 100deg; --sw-nil-leg2: -88deg; --sw-nil-knee2: 88deg; --sw-nil-lean: 8deg; --sw-nil-nod: -14deg; --sw-nil-x: -2px; --sw-nil-y: 12.8px; --sw-nil-live: sw-nil-please; --sw-nil-beats: 2; }
+	.sw-nil-bye { --sw-nil-arm: 128deg; --sw-nil-elbow: -14deg; --sw-nil-arm2: -24deg; --sw-nil-leg: 24deg; --sw-nil-knee: 14deg; --sw-nil-leg2: -22deg; --sw-nil-lean: 6deg; --sw-nil-nod: -10deg; --sw-nil-x: 6px; --sw-nil-y: 0.7px; --sw-nil-live: sw-nil-bye; --sw-nil-beats: 4; }
+	@media (prefers-reduced-motion: no-preference) {
+		@keyframes sw-nil-calm { 0%, 30%, 84%, 100% { --sw-nil-nod: 0deg; } 42%, 58% { --sw-nil-nod: 9deg; } 70% { --sw-nil-nod: -6deg; } }
+		@keyframes sw-nil-hello { 0%, 52%, 100% { --sw-nil-elbow: 28deg; } 10%, 30% { --sw-nil-elbow: -8deg; } 20%, 40% { --sw-nil-elbow: 46deg; } }
+		@keyframes sw-nil-happy { 0%, 58%, 92%, 100% { --sw-nil-arm: 132deg; --sw-nil-arm2: -132deg; --sw-nil-y: 0.9px; } 66% { --sw-nil-arm: 112deg; --sw-nil-arm2: -112deg; --sw-nil-y: 0.9px; animation-timing-function: var(--sw-ease-over); } 80% { --sw-nil-arm: 138deg; --sw-nil-arm2: -138deg; --sw-nil-y: -6.1px; } }
+		@keyframes sw-nil-laughing { 0%, 50%, 100% { --sw-nil-arm2: -96deg; --sw-nil-lean: -14deg; --sw-nil-y: 0.2px; } 25%, 75% { --sw-nil-arm2: -108deg; --sw-nil-lean: -8deg; --sw-nil-y: -1.3px; } }
+		@keyframes sw-nil-proud { 0%, 35%, 82%, 100% { --sw-nil-lean: -4deg; --sw-nil-nod: -12deg; } 45% { --sw-nil-lean: -8deg; --sw-nil-nod: -20deg; animation-timing-function: var(--sw-ease-over); } 70% { --sw-nil-lean: -8deg; --sw-nil-nod: -20deg; } }
+		@keyframes sw-nil-love { 0%, 50%, 100% { --sw-nil-lean: 0deg; --sw-nil-nod: 8deg; } 25% { --sw-nil-lean: 5deg; --sw-nil-nod: 14deg; } 75% { --sw-nil-lean: -5deg; --sw-nil-nod: -2deg; } }
+		@keyframes sw-nil-party { 0%, 100% { --sw-nil-arm: 142deg; --sw-nil-arm2: -142deg; --sw-nil-leg: 38deg; --sw-nil-leg2: -38deg; --sw-nil-y: -4.2px; } 30% { --sw-nil-arm: 96deg; --sw-nil-arm2: -96deg; --sw-nil-leg: 16deg; --sw-nil-leg2: -16deg; --sw-nil-y: -0.3px; } 44% { --sw-nil-arm: 96deg; --sw-nil-arm2: -96deg; --sw-nil-leg: 16deg; --sw-nil-leg2: -16deg; --sw-nil-y: -0.3px; animation-timing-function: var(--sw-ease-over); } 66% { --sw-nil-arm: 142deg; --sw-nil-arm2: -142deg; --sw-nil-leg: 38deg; --sw-nil-leg2: -38deg; --sw-nil-y: -7.2px; } }
+		@keyframes sw-nil-strong { 0%, 28%, 56%, 100% { --sw-nil-elbow: 85deg; --sw-nil-elbow2: -85deg; } 14%, 42% { --sw-nil-elbow: 112deg; --sw-nil-elbow2: -112deg; animation-timing-function: var(--sw-ease-over); } }
+		@keyframes sw-nil-sad { 0%, 100% { --sw-nil-lean: 11deg; --sw-nil-nod: 38deg; } 40%, 62% { --sw-nil-lean: 14deg; --sw-nil-nod: 48deg; } }
+		@keyframes sw-nil-crying { 0%, 50%, 100% { --sw-nil-nod: 18deg; --sw-nil-y: -1px; } 25%, 75% { --sw-nil-nod: 26deg; --sw-nil-y: -2px; } }
+		@keyframes sw-nil-missing { 0%, 100% { --sw-nil-lean: 3deg; --sw-nil-nod: 14deg; } 50% { --sw-nil-lean: -3deg; --sw-nil-nod: 22deg; } }
+		@keyframes sw-nil-sorry { 0%, 36%, 72%, 100% { --sw-nil-elbow2: -62deg; } 18%, 54% { --sw-nil-elbow2: -46deg; } }
+		@keyframes sw-nil-tired { 0%, 80%, 100% { --sw-nil-nod: 30deg; } 52% { --sw-nil-nod: 50deg; } 58% { --sw-nil-nod: 50deg; animation-timing-function: var(--sw-ease-over); } 66% { --sw-nil-nod: -8deg; } }
+		@keyframes sw-nil-asleep { 0%, 100% { --sw-nil-arm2: -22deg; --sw-nil-leg2: -4deg; } 50% { --sw-nil-arm2: -28deg; --sw-nil-leg2: -9deg; } }
+		@keyframes sw-nil-bored { 0%, 34%, 100% { --sw-nil-leg2: -14deg; --sw-nil-knee2: 0deg; --sw-nil-nod: -32deg; } 22% { --sw-nil-leg2: -40deg; --sw-nil-knee2: 34deg; --sw-nil-nod: -32deg; } 56%, 84% { --sw-nil-leg2: -14deg; --sw-nil-knee2: 0deg; --sw-nil-nod: 24deg; } 72% { --sw-nil-leg2: -40deg; --sw-nil-knee2: 34deg; --sw-nil-nod: 24deg; } }
+		@keyframes sw-nil-annoyed { 0%, 40%, 80%, 100% { --sw-nil-leg2: -24deg; --sw-nil-knee2: 0deg; } 20%, 60% { --sw-nil-leg2: -32deg; --sw-nil-knee2: 18deg; } }
+		@keyframes sw-nil-angry { 0%, 28%, 60%, 100% { --sw-nil-leg2: -27deg; --sw-nil-knee2: 0deg; --sw-nil-x: 0px; } 20% { --sw-nil-leg2: -44deg; --sw-nil-knee2: 46deg; --sw-nil-x: 0px; } 36%, 52% { --sw-nil-leg2: -27deg; --sw-nil-knee2: 0deg; --sw-nil-x: 1.2px; } 44% { --sw-nil-leg2: -27deg; --sw-nil-knee2: 0deg; --sw-nil-x: -1.2px; } }
+		@keyframes sw-nil-facepalm { 0%, 100% { --sw-nil-nod: -20deg; } 40%, 60% { --sw-nil-nod: -27deg; } 50%, 70% { --sw-nil-nod: -15deg; } }
+		@keyframes sw-nil-no { 0%, 20%, 40%, 100% { --sw-nil-nod: -12deg; } 10%, 30% { --sw-nil-nod: 12deg; } }
+		@keyframes sw-nil-gaveup { 0%, 34%, 68%, 100% { --sw-nil-nod: 0deg; --sw-nil-y: 13.7px; } 44% { --sw-nil-nod: -38deg; --sw-nil-y: 13.8px; animation-timing-function: var(--sw-ease-over); } 62% { --sw-nil-nod: -38deg; --sw-nil-y: 13.8px; } }
+		@keyframes sw-nil-surprised { 0%, 100% { --sw-nil-arm: 118deg; --sw-nil-arm2: -118deg; --sw-nil-leg: 37deg; --sw-nil-knee: -21deg; --sw-nil-leg2: -37deg; --sw-nil-knee2: 21deg; --sw-nil-y: -5.9px; } 50% { --sw-nil-arm: 62deg; --sw-nil-arm2: -62deg; --sw-nil-leg: 20deg; --sw-nil-knee: 0deg; --sw-nil-leg2: -20deg; --sw-nil-knee2: 0deg; --sw-nil-y: 0.4px; } 62% { --sw-nil-arm: 62deg; --sw-nil-arm2: -62deg; --sw-nil-leg: 20deg; --sw-nil-knee: 0deg; --sw-nil-leg2: -20deg; --sw-nil-knee2: 0deg; --sw-nil-y: 0.4px; animation-timing-function: var(--sw-ease-over); } 76% { --sw-nil-arm: 118deg; --sw-nil-arm2: -118deg; --sw-nil-leg: 37deg; --sw-nil-knee: -21deg; --sw-nil-leg2: -37deg; --sw-nil-knee2: 21deg; --sw-nil-y: -8.9px; } }
+		@keyframes sw-nil-scared { 0%, 100% { --sw-nil-x: 0px; } 20%, 60% { --sw-nil-x: -0.9px; } 40%, 80% { --sw-nil-x: 0.9px; } }
+		@keyframes sw-nil-mindblown { 0%, 48%, 84%, 100% { --sw-nil-lift: 8px; } 56% { --sw-nil-lift: 0px; } 68% { --sw-nil-lift: 0px; animation-timing-function: var(--sw-ease-spring); } }
+		@keyframes sw-nil-confused { 0%, 70%, 100% { --sw-nil-elbow: 86deg; --sw-nil-elbow2: -86deg; --sw-nil-nod: 12deg; } 28%, 52% { --sw-nil-elbow: 66deg; --sw-nil-elbow2: -66deg; --sw-nil-nod: -12deg; } }
+		@keyframes sw-nil-dizzy { 0%, 100% { --sw-nil-arm: 82deg; --sw-nil-arm2: -58deg; --sw-nil-lean: 8deg; --sw-nil-nod: -14deg; } 25% { --sw-nil-arm: 58deg; --sw-nil-arm2: -82deg; --sw-nil-lean: -9deg; --sw-nil-nod: 12deg; } 50% { --sw-nil-arm: 82deg; --sw-nil-arm2: -58deg; --sw-nil-lean: 6deg; --sw-nil-nod: -12deg; } 75% { --sw-nil-arm: 62deg; --sw-nil-arm2: -78deg; --sw-nil-lean: -6deg; --sw-nil-nod: 10deg; } }
+		@keyframes sw-nil-cold { 0%, 100% { --sw-nil-x: 0px; } 20%, 60% { --sw-nil-x: -0.7px; } 40%, 80% { --sw-nil-x: 0.7px; } }
+		@keyframes sw-nil-thinking { 0%, 86%, 100% { --sw-nil-elbow2: -112deg; --sw-nil-nod: -9deg; } 30%, 52%, 70% { --sw-nil-elbow2: -112deg; --sw-nil-nod: 8deg; } 44%, 60% { --sw-nil-elbow2: -100deg; --sw-nil-nod: 8deg; } }
+		@keyframes sw-nil-idea { 0%, 50%, 86%, 100% { --sw-nil-arm2: -138deg; --sw-nil-elbow2: -10deg; --sw-nil-nod: -6deg; --sw-nil-y: -0.3px; } 58% { --sw-nil-arm2: -80deg; --sw-nil-elbow2: -90deg; --sw-nil-nod: 6deg; --sw-nil-y: -0.3px; } 68% { --sw-nil-arm2: -80deg; --sw-nil-elbow2: -90deg; --sw-nil-nod: 6deg; --sw-nil-y: -0.3px; animation-timing-function: var(--sw-ease-over); } 78% { --sw-nil-arm2: -138deg; --sw-nil-elbow2: -10deg; --sw-nil-nod: -6deg; --sw-nil-y: -2.3px; } }
+		@keyframes sw-nil-looking { 0%, 72%, 100% { --sw-nil-lean: 13deg; --sw-nil-nod: 8deg; } 28%, 50% { --sw-nil-lean: 4deg; --sw-nil-nod: -10deg; } }
+		@keyframes sw-nil-determined { 0%, 70%, 100% { --sw-nil-leg: 36deg; --sw-nil-lean: 26deg; --sw-nil-x: -4px; --sw-nil-y: 2.8px; } 30% { --sw-nil-leg: 36deg; --sw-nil-lean: 32deg; --sw-nil-x: -4px; --sw-nil-y: 2.8px; } 42% { --sw-nil-leg: 64deg; --sw-nil-lean: 46deg; --sw-nil-x: 0px; --sw-nil-y: 2.8px; } 52% { --sw-nil-leg: 22deg; --sw-nil-lean: 14deg; --sw-nil-x: -7px; --sw-nil-y: 0.7px; animation-timing-function: var(--sw-ease-over); } }
+		@keyframes sw-nil-hurry { 0%, 100% { --sw-nil-arm: 40deg; --sw-nil-elbow: -30deg; --sw-nil-arm2: -73deg; --sw-nil-elbow2: -82deg; --sw-nil-leg: 38deg; --sw-nil-knee: 29deg; --sw-nil-leg2: -57deg; --sw-nil-knee2: 43deg; --sw-nil-y: 5.7px; } 25% { --sw-nil-arm: -10deg; --sw-nil-elbow: -56deg; --sw-nil-arm2: -28deg; --sw-nil-elbow2: -56deg; --sw-nil-leg: -2deg; --sw-nil-knee: 60deg; --sw-nil-leg2: -18deg; --sw-nil-knee2: 30deg; --sw-nil-y: -2.9px; } 50% { --sw-nil-arm: -73deg; --sw-nil-elbow: -82deg; --sw-nil-arm2: 40deg; --sw-nil-elbow2: -30deg; --sw-nil-leg: -57deg; --sw-nil-knee: 43deg; --sw-nil-leg2: 38deg; --sw-nil-knee2: 29deg; --sw-nil-y: 5.7px; } 75% { --sw-nil-arm: -28deg; --sw-nil-elbow: -56deg; --sw-nil-arm2: -10deg; --sw-nil-elbow2: -56deg; --sw-nil-leg: -18deg; --sw-nil-knee: 30deg; --sw-nil-leg2: -2deg; --sw-nil-knee2: 60deg; --sw-nil-y: -2.9px; } }
+		@keyframes sw-nil-waiting { 0%, 24%, 48%, 86%, 100% { --sw-nil-leg2: -20deg; --sw-nil-knee2: 0deg; --sw-nil-nod: 24deg; } 12%, 36% { --sw-nil-leg2: -32deg; --sw-nil-knee2: 26deg; --sw-nil-nod: 24deg; } 70% { --sw-nil-leg2: -20deg; --sw-nil-knee2: 0deg; --sw-nil-nod: -6deg; } }
+		@keyframes sw-nil-dancing { 0%, 100% { --sw-nil-arm: 125deg; --sw-nil-elbow: 35deg; --sw-nil-arm2: -75deg; --sw-nil-elbow2: -70deg; --sw-nil-leg: 8deg; --sw-nil-knee: 0deg; --sw-nil-leg2: -40deg; --sw-nil-knee2: 55deg; --sw-nil-lean: -8deg; --sw-nil-nod: -8deg; --sw-nil-y: -1.1px; } 25%, 75% { --sw-nil-arm: 125deg; --sw-nil-elbow: 35deg; --sw-nil-arm2: -75deg; --sw-nil-elbow2: -70deg; --sw-nil-leg: 8deg; --sw-nil-knee: 0deg; --sw-nil-leg2: -40deg; --sw-nil-knee2: 55deg; --sw-nil-lean: 0deg; --sw-nil-nod: 0deg; --sw-nil-y: -3.1px; } 50% { --sw-nil-arm: 75deg; --sw-nil-elbow: 70deg; --sw-nil-arm2: -125deg; --sw-nil-elbow2: -35deg; --sw-nil-leg: 40deg; --sw-nil-knee: -55deg; --sw-nil-leg2: -8deg; --sw-nil-knee2: 0deg; --sw-nil-lean: 8deg; --sw-nil-nod: 8deg; --sw-nil-y: -1.1px; } }
+		@keyframes sw-nil-zen { 0%, 100% { --sw-nil-y: 8.1px; } 50% { --sw-nil-y: 3.1px; } }
+		@keyframes sw-nil-please { 0%, 50%, 100% { --sw-nil-arm: -95deg; --sw-nil-arm2: -135deg; } 25%, 75% { --sw-nil-arm: -103deg; --sw-nil-arm2: -143deg; } }
+		@keyframes sw-nil-bye { 0%, 48%, 100% { --sw-nil-elbow: -14deg; } 12%, 36% { --sw-nil-elbow: 22deg; } 24% { --sw-nil-elbow: -30deg; } }
+	}
+	/* ---- end of the feelings ---- */
+
+	/* What moves. A change of class is a movement: the figure goes from one feeling into the next.
+	   sw-nil-live is the one loop in the system that is not a loader or a thing that is waiting,
+	   working or live: the figure does the one thing its feeling does, rests, and does it again.
+	   The still drawing already says the whole feeling, so with less motion asked for nothing is lost. */
+	@media (prefers-reduced-motion: no-preference) {
+		.sw-nil { transition-property: --sw-nil-arm, --sw-nil-elbow, --sw-nil-arm2, --sw-nil-elbow2, --sw-nil-leg, --sw-nil-knee, --sw-nil-leg2, --sw-nil-knee2, --sw-nil-lean, --sw-nil-nod, --sw-nil-turn, --sw-nil-lift, --sw-nil-x, --sw-nil-y; transition-duration: var(--sw-time-4); transition-timing-function: var(--sw-ease-over); }
+		.sw-nil-live { animation: var(--sw-nil-live, none) calc(var(--sw-time-5) * var(--sw-nil-beats, 4)) var(--sw-ease-cross) infinite; }
+		.sw-nil-live .sw-nil-rise { animation: sw-nil-rise calc(var(--sw-time-5) * 4) var(--sw-ease-cross) infinite; }
+		.sw-nil-live .sw-nil-fall { animation: sw-nil-fall calc(var(--sw-time-5) * 2) var(--sw-ease-leave) infinite; }
+		.sw-nil-live .sw-nil-flash { animation: sw-nil-flash calc(var(--sw-time-5) * 2) var(--sw-ease-cross) infinite; }
+		.sw-nil-live .sw-nil-shake { animation: sw-nil-shake var(--sw-time-5) var(--sw-ease-cross) infinite; }
+		.sw-nil-live .sw-nil-spin { animation: sw-nil-spin calc(var(--sw-time-5) * 3) var(--sw-ease-cross) infinite; }
+		@keyframes sw-nil-rise {
+			0% { translate: 0 3px; opacity: 0; }
+			25%, 65% { opacity: 1; }
+			100% { translate: 0 -6px; opacity: 0; }
+		}
+		@keyframes sw-nil-fall {
+			0% { translate: 0 -2px; opacity: 0; }
+			25% { opacity: 1; }
+			100% { translate: 0 10px; opacity: 0; }
+		}
+		@keyframes sw-nil-flash {
+			0%, 55%, 100% { scale: 1; opacity: 1; }
+			78% { scale: 0.6; opacity: 0; }
+		}
+		@keyframes sw-nil-shake {
+			0%, 100% { rotate: -6deg; }
+			50% { rotate: 6deg; }
+		}
+		@keyframes sw-nil-spin {
+			0% { rotate: 0deg; }
+			100% { rotate: 360deg; }
+		}
+	}
+}

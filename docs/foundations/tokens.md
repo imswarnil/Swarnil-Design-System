@@ -141,7 +141,7 @@ The tokens are kept in one place and written out in three shapes by the build.
 | --- | --- | --- |
 | [/tokens.css](/tokens.css) | Every token as a custom property on `:root`, and the line that sets the order of the layers | A page. It is already inside `/system.css`, so link it only when you want the tokens and nothing else |
 | [/tokens.json](/tokens.json) | The same values in the W3C design tokens shape | A tool: a design program, a build step, an AI |
-| [/tailwind.css](/tailwind.css) | A `@theme` block that turns the names into Tailwind 4 utilities | A project on Tailwind. See [Use it](/start/use/) |
+| [/tailwind.css](/tailwind.css) | A `@theme` block that turns the names into Tailwind 4 utilities | A project on Tailwind. See [With Tailwind](/start/tailwind/) |
 
 In `tokens.json` each token has a `$type`, a `$value` and a `$description`, and its CSS name is kept beside it. A colour has two entries, `light` and `dark`.
 

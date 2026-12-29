@@ -49,7 +49,7 @@ They are never mixed. An empty list is not an error, a failure is not "nothing y
 
 A list with nothing in it says what would be in it and offers one way to put something there: an icon in a tile, one line, a second if it helps, one button.
 
-- The icon is the one that stands for the thing everywhere else. Never a drawing, a mascot or a joke.
+- The icon is the one that stands for the thing everywhere else. Only a whole page with nothing on it may take [the line figure](/components/nil/) in its place. Never any other drawing.
 - The line says what will be here, in the reader's words. "No comments yet", not "Nothing to display".
 - One button, when the reader can do something about it. When they cannot, no button: an empty search offers a way back, an empty archive offers nothing.
 
@@ -141,7 +141,7 @@ This is the short form, for a site of a few pages. [Page not found](/patterns/no
 <header class="sw-bar"><div class="sw-wrap sw-bar-in"><a class="sw-mark" href="#" aria-label="swarnil, first page"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></a><nav class="sw-nav" aria-label="Main"><a href="#">{{icon play 16}}Videos</a><a href="#">{{icon pen 16}}Writing</a><a href="#">{{icon cap 16}}Courses</a><a href="#">{{icon box 16}}Projects</a></nav><div class="sw-bar-end"><details class="sw-menu sw-menu-end sw-bar-menu" data-sw-menu><summary class="sw-bar-btn" aria-label="Menu">{{icon menu}}</summary><div class="sw-menu-panel"><a href="#">{{icon play}}Videos</a><a href="#">{{icon pen}}Writing</a><a href="#">{{icon cap}}Courses</a><a href="#">{{icon box}}Projects</a></div></details></div></div></header>
 <main id="main" class="sw-wrap sw-section">
 <div class="sw-empty sw-empty-page">
-<span class="sw-tile sw-tile-lg">{{icon compass 24}}</span>
+{{nil confused move hidden}}
 <h1 class="sw-empty-title">This page is not here</h1>
 <p class="sw-empty-line">The address may be mistyped, or the page was moved. Nothing is broken on your side.</p>
 <p class="sw-btns"><a class="sw-btn sw-btn-ink" href="#">{{icon home 16}}The first page</a><a class="sw-btn" href="#">{{icon search 16}}Search</a></p>
@@ -150,7 +150,7 @@ This is the short form, for a site of a few pages. [Page not found](/patterns/no
 <footer class="sw-foot"><div class="sw-wrap"><div class="sw-foot-end"><span class="sw-mark sw-mark-sm"><span class="sw-mark-tile">S</span><span class="sw-mark-word">swarnil</span></span><span class="sw-cluster sw-cluster-4"><a href="#">Sitemap</a><a href="#">Privacy</a><a href="#">Terms</a></span></div></div></footer>
 :::
 
-It does not show "404" as a giant numeral, a drawing, or a game. The number means nothing to the person who mistyped an address. On [the whole page](/patterns/not-found/) it appears once, in small print, beside the address.
+It does not show "404" as a giant numeral, or a game. The one drawing it may hold is [the line figure](/components/nil/), shrugging, with the words beside it saying what happened. The number means nothing to the person who mistyped an address. On [the whole page](/patterns/not-found/) it appears once, in small print, beside the address.
 
 ## Signed out
 

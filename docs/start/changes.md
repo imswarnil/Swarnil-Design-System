@@ -7,6 +7,7 @@ icon: history
 
 ::: example column nocode
 <ol class="sw-timeline">
+<li><div class="sw-timeline-row"><span class="sw-timeline-mark"></span><span class="sw-timeline-when">0.4.1 · 29 December 2026</span><span class="sw-timeline-head"><span class="sw-timeline-name">Nil, the line figure, real adverts, and Tailwind</span><span class="sw-timeline-at">One drawn character with thirty-six feelings that move, an advert slot that fills from AdSense, and the system under Tailwind step by step.</span></span></div></li>
 <li><div class="sw-timeline-row"><span class="sw-timeline-mark"></span><span class="sw-timeline-when">0.4.0 · 29 December 2026</span><span class="sw-timeline-head"><span class="sw-timeline-name">More to a video, more that moves, and versions that are kept</span><span class="sw-timeline-at">Thumbnails in three layers, asks as whole scenes, stings, an opener, pop-ups, slides and effects. Letters, a heading written by a pen, icons and pictures that move, a page that opens. A sixth curve. Every version kept at its own address.</span></span></div></li>
 <li><div class="sw-timeline-row"><span class="sw-timeline-mark"></span><span class="sw-timeline-when">0.3.0 · 29 December 2026</span><span class="sw-timeline-head"><span class="sw-timeline-name">The tools behind a site, and more to a video</span><span class="sw-timeline-at">An app frame and seven screens built on it, charts, asks and a look for video, a fifth curve, and the system from React, Vue, Svelte, Astro and Tailwind.</span></span></div></li>
 <li><div class="sw-timeline-row"><span class="sw-timeline-mark"></span><span class="sw-timeline-when">0.2.0 · 28 December 2026</span><span class="sw-timeline-head"><span class="sw-timeline-name">More kinds of page, and a documentation that shows</span><span class="sw-timeline-at">Eleven whole pages, seven parts, a build for the lower third, three pages on making a video.</span></span></div></li>
@@ -22,6 +23,33 @@ The number is in `package.json` and nowhere else. The first page, the stylesheet
 - **From 1.0** a name that has shipped is kept. A new part can arrive in any version. A part only goes away in a version whose first number changes, and it is listed here two versions before it does.
 
 The [checker](/ai/check/) knows the current names, so running it after an update finds every place a page still uses an old one.
+
+## 0.4.1
+
+29 December 2026. Nil, the line figure, real adverts, and Tailwind.
+
+### Added
+
+- **A drawn character.** [Nil, the line figure](/components/nil/) is a small person of one empty circle and a few lines, for a page or a section that has little else to show. It has no face. The lean of the body, where the head sits, the arms and at most one small mark say the feeling.
+- **Thirty-six feelings, each a class.** `sw-nil-hello`, `sw-nil-happy`, `sw-nil-tired`, `sw-nil-gaveup` and the rest sit beside `sw-nil` on one drawing that never changes. Swap the class and the figure moves from one feeling into the next.
+- **Each feeling does one thing.** `sw-nil-live` plays it on a loop: Hello waves, Tired nods off and jolts awake, Determined pushes and slips, Waiting taps a foot. With less motion asked for it stands still.
+- **Room round every line.** No line of the figure touches or crosses another except at a joint, and a hand keeps clear of the head, the body and the other hand.
+- **An advert slot that can be filled.** Give [an advert](/components/advert/#a-real-advert) the number of a Google AdSense ad unit with `data-sw-ad`, and name the account once in the head, and the script fills it: only when the slot is near the window, never on your own machine, never in a frame, and without moving anything.
+- **A page for Tailwind.** [With Tailwind](/start/tailwind/) has the steps one at a time, the lines for Vite, Next and Nuxt, every name the bridge gives, and what was built and measured.
+- **A project that already runs.** [One file to download](/download/swarnil-tailwind-starter.zip): Tailwind 4, the system's files in place, and a page made of parts and utilities. `npm install`, then `npm run dev`.
+
+### Changed
+
+- **The label over an advert is "Advertisements".** It was "Advert". Google AdSense allows two labels over its adverts, "Advertisements" and "Sponsored links", and a slot that may hold a real one has to carry one of them.
+- **Rule 8 has one exception.** Nothing goes round for ever except a loader, and now the line figure doing the one thing its feeling does. It is the only loop in the system for a thing that is not waiting, working or live.
+- **An empty page may hold the figure where its tile was.** `sw-empty` spaces it as it spaces the tile. A list with nothing in it keeps its icon, and a thing that went wrong inside a page is still a note.
+- **The short page for a wrong address shows the figure**, shrugging, in [States](/patterns/states/). The long one, [Page not found](/patterns/not-found/), has enough to show and keeps no drawing.
+- **The lines to paste for Tailwind leave its reset out.** They were `@import "tailwindcss";` with the layer `base` in the first line. They are now Tailwind's theme and its utilities, and the system's own reset does the rest. With both resets, 29 places on this site moved by a pixel or two (a bare `<small>`, a bare `<code>`, a tick box with no class). With the new lines nothing moves. The old lines still work, and [the page](/start/tailwind/#what-was-measured) keeps them for a project that needs Tailwind's reset.
+- **Nothing in the system was changed to make Tailwind work.** No class, no token and no rule.
+
+### Fixed
+
+- **A page read as Markdown lost the words after a one-line block.** The copy of a page that an AI tool reads stopped at a line such as `::: icons` and began again at the next closing line. The Icons page had lost three of its sections.
 
 ## 0.4.0
 

@@ -17,6 +17,7 @@
 import { icon } from './icons.mjs';
 import { SAMPLE } from './sample.mjs';
 import { art } from './art.mjs';
+import { fromWords as nilFromWords } from './nil.mjs';
 import { toJsx } from './jsx.mjs';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -120,9 +121,12 @@ const FLAGS = new Set(['column', 'left', 'flush', 'wide', 'tall', 'soft', 'dark'
 const ICON_SIZE = [[14, ' sw-icon-xs'], [16, ' sw-icon-sm'], [18, ''], [20, ' sw-icon-md'], [24, ' sw-icon-lg'], [Infinity, ' sw-icon-xl']];
 // {{bar Videos}}, {{foot}}, {{crumbs Home / Videos / A title}}, {{share}}, {{ad leaderboard}} and {{skip}}
 // are the sample site's own bar, foot and so on (site/sample.mjs), written out in full before the icons are.
+// {{nil hello}} is the line figure in one of its poses, written out as the <svg> a page really uses
+// (site/nil.mjs). After the pose: move, hidden, sm, lg, panel, and words in quotes for its label.
 export const expand = html => String(html)
 	.replace(/\{\{\s*(bar|foot|crumbs|share|ad|skip|app)\b([^}]*)\}\}/g, (all, part, rest) => SAMPLE[part](rest.trim()))
 	.replace(/\{\{\s*art\s+([a-z0-9-]+)\s*\}\}/g, (all, name) => art(name))
+	.replace(/\{\{\s*nil\s+([a-z]+)([^}]*)\}\}/g, (all, pose, rest) => nilFromWords(pose, rest))
 	.replace(/\{\{\s*(icon|brand)\s+([a-z0-9-]+)(?:\s+(\d+))?\s*\}\}/g, (all, kind, name, size) => `<svg class="sw-icon${kind === 'brand' ? ' sw-brand' : ''}${ICON_SIZE.find(([px]) => Number(size || 18) <= px)[1]}" aria-hidden="true"><use href="/icons.svg#${kind === 'brand' ? 'brand-' : ''}${name}"/></svg>`);
 
 // what a block can ask the build for (a table of tokens, the classes of a stylesheet): set by build.mjs

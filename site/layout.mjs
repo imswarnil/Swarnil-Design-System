@@ -12,6 +12,16 @@ export const favicon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="htt
 // before the first paint: a theme the reader chose here earlier, so the page does not flash the other one
 const early = `(function(){try{var t=localStorage.getItem('sw-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-sw-theme',t);if(localStorage.getItem('ds-code')==='react')document.documentElement.setAttribute('data-ds-code','react')}catch(e){}document.documentElement.setAttribute('data-ds-js','')})()`;
 
+// ---- the documentation's own adverts. site/site.json names the account and a unit for each of three
+// places; a place with no unit is not written at all (a page with no adverts has no slots).
+const UNIT = /^\d+$/, CLIENT = /^ca-pub-\d+$/;
+export const adverts = site => { const a = site.advert || {}; return CLIENT.test(a.client || '') ? { client: a.client, page: UNIT.test(a.page || '') ? a.page : '', rail: UNIT.test(a.rail || '') ? a.rail : '', home: UNIT.test(a.home || '') ? a.home : '' } : { client: '', page: '', rail: '', home: '' }; };
+const SIZES = { leaderboard: 'class="sw-ad sw-ad-leaderboard"', square: 'class="sw-ad" style="--w:200;--h:200"' };
+function advert(site, place, size) {
+	const unit = adverts(site)[place];
+	return unit ? `<aside ${SIZES[size]} aria-label="Advertisements" data-sw-ad="${unit}"><span class="sw-ad-says">Advertisements</span><div class="sw-ad-slot"></div></aside>` : '';
+}
+
 function head({ site, title, description, url, origin, md }) {
 	const full = title ? `${title} · ${site.name}` : `${site.name}: ${site.line}`;
 	return `<!doctype html>
@@ -21,7 +31,7 @@ function head({ site, title, description, url, origin, md }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description || site.says)}">
-<link rel="canonical" href="${origin}${url}">
+<link rel="canonical" href="${origin}${url}">${adverts(site).client && (adverts(site).page || adverts(site).rail || adverts(site).home) ? `\n<meta name="sw-ad-client" content="${adverts(site).client}">` : ''}
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(description || site.says)}">
 <meta property="og:type" content="website">
@@ -84,10 +94,14 @@ ${s.groups.map(g => `<div>${g.title ? `<p class="sw-sidenav-label">${esc(g.title
 export function layout({ site, nav, section, page, prev, next, origin }) {
 	const s = section;
 	const crumbs = `<nav class="sw-crumbs" aria-label="Where you are"><ol><li><a href="/">${icon('home', 14)}Home</a></li>${s ? (page.index ? `<li><span aria-current="page">${esc(s.title)}</span></li>` : `<li><a href="${s.url}">${esc(s.title)}</a></li><li><span aria-current="page">${esc(page.title)}</span></li>`) : `<li><span aria-current="page">${esc(page.title)}</span></li>`}</ol></nav>`;
+	// the page for a wrong address has one job, and it is not an advert's
+	const lost = page.url === '/404.html';
+	const atFoot = lost ? '' : advert(site, 'page', 'leaderboard');
 	const toc = page.heads.filter(h => h.level === 2 || h.level === 3);
 	const aside = `<aside class="ds-aside"><div class="ds-aside-in">
 ${toc.length > 1 ? `<nav class="sw-toc" aria-label="On this page" data-ds-toc><p class="sw-toc-title">On this page</p><ol>${toc.map(h => `<li${h.level === 3 ? ' class="sw-toc-in"' : ''}><a href="#${h.id}">${esc(h.text)}</a></li>`).join('')}</ol></nav>` : ''}
 ${page.md ? `<div class="ds-forai"><p class="sw-toc-title">For an AI tool</p><p class="sw-btns"><button type="button" class="sw-btn sw-btn-sm" data-ds-copy-page="${page.md}">${icon('copy', 14)}<span>Copy this page</span></button><a class="sw-btn sw-btn-sm sw-btn-quiet" href="${page.md}">${icon('filecode', 14)}Markdown</a></p></div>` : ''}
+${lost ? '' : advert(site, 'rail', 'square')}
 </div></aside>`;
 	const pager = prev || next ? `<nav class="sw-pager ds-pager" aria-label="The page before and the page after">${prev ? `<a href="${prev.url}" rel="prev"><small>Before</small><b>${esc(prev.title)}</b></a>` : ''}${next ? `<a href="${next.url}" rel="next"><small>Next</small><b>${esc(next.title)}</b></a>` : ''}</nav>` : '';
 	return `${head({ site, title: page.title, description: page.summary, url: page.url, origin, md: page.md })}
@@ -101,6 +115,7 @@ ${crumbs}
 <div class="ds-body">
 ${page.html}
 </div>
+${atFoot ? `<div class="ds-ad">${atFoot}</div>` : ''}
 ${pager}
 </main>
 ${aside}
@@ -114,6 +129,7 @@ export function homeLayout({ site, nav, origin, body }) {
 ${bar({ site, nav, here: '' })}
 <main id="main">
 ${body}
+${advert(site, 'home', 'leaderboard') ? `<div class="ds-ad sw-wrap">${advert(site, 'home', 'leaderboard')}</div>` : ''}
 </main>
 ${foot({ site, nav })}`;
 }

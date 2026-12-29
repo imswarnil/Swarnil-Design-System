@@ -136,7 +136,7 @@ One share row, at the foot of the text, where a reader who has finished is.
 Share buttons at the top, again down the side, and again at the foot. A page is passed on once.
 :::
 ::: do
-An advert in the sidebar under the contents, labelled "Advert".
+An advert in the sidebar under the contents, labelled "Advertisements".
 :::
 ::: dont
 An advert between two paragraphs of one thought, or one dressed as the next post.

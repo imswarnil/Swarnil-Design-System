@@ -1,0 +1,44 @@
+{
+	"files": {
+		"system.min.css": {
+			"bytes": 435074,
+			"gzip": 66525,
+			"integrity": "sha384-V7/8NnKjgsTsV8cK3OEBIaz05WwSzNlG7SAbZUVU2PFrHXid5af4u/tF7xTqJ432"
+		},
+		"system.css": {
+			"bytes": 660544,
+			"gzip": 137199,
+			"integrity": "sha384-vUZQyJpU13Qukcs41E60vwQ3pVBWw336YjxsP8ireBYK7m3EDDHyu0TS1wJ5kIYt"
+		},
+		"system.js": {
+			"bytes": 163221,
+			"gzip": 47324,
+			"integrity": "sha384-WajLdi/VQLVYOjrh4IirqYSZYTRPRtr39OHhll3I3IVX8ONV39SUF4m095xsgjpO"
+		},
+		"tokens.css": {
+			"bytes": 4455,
+			"gzip": 1863,
+			"integrity": "sha384-8iL+jmcVESayzdiycSToRPmKYjqoBMVCej9miC7kWWev5mHyM/bwte0rEQnmwqgX"
+		},
+		"tokens.json": {
+			"bytes": 23491,
+			"gzip": 4536,
+			"integrity": "sha384-xr2J1oboldMR8uSH3loLfbGBtcHS8w2G1/fxoMiTUUMbiFZ4yi9thw/O2NKVqLdy"
+		},
+		"icons.svg": {
+			"bytes": 99870,
+			"gzip": 31264,
+			"integrity": "sha384-vXlnc6IlrKRR0qxC18zhaLgeU+iZOGQsUGvosxCf1ia/vMscUdfNhb5vdYVJVYXG"
+		},
+		"tailwind.css": {
+			"bytes": 3879,
+			"gzip": 1288,
+			"integrity": "sha384-ezvP4zQjURJDH6wkNoxq3C/EsUtiKqumLFa/CXtO+Bstj++pOw3XX7AC0TlhGXcs"
+		},
+		"rules.md": {
+			"bytes": 28343,
+			"gzip": 10973,
+			"integrity": "sha384-miBNQta2chckMkQ8ybbtdm4XWNDSTS9z7ZW9TgBtS14OjB8iwHsMEz1tAVPTfXHk"
+		}
+	}
+}

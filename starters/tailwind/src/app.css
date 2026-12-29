@@ -1,0 +1,18 @@
+/* The stylesheet Tailwind builds. These lines are the whole join between Tailwind and the Swarnil
+   Design System: do not reorder them.
+
+   The first line sets the order: the system's parts after Tailwind's theme and before its utilities,
+   so a utility written on a part wins (class="sw-btn px-8"). Tailwind's own reset is left out on
+   purpose: the system has its own, and with both a few bare elements change size. */
+@layer theme, sw, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./swarnil/system.css";
+@import "./swarnil/tailwind.css";
+
+/* Something of your own that repeats is a class written from the tokens, the same as with no Tailwind.
+   It goes in the layer "components", which sits above the parts and below the utilities. */
+@layer components {
+	.price-row { display: flex; justify-content: space-between; gap: var(--sw-space-4); padding-block: var(--sw-space-3); border-top: var(--sw-line-width) solid var(--sw-line); }
+}

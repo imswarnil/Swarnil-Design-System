@@ -2,7 +2,7 @@
 // leads nowhere. It builds into a folder of its own under the temporary folder, never into dist/.
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, readFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, rmSync, readFileSync, existsSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build } from '../site/build.mjs';
@@ -171,4 +171,110 @@ test('the build serves each kept version, says which version it is, and packs a 
 	const foot = readFileSync(join(out, 'components', 'button', 'index.html'), 'utf8');
 	assert.match(foot, /ds-foot-changes[\s\S]*<b>Changelog<\/b>/, 'the foot of a page has lost the change log');
 	assert.ok(foot.includes(`>${pkg.version}</a>`), 'the bar has lost the version');
+});
+
+// ---- Tailwind: the lines a project pastes, and the small project that already runs
+import * as tokensFor from '../site/tokens.mjs';
+import { NIL, POSES as NIL_POSES } from '../site/nil.mjs';
+
+test('the lines for Tailwind take its theme and its utilities, never its reset, and every page that shows them agrees', () => {
+	const root = fileURLToPath(new URL('..', import.meta.url));
+	const lines = tokensFor.TAILWIND.filter(Boolean);
+	assert.equal(lines[0], '@layer theme, sw, components, utilities;', 'the first line sets the order: the system after the theme and before the utilities');
+	assert.ok(!lines.some(l => /@import "tailwindcss";/.test(l)), 'the whole of Tailwind brings its reset, and with both resets bare elements move: import its theme and its utilities');
+	assert.ok(lines.includes('@import "tailwindcss/theme.css" layer(theme);') && lines.includes('@import "tailwindcss/utilities.css" layer(utilities);'));
+	assert.ok(lines.indexOf('@import "./swarnil/system.css";') < lines.indexOf('@import "./swarnil/tailwind.css";'), 'the bridge points at the tokens, so it comes after the system');
+	assert.deepEqual(tokensFor.TAILWIND_LINKED.filter(Boolean), lines.filter(l => !l.includes('system.css')));
+	const block = tokensFor.TAILWIND.join('\n');
+	const bridge = read('tailwind.css');
+	for (const l of lines) assert.ok(bridge.includes(l), `tailwind.css does not print the line: ${l}`);
+	for (const page of ['docs/start/tailwind.md', 'docs/start/use.md', 'docs/start/frameworks.md']) {
+		assert.ok(readFileSync(join(root, page), 'utf8').includes(block), `${page} does not show the lines as site/tokens.mjs has them`);
+	}
+	assert.ok(readFileSync(join(root, 'docs/start/tailwind.md'), 'utf8').includes(tokensFor.TAILWIND_LINKED.join('\n')), 'the Tailwind page has lost the lines for a linked system');
+	assert.ok(readFileSync(join(root, 'starters/tailwind/src/app.css'), 'utf8').includes(block), 'the starter does not use the lines as site/tokens.mjs has them');
+});
+
+test('the Tailwind starter is packed whole, and its page uses only parts and icons that exist', () => {
+	const root = fileURLToPath(new URL('..', import.meta.url));
+	const pack = join(out, 'download', 'swarnil-tailwind-starter.zip');
+	assert.match(execFileSync('unzip', ['-tq', pack]).toString(), /No errors detected/);
+	const names = execFileSync('unzip', ['-Z1', pack]).toString().trim().split('\n').map(n => n.replace('swarnil-tailwind-starter/', ''));
+	for (const f of ['package.json', 'README.md', 'dev.mjs', '.gitignore', 'src/app.css', 'src/swarnil/system.css', 'src/swarnil/tailwind.css', 'public/index.html', 'public/system.js', 'public/icons.svg']) {
+		assert.ok(names.includes(f), `the starter's zip is missing ${f}`);
+	}
+	assert.ok(!names.some(n => n.startsWith('node_modules/') || n === 'public/app.css'), 'the starter was packed with something that is built or installed');
+	assert.equal(execFileSync('unzip', ['-p', pack, 'swarnil-tailwind-starter/src/swarnil/system.css']).toString(), read('system.css'), 'the starter does not carry this build\'s own system.css');
+	const html = readFileSync(join(root, 'starters/tailwind/public/index.html'), 'utf8');
+	const system = read('system.css');
+	const classes = new Set([...html.matchAll(/class="([^"]*)"/g)].flatMap(m => m[1].split(/\s+/)).filter(c => c.startsWith('sw-')));
+	const unknown = [...classes].filter(c => !new RegExp(`\\.${c}(?![\\w-])`).test(system));
+	assert.deepEqual(unknown, [], 'the starter\'s page uses a class the system does not have');
+	const icons = read('icons.svg');
+	const noIcon = [...new Set([...html.matchAll(/icons\.svg#([a-z0-9-]+)/g)].map(m => m[1]))].filter(n => !icons.includes(`id="${n}"`));
+	assert.deepEqual(noIcon, [], 'the starter\'s page asks for an icon that is not in icons.svg');
+	const pkg = JSON.parse(readFileSync(join(root, 'starters/tailwind/package.json'), 'utf8'));
+	assert.deepEqual(Object.keys(pkg.devDependencies).sort(), ['@tailwindcss/cli', 'tailwindcss'], 'the starter installs Tailwind and nothing else');
+	assert.ok(!pkg.dependencies, 'the starter installs Tailwind and nothing else');
+});
+
+test('the line figure has a page with every feeling, and a tool can read every line of it', () => {
+	const page = read('components/nil/index.html');
+	const md = read('components/nil.md');
+	for (const id of NIL_POSES) {
+		const name = NIL[id].name;
+		assert.ok(page.includes(`<b>${name}</b>`), `The page of the line figure no longer shows "${name}". The sheet is the line "::: nil" in docs/components/nil.md.`);
+		assert.ok(page.includes(`data-ds-nil="${id}"`), `The stage on the page of the line figure has no tag for "${name}". It is the line "::: nil try".`);
+		assert.match(md, new RegExp(`^\\| ${name} \\| \`sw-nil-${id}\` \\|`, 'm'), `components/nil.md, the copy a tool reads, has no row for "${name}" with its class.`);
+	}
+	assert.ok(md.includes('<circle class="sw-nil-head"'), 'components/nil.md has to carry the drawing whole, so a tool can copy it.');
+	assert.doesNotMatch(md, /\{\{nil|^::: nil/m, 'A figure in docs/components/nil.md was not written out for the copy a tool reads.');
+	const part = JSON.parse(read('components.json')).find(p => p.name === 'nil');
+	assert.ok(part && part.html.includes('<svg class="sw-nil sw-nil-') && part.classes.includes('sw-nil-live') && part.classes.includes('sw-nil-gaveup'), 'components.json has to carry the line figure with its drawing and its classes.');
+	const rules = read('rules.md');
+	assert.match(rules, /`svg\.sw-nil`/, 'The rule sheet has to name the line figure under "The parts".');
+	assert.match(rules, /Nothing goes round for ever except a loader, and .*`sw-nil-live`/, 'Rule 8 of the rule sheet has to say the line figure is the one loop let through.');
+	// wherever a figure stands in the documentation, it is either named or hidden
+	const wrong = [];
+	for (const p of pages) {
+		for (const [tag] of read(p.url.slice(1) + 'index.html').matchAll(/<svg (?:data-ds-nil-stage )?class="sw-nil[^>]*>/g)) {
+			const named = /role="img"/.test(tag) && /aria-label="[^"]{12,}"/.test(tag);
+			if (named === /aria-hidden="true"/.test(tag)) wrong.push(`${p.url}  ${tag.slice(0, 90)}`);
+		}
+	}
+	assert.deepEqual(wrong, [], `A line figure has to be a picture with a label, or hidden beside words that say it. Never both, never neither:${list(wrong)}`);
+	assert.ok(read('404.html').includes('<svg class="sw-nil sw-nil-confused'), 'The documentation\'s own page for a wrong address has lost its figure.');
+});
+
+test('an advert of the documentation\'s own is written only where a unit is named, and nowhere it may not go', () => {
+	// as the repository stands: whatever site/site.json names, and nothing else
+	const named = JSON.parse(readFileSync(fileURLToPath(new URL('../site/site.json', import.meta.url)), 'utf8')).advert || {};
+	const real = html => (html.match(/<aside [^>]*data-sw-ad="\d+"/g) || []).length;
+	const wants = ['page', 'rail'].filter(k => /^\d+$/.test(named[k] || '')).length;
+	assert.equal(real(read('components/button/index.html')), wants, 'A page of the documentation shows an advert for each of "page" and "rail" that site/site.json gives a number to, and no other.');
+	// with every unit named
+	const dir = mkdtempSync(join(tmpdir(), 'swarnil-design-ads-'));
+	after(() => rmSync(dir, { recursive: true, force: true }));
+	const made = build({ quiet: true, out: dir, advert: { client: 'ca-pub-0000000000000000', page: '1111111111', rail: '2222222222', home: '3333333333' } });
+	const at = p => readFileSync(join(dir, p), 'utf8');
+	const btn = at('components/button/index.html');
+	assert.ok(btn.includes('<meta name="sw-ad-client" content="ca-pub-0000000000000000">'), 'A page with an advert has to say whose it is, once, in its head.');
+	assert.match(btn, /<aside class="sw-ad sw-ad-leaderboard" aria-label="Advertisements" data-sw-ad="1111111111"><span class="sw-ad-says">Advertisements<\/span><div class="sw-ad-slot"><\/div><\/aside>/, 'The advert at the foot of a page is a labelled leaderboard with its unit\'s number.');
+	assert.ok(btn.indexOf('data-sw-ad="1111111111"') > btn.indexOf('class="ds-body"'), 'The advert at the foot comes after the page\'s own words, never above them.');
+	assert.match(btn, /data-ds-copy-page[\s\S]*data-sw-ad="2222222222"/, 'The advert in the rail sits under the page\'s own things, never above the first of them.');
+	assert.equal(real(btn), 2, 'A page of the documentation shows two adverts at most.');
+	assert.equal(real(at('index.html')), 1, 'The first page shows one advert.');
+	assert.equal(real(at('404.html')), 0, 'The page for a wrong address has one job, and it is not an advert\'s.');
+	const wrong = [];
+	for (const p of made.pages) {
+		const html = at(p.url.slice(1) + 'index.html');
+		if (/googlesyndication|adsbygoogle/.test(html)) wrong.push(`${p.url}: asks Google for something in its own HTML. Only the script may, and only near the window`);
+		if (/sw-ad-says">(?!Advertisements<)/.test(html)) wrong.push(`${p.url}: an advert with another label. AdSense allows "Advertisements" and "Sponsored links" only`);
+	}
+	assert.deepEqual(wrong, [], `Adverts in the documentation:${list(wrong)}`);
+	const demos = readdirSync(join(dir, 'demos'));
+	assert.ok(demos.length > 20, 'The sample pages under /demos/ were not found.');
+	for (const d of demos) assert.equal(real(at(`demos/${d}/index.html`)), 0, `/demos/${d}/ is a sample page shown in a frame: no real advert goes in it.`);
+	const js = at('system.js');
+	assert.ok(js.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js') && js.includes("location.protocol === 'file:'") && js.includes('window.top !== window'), 'The advert script has to keep its three guards: not on this machine, not in a frame, not before a slot is near.');
 });
